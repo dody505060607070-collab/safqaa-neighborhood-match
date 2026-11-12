@@ -19,7 +19,7 @@ export const FEATURES = ["مصعد", "موقف", "مطبخ راكب", "مكيف�
 export interface Req {
   id: string; purpose: Purpose; type: PropType; region: string; city: string; districts: string[];
   min: number; max: number; period: Period; areaMin: number; areaMax: number; rooms: number; baths: number;
-  family: string; features: string[]; when: string; notes: string; status: "active" | "closed" | "expired" | "draft";
+  family: string; features: string[]; when: string; notes: string; title?: string; category?: string; status: "active" | "closed" | "expired" | "draft";
   createdAt: string; demo?: boolean;
 }
 export interface Office { id: string; name: string; city: string; verified: boolean; since: string; about: string; rating?: number }

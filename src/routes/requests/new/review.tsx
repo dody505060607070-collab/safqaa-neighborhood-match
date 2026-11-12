@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Pencil } from "lucide-react";
 import { useRef, useState } from "react";
-import { Body, Btn, Card, Footer, MobileFrame, Row, Steps, TopBar } from "@/components/safqa/ui";
+import { Body, Btn, Card, Footer, MobileFrame, PageHead, Row, TopBar } from "@/components/safqa/ui";
 import { purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { range } from "@/lib/format";
 import { seo } from "@/lib/seo";
@@ -32,18 +32,18 @@ function Review() {
       const id = d.editingId ?? nextRequestId(s.requests);
       const req: Req = { id, purpose: d.purpose!, type: d.type!, region: d.region ?? "", city: d.city!, districts: d.allDistricts ? ["كل الأحياء"] : d.districts,
         min: d.min!, max: d.max!, period: d.purpose === "rent" ? "yearly" : "once", areaMin: d.areaMin ?? 0, areaMax: d.areaMax ?? 0, rooms: d.rooms ?? 3, baths: d.baths ?? 2,
-        family: d.family ?? "عائلي", features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: new Date().toISOString() };
+        family: d.family ?? "عائلي", title: d.title ?? "", category: d.category ?? "سكني", features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: new Date().toISOString() };
       setState((st) => ({ requests: d.editingId ? st.requests.map((r) => (r.id === id ? { ...r, ...req, createdAt: r.createdAt } : r)) : [req, ...st.requests] }));
       nav({ to: "/requests/new/success", search: { id, edited: d.editingId ? 1 : 0 } }).then(resetDraft);
     }, 700);
   };
   return (
     <MobileFrame>
-      <TopBar title="مراجعة الطلب" backTo="/requests/new/details" />
-      <Steps step={5} />
+      <TopBar backTo="/requests/new/details" />
+      <PageHead title="راجع طلبك" sub="تأكد من تفاصيل طلبك قبل الإرسال" />
       <Body className="pt-3">
         <Card><div className="flex justify-between"><h3 className="font-bold">نوع الطلب</h3><Edit to="/requests/new/type" /></div>
-          <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)}` : "—"} /></Card>
+          <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} /></Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">الموقع</h3><Edit to="/requests/new/location" /></div>
           <Row label="المدينة" value={[d.region, d.city].filter(Boolean).join(" • ") || "—"} />
           <Row label="الأحياء" value={d.allDistricts ? "كل الأحياء" : d.districts.join("، ") || "—"} /></Card>
@@ -53,8 +53,9 @@ function Review() {
           <Row label="الغرف ودورات المياه" value={`${d.rooms ?? 3} غرف • ${d.baths ?? 2} دورات مياه`} />
           <Row label="نوع السكن" value={d.family ?? "عائلي"} /></Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">تفاصيل إضافية</h3><Edit to="/requests/new/details" /></div>
-          <Row label="المميزات" value={d.features.join("، ") || "—"} /><Row label="الموعد" value={d.when ?? "—"} />
+          {d.title && <Row label="العنوان" value={d.title} />}<Row label="المرفقات" value={(d.attachments ?? []).length ? `${d.attachments!.length} ملفات` : "—"} /><Row label="المميزات" value={d.features.join("، ") || "—"} /><Row label="الموعد" value={d.when ?? "—"} />
           {d.notes && <p className="pt-2 text-sm text-muted-foreground">{d.notes}</p>}</Card>
+        <p className="rounded-[12px] bg-gold-soft/60 p-3 text-sm">يظهر طلبك للمكاتب المعتمدة التي تخدم منطقتك، ولا يُشارك رقمك دون إذنك.</p>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
           <span>أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، دون إظهار رقم جوالي.</span>
