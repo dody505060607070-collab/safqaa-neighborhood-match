@@ -43,7 +43,7 @@ function Privacy() {
       </Body>
       <Sheet open={del} onClose={() => setDel(false)} title="حذف الحساب">
         <p className="mb-2 text-sm">سيتم حذف حسابك وطلباتك ومحادثاتك نهائيًا، ويُحتفظ ببعض السجلات وفق الأنظمة.</p>
-        <p className="mb-3 text-sm text-muted-foreground">اكتب «حذف» للتأكيد، ثم سنطلب رمز تحقق.</p>
+        <p className="mb-3 text-sm text-muted-foreground">اكتب «حذف» للتأكيد.</p>
         <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} aria-label="اكتب حذف" className="mb-4 h-12 w-full rounded-[12px] border px-4" />
         <Btn variant="danger" disabled={confirmText.trim() !== "حذف"} onClick={() => { localStorage.removeItem("safqa-state-v1"); toast.success("تم حذف الحساب"); setState(() => ({ verified: false, phone: null, role: null })); nav({ to: "/welcome" }); }}>تأكيد الحذف</Btn>
       </Sheet>
