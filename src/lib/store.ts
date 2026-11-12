@@ -13,6 +13,7 @@ export interface AppState {
   prefs: { push: boolean; email: boolean; whatsapp: boolean; marketing: boolean };
   tickets: { id: string; subject: string; body: string; status: "open" | "closed"; at: string }[];
   reports: { id: string; offerId: string; reason: string; at: string }[];
+  cloudUser?: string | null;
 }
 const emptyDraft: Draft = { districts: [], features: [] };
 const initial: AppState = {
@@ -26,6 +27,8 @@ const initial: AppState = {
 const KEY = "safqa-state-v1";
 let state: AppState = initial;
 let hydrated = false;
+let authChecked = false;
+export function markAuthChecked() { if (authChecked) return; authChecked = true; state = { ...state }; subs.forEach((f) => f()); }
 const subs = new Set<() => void>();
 function load() {
   if (hydrated || typeof window === "undefined") return;
@@ -39,11 +42,13 @@ export function setState(fn: (s: AppState) => Partial<AppState>) {
   subs.forEach((f) => f());
 }
 export const getState = () => state;
+export function replaceState(next: AppState) { state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
+export function subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; }
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {
   useEffect(load, []);
   const s = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => initial);
-  return { ...s, ready: hydrated };
+  return { ...s, ready: hydrated && authChecked };
 }
 export function nextRequestId(reqs: Req[]) {
   const n = Math.max(1024, ...reqs.map((r) => Number(r.id.split("-")[1]) || 0)) + 1;
