@@ -141,7 +141,7 @@ export function Segmented<T extends string>({ value, onChange, options }: { valu
     <div role="tablist" className="flex rounded-[14px] border bg-card p-1">
       {options.map((o) => (
         <button key={o.id} role="tab" aria-selected={value === o.id} onClick={() => onChange(o.id)}
-          className={cn("h-10 flex-1 rounded-[10px] text-sm font-semibold transition", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{o.label}</button>
+          className={cn("h-10 flex-1 rounded-[10px] font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{o.label}</button>
       ))}
     </div>
   );

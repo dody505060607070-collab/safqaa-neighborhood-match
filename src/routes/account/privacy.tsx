@@ -14,6 +14,8 @@ function Privacy() {
   const nav = useNavigate();
   const [del, setDel] = useState(false);
   const [confirmText, setConfirmText] = useState("");
+  const [otpStep, setOtpStep] = useState(false);
+  const [otp, setOtp] = useState("");
   const [permMsg, setPermMsg] = useState("");
   const setPref = (k: keyof typeof app.prefs, v: boolean) => setState((s) => ({ prefs: { ...s.prefs, [k]: v } }));
   const push = async (v: boolean) => {
@@ -41,11 +43,13 @@ function Privacy() {
           <p className="mt-2 text-xs text-muted-foreground">الإيقاف يمنع الظهور مستقبلًا ولا يمحو نسخة سبق أن رآها المكتب.</p></Card>
         <Btn variant="ghost" className="text-destructive" onClick={() => setDel(true)}>حذف الحساب</Btn>
       </Body>
-      <Sheet open={del} onClose={() => setDel(false)} title="حذف الحساب">
+      <Sheet open={del} onClose={() => { setDel(false); setOtpStep(false); setOtp(""); }} title="هل تريد حذف حسابك؟">
         <p className="mb-2 text-sm">سيتم حذف حسابك وطلباتك ومحادثاتك نهائيًا، ويُحتفظ ببعض السجلات وفق الأنظمة.</p>
-        <p className="mb-3 text-sm text-muted-foreground">اكتب «حذف» للتأكيد.</p>
+        <p className="mb-3 text-sm text-muted-foreground">لتأكيد الحذف، اكتب «حذف». يتطلب إكمال التحقق من هويتك مرة أخرى قبل الحذف.</p>
         <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} aria-label="اكتب حذف" className="mb-4 h-12 w-full rounded-[12px] border px-4" />
-        <Btn variant="danger" disabled={confirmText.trim() !== "حذف"} onClick={() => { localStorage.removeItem("safqa-state-v1"); toast.success("تم حذف الحساب"); setState(() => ({ verified: false, phone: null, role: null })); nav({ to: "/welcome" }); }}>تأكيد الحذف</Btn>
+        {!otpStep ? <div className="grid grid-cols-2 gap-2"><Btn variant="danger" disabled={confirmText.trim() !== "حذف"} onClick={() => setOtpStep(true)}>متابعة التحقق للحذف</Btn><Btn variant="outline" onClick={() => setDel(false)}>إلغاء</Btn></div> : <>
+          <input value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" dir="ltr" aria-label="رمز التحقق" placeholder="رمز التحقق (تجريبي: 123456)" className="mb-3 h-12 w-full rounded-[12px] border px-4 text-center" />
+          <Btn variant="danger" disabled={otp !== "123456"} onClick={() => { localStorage.removeItem("safqa-state-v1"); toast.success("تم حذف الحساب"); setState(() => ({ verified: false, phone: null, role: null })); nav({ to: "/welcome" }); }}>حذف الحساب نهائيًا</Btn></>}
       </Sheet>
     </MobileFrame>
   );
