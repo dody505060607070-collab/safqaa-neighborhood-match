@@ -13,6 +13,7 @@ export interface AppState {
   prefs: { push: boolean; email: boolean; whatsapp: boolean; marketing: boolean };
   tickets: { id: string; subject: string; body: string; status: "open" | "closed"; at: string }[];
   reports: { id: string; offerId: string; reason: string; at: string }[];
+  cloudUser?: string | null;
 }
 const emptyDraft: Draft = { districts: [], features: [] };
 const initial: AppState = {
@@ -39,6 +40,8 @@ export function setState(fn: (s: AppState) => Partial<AppState>) {
   subs.forEach((f) => f());
 }
 export const getState = () => state;
+export function replaceState(next: AppState) { state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
+export function subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; }
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {
   useEffect(load, []);
