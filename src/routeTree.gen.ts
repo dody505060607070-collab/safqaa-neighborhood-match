@@ -24,6 +24,8 @@ import { Route as OfficeVerificationRouteImport } from './routes/office/verifica
 import { Route as RequestsIndexRouteImport } from './routes/requests/index'
 import { Route as OffersIdIndexRouteImport } from './routes/offers/$id/index'
 import { Route as OffersIdReportRouteImport } from './routes/offers/$id/report'
+import { Route as OfficeOffersIndexRouteImport } from './routes/office/offers/index'
+import { Route as OfficeOffersReviewRouteImport } from './routes/office/offers/review'
 import { Route as OfficePropertiesIndexRouteImport } from './routes/office/properties/index'
 import { Route as OfficePropertiesNewRouteImport } from './routes/office/properties/new'
 import { Route as OfficeRequestsIndexRouteImport } from './routes/office/requests/index'
@@ -38,6 +40,8 @@ import { Route as RequestsNewReviewRouteImport } from './routes/requests/new/rev
 import { Route as RequestsNewSpecsRouteImport } from './routes/requests/new/specs'
 import { Route as RequestsNewSuccessRouteImport } from './routes/requests/new/success'
 import { Route as RequestsNewTypeRouteImport } from './routes/requests/new/type'
+import { Route as OfficeRequestsIdIndexRouteImport } from './routes/office/requests/$id/index'
+import { Route as OfficeRequestsIdOfferRouteImport } from './routes/office/requests/$id/offer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -114,6 +118,16 @@ const OffersIdReportRoute = OffersIdReportRouteImport.update({
   path: '/offers/$id/report',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfficeOffersIndexRoute = OfficeOffersIndexRouteImport.update({
+  id: '/office/offers/',
+  path: '/office/offers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeOffersReviewRoute = OfficeOffersReviewRouteImport.update({
+  id: '/office/offers/review',
+  path: '/office/offers/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OfficePropertiesIndexRoute = OfficePropertiesIndexRouteImport.update({
   id: '/office/properties/',
   path: '/office/properties/',
@@ -184,6 +198,16 @@ const RequestsNewTypeRoute = RequestsNewTypeRouteImport.update({
   path: '/requests/new/type',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfficeRequestsIdIndexRoute = OfficeRequestsIdIndexRouteImport.update({
+  id: '/office/requests/$id/',
+  path: '/office/requests/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeRequestsIdOfferRoute = OfficeRequestsIdOfferRouteImport.update({
+  id: '/office/requests/$id/offer',
+  path: '/office/requests/$id/offer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -200,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/offers/review': typeof OfficeOffersReviewRoute
   '/office/properties/new': typeof OfficePropertiesNewRoute
   '/office/setup/coverage': typeof OfficeSetupCoverageRoute
   '/office/setup/documents': typeof OfficeSetupDocumentsRoute
@@ -212,9 +237,12 @@ export interface FileRoutesByFullPath {
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
   '/offers/$id/': typeof OffersIdIndexRoute
+  '/office/offers/': typeof OfficeOffersIndexRoute
   '/office/properties/': typeof OfficePropertiesIndexRoute
   '/office/requests/': typeof OfficeRequestsIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
+  '/office/requests/$id/offer': typeof OfficeRequestsIdOfferRoute
+  '/office/requests/$id/': typeof OfficeRequestsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -231,6 +259,7 @@ export interface FileRoutesByTo {
   '/messages': typeof MessagesIndexRoute
   '/requests': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/offers/review': typeof OfficeOffersReviewRoute
   '/office/properties/new': typeof OfficePropertiesNewRoute
   '/office/setup/coverage': typeof OfficeSetupCoverageRoute
   '/office/setup/documents': typeof OfficeSetupDocumentsRoute
@@ -243,9 +272,12 @@ export interface FileRoutesByTo {
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
   '/offers/$id': typeof OffersIdIndexRoute
+  '/office/offers': typeof OfficeOffersIndexRoute
   '/office/properties': typeof OfficePropertiesIndexRoute
   '/office/requests': typeof OfficeRequestsIndexRoute
   '/requests/$id': typeof RequestsIdIndexRoute
+  '/office/requests/$id/offer': typeof OfficeRequestsIdOfferRoute
+  '/office/requests/$id': typeof OfficeRequestsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -263,6 +295,7 @@ export interface FileRoutesById {
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/offers/review': typeof OfficeOffersReviewRoute
   '/office/properties/new': typeof OfficePropertiesNewRoute
   '/office/setup/coverage': typeof OfficeSetupCoverageRoute
   '/office/setup/documents': typeof OfficeSetupDocumentsRoute
@@ -275,9 +308,12 @@ export interface FileRoutesById {
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
   '/offers/$id/': typeof OffersIdIndexRoute
+  '/office/offers/': typeof OfficeOffersIndexRoute
   '/office/properties/': typeof OfficePropertiesIndexRoute
   '/office/requests/': typeof OfficeRequestsIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
+  '/office/requests/$id/offer': typeof OfficeRequestsIdOfferRoute
+  '/office/requests/$id/': typeof OfficeRequestsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -296,6 +332,7 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/requests/'
     | '/offers/$id/report'
+    | '/office/offers/review'
     | '/office/properties/new'
     | '/office/setup/coverage'
     | '/office/setup/documents'
@@ -308,9 +345,12 @@ export interface FileRouteTypes {
     | '/requests/new/success'
     | '/requests/new/type'
     | '/offers/$id/'
+    | '/office/offers/'
     | '/office/properties/'
     | '/office/requests/'
     | '/requests/$id/'
+    | '/office/requests/$id/offer'
+    | '/office/requests/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -327,6 +367,7 @@ export interface FileRouteTypes {
     | '/messages'
     | '/requests'
     | '/offers/$id/report'
+    | '/office/offers/review'
     | '/office/properties/new'
     | '/office/setup/coverage'
     | '/office/setup/documents'
@@ -339,9 +380,12 @@ export interface FileRouteTypes {
     | '/requests/new/success'
     | '/requests/new/type'
     | '/offers/$id'
+    | '/office/offers'
     | '/office/properties'
     | '/office/requests'
     | '/requests/$id'
+    | '/office/requests/$id/offer'
+    | '/office/requests/$id'
   id:
     | '__root__'
     | '/'
@@ -358,6 +402,7 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/requests/'
     | '/offers/$id/report'
+    | '/office/offers/review'
     | '/office/properties/new'
     | '/office/setup/coverage'
     | '/office/setup/documents'
@@ -370,9 +415,12 @@ export interface FileRouteTypes {
     | '/requests/new/success'
     | '/requests/new/type'
     | '/offers/$id/'
+    | '/office/offers/'
     | '/office/properties/'
     | '/office/requests/'
     | '/requests/$id/'
+    | '/office/requests/$id/offer'
+    | '/office/requests/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -390,6 +438,7 @@ export interface RootRouteChildren {
   MessagesIndexRoute: typeof MessagesIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
   OffersIdReportRoute: typeof OffersIdReportRoute
+  OfficeOffersReviewRoute: typeof OfficeOffersReviewRoute
   OfficePropertiesNewRoute: typeof OfficePropertiesNewRoute
   OfficeSetupCoverageRoute: typeof OfficeSetupCoverageRoute
   OfficeSetupDocumentsRoute: typeof OfficeSetupDocumentsRoute
@@ -402,9 +451,12 @@ export interface RootRouteChildren {
   RequestsNewSuccessRoute: typeof RequestsNewSuccessRoute
   RequestsNewTypeRoute: typeof RequestsNewTypeRoute
   OffersIdIndexRoute: typeof OffersIdIndexRoute
+  OfficeOffersIndexRoute: typeof OfficeOffersIndexRoute
   OfficePropertiesIndexRoute: typeof OfficePropertiesIndexRoute
   OfficeRequestsIndexRoute: typeof OfficeRequestsIndexRoute
   RequestsIdIndexRoute: typeof RequestsIdIndexRoute
+  OfficeRequestsIdOfferRoute: typeof OfficeRequestsIdOfferRoute
+  OfficeRequestsIdIndexRoute: typeof OfficeRequestsIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -514,6 +566,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OffersIdReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/office/offers/': {
+      id: '/office/offers/'
+      path: '/office/offers'
+      fullPath: '/office/offers/'
+      preLoaderRoute: typeof OfficeOffersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/offers/review': {
+      id: '/office/offers/review'
+      path: '/office/offers/review'
+      fullPath: '/office/offers/review'
+      preLoaderRoute: typeof OfficeOffersReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/office/properties/': {
       id: '/office/properties/'
       path: '/office/properties'
@@ -612,6 +678,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestsNewTypeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/office/requests/$id/': {
+      id: '/office/requests/$id/'
+      path: '/office/requests/$id'
+      fullPath: '/office/requests/$id/'
+      preLoaderRoute: typeof OfficeRequestsIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/requests/$id/offer': {
+      id: '/office/requests/$id/offer'
+      path: '/office/requests/$id/offer'
+      fullPath: '/office/requests/$id/offer'
+      preLoaderRoute: typeof OfficeRequestsIdOfferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -630,6 +710,7 @@ const rootRouteChildren: RootRouteChildren = {
   MessagesIndexRoute: MessagesIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
   OffersIdReportRoute: OffersIdReportRoute,
+  OfficeOffersReviewRoute: OfficeOffersReviewRoute,
   OfficePropertiesNewRoute: OfficePropertiesNewRoute,
   OfficeSetupCoverageRoute: OfficeSetupCoverageRoute,
   OfficeSetupDocumentsRoute: OfficeSetupDocumentsRoute,
@@ -642,9 +723,12 @@ const rootRouteChildren: RootRouteChildren = {
   RequestsNewSuccessRoute: RequestsNewSuccessRoute,
   RequestsNewTypeRoute: RequestsNewTypeRoute,
   OffersIdIndexRoute: OffersIdIndexRoute,
+  OfficeOffersIndexRoute: OfficeOffersIndexRoute,
   OfficePropertiesIndexRoute: OfficePropertiesIndexRoute,
   OfficeRequestsIndexRoute: OfficeRequestsIndexRoute,
   RequestsIdIndexRoute: RequestsIdIndexRoute,
+  OfficeRequestsIdOfferRoute: OfficeRequestsIdOfferRoute,
+  OfficeRequestsIdIndexRoute: OfficeRequestsIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
