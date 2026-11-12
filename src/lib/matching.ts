@@ -1,0 +1,32 @@
+// Request distribution rules. Must run on the server once a backend is connected;
+// kept as a pure function so the same logic can move there unchanged.
+export type Purpose = "rent" | "buy";
+export type PropType = "apartment" | "villa" | "land" | "floor" | "office" | "shop";
+export type OfficeStatus = "pending" | "needs_info" | "rejected" | "approved" | "suspended";
+export type Entitlement = "trial_active" | "active" | "expired" | "cancel_scheduled";
+
+export interface MatchRequest { city: string; districts: string[]; type: PropType; purpose: Purpose; status: "active" | "closed" | "expired" | "draft" }
+export interface MatchOffice {
+  status: OfficeStatus;
+  entitlement: Entitlement;
+  coverage: { city: string; districts: string[] | "all" }[];
+  types: PropType[];
+  purposes: Purpose[];
+}
+
+export function officeCanReceive(o: MatchOffice, r: MatchRequest): boolean {
+  if (r.status !== "active") return false;
+  if (o.status !== "approved") return false;
+  if (o.entitlement === "expired") return false;
+  if (!o.types.includes(r.type) || !o.purposes.includes(r.purpose)) return false;
+  return o.coverage.some(
+    (c) => c.city === r.city && (c.districts === "all" || r.districts.some((d) => (c.districts as string[]).includes(d))),
+  );
+}
+
+export const TRIAL_DAYS = 14;
+export function trialEnd(approvedAtIso: string) {
+  const d = new Date(approvedAtIso);
+  d.setUTCDate(d.getUTCDate() + TRIAL_DAYS);
+  return d.toISOString();
+}
