@@ -1,0 +1,51 @@
+import { useEffect, useSyncExternalStore } from "react";
+import { SEED_OFFERS, SEED_PROPERTIES, SEED_REQUESTS, SEED_THREADS, type Offer, type Property, type Req, type Thread } from "./data";
+import type { OfficeStatus, Entitlement } from "./matching";
+
+export type Role = "client" | "office" | "admin";
+export interface Draft { purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
+export interface AppState {
+  role: Role | null; phone: string | null; verified: boolean; name: string; email: string;
+  requests: Req[]; offers: Offer[]; threads: Thread[]; properties: Property[];
+  favorites: string[]; phoneShares: Record<string, string | null>; // officeId -> consent ISO or null (stopped)
+  draft: Draft; afterAuth: string | null;
+  office: { name: string; cr: string; fal: string; city: string; phone: string; status: OfficeStatus | "none"; entitlement: Entitlement; trialEndsAt: string | null; coverage: { city: string; districts: string[] | "all" }[]; types: string[]; purposes: string[]; docs: Record<string, string> };
+  prefs: { push: boolean; email: boolean; whatsapp: boolean; marketing: boolean };
+  tickets: { id: string; subject: string; body: string; status: "open" | "closed"; at: string }[];
+  reports: { id: string; offerId: string; reason: string; at: string }[];
+}
+const emptyDraft: Draft = { districts: [], features: [] };
+const initial: AppState = {
+  role: null, phone: null, verified: false, name: "عبدالعزيز", email: "",
+  requests: SEED_REQUESTS, offers: SEED_OFFERS, threads: SEED_THREADS, properties: SEED_PROPERTIES,
+  favorites: [], phoneShares: {}, draft: emptyDraft, afterAuth: null,
+  office: { name: "", cr: "", fal: "", city: "بريدة", phone: "", status: "none", entitlement: "trial_active", trialEndsAt: null, coverage: [], types: [], purposes: [], docs: {} },
+  prefs: { push: false, email: true, whatsapp: false, marketing: false },
+  tickets: [], reports: [],
+};
+const KEY = "safqa-state-v1";
+let state: AppState = initial;
+let hydrated = false;
+const subs = new Set<() => void>();
+function load() {
+  if (hydrated || typeof window === "undefined") return;
+  hydrated = true;
+  try { const raw = localStorage.getItem(KEY); state = raw ? { ...initial, ...JSON.parse(raw) } : { ...state }; } catch { state = { ...state }; }
+  subs.forEach((f) => f());
+}
+export function setState(fn: (s: AppState) => Partial<AppState>) {
+  state = { ...state, ...fn(state) };
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }
+  subs.forEach((f) => f());
+}
+export const getState = () => state;
+export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
+export function useApp(): AppState & { ready: boolean } {
+  useEffect(load, []);
+  const s = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => initial);
+  return { ...s, ready: hydrated };
+}
+export function nextRequestId(reqs: Req[]) {
+  const n = Math.max(1024, ...reqs.map((r) => Number(r.id.split("-")[1]) || 0)) + 1;
+  return `SF-${n}`;
+}

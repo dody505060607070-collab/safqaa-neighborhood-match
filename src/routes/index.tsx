@@ -1,23 +1,29 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Logo, MobileFrame } from "@/components/safqa/ui";
+import { seo } from "@/lib/seo";
+import { useApp } from "@/lib/store";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")({ head: () => seo("عقارك يبدأ بطلب", "صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية."), component: Splash });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Splash() {
+  const app = useApp();
+  const nav = useNavigate();
+  useEffect(() => {
+    if (!app.ready) return;
+    const t = setTimeout(() => {
+      if (!app.verified) nav({ to: "/welcome" });
+      else nav({ to: app.role === "office" ? "/office/home" : app.role === "admin" ? "/admin" : "/home" });
+    }, 1400);
+    return () => clearTimeout(t);
+  }, [app.ready, app.verified, app.role, nav]);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <MobileFrame dark>
+      <div className="flex flex-1 flex-col items-center justify-center gap-8 animate-in fade-in duration-700">
+        <Logo size="lg" />
+        <div className="h-px w-12 bg-gold" />
+        <p className="text-xl">عقارك يبدأ بطلب</p>
+      </div>
+    </MobileFrame>
   );
 }

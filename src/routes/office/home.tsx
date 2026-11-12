@@ -1,0 +1,35 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Settings2 } from "lucide-react";
+import { OfficeGate, visibleRequests } from "@/components/safqa/office";
+import { RequestCard } from "@/components/safqa/cards";
+import { BellLink, Body, BottomNav, Card, Empty, LinkBtn, Logo, MobileFrame, Pill, Section } from "@/components/safqa/ui";
+import { dateAr } from "@/lib/format";
+import { seo } from "@/lib/seo";
+import { useApp } from "@/lib/store";
+
+export const Route = createFileRoute("/office/home")({ head: () => seo("لوحة المكتب", "الطلبات الجديدة وإحصاءات نشاط مكتبك."), component: () => <OfficeGate needEntitlement={false}><OfficeHome /></OfficeGate> });
+function OfficeHome() {
+  const app = useApp();
+  const reqs = app.office.entitlement === "expired" ? [] : visibleRequests(app);
+  const mine = app.offers.filter((o) => o.officeId === "me");
+  const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.length], ["عقارات", app.properties.length]] as const;
+  return (
+    <MobileFrame>
+      <header className="flex h-16 items-center gap-3 px-4"><Logo size="sm" /><p className="flex-1 truncate font-semibold">{app.office.name}</p><BellLink /><Link to="/account" aria-label="حسابي" className="grid size-12 place-items-center"><Settings2 className="size-6" /></Link></header>
+      <Body>
+        <Link to="/office/subscription" className="flex items-center justify-between rounded-[18px] bg-ink p-4 text-ink-foreground">
+          <div><p className="text-sm opacity-80">الاشتراك</p><p className="font-bold text-gold">{app.office.entitlement === "trial_active" ? "تجربة مجانية نشطة" : app.office.entitlement === "expired" ? "انتهت التجربة" : "اشتراك نشط"}</p></div>
+          {app.office.trialEndsAt && <span className="text-xs opacity-80">حتى {dateAr(app.office.trialEndsAt)}</span>}
+        </Link>
+        <div className="grid grid-cols-2 gap-3">{stats.map(([l, v]) => <Card key={l}><p className="text-sm text-muted-foreground">{l}</p><p className="text-2xl font-bold">{v}</p></Card>)}</div>
+        <p className="text-xs text-muted-foreground">الأرقام محسوبة من بيانات حسابك الفعلية.</p>
+        <Section title="طلبات جديدة في نطاقك" action={<Link to="/office/requests" className="text-sm text-primary">الكل</Link>}>
+          {reqs.length ? reqs.slice(0, 3).map((r) => <RequestCard key={r.id} r={r} offers={0} to="office" />) : <Empty title="لا توجد طلبات جديدة" desc="ستظهر هنا الطلبات المطابقة لنطاق خدمتك" action={<LinkBtn to="/office/setup/coverage" variant="outline">تعديل النطاق</LinkBtn>} />}
+        </Section>
+        <div className="flex gap-2"><LinkBtn to="/office/team" variant="outline">فريق المكتب</LinkBtn><LinkBtn to="/office/setup/coverage" variant="outline">نطاق الخدمة</LinkBtn></div>
+        <Pill tone="success">المكتب معتمد</Pill>
+      </Body>
+      <BottomNav kind="office" />
+    </MobileFrame>
+  );
+}

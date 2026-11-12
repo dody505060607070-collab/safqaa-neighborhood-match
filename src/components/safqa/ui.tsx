@@ -1,0 +1,247 @@
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { ArrowRight, Bell, Building2, Check, FileText, Home, LayoutGrid, MessageCircle, User, X, Loader2, Inbox, Tag, type LucideIcon } from "lucide-react";
+import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { initials } from "@/lib/format";
+
+export function Logo({ size = "md", tone = "gold" }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light" }) {
+  const s = size === "lg" ? 88 : size === "md" ? 52 : 30;
+  return (
+    <div className={cn("flex items-center gap-2", size !== "sm" && "flex-col gap-1")} aria-label="صفقة SAFQA">
+      <svg width={s} height={s} viewBox="0 0 64 64" fill="none" aria-hidden className="text-gold">
+        <path d="M8 30 32 8l24 22v26H8z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
+        <path d="M18 40c4-5 8-6 12-3l4 3c3 2 6 2 9-1M22 44l4 3m2-6 5 4m1-6 4 3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+      <div className={cn("leading-none text-center", size === "sm" && "text-start")}>
+        <div className={cn("font-bold text-gold", size === "lg" ? "text-4xl" : size === "md" ? "text-2xl" : "text-base")}>صفقة</div>
+        <div className={cn("tracking-[0.2em] text-gold", size === "lg" ? "text-lg mt-1" : "text-[10px]")}>SAFQA</div>
+      </div>
+    </div>
+  );
+}
+
+export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  return (
+    <div className={cn("min-h-dvh w-full", dark ? "bg-ink" : "bg-background")}>
+      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{children}</div>
+    </div>
+  );
+}
+
+export function BackButton({ to }: { to?: string }) {
+  const router = useRouter();
+  return (
+    <button aria-label="رجوع" onClick={() => (to ? router.navigate({ to }) : router.history.back())} className="grid size-12 place-items-center rounded-full hover:bg-muted">
+      <ArrowRight className="size-6" />
+    </button>
+  );
+}
+export function TopBar({ title, back = true, backTo, actions }: { title?: string; back?: boolean; backTo?: string; actions?: ReactNode }) {
+  return (
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-1 bg-background/95 px-3 backdrop-blur">
+      {back ? <BackButton {...(backTo ? { to: backTo } : {})} /> : <div className="w-2" />}
+      <h1 className="flex-1 truncate text-lg font-semibold">{title}</h1>
+      {actions}
+    </header>
+  );
+}
+export function PageHead({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div className="px-6 pb-4 pt-2 text-center">
+      <Logo size="sm" />
+      <h1 className="mt-3 text-[28px] font-bold leading-tight">{title}</h1>
+      {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
+    </div>
+  );
+}
+export function Body({ children, className }: { children: ReactNode; className?: string }) {
+  return <main className={cn("flex-1 space-y-4 px-6 pb-6", className)}>{children}</main>;
+}
+export function Footer({ children }: { children: ReactNode }) {
+  return <div className="sticky bottom-0 z-10 space-y-2 border-t bg-background/95 px-6 pt-3 backdrop-blur safe-bottom">{children}</div>;
+}
+
+type BtnVariant = "primary" | "outline" | "ghost" | "danger" | "soft";
+export function Btn({ variant = "primary", loading, className, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; loading?: boolean }) {
+  return (
+    <button
+      {...p}
+      disabled={p.disabled || loading}
+      className={cn(
+        "inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition active:scale-[0.99] disabled:opacity-50",
+        variant === "primary" && "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
+        variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
+        variant === "ghost" && "text-primary hover:bg-accent",
+        variant === "danger" && "bg-destructive text-destructive-foreground",
+        variant === "soft" && "bg-accent text-accent-foreground",
+        className,
+      )}
+    >
+      {loading && <Loader2 className="size-5 animate-spin" />}
+      {children}
+    </button>
+  );
+}
+export function LinkBtn({ to, params, variant = "primary", children, className }: { to: string; params?: Record<string, string>; variant?: BtnVariant; children: ReactNode; className?: string }) {
+  return (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    <Link to={to as any} params={params as any} className={cn("inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
+      variant === "primary" && "bg-primary text-primary-foreground hover:brightness-110",
+      variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
+      variant === "ghost" && "text-primary hover:bg-accent",
+      variant === "soft" && "bg-accent text-accent-foreground", className)}>{children}</Link>
+  );
+}
+
+export function Card({ children, className, ...p }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
+  return <div {...p} className={cn("rounded-[18px] border bg-card p-4", className)}>{children}</div>;
+}
+export function Chip({ active, onClick, children, icon: Icon }: { active?: boolean; onClick?: () => void; children: ReactNode; icon?: LucideIcon }) {
+  return (
+    <button type="button" aria-pressed={active} onClick={onClick}
+      className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition",
+        active ? "border-gold bg-gold-soft text-accent-foreground" : "bg-card hover:bg-muted")}>
+      {active ? <Check className="size-4" /> : Icon ? <Icon className="size-4" /> : null}
+      {children}
+    </button>
+  );
+}
+export function Choice({ active, onClick, title, desc, icon: Icon }: { active: boolean; onClick: () => void; title: string; desc?: string; icon: LucideIcon }) {
+  return (
+    <button type="button" role="radio" aria-checked={active} onClick={onClick}
+      className={cn("flex w-full items-center gap-3 rounded-[18px] border bg-card p-4 text-start transition", active && "border-gold bg-gold-soft/60 ring-1 ring-gold")}>
+      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", active ? "border-primary" : "border-muted-foreground/40")}>{active && <span className="size-3 rounded-full bg-primary" />}</span>
+      <span className="flex-1"><span className="block font-semibold">{title}</span>{desc && <span className="mt-0.5 block text-sm text-muted-foreground">{desc}</span>}</span>
+      <Icon className="size-8 text-foreground/80" strokeWidth={1.4} />
+    </button>
+  );
+}
+export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | undefined; hint?: string }) {
+  const id = p.id ?? p.name ?? label;
+  return (
+    <label htmlFor={id} className="block space-y-1.5">
+      <span className="text-sm font-medium">{label}</span>
+      <input id={id} {...p} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
+      {error ? <span className="block text-sm text-destructive">{error}</span> : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
+    </label>
+  );
+}
+export function TextArea({ label, ...p }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
+  return (
+    <label className="block space-y-1.5">
+      <span className="text-sm font-medium">{label}</span>
+      <textarea {...p} className="min-h-28 w-full rounded-[12px] border bg-card p-4 text-base outline-none focus:border-gold" />
+    </label>
+  );
+}
+export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
+  return (
+    <div role="tablist" className="flex rounded-[14px] border bg-card p-1">
+      {options.map((o) => (
+        <button key={o.id} role="tab" aria-selected={value === o.id} onClick={() => onChange(o.id)}
+          className={cn("h-10 flex-1 rounded-[10px] text-sm font-semibold transition", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{o.label}</button>
+      ))}
+    </div>
+  );
+}
+type Tone = "success" | "danger" | "gold" | "muted";
+export function Pill({ tone = "muted", children, icon: Icon }: { tone?: Tone; children: ReactNode; icon?: LucideIcon }) {
+  return (
+    <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+      tone === "success" && "bg-success-soft text-success", tone === "danger" && "bg-destructive-soft text-destructive",
+      tone === "gold" && "bg-gold-soft text-accent-foreground", tone === "muted" && "bg-muted text-muted-foreground")}>
+      {Icon ? <Icon className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}{children}
+    </span>
+  );
+}
+export const DemoTag = () => <span className="rounded-md border border-dashed border-gold px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground">بيانات تجريبية</span>;
+export function Initials({ name, size = 44 }: { name: string; size?: number }) {
+  return <span style={{ width: size, height: size }} className="grid shrink-0 place-items-center rounded-full bg-gold-soft text-sm font-bold text-accent-foreground">{initials(name)}</span>;
+}
+export function IconTile({ icon: Icon }: { icon: LucideIcon }) {
+  return <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold-soft text-accent-foreground"><Icon className="size-6" strokeWidth={1.5} /></span>;
+}
+export function Empty({ icon: Icon = Inbox, title, desc, action }: { icon?: LucideIcon; title: string; desc?: string; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-2 rounded-[18px] border border-dashed bg-card px-6 py-10 text-center">
+      <Icon className="size-10 text-gold" strokeWidth={1.3} />
+      <p className="font-semibold">{title}</p>{desc && <p className="text-sm text-muted-foreground">{desc}</p>}
+      {action && <div className="mt-2 w-full max-w-60">{action}</div>}
+    </div>
+  );
+}
+export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  useEffect(() => {
+    if (!open) return;
+    const f = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 animate-in fade-in" onClick={onClose}>
+      <div role="dialog" aria-modal aria-label={title} onClick={(e) => e.stopPropagation()} className="max-h-[90dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[24px] bg-card p-6 safe-bottom animate-in slide-in-from-bottom">
+        <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold">{title}</h2>
+          <button aria-label="إغلاق" onClick={onClose} className="grid size-12 place-items-center rounded-full hover:bg-muted"><X className="size-5" /></button></div>
+        {children}
+      </div>
+    </div>
+  );
+}
+export function Steps({ step, total = 5 }: { step: number; total?: number }) {
+  return (
+    <div className="px-6 pb-2">
+      <div className="mb-1 text-xs text-muted-foreground">الخطوة {step} من {total}</div>
+      <div className="flex gap-1.5">{Array.from({ length: total }, (_, i) => <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < step ? "bg-primary" : "bg-border")} />)}</div>
+    </div>
+  );
+}
+export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  return <section className="space-y-3"><div className="flex items-center justify-between"><h2 className="text-lg font-bold">{title}</h2>{action}</div>{children}</section>;
+}
+export function Row({ label, value }: { label: string; value: ReactNode }) {
+  return <div className="flex justify-between gap-4 py-2 text-sm"><span className="text-muted-foreground">{label}</span><span className="text-end font-medium">{value}</span></div>;
+}
+export function Toggle({ checked, onChange, label, desc }: { checked: boolean; onChange: (v: boolean) => void; label: string; desc?: string }) {
+  return (
+    <label className="flex cursor-pointer items-center justify-between gap-3 py-3">
+      <span><span className="block font-medium">{label}</span>{desc && <span className="block text-xs text-muted-foreground">{desc}</span>}</span>
+      <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className={cn("relative h-7 w-12 shrink-0 rounded-full transition", checked ? "bg-primary" : "bg-border")}>
+        <span className={cn("absolute top-0.5 size-6 rounded-full bg-card shadow transition-all", checked ? "start-[22px]" : "start-0.5")} />
+      </button>
+    </label>
+  );
+}
+
+const CLIENT_NAV = [
+  { to: "/home", label: "الرئيسية", icon: Home, match: ["/home"] },
+  { to: "/requests", label: "طلباتي", icon: FileText, match: ["/requests", "/offers"] },
+  { to: "/messages", label: "الرسائل", icon: MessageCircle, match: ["/messages"] },
+  { to: "/account", label: "حسابي", icon: User, match: ["/account", "/notifications", "/support"] },
+];
+const OFFICE_NAV = [
+  { to: "/office/home", label: "الرئيسية", icon: LayoutGrid, match: ["/office/home"] },
+  { to: "/office/requests", label: "الطلبات", icon: Inbox, match: ["/office/requests"] },
+  { to: "/office/offers", label: "عروضي", icon: Tag, match: ["/office/offers"] },
+  { to: "/office/properties", label: "عقاراتي", icon: Building2, match: ["/office/properties"] },
+  { to: "/messages", label: "الرسائل", icon: MessageCircle, match: ["/messages"] },
+];
+export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const items = kind === "office" ? OFFICE_NAV : CLIENT_NAV;
+  return (
+    <nav aria-label="التنقل الرئيسي" className="sticky bottom-0 z-20 grid border-t bg-card safe-bottom" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+      {items.map((it) => {
+        const active = it.match.some((m) => path === m || path.startsWith(m + "/"));
+        return (
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          <Link key={it.to} to={it.to as any} aria-current={active ? "page" : undefined} className={cn("flex min-h-14 flex-col items-center justify-center gap-0.5 pt-2 text-xs", active ? "font-bold text-primary" : "text-muted-foreground")}>
+            <it.icon className="size-6" strokeWidth={active ? 2 : 1.6} />{it.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+export function BellLink() {
+  return <Link to="/notifications" aria-label="الإشعارات" className="grid size-12 place-items-center rounded-full hover:bg-muted"><Bell className="size-6" /></Link>;
+}
