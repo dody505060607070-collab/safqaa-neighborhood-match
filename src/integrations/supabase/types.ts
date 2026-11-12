@@ -14,6 +14,152 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor: string | null
+          at: string
+          detail: Json | null
+          id: string
+        }
+        Insert: {
+          action: string
+          actor?: string | null
+          at?: string
+          detail?: Json | null
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          at?: string
+          detail?: Json | null
+          id?: string
+        }
+        Relationships: []
+      }
+      contract_requests: {
+        Row: {
+          city: string
+          company: string
+          contact_name: string
+          created_at: string
+          email: string | null
+          id: string
+          notes: string | null
+          phone: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          city: string
+          company: string
+          contact_name: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          city?: string
+          company?: string
+          contact_name?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      owner_phones: {
+        Row: {
+          phone: string
+        }
+        Insert: {
+          phone: string
+        }
+        Update: {
+          phone?: string
+        }
+        Relationships: []
+      }
+      plans: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          name: string
+          period: string
+          price_sar: number | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name: string
+          period?: string
+          price_sar?: number | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name?: string
+          period?: string
+          price_sar?: number | null
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          id: string
+          office_name: string
+          office_user_id: string
+          plan_id: string | null
+          source: string
+          starts_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          id?: string
+          office_name: string
+          office_user_id: string
+          plan_id?: string | null
+          source?: string
+          starts_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          id?: string
+          office_name?: string
+          office_user_id?: string
+          plan_id?: string | null
+          source?: string
+          starts_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
