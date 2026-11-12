@@ -30,7 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- App state (session, requests, offers, chats, office profile) lives in `src/lib/store.ts` (localStorage) until a backend is connected; keep all reads/writes going through it so it can be swapped for server calls in one place.
+- App state lives in `src/lib/store.ts`; for signed-in accounts `src/lib/cloud.ts` mirrors it to the per-user `user_state` row (and uploads to the private `attachments` bucket under `<uid>/`). Keep reads/writes going through the store so moving to shared marketplace tables stays one swap.
+- Admin rights come only from `user_roles` (checked in cloud sync), never from client-editable state, so a signed-in user can't grant themselves admin.
 - Request-to-office distribution logic is the pure `officeCanReceive` in `src/lib/matching.ts` (with tests); move it server-side unchanged when a backend exists.
 - Mobile screens wrap in `MobileFrame` (max 480px, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
 - Unconnected services (SMS OTP, payments, WhatsApp, file storage) must show an explicit "not activated / demo" state, never fake success.
