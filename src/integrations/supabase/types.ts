@@ -77,6 +77,181 @@ export type Database = {
         }
         Relationships: []
       }
+      market_messages: {
+        Row: {
+          body: string
+          client_id: string | null
+          created_at: string
+          id: string
+          offer_id: string | null
+          office_id: string
+          request_id: string
+          sender_id: string
+        }
+        Insert: {
+          body?: string
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          offer_id?: string | null
+          office_id: string
+          request_id: string
+          sender_id?: string
+        }
+        Update: {
+          body?: string
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          offer_id?: string | null
+          office_id?: string
+          request_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_messages_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "market_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_offers: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          data: Json
+          id: string
+          office_id: string
+          request_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          data: Json
+          id: string
+          office_id?: string
+          request_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          data?: Json
+          id?: string
+          office_id?: string
+          request_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_offers_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "market_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_requests: {
+        Row: {
+          city: string
+          client_id: string
+          created_at: string
+          data: Json
+          districts: string[]
+          id: string
+          purpose: string
+          status: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          city: string
+          client_id?: string
+          created_at?: string
+          data: Json
+          districts?: string[]
+          id: string
+          purpose: string
+          status?: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          city?: string
+          client_id?: string
+          created_at?: string
+          data?: Json
+          districts?: string[]
+          id?: string
+          purpose?: string
+          status?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      office_profiles: {
+        Row: {
+          admin_note: string | null
+          approved_at: string | null
+          city: string
+          coverage: Json
+          cr: string
+          created_at: string
+          docs: Json
+          fal: string
+          name: string
+          phone: string
+          purposes: string[]
+          status: string
+          types: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          approved_at?: string | null
+          city?: string
+          coverage?: Json
+          cr?: string
+          created_at?: string
+          docs?: Json
+          fal?: string
+          name?: string
+          phone?: string
+          purposes?: string[]
+          status?: string
+          types?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          approved_at?: string | null
+          city?: string
+          coverage?: Json
+          cr?: string
+          created_at?: string
+          docs?: Json
+          fal?: string
+          name?: string
+          phone?: string
+          purposes?: string[]
+          status?: string
+          types?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       owner_phones: {
         Row: {
           phone: string
@@ -207,6 +382,21 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      is_staff: { Args: { _uid: string }; Returns: boolean }
+      office_can_receive: {
+        Args: { _office: string; _req: string }
+        Returns: boolean
+      }
+      office_entitlement: { Args: { _uid: string }; Returns: string }
+      office_names: {
+        Args: { _ids: string[] }
+        Returns: {
+          approved: boolean
+          city: string
+          name: string
+          user_id: string
+        }[]
       }
     }
     Enums: {
