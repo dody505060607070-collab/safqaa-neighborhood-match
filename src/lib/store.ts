@@ -30,7 +30,7 @@ const subs = new Set<() => void>();
 function load() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
-  try { const raw = localStorage.getItem(KEY); if (raw) state = { ...initial, ...JSON.parse(raw) }; } catch { /* ignore */ }
+  try { const raw = localStorage.getItem(KEY); state = raw ? { ...initial, ...JSON.parse(raw) } : { ...state }; } catch { state = { ...state }; }
   subs.forEach((f) => f());
 }
 export function setState(fn: (s: AppState) => Partial<AppState>) {
