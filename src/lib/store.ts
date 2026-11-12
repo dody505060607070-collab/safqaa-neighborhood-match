@@ -27,6 +27,8 @@ const initial: AppState = {
 const KEY = "safqa-state-v1";
 let state: AppState = initial;
 let hydrated = false;
+let authChecked = false;
+export function markAuthChecked() { if (authChecked) return; authChecked = true; state = { ...state }; subs.forEach((f) => f()); }
 const subs = new Set<() => void>();
 function load() {
   if (hydrated || typeof window === "undefined") return;
@@ -46,7 +48,7 @@ export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {
   useEffect(load, []);
   const s = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => initial);
-  return { ...s, ready: hydrated };
+  return { ...s, ready: hydrated && authChecked };
 }
 export function nextRequestId(reqs: Req[]) {
   const n = Math.max(1024, ...reqs.map((r) => Number(r.id.split("-")[1]) || 0)) + 1;

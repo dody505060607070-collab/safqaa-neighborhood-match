@@ -1,7 +1,7 @@
 // Syncs the per-user app state with Lovable Cloud when a real account is signed in.
 // All app reads/writes still go through store.ts; this only mirrors it.
 import { supabase } from "@/integrations/supabase/client";
-import { getState, replaceState, subscribe, type AppState } from "./store";
+import { getState, markAuthChecked, replaceState, subscribe, type AppState } from "./store";
 
 let userId: string | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -39,9 +39,11 @@ export function startCloudSync() {
   started = true;
   supabase.auth.onAuthStateChange((_e, session) => {
     const id = session?.user.id ?? null;
-    if (id && id !== userId) setTimeout(() => void onSignedIn(id, session?.user.email), 0);
+    if (id && id !== userId) { userId = id; setTimeout(() => void onSignedIn(id, session?.user.email).finally(markAuthChecked), 0); }
     if (!id && userId) { userId = null; }
   });
+  void supabase.auth.getSession().then(({ data }) => { if (!data.session) markAuthChecked(); }).catch(markAuthChecked);
+  setTimeout(markAuthChecked, 4000);
   subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push(), 800); });
 }
 export async function cloudSignOut() { userId = null; await supabase.auth.signOut(); }
