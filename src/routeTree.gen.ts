@@ -19,9 +19,13 @@ import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
 import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
 import { Route as MessagesIndexRouteImport } from './routes/messages/index'
 import { Route as MessagesIdRouteImport } from './routes/messages/$id'
+import { Route as OfficeHomeRouteImport } from './routes/office/home'
+import { Route as OfficeVerificationRouteImport } from './routes/office/verification'
 import { Route as RequestsIndexRouteImport } from './routes/requests/index'
 import { Route as OffersIdIndexRouteImport } from './routes/offers/$id/index'
 import { Route as OffersIdReportRouteImport } from './routes/offers/$id/report'
+import { Route as OfficeRequestsIndexRouteImport } from './routes/office/requests/index'
+import { Route as OfficeSetupCoverageRouteImport } from './routes/office/setup/coverage'
 import { Route as OfficeSetupDocumentsRouteImport } from './routes/office/setup/documents'
 import { Route as OfficeSetupProfileRouteImport } from './routes/office/setup/profile'
 import { Route as RequestsIdIndexRouteImport } from './routes/requests/$id/index'
@@ -83,6 +87,16 @@ const MessagesIdRoute = MessagesIdRouteImport.update({
   path: '/messages/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfficeHomeRoute = OfficeHomeRouteImport.update({
+  id: '/office/home',
+  path: '/office/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeVerificationRoute = OfficeVerificationRouteImport.update({
+  id: '/office/verification',
+  path: '/office/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RequestsIndexRoute = RequestsIndexRouteImport.update({
   id: '/requests/',
   path: '/requests/',
@@ -96,6 +110,16 @@ const OffersIdIndexRoute = OffersIdIndexRouteImport.update({
 const OffersIdReportRoute = OffersIdReportRouteImport.update({
   id: '/offers/$id/report',
   path: '/offers/$id/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeRequestsIndexRoute = OfficeRequestsIndexRouteImport.update({
+  id: '/office/requests/',
+  path: '/office/requests/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeSetupCoverageRoute = OfficeSetupCoverageRouteImport.update({
+  id: '/office/setup/coverage',
+  path: '/office/setup/coverage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfficeSetupDocumentsRoute = OfficeSetupDocumentsRouteImport.update({
@@ -159,9 +183,12 @@ export interface FileRoutesByFullPath {
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/messages/$id': typeof MessagesIdRoute
+  '/office/home': typeof OfficeHomeRoute
+  '/office/verification': typeof OfficeVerificationRoute
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/setup/coverage': typeof OfficeSetupCoverageRoute
   '/office/setup/documents': typeof OfficeSetupDocumentsRoute
   '/office/setup/profile': typeof OfficeSetupProfileRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
@@ -172,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
   '/offers/$id/': typeof OffersIdIndexRoute
+  '/office/requests/': typeof OfficeRequestsIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -184,9 +212,12 @@ export interface FileRoutesByTo {
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/messages/$id': typeof MessagesIdRoute
+  '/office/home': typeof OfficeHomeRoute
+  '/office/verification': typeof OfficeVerificationRoute
   '/messages': typeof MessagesIndexRoute
   '/requests': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/setup/coverage': typeof OfficeSetupCoverageRoute
   '/office/setup/documents': typeof OfficeSetupDocumentsRoute
   '/office/setup/profile': typeof OfficeSetupProfileRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
@@ -197,6 +228,7 @@ export interface FileRoutesByTo {
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
   '/offers/$id': typeof OffersIdIndexRoute
+  '/office/requests': typeof OfficeRequestsIndexRoute
   '/requests/$id': typeof RequestsIdIndexRoute
 }
 export interface FileRoutesById {
@@ -210,9 +242,12 @@ export interface FileRoutesById {
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/messages/$id': typeof MessagesIdRoute
+  '/office/home': typeof OfficeHomeRoute
+  '/office/verification': typeof OfficeVerificationRoute
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/setup/coverage': typeof OfficeSetupCoverageRoute
   '/office/setup/documents': typeof OfficeSetupDocumentsRoute
   '/office/setup/profile': typeof OfficeSetupProfileRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
@@ -223,6 +258,7 @@ export interface FileRoutesById {
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
   '/offers/$id/': typeof OffersIdIndexRoute
+  '/office/requests/': typeof OfficeRequestsIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -237,9 +273,12 @@ export interface FileRouteTypes {
     | '/auth/phone'
     | '/auth/verify'
     | '/messages/$id'
+    | '/office/home'
+    | '/office/verification'
     | '/messages/'
     | '/requests/'
     | '/offers/$id/report'
+    | '/office/setup/coverage'
     | '/office/setup/documents'
     | '/office/setup/profile'
     | '/requests/$id/compare'
@@ -250,6 +289,7 @@ export interface FileRouteTypes {
     | '/requests/new/success'
     | '/requests/new/type'
     | '/offers/$id/'
+    | '/office/requests/'
     | '/requests/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -262,9 +302,12 @@ export interface FileRouteTypes {
     | '/auth/phone'
     | '/auth/verify'
     | '/messages/$id'
+    | '/office/home'
+    | '/office/verification'
     | '/messages'
     | '/requests'
     | '/offers/$id/report'
+    | '/office/setup/coverage'
     | '/office/setup/documents'
     | '/office/setup/profile'
     | '/requests/$id/compare'
@@ -275,6 +318,7 @@ export interface FileRouteTypes {
     | '/requests/new/success'
     | '/requests/new/type'
     | '/offers/$id'
+    | '/office/requests'
     | '/requests/$id'
   id:
     | '__root__'
@@ -287,9 +331,12 @@ export interface FileRouteTypes {
     | '/auth/phone'
     | '/auth/verify'
     | '/messages/$id'
+    | '/office/home'
+    | '/office/verification'
     | '/messages/'
     | '/requests/'
     | '/offers/$id/report'
+    | '/office/setup/coverage'
     | '/office/setup/documents'
     | '/office/setup/profile'
     | '/requests/$id/compare'
@@ -300,6 +347,7 @@ export interface FileRouteTypes {
     | '/requests/new/success'
     | '/requests/new/type'
     | '/offers/$id/'
+    | '/office/requests/'
     | '/requests/$id/'
   fileRoutesById: FileRoutesById
 }
@@ -313,9 +361,12 @@ export interface RootRouteChildren {
   AuthPhoneRoute: typeof AuthPhoneRoute
   AuthVerifyRoute: typeof AuthVerifyRoute
   MessagesIdRoute: typeof MessagesIdRoute
+  OfficeHomeRoute: typeof OfficeHomeRoute
+  OfficeVerificationRoute: typeof OfficeVerificationRoute
   MessagesIndexRoute: typeof MessagesIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
   OffersIdReportRoute: typeof OffersIdReportRoute
+  OfficeSetupCoverageRoute: typeof OfficeSetupCoverageRoute
   OfficeSetupDocumentsRoute: typeof OfficeSetupDocumentsRoute
   OfficeSetupProfileRoute: typeof OfficeSetupProfileRoute
   RequestsIdCompareRoute: typeof RequestsIdCompareRoute
@@ -326,6 +377,7 @@ export interface RootRouteChildren {
   RequestsNewSuccessRoute: typeof RequestsNewSuccessRoute
   RequestsNewTypeRoute: typeof RequestsNewTypeRoute
   OffersIdIndexRoute: typeof OffersIdIndexRoute
+  OfficeRequestsIndexRoute: typeof OfficeRequestsIndexRoute
   RequestsIdIndexRoute: typeof RequestsIdIndexRoute
 }
 
@@ -401,6 +453,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MessagesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/office/home': {
+      id: '/office/home'
+      path: '/office/home'
+      fullPath: '/office/home'
+      preLoaderRoute: typeof OfficeHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/verification': {
+      id: '/office/verification'
+      path: '/office/verification'
+      fullPath: '/office/verification'
+      preLoaderRoute: typeof OfficeVerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/requests/': {
       id: '/requests/'
       path: '/requests'
@@ -420,6 +486,20 @@ declare module '@tanstack/react-router' {
       path: '/offers/$id/report'
       fullPath: '/offers/$id/report'
       preLoaderRoute: typeof OffersIdReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/requests/': {
+      id: '/office/requests/'
+      path: '/office/requests'
+      fullPath: '/office/requests/'
+      preLoaderRoute: typeof OfficeRequestsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/setup/coverage': {
+      id: '/office/setup/coverage'
+      path: '/office/setup/coverage'
+      fullPath: '/office/setup/coverage'
+      preLoaderRoute: typeof OfficeSetupCoverageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/office/setup/documents': {
@@ -505,9 +585,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthPhoneRoute: AuthPhoneRoute,
   AuthVerifyRoute: AuthVerifyRoute,
   MessagesIdRoute: MessagesIdRoute,
+  OfficeHomeRoute: OfficeHomeRoute,
+  OfficeVerificationRoute: OfficeVerificationRoute,
   MessagesIndexRoute: MessagesIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
   OffersIdReportRoute: OffersIdReportRoute,
+  OfficeSetupCoverageRoute: OfficeSetupCoverageRoute,
   OfficeSetupDocumentsRoute: OfficeSetupDocumentsRoute,
   OfficeSetupProfileRoute: OfficeSetupProfileRoute,
   RequestsIdCompareRoute: RequestsIdCompareRoute,
@@ -518,6 +601,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestsNewSuccessRoute: RequestsNewSuccessRoute,
   RequestsNewTypeRoute: RequestsNewTypeRoute,
   OffersIdIndexRoute: OffersIdIndexRoute,
+  OfficeRequestsIndexRoute: OfficeRequestsIndexRoute,
   RequestsIdIndexRoute: RequestsIdIndexRoute,
 }
 export const routeTree = rootRouteImport

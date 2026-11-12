@@ -34,7 +34,8 @@ export const OFFICES: Office[] = [
   { id: "almaskan", name: "مكتب المسكن العقاري", city: "بريدة", verified: true, since: "2021", about: "خدمات تأجير وإدارة أملاك في أحياء شمال بريدة." },
   { id: "alofoq", name: "مكتب الأفق العقاري", city: "بريدة", verified: true, since: "2017", about: "حلول سكنية وتجارية في القصيم." },
 ];
-export const officeById = (id: string) => OFFICES.find((o) => o.id === id);
+const MY_OFFICE: Office = { id: "me", name: "مكتبي", city: "", verified: true, since: "2026", about: "" };
+export const officeById = (id: string): Office | undefined => (id === "me" ? MY_OFFICE : OFFICES.find((o) => o.id === id));
 
 export const SEED_REQUESTS: Req[] = [
   { id: "SF-1024", purpose: "rent", type: "apartment", region: "القصيم", city: "بريدة", districts: ["الريان", "سلطانة"], min: 25000, max: 35000, period: "yearly", areaMin: 120, areaMax: 180, rooms: 3, baths: 2, family: "عائلي", features: ["مصعد", "موقف", "مطبخ راكب", "مكيفات"], when: "خلال شهر", notes: "", status: "active", createdAt: "2026-11-08T10:00:00Z", demo: true },
