@@ -34,8 +34,7 @@ function Review() {
         min: d.min!, max: d.max!, period: d.purpose === "rent" ? "yearly" : "once", areaMin: d.areaMin ?? 0, areaMax: d.areaMax ?? 0, rooms: d.rooms ?? 3, baths: d.baths ?? 2,
         family: d.family ?? "عائلي", features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: new Date().toISOString() };
       setState((st) => ({ requests: d.editingId ? st.requests.map((r) => (r.id === id ? { ...r, ...req, createdAt: r.createdAt } : r)) : [req, ...st.requests] }));
-      resetDraft();
-      nav({ to: "/requests/new/success", search: { id, edited: d.editingId ? 1 : 0 } });
+      nav({ to: "/requests/new/success", search: { id, edited: d.editingId ? 1 : 0 } }).then(resetDraft);
     }, 700);
   };
   return (
