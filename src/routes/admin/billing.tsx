@@ -17,19 +17,19 @@ function Billing() {
   const [p, setP] = useState({ name: "", period: "monthly", price: "" });
   const [s, setS] = useState({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" });
   const addPlan = async () => {
-    if (p.name.trim().length < 2) return toast.error("أدخل اسم الباقة");
+    if (p.name.trim().length < 2) { toast.error("أدخل اسم الباقة"); return; }
     const price = p.price ? Number(p.price) : null;
-    if (price != null && !(price > 0)) return toast.error("السعر يجب أن يكون رقمًا موجبًا");
+    if (price != null && !(price > 0)) { toast.error("السعر يجب أن يكون رقمًا موجبًا"); return; }
     const { error } = await supabase.from("plans").insert({ name: p.name, period: p.period, price_sar: price });
-    if (error) return toast.error("إدارة الباقات متاحة للمالكين فقط");
+    if (error) { toast.error("إدارة الباقات متاحة للمالكين فقط"); return; }
     await audit("plan_create", p); setP({ name: "", period: "monthly", price: "" }); void qc.invalidateQueries({ queryKey: ["plans-admin"] });
   };
-  const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) return toast.error("للمالكين فقط"); await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
+  const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) { toast.error("للمالكين فقط"); return; } await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
   const activate = async () => {
     if (!/^[0-9a-f-]{36}$/i.test(s.office_user_id) || s.office_name.trim().length < 2 || !s.ends_at) return toast.error("أكمل بيانات الاشتراك (معرّف حساب المكتب، الاسم، تاريخ الانتهاء)");
     const { data: u } = await supabase.auth.getUser();
     const { error } = await supabase.from("subscriptions").insert({ office_user_id: s.office_user_id, office_name: s.office_name, plan_id: s.plan_id || null, ends_at: new Date(s.ends_at).toISOString(), source: "contract", created_by: u.user?.id ?? null });
-    if (error) return toast.error("تعذّر التفعيل");
+    if (error) { toast.error("تعذّر التفعيل"); return; }
     await audit("subscription_activate", s); toast.success("تم تفعيل الاشتراك"); setS({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" }); void qc.invalidateQueries({ queryKey: ["subs"] });
   };
   const now = Date.now();

@@ -12,7 +12,7 @@ function Contracts() {
   const { data = [] } = useQuery({ queryKey: ["contracts"], queryFn: async () => (await supabase.from("contract_requests").select("*").order("created_at", { ascending: false })).data ?? [] });
   const setStatus = async (id: string, status: string) => {
     const { error } = await supabase.from("contract_requests").update({ status }).eq("id", id);
-    if (error) return toast.error("تعذّر التحديث");
+    if (error) { toast.error("تعذّر التحديث"); return; }
     const { data: u } = await supabase.auth.getUser();
     await supabase.from("audit_log").insert({ actor: u.user!.id, action: "contract_status", detail: { id, status } });
     void qc.invalidateQueries({ queryKey: ["contracts"] });
