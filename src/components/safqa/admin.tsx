@@ -10,7 +10,7 @@ export function AdminShell({ title, children, actions }: { title: string; childr
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <RequireAuth role="admin">
-      <div className="flex min-h-dvh bg-background">
+      <div className="flex min-h-dvh overflow-x-clip bg-background">
         <aside className="hidden w-64 shrink-0 border-e bg-card p-5 md:block">
           <Logo size="sm" /><p className="mb-6 mt-1 text-xs text-muted-foreground">لوحة الإدارة</p>
           <nav className="space-y-1">{NAV.map(([to, I, l]) => { const a = to === "/admin" ? path === to : path.startsWith(to.replace("/mine", "")); return (

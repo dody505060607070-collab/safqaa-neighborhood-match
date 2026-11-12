@@ -24,7 +24,7 @@ export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
   const ref = useScrollReveal();
   return (
-    <div ref={ref} className={cn("min-h-dvh w-full", dark ? "bg-ink" : "bg-background")}>
+    <div ref={ref} className={cn("min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background")}>
       <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{children}</div>
     </div>
   );
