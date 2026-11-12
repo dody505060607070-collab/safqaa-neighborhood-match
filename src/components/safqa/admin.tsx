@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CreditCard, Handshake, Building2, FileText, LayoutDashboard, ShieldAlert, Wallet } from "lucide-react";
+import { UserCheck, CreditCard, Handshake, Building2, FileText, LayoutDashboard, ShieldAlert, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 import { RequireAuth } from "./guards";
 import { Logo, DemoTag } from "./ui";
 import { cn } from "@/lib/utils";
 
-const NAV = [["/admin", LayoutDashboard, "نظرة عامة"], ["/admin/offices/mine", Building2, "مراجعة المكاتب"], ["/admin/requests", FileText, "الطلبات والتوزيع"], ["/admin/operations", Wallet, "الاشتراكات والبلاغات"], ["/admin/contracts", Handshake, "طلبات التعاقد"], ["/admin/billing", CreditCard, "الباقات والاشتراكات"]] as const;
+const NAV = [["/admin", LayoutDashboard, "نظرة عامة"], ["/admin/offices/mine", Building2, "مراجعة المكاتب (تجريبي)"], ["/admin/office-accounts", UserCheck, "حسابات المكاتب"], ["/admin/requests", FileText, "الطلبات والتوزيع"], ["/admin/operations", Wallet, "الاشتراكات والبلاغات"], ["/admin/contracts", Handshake, "طلبات التعاقد"], ["/admin/billing", CreditCard, "الباقات والاشتراكات"]] as const;
 export function AdminShell({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (

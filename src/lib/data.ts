@@ -20,13 +20,13 @@ export interface Req {
   id: string; purpose: Purpose; type: PropType; region: string; city: string; districts: string[];
   min: number; max: number; period: Period; areaMin: number; areaMax: number; rooms: number; baths: number;
   family: string; features: string[]; when: string; notes: string; title?: string; category?: string; status: "active" | "closed" | "expired" | "draft";
-  createdAt: string; demo?: boolean;
+  createdAt: string; demo?: boolean; ownerId?: string;
 }
 export interface Office { id: string; name: string; city: string; verified: boolean; since: string; about: string; rating?: number }
 export interface Offer {
   id: string; requestId: string; officeId: string; title: string; price: number; period: Period;
   area: number; rooms: number; baths: number; district: string; features: string[]; missing: string[];
-  payment: string; status: "sent" | "viewed" | "chosen" | "withdrawn"; demo?: boolean;
+  payment: string; status: "sent" | "viewed" | "chosen" | "withdrawn"; demo?: boolean; clientId?: string;
 }
 
 export const OFFICES: Office[] = [
@@ -35,7 +35,10 @@ export const OFFICES: Office[] = [
   { id: "alofoq", name: "مكتب الأفق العقاري", city: "بريدة", verified: true, since: "2017", about: "حلول سكنية وتجارية في القصيم." },
 ];
 const MY_OFFICE: Office = { id: "me", name: "مكتبي", city: "", verified: true, since: "2026", about: "" };
-export const officeById = (id: string): Office | undefined => (id === "me" ? MY_OFFICE : OFFICES.find((o) => o.id === id));
+const REMOTE = new Map<string, Office>();
+export function registerOffices(list: Office[]) { for (const o of list) REMOTE.set(o.id, o); }
+const UNKNOWN = (id: string): Office => ({ id, name: "مكتب عقاري", city: "", verified: true, since: "", about: "" });
+export const officeById = (id: string): Office | undefined => (id === "me" ? MY_OFFICE : OFFICES.find((o) => o.id === id) ?? REMOTE.get(id) ?? (/^[0-9a-f-]{36}$/.test(id) ? UNKNOWN(id) : undefined));
 
 export const SEED_REQUESTS: Req[] = [
   { id: "SF-1024", purpose: "rent", type: "apartment", region: "القصيم", city: "بريدة", districts: ["الريان", "سلطانة"], min: 25000, max: 35000, period: "yearly", areaMin: 120, areaMax: 180, rooms: 3, baths: 2, family: "عائلي", features: ["مصعد", "موقف", "مطبخ راكب", "مكيفات"], when: "خلال شهر", notes: "", status: "active", createdAt: "2026-11-08T10:00:00Z", demo: true },
@@ -51,7 +54,7 @@ export const SEED_OFFERS: Offer[] = [
   { id: "of-5", requestId: "SF-1018", officeId: "aldiyar", title: "فيلا درج داخلي", price: 1380000, period: "once", area: 340, rooms: 5, baths: 4, district: "الملقا", features: ["موقف"], missing: ["حوش"], payment: "تمويل", status: "sent", demo: true },
 ];
 
-export interface Msg { from: "me" | "them"; text: string; at: string; offerId?: string }
+export interface Msg { from: "me" | "them"; text: string; at: string; offerId?: string; sid?: string }
 export interface Thread { id: string; officeId: string; requestId: string; unread: number; messages: Msg[] }
 export const SEED_THREADS: Thread[] = [
   { id: "t-1", officeId: "aldiyar", requestId: "SF-1024", unread: 1, messages: [

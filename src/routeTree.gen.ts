@@ -25,6 +25,7 @@ import { Route as AccountPrivacyRouteImport } from './routes/account/privacy'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBillingRouteImport } from './routes/admin/billing'
 import { Route as AdminContractsRouteImport } from './routes/admin/contracts'
+import { Route as AdminOfficeAccountsRouteImport } from './routes/admin/office-accounts'
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AuthAccountRouteImport } from './routes/auth/account'
@@ -141,6 +142,11 @@ const AdminBillingRoute = AdminBillingRouteImport.update({
 const AdminContractsRoute = AdminContractsRouteImport.update({
   id: '/admin/contracts',
   path: '/admin/contracts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOfficeAccountsRoute = AdminOfficeAccountsRouteImport.update({
+  id: '/admin/office-accounts',
+  path: '/admin/office-accounts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminOperationsRoute = AdminOperationsRouteImport.update({
@@ -344,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/contracts': typeof AdminContractsRoute
+  '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/auth/account': typeof AuthAccountRoute
@@ -399,6 +406,7 @@ export interface FileRoutesByTo {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/contracts': typeof AdminContractsRoute
+  '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/auth/account': typeof AuthAccountRoute
@@ -455,6 +463,7 @@ export interface FileRoutesById {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/contracts': typeof AdminContractsRoute
+  '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/auth/account': typeof AuthAccountRoute
@@ -512,6 +521,7 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/billing'
     | '/admin/contracts'
+    | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/requests'
     | '/auth/account'
@@ -567,6 +577,7 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/billing'
     | '/admin/contracts'
+    | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/requests'
     | '/auth/account'
@@ -622,6 +633,7 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/billing'
     | '/admin/contracts'
+    | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/requests'
     | '/auth/account'
@@ -678,6 +690,7 @@ export interface RootRouteChildren {
   AccountPrivacyRoute: typeof AccountPrivacyRoute
   AdminBillingRoute: typeof AdminBillingRoute
   AdminContractsRoute: typeof AdminContractsRoute
+  AdminOfficeAccountsRoute: typeof AdminOfficeAccountsRoute
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AuthAccountRoute: typeof AuthAccountRoute
@@ -831,6 +844,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/contracts'
       fullPath: '/admin/contracts'
       preLoaderRoute: typeof AdminContractsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/office-accounts': {
+      id: '/admin/office-accounts'
+      path: '/admin/office-accounts'
+      fullPath: '/admin/office-accounts'
+      preLoaderRoute: typeof AdminOfficeAccountsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/operations': {
@@ -1110,6 +1130,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountPrivacyRoute: AccountPrivacyRoute,
   AdminBillingRoute: AdminBillingRoute,
   AdminContractsRoute: AdminContractsRoute,
+  AdminOfficeAccountsRoute: AdminOfficeAccountsRoute,
   AdminOperationsRoute: AdminOperationsRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AuthAccountRoute: AuthAccountRoute,
