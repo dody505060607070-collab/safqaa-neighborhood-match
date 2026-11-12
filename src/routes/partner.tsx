@@ -1,0 +1,29 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { BadgeCheck, Inbox, MapPinned, MessageCircle } from "lucide-react";
+import { Body, Btn, Card, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
+import { seo } from "@/lib/seo";
+import { setState, useApp } from "@/lib/store";
+
+export const Route = createFileRoute("/partner")({ head: () => seo("انضم كشريك", "سجّل مكتبك العقاري واستقبل طلبات العملاء في نطاقك."), component: Partner });
+function Partner() {
+  const app = useApp();
+  const nav = useNavigate();
+  const start = () => {
+    if (!app.verified) { setState(() => ({ role: "office", afterAuth: "/office/setup/profile" })); nav({ to: "/auth/phone" }); return; }
+    setState(() => ({ role: "office" })); nav({ to: app.office.status === "none" ? "/office/setup/profile" : "/office/verification" });
+  };
+  return (
+    <MobileFrame>
+      <TopBar />
+      <PageHead title="انضم لصفقة كمكتب عقاري" sub="طلبات حقيقية من عملاء يبحثون في نطاقك" />
+      <Body>
+        {[[Inbox, "طلبات مطابقة لنطاقك", "تصلك الطلبات في المدن والأحياء وأنواع العقار التي تخدمها فقط"], [MapPinned, "حدد نطاق خدمتك", "اختر المدن والأحياء أو كل أحياء المدينة"], [MessageCircle, "تواصل مباشر", "محادثة مع العميل حول طلبه، ورقمه يظهر بموافقته"], [BadgeCheck, "شارة مكتب معتمد", "بعد التحقق من السجل التجاري ورخصة فال"]].map(([I, t, d], i) => {
+          const Icon = I as typeof Inbox;
+          return <Card key={i} className="flex gap-3"><Icon className="size-7 shrink-0 text-gold" strokeWidth={1.4} /><div><p className="font-bold">{t as string}</p><p className="text-sm text-muted-foreground">{d as string}</p></div></Card>;
+        })}
+        <p className="rounded-[12px] bg-gold-soft p-3 text-sm">تجربة مجانية 14 يومًا تبدأ بعد اعتماد المكتب، مرة واحدة لكل منشأة.</p>
+      </Body>
+      <Footer><Btn onClick={start}>تسجيل مكتب</Btn></Footer>
+    </MobileFrame>
+  );
+}

@@ -16,7 +16,11 @@ import { Route as SplashRouteImport } from './routes/splash'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
 import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
+import { Route as MessagesIndexRouteImport } from './routes/messages/index'
+import { Route as MessagesIdRouteImport } from './routes/messages/$id'
 import { Route as RequestsIndexRouteImport } from './routes/requests/index'
+import { Route as OffersIdIndexRouteImport } from './routes/offers/$id/index'
+import { Route as OffersIdReportRouteImport } from './routes/offers/$id/report'
 import { Route as RequestsIdIndexRouteImport } from './routes/requests/$id/index'
 import { Route as RequestsIdCompareRouteImport } from './routes/requests/$id/compare'
 import { Route as RequestsNewDetailsRouteImport } from './routes/requests/new/details'
@@ -61,9 +65,29 @@ const AuthVerifyRoute = AuthVerifyRouteImport.update({
   path: '/auth/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MessagesIndexRoute = MessagesIndexRouteImport.update({
+  id: '/messages/',
+  path: '/messages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesIdRoute = MessagesIdRouteImport.update({
+  id: '/messages/$id',
+  path: '/messages/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RequestsIndexRoute = RequestsIndexRouteImport.update({
   id: '/requests/',
   path: '/requests/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersIdIndexRoute = OffersIdIndexRouteImport.update({
+  id: '/offers/$id/',
+  path: '/offers/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersIdReportRoute = OffersIdReportRouteImport.update({
+  id: '/offers/$id/report',
+  path: '/offers/$id/report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RequestsIdIndexRoute = RequestsIdIndexRouteImport.update({
@@ -115,7 +139,10 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/messages/$id': typeof MessagesIdRoute
+  '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
+  '/offers/$id/report': typeof OffersIdReportRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
   '/requests/new/details': typeof RequestsNewDetailsRoute
   '/requests/new/location': typeof RequestsNewLocationRoute
@@ -123,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/requests/new/specs': typeof RequestsNewSpecsRoute
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
+  '/offers/$id/': typeof OffersIdIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -133,7 +161,10 @@ export interface FileRoutesByTo {
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/messages/$id': typeof MessagesIdRoute
+  '/messages': typeof MessagesIndexRoute
   '/requests': typeof RequestsIndexRoute
+  '/offers/$id/report': typeof OffersIdReportRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
   '/requests/new/details': typeof RequestsNewDetailsRoute
   '/requests/new/location': typeof RequestsNewLocationRoute
@@ -141,6 +172,7 @@ export interface FileRoutesByTo {
   '/requests/new/specs': typeof RequestsNewSpecsRoute
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
+  '/offers/$id': typeof OffersIdIndexRoute
   '/requests/$id': typeof RequestsIdIndexRoute
 }
 export interface FileRoutesById {
@@ -152,7 +184,10 @@ export interface FileRoutesById {
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/messages/$id': typeof MessagesIdRoute
+  '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
+  '/offers/$id/report': typeof OffersIdReportRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
   '/requests/new/details': typeof RequestsNewDetailsRoute
   '/requests/new/location': typeof RequestsNewLocationRoute
@@ -160,6 +195,7 @@ export interface FileRoutesById {
   '/requests/new/specs': typeof RequestsNewSpecsRoute
   '/requests/new/success': typeof RequestsNewSuccessRoute
   '/requests/new/type': typeof RequestsNewTypeRoute
+  '/offers/$id/': typeof OffersIdIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -172,7 +208,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/auth/phone'
     | '/auth/verify'
+    | '/messages/$id'
+    | '/messages/'
     | '/requests/'
+    | '/offers/$id/report'
     | '/requests/$id/compare'
     | '/requests/new/details'
     | '/requests/new/location'
@@ -180,6 +219,7 @@ export interface FileRouteTypes {
     | '/requests/new/specs'
     | '/requests/new/success'
     | '/requests/new/type'
+    | '/offers/$id/'
     | '/requests/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -190,7 +230,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/auth/phone'
     | '/auth/verify'
+    | '/messages/$id'
+    | '/messages'
     | '/requests'
+    | '/offers/$id/report'
     | '/requests/$id/compare'
     | '/requests/new/details'
     | '/requests/new/location'
@@ -198,6 +241,7 @@ export interface FileRouteTypes {
     | '/requests/new/specs'
     | '/requests/new/success'
     | '/requests/new/type'
+    | '/offers/$id'
     | '/requests/$id'
   id:
     | '__root__'
@@ -208,7 +252,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/auth/phone'
     | '/auth/verify'
+    | '/messages/$id'
+    | '/messages/'
     | '/requests/'
+    | '/offers/$id/report'
     | '/requests/$id/compare'
     | '/requests/new/details'
     | '/requests/new/location'
@@ -216,6 +263,7 @@ export interface FileRouteTypes {
     | '/requests/new/specs'
     | '/requests/new/success'
     | '/requests/new/type'
+    | '/offers/$id/'
     | '/requests/$id/'
   fileRoutesById: FileRoutesById
 }
@@ -227,7 +275,10 @@ export interface RootRouteChildren {
   WelcomeRoute: typeof WelcomeRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
   AuthVerifyRoute: typeof AuthVerifyRoute
+  MessagesIdRoute: typeof MessagesIdRoute
+  MessagesIndexRoute: typeof MessagesIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
+  OffersIdReportRoute: typeof OffersIdReportRoute
   RequestsIdCompareRoute: typeof RequestsIdCompareRoute
   RequestsNewDetailsRoute: typeof RequestsNewDetailsRoute
   RequestsNewLocationRoute: typeof RequestsNewLocationRoute
@@ -235,6 +286,7 @@ export interface RootRouteChildren {
   RequestsNewSpecsRoute: typeof RequestsNewSpecsRoute
   RequestsNewSuccessRoute: typeof RequestsNewSuccessRoute
   RequestsNewTypeRoute: typeof RequestsNewTypeRoute
+  OffersIdIndexRoute: typeof OffersIdIndexRoute
   RequestsIdIndexRoute: typeof RequestsIdIndexRoute
 }
 
@@ -289,11 +341,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/messages/': {
+      id: '/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof MessagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages/$id': {
+      id: '/messages/$id'
+      path: '/messages/$id'
+      fullPath: '/messages/$id'
+      preLoaderRoute: typeof MessagesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/requests/': {
       id: '/requests/'
       path: '/requests'
       fullPath: '/requests/'
       preLoaderRoute: typeof RequestsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers/$id/': {
+      id: '/offers/$id/'
+      path: '/offers/$id'
+      fullPath: '/offers/$id/'
+      preLoaderRoute: typeof OffersIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers/$id/report': {
+      id: '/offers/$id/report'
+      path: '/offers/$id/report'
+      fullPath: '/offers/$id/report'
+      preLoaderRoute: typeof OffersIdReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/requests/$id/': {
@@ -363,7 +443,10 @@ const rootRouteChildren: RootRouteChildren = {
   WelcomeRoute: WelcomeRoute,
   AuthPhoneRoute: AuthPhoneRoute,
   AuthVerifyRoute: AuthVerifyRoute,
+  MessagesIdRoute: MessagesIdRoute,
+  MessagesIndexRoute: MessagesIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
+  OffersIdReportRoute: OffersIdReportRoute,
   RequestsIdCompareRoute: RequestsIdCompareRoute,
   RequestsNewDetailsRoute: RequestsNewDetailsRoute,
   RequestsNewLocationRoute: RequestsNewLocationRoute,
@@ -371,6 +454,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestsNewSpecsRoute: RequestsNewSpecsRoute,
   RequestsNewSuccessRoute: RequestsNewSuccessRoute,
   RequestsNewTypeRoute: RequestsNewTypeRoute,
+  OffersIdIndexRoute: OffersIdIndexRoute,
   RequestsIdIndexRoute: RequestsIdIndexRoute,
 }
 export const routeTree = rootRouteImport
