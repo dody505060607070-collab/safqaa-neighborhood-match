@@ -22,7 +22,7 @@ function Account() {
     if (mode === "up") {
       const { data, error } = await supabase.auth.signUp({ email, password: pass, options: { emailRedirectTo: window.location.origin } });
       setLoading(false);
-      if (error) return setErr("تعذّر إنشاء الحساب. ربما البريد مسجّل مسبقًا.");
+      if (error) return setErr(/registered|exists/i.test(error.message) ? "هذا البريد مسجّل مسبقًا. سجّل الدخول." : "تعذّر إنشاء الحساب. تأكد من البريد وحاول مجددًا.");
       if (!data.session) return setInfo("أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.");
       return go();
     }
