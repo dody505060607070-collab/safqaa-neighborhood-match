@@ -3,7 +3,7 @@ import { Bookmark } from "lucide-react";
 import { useState } from "react";
 import { OfficeGate, visibleRequests } from "@/components/safqa/office";
 import { RequestCard } from "@/components/safqa/cards";
-import { Body, BottomNav, Chip, Empty, MobileFrame, PageHead } from "@/components/safqa/ui";
+import { Body, BottomNav, Chip, Empty, MobileFrame, PageHead, Segmented } from "@/components/safqa/ui";
 import { TYPES } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
@@ -17,10 +17,10 @@ function OfficeRequests() {
   const list = all.filter((r) => (!type || r.type === type) && (!saved || app.favorites.includes(r.id)));
   return (
     <MobileFrame>
-      <PageHead title="الطلبات المتاحة" sub="هوية العميل ورقمه لا تظهر إلا بموافقته" />
+      <PageHead title="الطلبات المتاحة" sub="طلبات عقارية من الباحثين في نطاق عملك" />
       <Body>
-        <div className="flex gap-2 overflow-x-auto pb-1"><Chip active={!type && !saved} onClick={() => { setType(""); setSaved(false); }}>الكل</Chip>
-          <Chip active={saved} icon={Bookmark} onClick={() => setSaved(!saved)}>المحفوظة</Chip>
+        <Segmented value={saved ? "saved" : "new"} onChange={(v) => setSaved(v === "saved")} options={[{ id: "new", label: `جديدة (${all.length})` }, { id: "saved", label: `محفوظة (${all.filter((r) => app.favorites.includes(r.id)).length})` }]} />
+        <div className="flex gap-2 overflow-x-auto pb-1"><Chip active={!type} onClick={() => setType("")}>كل الأنواع</Chip>
           {TYPES.filter((t) => app.office.types.includes(t.id)).map((t) => <Chip key={t.id} active={type === t.id} onClick={() => setType(type === t.id ? "" : t.id)}>{t.label}</Chip>)}</div>
         {list.length ? list.map((r) => (
           <div key={r.id} className="relative"><RequestCard r={r} offers={0} to="office" />

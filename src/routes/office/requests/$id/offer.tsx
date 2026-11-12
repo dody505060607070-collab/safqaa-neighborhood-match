@@ -19,9 +19,10 @@ function Create() {
   const [note, setNote] = useState("");
   return (
     <MobileFrame>
-      <TopBar title="إنشاء عرض" />
+      <TopBar title="تقديم عرض" />
       <Body>
-        <h3 className="font-semibold">اختر عقارًا من عقاراتك</h3>
+        <p className="text-center text-sm text-muted-foreground">اربط العرض بعقار من عقارات مكتبك وقدّم تفاصيله</p>
+        <h3 className="font-semibold">ربط العرض بعقار</h3>
         {props.length ? <div role="radiogroup" className="space-y-2">{props.map((p) => <Choice key={p.id} active={sel === p.id} onClick={() => setSel(p.id)} icon={typeIcon(p.type)} title={p.title} desc={`${price(p.price, p.period)} • ${p.area}م² • ${p.rooms} غرف`} />)}</div>
           : <Empty title="لا يوجد عقار متاح مطابق" desc="أضف عقارًا مطابقًا لنوع الطلب وغرضه" />}
         <Link to="/office/properties/new" search={{ edit: undefined, back: `/office/requests/${id}/offer` }} className="flex h-12 items-center justify-center gap-2 rounded-[14px] border border-dashed font-semibold text-primary"><Plus className="size-5" />إضافة عقار جديد</Link>
