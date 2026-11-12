@@ -1,3 +1,4 @@
+import { Plans } from "@/components/safqa/plans";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays, Check, ChevronLeft, Headphones, Hourglass, Info, Layers, MessageCircle } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -36,6 +37,8 @@ function Sub() {
           <Card><Row label="مدة التجربة" value="14 يومًا بعد الاعتماد" />{office.trialEndsAt && <Row label="تنتهي في" value={dateAr(office.trialEndsAt)} />}</Card>
         </>)}
         {!expired && <Btn variant="ghost" className="text-destructive" onClick={() => setEnd(true)}>إنهاء التجربة (تجريبي)</Btn>}
+        <Plans />
+        <LinkBtn to="/contract">اطلب التعاقد مع صفقة</LinkBtn>
         <LinkBtn to="/support/new" variant="ghost">تواصل مع الدعم</LinkBtn>
       </Body>
       <Sheet open={end} onClose={() => setEnd(false)} title="إنهاء التجربة">

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
+import { Route as ContractRouteImport } from './routes/contract'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as NotificationsRouteImport } from './routes/notifications'
@@ -22,6 +23,8 @@ import { Route as AccountIndexRouteImport } from './routes/account/index'
 import { Route as AccountEditRouteImport } from './routes/account/edit'
 import { Route as AccountPrivacyRouteImport } from './routes/account/privacy'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminBillingRouteImport } from './routes/admin/billing'
+import { Route as AdminContractsRouteImport } from './routes/admin/contracts'
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AuthAccountRouteImport } from './routes/auth/account'
@@ -75,6 +78,11 @@ const ChooseRoleRoute = ChooseRoleRouteImport.update({
   path: '/choose-role',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContractRoute = ContractRouteImport.update({
+  id: '/contract',
+  path: '/contract',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
@@ -123,6 +131,16 @@ const AccountPrivacyRoute = AccountPrivacyRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBillingRoute = AdminBillingRouteImport.update({
+  id: '/admin/billing',
+  path: '/admin/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminContractsRoute = AdminContractsRouteImport.update({
+  id: '/admin/contracts',
+  path: '/admin/contracts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminOperationsRoute = AdminOperationsRouteImport.update({
@@ -315,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/contract': typeof ContractRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
@@ -323,6 +342,8 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof WelcomeRoute
   '/account/edit': typeof AccountEditRoute
   '/account/privacy': typeof AccountPrivacyRoute
+  '/admin/billing': typeof AdminBillingRoute
+  '/admin/contracts': typeof AdminContractsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/auth/account': typeof AuthAccountRoute
@@ -367,6 +388,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/contract': typeof ContractRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
@@ -375,6 +397,8 @@ export interface FileRoutesByTo {
   '/welcome': typeof WelcomeRoute
   '/account/edit': typeof AccountEditRoute
   '/account/privacy': typeof AccountPrivacyRoute
+  '/admin/billing': typeof AdminBillingRoute
+  '/admin/contracts': typeof AdminContractsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/auth/account': typeof AuthAccountRoute
@@ -420,6 +444,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/contract': typeof ContractRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
@@ -428,6 +453,8 @@ export interface FileRoutesById {
   '/welcome': typeof WelcomeRoute
   '/account/edit': typeof AccountEditRoute
   '/account/privacy': typeof AccountPrivacyRoute
+  '/admin/billing': typeof AdminBillingRoute
+  '/admin/contracts': typeof AdminContractsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/auth/account': typeof AuthAccountRoute
@@ -474,6 +501,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/choose-role'
+    | '/contract'
     | '/home'
     | '/legal'
     | '/notifications'
@@ -482,6 +510,8 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/account/edit'
     | '/account/privacy'
+    | '/admin/billing'
+    | '/admin/contracts'
     | '/admin/operations'
     | '/admin/requests'
     | '/auth/account'
@@ -526,6 +556,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/choose-role'
+    | '/contract'
     | '/home'
     | '/legal'
     | '/notifications'
@@ -534,6 +565,8 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/account/edit'
     | '/account/privacy'
+    | '/admin/billing'
+    | '/admin/contracts'
     | '/admin/operations'
     | '/admin/requests'
     | '/auth/account'
@@ -578,6 +611,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/choose-role'
+    | '/contract'
     | '/home'
     | '/legal'
     | '/notifications'
@@ -586,6 +620,8 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/account/edit'
     | '/account/privacy'
+    | '/admin/billing'
+    | '/admin/contracts'
     | '/admin/operations'
     | '/admin/requests'
     | '/auth/account'
@@ -631,6 +667,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ChooseRoleRoute: typeof ChooseRoleRoute
+  ContractRoute: typeof ContractRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
   NotificationsRoute: typeof NotificationsRoute
@@ -639,6 +676,8 @@ export interface RootRouteChildren {
   WelcomeRoute: typeof WelcomeRoute
   AccountEditRoute: typeof AccountEditRoute
   AccountPrivacyRoute: typeof AccountPrivacyRoute
+  AdminBillingRoute: typeof AdminBillingRoute
+  AdminContractsRoute: typeof AdminContractsRoute
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AuthAccountRoute: typeof AuthAccountRoute
@@ -701,6 +740,13 @@ declare module '@tanstack/react-router' {
       path: '/choose-role'
       fullPath: '/choose-role'
       preLoaderRoute: typeof ChooseRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contract': {
+      id: '/contract'
+      path: '/contract'
+      fullPath: '/contract'
+      preLoaderRoute: typeof ContractRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -771,6 +817,20 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/billing': {
+      id: '/admin/billing'
+      path: '/admin/billing'
+      fullPath: '/admin/billing'
+      preLoaderRoute: typeof AdminBillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/contracts': {
+      id: '/admin/contracts'
+      path: '/admin/contracts'
+      fullPath: '/admin/contracts'
+      preLoaderRoute: typeof AdminContractsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/operations': {
@@ -1039,6 +1099,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ChooseRoleRoute: ChooseRoleRoute,
+  ContractRoute: ContractRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
   NotificationsRoute: NotificationsRoute,
@@ -1047,6 +1108,8 @@ const rootRouteChildren: RootRouteChildren = {
   WelcomeRoute: WelcomeRoute,
   AccountEditRoute: AccountEditRoute,
   AccountPrivacyRoute: AccountPrivacyRoute,
+  AdminBillingRoute: AdminBillingRoute,
+  AdminContractsRoute: AdminContractsRoute,
   AdminOperationsRoute: AdminOperationsRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AuthAccountRoute: AuthAccountRoute,

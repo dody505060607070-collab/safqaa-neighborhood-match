@@ -35,3 +35,5 @@ use the editor.
 - Request-to-office distribution logic is the pure `officeCanReceive` in `src/lib/matching.ts` (with tests); move it server-side unchanged when a backend exists.
 - Mobile screens wrap in `MobileFrame` (max 480px, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
 - Unconnected services (SMS OTP, payments, WhatsApp, file storage) must show an explicit "not activated / demo" state, never fake success.
+
+- Owner (super_admin) role is granted only by a DB trigger when a confirmed auth phone matches `owner_phones`; never from client code. Packages, subscriptions and contract requests live in their own tables managed from /admin.

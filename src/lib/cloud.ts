@@ -17,7 +17,7 @@ async function onSignedIn(id: string, email: string | undefined) {
     supabase.from("user_state").select("data").eq("user_id", id).maybeSingle(),
     supabase.from("user_roles").select("role").eq("user_id", id),
   ]);
-  const isAdmin = (roles ?? []).some((r) => r.role === "admin");
+  const isAdmin = (roles ?? []).some((r) => r.role === "admin" || r.role === "super_admin");
   const saved = (row?.data ?? null) as Partial<AppState> | null;
   const local = getState();
   applying = true;
