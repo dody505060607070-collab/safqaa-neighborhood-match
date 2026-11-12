@@ -17,7 +17,7 @@ const MAP = {
   suspended: [Ban, "موقوف", "تم إيقاف الحساب مؤقتًا. تواصل مع الدعم.", "danger"],
 } as const;
 function Verification() {
-  const { office } = useApp();
+  const { office, cloudUser } = useApp();
   const [Icon, t, d, tone] = MAP[office.status];
   return (
     <MobileFrame>
@@ -36,7 +36,7 @@ function Verification() {
         <Card><Row label="المكتب" value={office.name || "—"} /><Row label="السجل التجاري" value={<span className="ltr">{office.cr || "—"}</span>} /><Row label="رخصة فال" value={<span className="ltr">{office.fal || "—"}</span>} />
           <Row label="المدن" value={office.coverage.map((c) => c.city).join("، ") || "—"} />
           {office.trialEndsAt && <Row label="نهاية التجربة" value={dateAr(office.trialEndsAt)} />}</Card>
-        {office.status === "pending" && !app.cloudUser && <div className="rounded-[12px] border border-dashed border-gold p-3 text-xs text-accent-foreground">
+        {office.status === "pending" && !cloudUser && <div className="rounded-[12px] border border-dashed border-gold p-3 text-xs text-accent-foreground">
           إصدار تجريبي: لا يوجد فريق مراجعة متصل بعد. يمكنك محاكاة قرار الإدارة لتجربة رحلة المكتب.
           <Btn variant="soft" className="mt-2 h-11" onClick={() => { const now = new Date().toISOString(); setState((s) => ({ office: { ...s.office, status: "approved", entitlement: "trial_active", trialEndsAt: trialEnd(now) } })); }}>محاكاة الاعتماد (تجريبي)</Btn></div>}
       </Body>
