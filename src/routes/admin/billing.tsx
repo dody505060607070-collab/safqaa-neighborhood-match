@@ -56,7 +56,7 @@ function Billing() {
           <button onClick={() => void activate()} className="h-11 rounded-[12px] bg-primary px-4 font-semibold text-primary-foreground">تفعيل</button>
         </div>
         <p className="text-xs text-muted-foreground">معرّف حساب المكتب يظهر للمكتب في صفحة «حسابي».</p>
-        {(subs.data ?? []).map((x) => <div key={x.id} className="flex items-center gap-3 border-t pt-2 text-sm"><b className="flex-1">{x.office_name}</b><span>حتى {new Date(x.ends_at).toLocaleDateString("ar-SA")}</span><span className={new Date(x.ends_at).getTime() > now ? "text-success" : "text-destructive"}>{new Date(x.ends_at).getTime() > now ? "فعّال" : "منتهي"}</span></div>)}
+        {(subs.data ?? []).map((x) => <div key={x.id} className="flex items-center gap-3 border-t pt-2 text-sm"><b className="flex-1">{x.office_name}</b><span>حتى {new Date(x.ends_at).toLocaleDateString("ar-SA")}</span><span className={new Date(x.ends_at).getTime() > now ? "font-semibold text-primary" : "text-destructive"}>{new Date(x.ends_at).getTime() > now ? "فعّال" : "منتهي"}</span></div>)}
       </section>
     </AdminShell>
   );
