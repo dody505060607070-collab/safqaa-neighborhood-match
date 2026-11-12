@@ -24,6 +24,7 @@ import { Route as AccountPrivacyRouteImport } from './routes/account/privacy'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
+import { Route as AuthAccountRouteImport } from './routes/auth/account'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
 import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
 import { Route as HelpFaqRouteImport } from './routes/help/faq'
@@ -132,6 +133,11 @@ const AdminOperationsRoute = AdminOperationsRouteImport.update({
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
   id: '/admin/requests',
   path: '/admin/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthAccountRoute = AuthAccountRouteImport.update({
+  id: '/auth/account',
+  path: '/auth/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthPhoneRoute = AuthPhoneRouteImport.update({
@@ -319,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/auth/account': typeof AuthAccountRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/help/faq': typeof HelpFaqRoute
@@ -370,6 +377,7 @@ export interface FileRoutesByTo {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/auth/account': typeof AuthAccountRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/help/faq': typeof HelpFaqRoute
@@ -422,6 +430,7 @@ export interface FileRoutesById {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/auth/account': typeof AuthAccountRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/help/faq': typeof HelpFaqRoute
@@ -475,6 +484,7 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/operations'
     | '/admin/requests'
+    | '/auth/account'
     | '/auth/phone'
     | '/auth/verify'
     | '/help/faq'
@@ -526,6 +536,7 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/operations'
     | '/admin/requests'
+    | '/auth/account'
     | '/auth/phone'
     | '/auth/verify'
     | '/help/faq'
@@ -577,6 +588,7 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/operations'
     | '/admin/requests'
+    | '/auth/account'
     | '/auth/phone'
     | '/auth/verify'
     | '/help/faq'
@@ -629,6 +641,7 @@ export interface RootRouteChildren {
   AccountPrivacyRoute: typeof AccountPrivacyRoute
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
+  AuthAccountRoute: typeof AuthAccountRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
   AuthVerifyRoute: typeof AuthVerifyRoute
   HelpFaqRoute: typeof HelpFaqRoute
@@ -772,6 +785,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/requests'
       fullPath: '/admin/requests'
       preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/account': {
+      id: '/auth/account'
+      path: '/auth/account'
+      fullPath: '/auth/account'
+      preLoaderRoute: typeof AuthAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/phone': {
@@ -1029,6 +1049,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountPrivacyRoute: AccountPrivacyRoute,
   AdminOperationsRoute: AdminOperationsRoute,
   AdminRequestsRoute: AdminRequestsRoute,
+  AuthAccountRoute: AuthAccountRoute,
   AuthPhoneRoute: AuthPhoneRoute,
   AuthVerifyRoute: AuthVerifyRoute,
   HelpFaqRoute: HelpFaqRoute,
