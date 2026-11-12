@@ -32,7 +32,7 @@ function Step() {
         if (!draft.min) e["min"] = "أدخل الحد الأدنى"; if (!draft.max) e["max"] = "أدخل الحد الأعلى";
         if (draft.min && draft.max && draft.min >= draft.max) e["max"] = "يجب أن يكون الحد الأعلى أكبر من الأدنى";
         if (draft.areaMin && draft.areaMax && draft.areaMin > draft.areaMax) e["areaMax"] = "المساحة القصوى أقل من الدنيا";
-        setErrs(e); if (Object.keys(e).length) return false;
+        setErrs(e); return Object.keys(e).length === 0;
       }}>
       <h3 className="font-semibold">الميزانية {period === "yearly" && <span className="text-sm text-muted-foreground">(ريال {periodLabel("yearly")})</span>}</h3>
       <div className="grid grid-cols-2 gap-3">

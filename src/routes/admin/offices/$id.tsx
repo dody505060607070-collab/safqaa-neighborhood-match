@@ -15,7 +15,7 @@ function Review() {
   const [note, setNote] = useState("");
   const [log, setLog] = useState<{ action: string; at: string; note: string }[]>([]);
   const act = (status: "approved" | "needs_info" | "rejected" | "suspended", label: string) => {
-    if (status !== "approved" && !note.trim()) return toast.error("أضف ملاحظة توضح السبب");
+    if (status !== "approved" && !note.trim()) { toast.error("أضف ملاحظة توضح السبب"); return; }
     const now = new Date().toISOString();
     setState((s) => ({ office: { ...s.office, status, ...(status === "approved" && !s.office.trialEndsAt ? { entitlement: "trial_active" as const, trialEndsAt: trialEnd(now) } : {}) } }));
     setLog([{ action: label, at: now, note }, ...log]); setNote(""); toast.success(`تم: ${label}`);

@@ -19,7 +19,7 @@ function Step() {
   const toggle = (d: string) => up({ districts: draft.districts.includes(d) ? draft.districts.filter((x) => x !== d) : [...draft.districts, d], allDistricts: false });
   return (
     <WizardShell step={2} title="أين تبحث؟" sub="حدد المنطقة والمدينة والأحياء المفضلة" back="/requests/new/type" next="/requests/new/specs"
-      onNext={() => { if (!draft.city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } }}>
+      onNext={() => { if (!draft.city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } return true; }}>
       <h3 className="font-semibold">المنطقة</h3>
       <div className="flex flex-wrap gap-2">{Object.keys(REGIONS).map((r) => <Chip key={r} active={draft.region === r} onClick={() => up({ region: r, city: undefined, districts: [] } as never)}>{r}</Chip>)}</div>
       {cities.length > 0 && <><h3 className="font-semibold">المدينة</h3>

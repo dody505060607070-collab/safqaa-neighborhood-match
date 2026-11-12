@@ -15,7 +15,7 @@ function Step() {
   const up = (p: Partial<typeof draft>) => setState((s) => ({ draft: { ...s.draft, ...p } }));
   return (
     <WizardShell step={1} title="ما الذي تبحث عنه؟" sub="حدد الغرض ونوع العقار" back="/home" next="/requests/new/location"
-      onNext={() => { if (!draft.purpose || !draft.type) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; } }}>
+      onNext={() => { if (!draft.purpose || !draft.type) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; } return true; }}>
       <div role="radiogroup" aria-label="الغرض" className="grid grid-cols-2 gap-3">
         <Choice active={draft.purpose === "rent"} onClick={() => up({ purpose: "rent", period: undefined } as never)} icon={KeyRound} title="إيجار" />
         <Choice active={draft.purpose === "buy"} onClick={() => up({ purpose: "buy" })} icon={Landmark} title="شراء" />

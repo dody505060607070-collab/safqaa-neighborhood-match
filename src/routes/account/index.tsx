@@ -13,7 +13,7 @@ function Account() {
     ["/account/edit", Pencil, "تعديل البيانات"], ["/notifications", Bell, "الإشعارات"], ["/account/privacy", Shield, "الخصوصية والإشعارات"],
     ...(app.role === "office" ? [["/office/home", Building2, "لوحة المكتب"]] : [["/partner", Building2, "سجّل مكتبك العقاري"]]),
     ["/support", LifeBuoy, "الدعم والمساعدة"], ["/help/faq", HelpCircle, "الأسئلة الشائعة"], ["/about", Info, "من نحن"], ["/legal", FileText, "الشروط والخصوصية"],
-  ] as const;
+  ] as [string, typeof Pencil, string][];
   return (
     <MobileFrame>
       <PageHead title="حسابي" />
