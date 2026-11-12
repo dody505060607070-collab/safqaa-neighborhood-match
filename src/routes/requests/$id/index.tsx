@@ -11,7 +11,7 @@ import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/requests/$id/")({ head: ({ params }) => seo(`الطلب ${params.id}`, "تفاصيل الطلب والعروض الواردة."), component: () => <RequireAuth><Detail /></RequireAuth> });
-const REASONS = ["وجدت عقارًا عبر صفقة", "وجدت عقارًا من مصدر آخر", "تغيّرت احتياجاتي", "لم تناسبني العروض", "سبب آخر"];
+const REASONS = ["وجدت عبر صفقة", "وجدت خارج التطبيق", "لم أعد أبحث", "لم تناسبني العروض"];
 function Detail() {
   const { id } = Route.useParams();
   const app = useApp();
@@ -45,11 +45,11 @@ function Detail() {
           <Row label="الموعد" value={r.when} /></Card>
         {offers.length === 0 ? (
           <div className="space-y-4 rounded-[18px] border bg-card p-6 text-center">
-            <Clock className="mx-auto size-12 text-gold" strokeWidth={1.3} />
-            <h2 className="text-lg font-bold">بانتظار العروض</h2>
+            <span className="anim-float mx-auto grid size-28 place-items-center rounded-full bg-gold-soft"><Clock className="size-14 text-gold" strokeWidth={1.2} /></span>
+            <h2 className="text-xl font-bold">طلبك بانتظار العروض</h2>
             <p className="text-sm text-muted-foreground">أرسلنا طلبك للمكاتب المعتمدة المطابقة في {r.city}. ستصلك العروض هنا وسنُشعرك فور وصولها.</p>
             {r.status === "active" && <Btn variant="outline" onClick={edit}>تعديل البحث</Btn>}
-            <LinkBtn to="/home" variant="ghost">العودة للرئيسية</LinkBtn>
+            <LinkBtn to="/requests" variant="ghost">العودة لطلباتي</LinkBtn>
           </div>
         ) : (
           <>
@@ -62,10 +62,11 @@ function Detail() {
         {r.status !== "active" && <p className="rounded-[12px] bg-muted p-3 text-center text-sm text-muted-foreground">هذا الطلب مغلق ولا يستقبل عروضًا جديدة.</p>}
       </Body>
       {offers.length >= 2 && <Footer><Link to="/requests/$id/compare" params={{ id }} className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-primary font-semibold text-primary-foreground"><Scale className="size-5" />قارن العروض</Link></Footer>}
-      <Sheet open={closeOpen} onClose={() => setCloseOpen(false)} title="إغلاق الطلب">
+      <Sheet open={closeOpen} onClose={() => setCloseOpen(false)} title="هل وجدت العقار المناسب؟">
         <p className="mb-3 text-sm text-muted-foreground">بعد الإغلاق لن يستقبل الطلب عروضًا جديدة، وتبقى محادثاتك السابقة متاحة.</p>
         <div className="mb-4 flex flex-wrap gap-2">{REASONS.map((x) => <Chip key={x} active={reason === x} onClick={() => setReason(x)}>{x}</Chip>)}</div>
-        <p className="mb-2 font-medium">تقييم تجربتك (اختياري)</p>
+        {reason === "وجدت عبر صفقة" && <label className="mb-4 block space-y-1.5"><span className="text-sm font-medium">اختر المكتب (اختياري)</span><select className="h-12 w-full rounded-[12px] border bg-card px-3">{offers.map((o) => <option key={o.id}>{o.title}</option>)}</select></label>}
+        <p className="mb-2 font-medium">ما تقييم تجربتك مع صفقة؟ (اختياري)</p>
         <div className="mb-3 flex gap-1" dir="ltr">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-label={`${n} نجوم`} onClick={() => setRating(n)} className={`size-11 text-2xl ${n <= rating ? "text-gold" : "text-border"}`}>★</button>)}</div>
         <TextArea label="ملاحظات (اختياري)" value={comment} onChange={(e) => setComment(e.target.value)} />
         <Btn className="mt-4" variant="danger" disabled={!reason} onClick={() => { setState((s) => ({ requests: s.requests.map((x) => (x.id === id ? { ...x, status: "closed" } : x)) })); setCloseOpen(false); toast.success("تم إغلاق الطلب"); }}>تأكيد الإغلاق</Btn>
