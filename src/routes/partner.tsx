@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Inbox, MapPinned, MessageCircle } from "lucide-react";
 import { Body, Btn, Card, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
+import villa from "@/assets/villa.jpg";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
@@ -14,8 +15,8 @@ function Partner() {
   };
   return (
     <MobileFrame>
-      <TopBar />
-      <PageHead title="انضم لصفقة كمكتب عقاري" sub="طلبات حقيقية من عملاء يبحثون في نطاقك" />
+      <div className="relative h-56 overflow-hidden"><img src={villa} alt="" width={1024} height={768} className="anim-ken h-full w-full object-cover" /><div className="absolute start-2 top-2 rounded-full bg-card/80"><TopBar /></div></div>
+      <div className="-mt-6 rounded-t-[28px] bg-background pt-4"><PageHead title="انضم كشريك" sub="طلبات عقارية من منطقتك" /></div>
       <Body>
         {[[Inbox, "طلبات مطابقة لنطاقك", "تصلك الطلبات في المدن والأحياء وأنواع العقار التي تخدمها فقط"], [MapPinned, "حدد نطاق خدمتك", "اختر المدن والأحياء أو كل أحياء المدينة"], [MessageCircle, "تواصل مباشر", "محادثة مع العميل حول طلبه، ورقمه يظهر بموافقته"], [BadgeCheck, "شارة مكتب معتمد", "بعد التحقق من السجل التجاري ورخصة فال"]].map(([I, t, d], i) => {
           const Icon = I as typeof Inbox;

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Chip, Field } from "@/components/safqa/ui";
+import { Field, Toggle } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
 import { periodLabel } from "@/lib/format";
 import { seo } from "@/lib/seo";
@@ -26,7 +26,7 @@ function Step() {
   const n = (v: string) => (v === "" ? undefined : Number(v.replace(/\D/g, "")));
   const period = draft.purpose === "rent" ? "yearly" : "once";
   return (
-    <WizardShell step={3} title="الميزانية والمواصفات" back="/requests/new/location" next="/requests/new/details"
+    <WizardShell step={3} title="الميزانية والمواصفات" sub="حدد ميزانيتك وأهم المواصفات المطلوبة" back="/requests/new/location" next="/requests/new/details"
       onNext={() => {
         const e: Record<string, string> = {};
         if (!draft.min) e["min"] = "أدخل الحد الأدنى"; if (!draft.max) e["max"] = "أدخل الحد الأعلى";
@@ -46,8 +46,7 @@ function Step() {
       </div>
       <Counter label="غرف النوم" value={draft.rooms ?? 3} onChange={(v) => up({ rooms: v })} />
       <Counter label="دورات المياه" value={draft.baths ?? 2} onChange={(v) => up({ baths: v })} />
-      <h3 className="font-semibold">نوع السكن</h3>
-      <div className="flex gap-2">{["عائلي", "عزاب"].map((f) => <Chip key={f} active={(draft.family ?? "عائلي") === f} onClick={() => up({ family: f })}>{f}</Chip>)}</div>
+      <Toggle checked={(draft.family ?? "عائلي") === "عائلي"} onChange={(v) => up({ family: v ? "عائلي" : "عزاب" })} label="مناسب للعائلات" />
     </WizardShell>
   );
 }

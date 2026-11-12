@@ -23,6 +23,12 @@ function Verification() {
     <MobileFrame>
       <PageHead title="حالة التحقق" />
       <Body>
+        <ol className="flex items-start justify-between px-2" aria-label="مراحل التحقق">
+          {["تم الإرسال", "قيد المراجعة", "الاعتماد"].map((l, i) => { const done = office.status === "approved" ? true : office.status === "none" ? false : i === 0; const cur = office.status !== "approved" && office.status !== "none" && i === 1; return (
+            <li key={l} className="anim-fade-up flex flex-1 flex-col items-center gap-1 text-xs" style={{ animationDelay: `${i * 200}ms` }}>
+              <span className={`grid size-10 place-items-center rounded-full border-2 ${done ? "border-gold bg-gold text-primary-foreground" : cur ? "border-primary bg-primary/10 animate-pulse" : "border-border bg-card"}`}>{done ? "✓" : i + 1}</span>
+              <span className={cur ? "font-bold text-primary" : ""}>{l}</span></li>); })}
+        </ol>
         <Card className="space-y-2 text-center">
           <Icon className={`mx-auto size-14 ${tone === "success" ? "text-success" : tone === "danger" ? "text-destructive" : "text-gold"}`} strokeWidth={1.3} />
           <h2 className="text-xl font-bold">{t}</h2><p className="text-sm text-muted-foreground">{d}</p>

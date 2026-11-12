@@ -3,7 +3,7 @@ import { SEED_OFFERS, SEED_PROPERTIES, SEED_REQUESTS, SEED_THREADS, type Offer, 
 import type { OfficeStatus, Entitlement } from "./matching";
 
 export type Role = "client" | "office" | "admin";
-export interface Draft { purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
+export interface Draft { category?: "سكني" | "تجاري"; title?: string; attachments?: string[]; purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
 export interface AppState {
   role: Role | null; phone: string | null; verified: boolean; name: string; email: string;
   requests: Req[]; offers: Offer[]; threads: Thread[]; properties: Property[];

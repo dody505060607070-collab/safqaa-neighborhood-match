@@ -20,6 +20,8 @@ function Detail() {
       <TopBar title={`${typeLabel(r.type)} ${purposeLabel(r.purpose)}`} backTo="/office/requests" />
       <Body>
         <div className="flex items-center gap-2"><span className="ltr text-sm">{r.id}</span>{statusPill(r.status)}<span className="text-xs text-muted-foreground">{dateAr(r.createdAt)}</span></div>
+        <Card className="space-y-2"><p className="flex items-center gap-2"><span className="text-muted-foreground">العميل:</span><b>{app.name.split(" ")[0]} {app.name.split(" ")[1]?.[0] ?? ""}.</b></p>
+          <p className="rounded-[10px] bg-gold-soft/60 p-2 text-xs">رقم العميل غير متاح إلا بموافقته</p></Card>
         <Card><Row label="الموقع" value={`${r.city} • ${r.districts.join("، ")}`} /><Row label="الميزانية" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}<Row label="الغرف" value={`${r.rooms} غرف • ${r.baths} دورات مياه`} />
           <Row label="نوع السكن" value={r.family} /><Row label="المميزات" value={r.features.join("، ") || "—"} /><Row label="الموعد" value={r.when} /></Card>

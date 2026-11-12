@@ -10,14 +10,17 @@ import { setState, useApp } from "@/lib/store";
 export const Route = createFileRoute("/office/offers/")({ head: () => seo("عروضي", "متابعة العروض المرسلة."), component: () => <OfficeGate needEntitlement={false}><Offers /></OfficeGate> });
 function Offers() {
   const app = useApp();
-  const [tab, setTab] = useState<"open" | "withdrawn">("open");
+  const [tab, setTab] = useState<"sent" | "talk" | "chosen" | "archived">("sent");
   const [w, setW] = useState<string | null>(null);
-  const mine = app.offers.filter((o) => o.officeId === "me" && (tab === "open" ? o.status !== "withdrawn" : o.status === "withdrawn"));
+  const all = app.offers.filter((o) => o.officeId === "me");
+  const inTalk = (o: (typeof all)[number]) => app.threads.some((t) => t.requestId === o.requestId && t.officeId === "me" && t.messages.length > 0);
+  const f = { sent: (o: (typeof all)[number]) => o.status === "sent" || o.status === "viewed", talk: (o: (typeof all)[number]) => o.status !== "withdrawn" && inTalk(o), chosen: (o: (typeof all)[number]) => o.status === "chosen", archived: (o: (typeof all)[number]) => o.status === "withdrawn" };
+  const mine = all.filter(f[tab]);
   return (
     <MobileFrame>
-      <PageHead title="عروضي" />
+      <PageHead title="عروضي" sub="جميع العروض التي قدّمها مكتبك على الطلبات" />
       <Body>
-        <Segmented value={tab} onChange={setTab} options={[{ id: "open", label: "قائمة" }, { id: "withdrawn", label: "مسحوبة" }]} />
+        <Segmented value={tab} onChange={setTab} options={[{ id: "sent", label: `مرسلة (${all.filter(f.sent).length})` }, { id: "talk", label: `قيد النقاش (${all.filter(f.talk).length})` }, { id: "chosen", label: `مختارة (${all.filter(f.chosen).length})` }, { id: "archived", label: `مؤرشفة (${all.filter(f.archived).length})` }]} />
         {mine.length === 0 ? <Empty title="لا توجد عروض" desc="قدّم عرضًا على أحد الطلبات المتاحة" action={<LinkBtn to="/office/requests">الطلبات المتاحة</LinkBtn>} /> : mine.map((o) => (
           <div key={o.id} className="rounded-[18px] border bg-card p-4">
             <div className="flex items-center justify-between"><Link to="/office/requests/$id" params={{ id: o.requestId }} className="ltr text-sm text-primary">{o.requestId}</Link>
