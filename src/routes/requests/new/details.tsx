@@ -1,5 +1,3 @@
-import { toast } from "sonner";
-import { uploadAttachment } from "@/lib/cloud";
 import { createFileRoute } from "@tanstack/react-router";
 import { CloudUpload, X } from "lucide-react";
 import { Chip, Field, TextArea } from "@/components/safqa/ui";
@@ -21,8 +19,7 @@ function Step() {
       <div className="flex flex-wrap gap-2">{["فورًا", "خلال شهر", "خلال 3 أشهر", "مرن"].map((w) => <Chip key={w} active={draft.when === w} onClick={() => up({ when: w })}>{w}</Chip>)}</div>
       <TextArea label="وصف إضافي" maxLength={500} value={draft.notes ?? ""} onChange={(e) => up({ notes: e.target.value })} placeholder="مثال: قريب من مدارس، دور أول أو ثاني" />
       <h3 className="font-semibold">مرفقات <span className="text-sm font-normal text-muted-foreground">(اختياري)</span></h3>
-      <label className="flex h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-[18px] border border-dashed bg-card text-sm"><CloudUpload className="size-6 text-gold" />إضافة مرفقات<span className="text-xs text-muted-foreground">صور، مستندات أو أي ملفات داعمة</span>
-        <input type="file" multiple accept="image/*,application/pdf" className="hidden" onChange={async (e) => { const files = Array.from(e.target.files ?? []).filter((f) => f.size <= 10e6); const names: string[] = []; for (const f of files) { try { await uploadAttachment(f); names.push(f.name); } catch { toast.error("سجّل الدخول بحسابك لرفع المرفقات"); break; } } if (names.length) up({ attachments: [...(draft.attachments ?? []), ...names] }); }} /></label>
+      <div className="flex h-24 flex-col items-center justify-center gap-1 rounded-[18px] border border-dashed bg-card text-sm"><CloudUpload className="size-6 text-gold" />مرفقات الطلب غير مفعّلة<span className="text-xs text-muted-foreground">لا تُرسل الملفات للمكاتب حاليًا</span></div>
       {(draft.attachments ?? []).map((a) => <span key={a} className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-sm">{a}<button aria-label={`حذف ${a}`} onClick={() => up({ attachments: (draft.attachments ?? []).filter((x) => x !== a) })} className="grid size-8 place-items-center"><X className="size-4" /></button></span>)}
       <p className="text-xs text-muted-foreground">لا تكتب رقم جوالك هنا؛ رقمك لا يظهر للمكاتب إلا بموافقتك.</p>
     </WizardShell>

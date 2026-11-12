@@ -17,7 +17,6 @@ function Chat() {
   const t = app.threads.find((x) => x.id === id);
   const [text, setText] = useState("");
   const [share, setShare] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { if (t?.unread) setState((s) => ({ threads: s.threads.map((x) => (x.id === id ? { ...x, unread: 0 } : x)) })); }, [t?.unread, id]);
   useEffect(() => end.current?.scrollIntoView(), [t?.messages.length]);
@@ -51,8 +50,7 @@ function Chat() {
         {app.role !== "office" && <button onClick={() => setShare(true)} className="flex w-full items-center gap-3 rounded-[14px] border border-gold bg-gold-soft/50 p-3 text-start">
           <Phone className="size-5 text-primary" /><span className="flex-1"><span className="block text-sm font-bold">{shared ? "رقمك مُشارك مع هذا المكتب" : "مشاركة رقم الجوال"}</span><span className="block text-xs text-muted-foreground">{shared ? "اضغط لإيقاف المشاركة المستقبلية" : "اختياري وبموافقتك لتسهيل التنسيق"}</span></span></button>}
         <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-center gap-2">
-          <button type="button" aria-label="إرفاق ملف" onClick={() => fileRef.current?.click()} className="grid size-12 place-items-center rounded-full hover:bg-muted"><Paperclip className="size-5" /></button>
-          <input ref={fileRef} type="file" accept="image/*,application/pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { if (f.size > 10e6) toast.error("الحد الأقصى للملف 10 ميجابايت"); else send(`📎 ${f.name}`); } e.target.value = ""; }} />
+          <Btn type="button" variant="ghost" aria-label="المرفقات غير مفعّلة" title="المرفقات غير مفعّلة" onClick={() => toast("إرسال الملفات غير مفعّل؛ لم يُرسل أي ملف")} className="size-12 shrink-0"><Paperclip className="size-5" /></Btn>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="اكتب رسالتك..." aria-label="الرسالة" className="h-12 flex-1 rounded-full border bg-background px-4 outline-none focus:border-gold" />
           <button type="submit" aria-label="إرسال" disabled={!text.trim()} className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-40"><Send className="size-5 -scale-x-100" /></button>
         </form>

@@ -4,11 +4,11 @@ import { toast } from "sonner";
 import { Body, Btn, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
 import { getState, setState, useApp } from "@/lib/store";
+import { demoRole } from "@/lib/demo-auth";
 
 export const Route = createFileRoute("/auth/verify")({ head: () => seo("رمز التحقق", "أدخل الرمز المكوّن من 6 أرقام."), component: Verify });
 // SMS provider is not connected yet: demo mode uses a fixed code and says so on screen.
 const DEMO_CODE = "123456";
-export const DEMO_ADMIN_PHONE = "500000001";
 const MAX_TRIES = 5;
 function Verify() {
   const app = useApp();
@@ -31,15 +31,15 @@ function Verify() {
     if (c.length < 6) return setErr("أدخل الرمز كاملًا");
     if (c !== DEMO_CODE) { setTries(tries + 1); return setErr(tries + 1 >= MAX_TRIES ? "تجاوزت حد المحاولات. حاول لاحقًا." : `الرمز غير صحيح. المحاولات المتبقية: ${MAX_TRIES - tries - 1}`); }
     const s = getState();
-    const role = s.phone === DEMO_ADMIN_PHONE ? "admin" : s.role ?? "client";
-    const dest = role === "admin" ? "/admin" : s.afterAuth ?? (role === "office" ? "/partner" : "/home");
+    const role = demoRole(s.role);
+    const dest = s.afterAuth?.startsWith("/admin") ? "/home" : s.afterAuth ?? (role === "office" ? "/partner" : "/home");
     setState(() => ({ verified: true, role, afterAuth: null }));
     nav({ to: dest });
   };
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead title="أدخل رمز التحقق" sub="أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى" />
+      <PageHead title="أدخل الرمز التجريبي" sub="لم تُرسل رسالة نصية؛ هذا الدخول لتجربة الصفحات فقط" />
       <p className="-mt-3 text-center"><span className="ltr font-semibold">+966 {app.phone}</span></p>
       <Body className="pt-6">
         <div className="flex justify-center gap-2" dir="ltr">
@@ -52,7 +52,7 @@ function Verify() {
         {err && <p role="alert" className="text-center text-sm text-destructive">{err}</p>}
         <div className="text-center text-sm text-muted-foreground">
           {left > 0 ? <>إعادة إرسال الرمز بعد <span className="ltr">00:{String(left).padStart(2, "0")}</span></> :
-            <button className="font-semibold text-primary" onClick={() => { setLeft(60); setTries(0); setErr(undefined); toast("تم إرسال رمز جديد"); }}>إعادة إرسال الرمز</button>}
+            <Btn variant="ghost" onClick={() => { setLeft(60); setTries(0); setErr(undefined); toast("أُعيدت المحاولات التجريبية؛ لم تُرسل رسالة نصية"); }}>إعادة المحاولة التجريبية</Btn>}
         </div>
         <p className="rounded-[12px] border border-dashed border-gold bg-gold-soft/50 p-3 text-center text-xs text-accent-foreground">
           خدمة الرسائل النصية غير مفعّلة بعد. وضع تجريبي: استخدم الرمز <span className="ltr font-bold">{DEMO_CODE}</span>
