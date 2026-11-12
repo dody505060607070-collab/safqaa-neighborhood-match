@@ -43,7 +43,7 @@ async function pull() {
   if (op.data) { const { data } = await supabase.rpc("office_entitlement", { _uid: me }); ent = (data as string | null) ?? null; }
 
   const cloudReqs: Req[] = (rq.data ?? []).map((r) => ({ ...(r.data as unknown as Req), id: r.id, status: r.status as Req["status"], ownerId: r.client_id, demo: false }));
-  const cloudOffers: Offer[] = (of.data ?? []).map((o) => ({ ...(o.data as unknown as Offer), id: o.id, requestId: o.request_id, officeId: o.office_id === me ? "me" : o.office_id, status: o.status as Offer["status"], clientId: o.client_id ?? undefined, demo: false }));
+  const cloudOffers: Offer[] = (of.data ?? []).map((o) => ({ ...(o.data as unknown as Offer), id: o.id, requestId: o.request_id, officeId: o.office_id === me ? "me" : o.office_id, status: o.status as Offer["status"], ...(o.client_id ? { clientId: o.client_id } : {}), demo: false }));
   for (const r of cloudReqs) if (r.ownerId === me) synced.set(`r:${r.id}`, reqJson(r));
   for (const o of cloudOffers) synced.set(`o:${o.id}`, offerJson(o));
 
@@ -52,7 +52,7 @@ async function pull() {
     const officeId = m.office_id === me ? "me" : m.office_id;
     const key = `${m.request_id}|${officeId}`;
     const g = groups.get(key) ?? { requestId: m.request_id, officeId, msgs: [] };
-    g.msgs.push({ from: m.sender_id === me ? "me" : "them", text: m.body, at: fmtTime(m.created_at), offerId: m.offer_id ?? undefined, sid: m.id });
+    g.msgs.push({ from: m.sender_id === me ? "me" : "them", text: m.body, at: fmtTime(m.created_at), ...(m.offer_id ? { offerId: m.offer_id } : {}), sid: m.id });
     groups.set(key, g);
   }
 
