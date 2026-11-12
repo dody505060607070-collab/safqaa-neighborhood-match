@@ -26,7 +26,7 @@ function Billing() {
   };
   const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) { toast.error("للمالكين فقط"); return; } await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
   const activate = async () => {
-    if (!/^[0-9a-f-]{36}$/i.test(s.office_user_id) || s.office_name.trim().length < 2 || !s.ends_at) return toast.error("أكمل بيانات الاشتراك (معرّف حساب المكتب، الاسم، تاريخ الانتهاء)");
+    if (!/^[0-9a-f-]{36}$/i.test(s.office_user_id) || s.office_name.trim().length < 2 || !s.ends_at) { toast.error("أكمل بيانات الاشتراك (معرّف حساب المكتب، الاسم، تاريخ الانتهاء)"); return; }
     const { data: u } = await supabase.auth.getUser();
     const { error } = await supabase.from("subscriptions").insert({ office_user_id: s.office_user_id, office_name: s.office_name, plan_id: s.plan_id || null, ends_at: new Date(s.ends_at).toISOString(), source: "contract", created_by: u.user?.id ?? null });
     if (error) { toast.error("تعذّر التفعيل"); return; }
