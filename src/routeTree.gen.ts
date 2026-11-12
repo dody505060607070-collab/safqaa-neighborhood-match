@@ -16,6 +16,10 @@ import { Route as SplashRouteImport } from './routes/splash'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
 import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
+import { Route as RequestsNewDetailsRouteImport } from './routes/requests/new/details'
+import { Route as RequestsNewLocationRouteImport } from './routes/requests/new/location'
+import { Route as RequestsNewSpecsRouteImport } from './routes/requests/new/specs'
+import { Route as RequestsNewTypeRouteImport } from './routes/requests/new/type'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +56,26 @@ const AuthVerifyRoute = AuthVerifyRouteImport.update({
   path: '/auth/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RequestsNewDetailsRoute = RequestsNewDetailsRouteImport.update({
+  id: '/requests/new/details',
+  path: '/requests/new/details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsNewLocationRoute = RequestsNewLocationRouteImport.update({
+  id: '/requests/new/location',
+  path: '/requests/new/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsNewSpecsRoute = RequestsNewSpecsRouteImport.update({
+  id: '/requests/new/specs',
+  path: '/requests/new/specs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsNewTypeRoute = RequestsNewTypeRouteImport.update({
+  id: '/requests/new/type',
+  path: '/requests/new/type',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +85,10 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/requests/new/details': typeof RequestsNewDetailsRoute
+  '/requests/new/location': typeof RequestsNewLocationRoute
+  '/requests/new/specs': typeof RequestsNewSpecsRoute
+  '/requests/new/type': typeof RequestsNewTypeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +98,10 @@ export interface FileRoutesByTo {
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/requests/new/details': typeof RequestsNewDetailsRoute
+  '/requests/new/location': typeof RequestsNewLocationRoute
+  '/requests/new/specs': typeof RequestsNewSpecsRoute
+  '/requests/new/type': typeof RequestsNewTypeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +112,10 @@ export interface FileRoutesById {
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/requests/new/details': typeof RequestsNewDetailsRoute
+  '/requests/new/location': typeof RequestsNewLocationRoute
+  '/requests/new/specs': typeof RequestsNewSpecsRoute
+  '/requests/new/type': typeof RequestsNewTypeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +127,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/auth/phone'
     | '/auth/verify'
+    | '/requests/new/details'
+    | '/requests/new/location'
+    | '/requests/new/specs'
+    | '/requests/new/type'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +140,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/auth/phone'
     | '/auth/verify'
+    | '/requests/new/details'
+    | '/requests/new/location'
+    | '/requests/new/specs'
+    | '/requests/new/type'
   id:
     | '__root__'
     | '/'
@@ -109,6 +153,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/auth/phone'
     | '/auth/verify'
+    | '/requests/new/details'
+    | '/requests/new/location'
+    | '/requests/new/specs'
+    | '/requests/new/type'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +167,10 @@ export interface RootRouteChildren {
   WelcomeRoute: typeof WelcomeRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
   AuthVerifyRoute: typeof AuthVerifyRoute
+  RequestsNewDetailsRoute: typeof RequestsNewDetailsRoute
+  RequestsNewLocationRoute: typeof RequestsNewLocationRoute
+  RequestsNewSpecsRoute: typeof RequestsNewSpecsRoute
+  RequestsNewTypeRoute: typeof RequestsNewTypeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +224,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/requests/new/details': {
+      id: '/requests/new/details'
+      path: '/requests/new/details'
+      fullPath: '/requests/new/details'
+      preLoaderRoute: typeof RequestsNewDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests/new/location': {
+      id: '/requests/new/location'
+      path: '/requests/new/location'
+      fullPath: '/requests/new/location'
+      preLoaderRoute: typeof RequestsNewLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests/new/specs': {
+      id: '/requests/new/specs'
+      path: '/requests/new/specs'
+      fullPath: '/requests/new/specs'
+      preLoaderRoute: typeof RequestsNewSpecsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests/new/type': {
+      id: '/requests/new/type'
+      path: '/requests/new/type'
+      fullPath: '/requests/new/type'
+      preLoaderRoute: typeof RequestsNewTypeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +263,10 @@ const rootRouteChildren: RootRouteChildren = {
   WelcomeRoute: WelcomeRoute,
   AuthPhoneRoute: AuthPhoneRoute,
   AuthVerifyRoute: AuthVerifyRoute,
+  RequestsNewDetailsRoute: RequestsNewDetailsRoute,
+  RequestsNewLocationRoute: RequestsNewLocationRoute,
+  RequestsNewSpecsRoute: RequestsNewSpecsRoute,
+  RequestsNewTypeRoute: RequestsNewTypeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
