@@ -1,4 +1,11 @@
 # Roadmap
+- [ ] Audit all pages on desktop/mobile and repair broken navigation, missing states, and image issues
+- [ ] Verify authenticated request/offer/chat and attachment journeys
+- [ ] Explain WhatsApp QR/instance integration and confirm the provider before connecting
+- [ ] Compare original design reference (blocked if original ZIP/PDF unavailable)
+- [ ] WhatsApp notifications (needs provider choice and connected account)
+- [ ] App Store / Google Play packaging (needs developer accounts)
+- [ ] Legal approval and final package prices (needs owner input)
 - [x] Super admin role auto-assigned to the two owner phones after SMS verification (activates once SMS works)
 - [x] Contract-request form for offices + owners' dashboard list
 - [x] Packages editable by owners; "prices soon" state until set
