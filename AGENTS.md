@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App state (session, requests, offers, chats, office profile) lives in `src/lib/store.ts` (localStorage) until a backend is connected; keep all reads/writes going through it so it can be swapped for server calls in one place.
+- Request-to-office distribution logic is the pure `officeCanReceive` in `src/lib/matching.ts` (with tests); move it server-side unchanged when a backend exists.
+- Mobile screens wrap in `MobileFrame` (max 480px, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
+- Unconnected services (SMS OTP, payments, WhatsApp, file storage) must show an explicit "not activated / demo" state, never fake success.
