@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as SplashRouteImport } from './routes/splash'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const ChooseRoleRoute = ChooseRoleRouteImport.update({
   id: '/choose-role',
   path: '/choose-role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplashRoute = SplashRouteImport.update({
@@ -50,6 +56,7 @@ const AuthVerifyRoute = AuthVerifyRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/home': typeof HomeRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/home': typeof HomeRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/home': typeof HomeRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/choose-role'
+    | '/home'
     | '/splash'
     | '/welcome'
     | '/auth/phone'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/choose-role'
+    | '/home'
     | '/splash'
     | '/welcome'
     | '/auth/phone'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/choose-role'
+    | '/home'
     | '/splash'
     | '/welcome'
     | '/auth/phone'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChooseRoleRoute: typeof ChooseRoleRoute
+  HomeRoute: typeof HomeRoute
   SplashRoute: typeof SplashRoute
   WelcomeRoute: typeof WelcomeRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/choose-role'
       fullPath: '/choose-role'
       preLoaderRoute: typeof ChooseRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/splash': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChooseRoleRoute: ChooseRoleRoute,
+  HomeRoute: HomeRoute,
   SplashRoute: SplashRoute,
   WelcomeRoute: WelcomeRoute,
   AuthPhoneRoute: AuthPhoneRoute,
