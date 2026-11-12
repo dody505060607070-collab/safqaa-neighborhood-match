@@ -36,5 +36,6 @@ use the editor.
 - Office status/approval and entitlement are server-authoritative (`office_profiles_guard` trigger, `office_entitlement()`); offices cannot approve themselves.
 - Mobile screens wrap in `MobileFrame` (max 480px, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
 - Unconnected services (SMS OTP, payments, WhatsApp, file storage) must show an explicit "not activated / demo" state, never fake success.
+- SMS demo role selection is restricted by `demoRole` to client/office; it cannot grant admin authority because only verified cloud roles authorize administration.
 
 - Owner (super_admin) role is granted only by a DB trigger when a confirmed auth phone matches `owner_phones`; never from client code. Packages, subscriptions and contract requests live in their own tables managed from /admin.

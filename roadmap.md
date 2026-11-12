@@ -1,9 +1,11 @@
 # Roadmap
-- [ ] Audit all pages on desktop/mobile and repair broken navigation, missing states, and image issues
-- [ ] Verify authenticated request/offer/chat and attachment journeys
-- [ ] Explain WhatsApp QR/instance integration and confirm the provider before connecting
-- [ ] Compare original design reference (blocked if original ZIP/PDF unavailable)
-- [ ] WhatsApp notifications (needs provider choice and connected account)
+- [ ] Finish desktop and signed-in page audit (54 mobile routes checked in demo; admin account needed)
+- [ ] Verify authenticated request/offer/chat journeys (needs signed-in preview account)
+- [ ] Implement durable request/chat attachments (currently explicitly unavailable)
+- [ ] Implement verified permanent account deletion (currently explicitly unavailable)
+- [x] Explain WhatsApp QR/instance integration; user chose to defer
+- [x] Compare original design reference sheets with mobile pages
+- [ ] WhatsApp notifications (deferred by user)
 - [ ] App Store / Google Play packaging (needs developer accounts)
 - [ ] Legal approval and final package prices (needs owner input)
 - [x] Super admin role auto-assigned to the two owner phones after SMS verification (activates once SMS works)
