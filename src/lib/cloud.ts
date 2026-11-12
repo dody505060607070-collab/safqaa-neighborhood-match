@@ -19,7 +19,9 @@ async function onSignedIn(id: string, email: string | undefined) {
     supabase.from("user_roles").select("role").eq("user_id", id),
   ]);
   const isAdmin = (roles ?? []).some((r) => r.role === "admin" || r.role === "super_admin");
-  const saved = (row?.data ?? null) as Partial<AppState> | null;
+  const raw = (row?.data ?? null) as Partial<AppState> | null;
+  // Requests/offers/chats now live in the shared marketplace tables (market.ts), not in user_state.
+  const saved = raw ? (({ requests: _r, offers: _o, threads: _t, ...rest }) => rest)(raw) : null;
   const local = getState();
   applying = true;
   replaceState({
