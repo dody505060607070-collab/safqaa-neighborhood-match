@@ -19,7 +19,7 @@ function ChooseRole() {
           <Choice active={role === "office"} onClick={() => setRole("office")} icon={Building2} title="أمثّل مكتبًا عقاريًا" desc="استقبل طلبات الباحثين عن العقارات وقدّم عروضك المناسبة" />
         </div>
       </Body>
-      <Footer><Btn onClick={() => { setState((s) => ({ role, afterAuth: s.afterAuth ?? (role === "office" ? "/partner" : "/home") })); nav({ to: "/auth/phone" }); }}>متابعة</Btn></Footer>
+      <Footer><Btn onClick={() => { setState((s) => ({ role, afterAuth: role === "office" ? "/office/setup/profile" : s.afterAuth ?? "/home" })); nav({ to: "/auth/phone" }); }}>متابعة</Btn></Footer>
     </MobileFrame>
   );
 }
