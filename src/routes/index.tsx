@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Logo, MobileFrame } from "@/components/safqa/ui";
+import { Words } from "@/components/safqa/motion";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
@@ -20,9 +21,9 @@ function Splash() {
   return (
     <MobileFrame dark>
       <div className="flex flex-1 flex-col items-center justify-center gap-8 animate-in fade-in duration-700">
-        <Logo size="lg" />
-        <div className="h-px w-12 bg-gold" />
-        <p className="text-xl">عقارك يبدأ بطلب</p>
+        <Logo size="lg" animate />
+        <div className="h-px w-12 origin-center bg-gold anim-fade-up [animation-delay:600ms]" />
+        <p className="text-xl"><Words text="عقارك يبدأ بطلب" delay={800} step={140} /></p>
       </div>
     </MobileFrame>
   );
