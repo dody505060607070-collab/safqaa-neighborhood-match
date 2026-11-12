@@ -51,6 +51,8 @@ export function useApp(): AppState & { ready: boolean } {
   return { ...s, ready: hydrated && authChecked };
 }
 export function nextRequestId(reqs: Req[]) {
-  const n = Math.max(1024, ...reqs.map((r) => Number(r.id.split("-")[1]) || 0)) + 1;
-  return `SF-${n}`;
+  // Globally unique across accounts (shared marketplace), still short and readable.
+  let id = "";
+  do { id = `SF-${Math.floor(100000 + Math.random() * 900000)}`; } while (reqs.some((r) => r.id === id));
+  return id;
 }
