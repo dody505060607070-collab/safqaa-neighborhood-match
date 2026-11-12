@@ -4,20 +4,12 @@ import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type Re
 import { cn } from "@/lib/utils";
 import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
+import logoSrc from "@/assets/safqa-logo.png";
 
 export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean }) {
-  const s = size === "lg" ? 88 : size === "md" ? 52 : 30;
+  const s = size === "lg" ? 140 : size === "md" ? 88 : 44;
   return (
-    <div className={cn("flex items-center gap-2", size !== "sm" && "flex-col gap-1")} aria-label="صفقة SAFQA">
-      <svg width={s} height={s} viewBox="0 0 64 64" fill="none" aria-hidden className={cn("text-gold", animate && "anim-pop")}>
-        <path className={animate ? "anim-draw" : undefined} d="M8 30 32 8l24 22v26H8z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M18 40c4-5 8-6 12-3l4 3c3 2 6 2 9-1M22 44l4 3m2-6 5 4m1-6 4 3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      </svg>
-      <div className={cn("leading-none text-center", size === "sm" && "text-start")}>
-        <div className={cn("font-bold text-gold", size === "lg" ? "text-4xl" : size === "md" ? "text-2xl" : "text-base")}>صفقة</div>
-        <div className={cn("tracking-[0.2em] text-gold", size === "lg" ? "text-lg mt-1" : "text-[10px]")}>SAFQA</div>
-      </div>
-    </div>
+    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("object-contain", animate && "anim-pop")} style={{ width: s, height: s }} />
   );
 }
 
