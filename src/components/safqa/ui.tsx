@@ -2,14 +2,15 @@ import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Bell, Building2, Check, FileText, Home, LayoutGrid, MessageCircle, User, X, Loader2, Inbox, Tag, type LucideIcon } from "lucide-react";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
 
-export function Logo({ size = "md", tone = "gold" }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light" }) {
+export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean }) {
   const s = size === "lg" ? 88 : size === "md" ? 52 : 30;
   return (
     <div className={cn("flex items-center gap-2", size !== "sm" && "flex-col gap-1")} aria-label="صفقة SAFQA">
-      <svg width={s} height={s} viewBox="0 0 64 64" fill="none" aria-hidden className="text-gold">
-        <path d="M8 30 32 8l24 22v26H8z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
+      <svg width={s} height={s} viewBox="0 0 64 64" fill="none" aria-hidden className={cn("text-gold", animate && "anim-pop")}>
+        <path className={animate ? "anim-draw" : undefined} d="M8 30 32 8l24 22v26H8z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
         <path d="M18 40c4-5 8-6 12-3l4 3c3 2 6 2 9-1M22 44l4 3m2-6 5 4m1-6 4 3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
       </svg>
       <div className={cn("leading-none text-center", size === "sm" && "text-start")}>
@@ -21,8 +22,9 @@ export function Logo({ size = "md", tone = "gold" }: { size?: "sm" | "md" | "lg"
 }
 
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  const ref = useScrollReveal();
   return (
-    <div className={cn("min-h-dvh w-full", dark ? "bg-ink" : "bg-background")}>
+    <div ref={ref} className={cn("min-h-dvh w-full", dark ? "bg-ink" : "bg-background")}>
       <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{children}</div>
     </div>
   );
@@ -48,9 +50,9 @@ export function TopBar({ title, back = true, backTo, actions }: { title?: string
 export function PageHead({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="px-6 pb-4 pt-2 text-center">
-      <Logo size="sm" />
-      <h1 className="mt-3 text-[28px] font-bold leading-tight">{title}</h1>
-      {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
+      <div className="anim-fade-up"><Logo size="sm" /></div>
+      <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={title} text={title} delay={120} /></h1>
+      {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{sub}</p>}
     </div>
   );
 }
@@ -68,7 +70,7 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
       {...p}
       disabled={p.disabled || loading}
       className={cn(
-        "inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition active:scale-[0.99] disabled:opacity-50",
+        "press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition disabled:opacity-50",
         variant === "primary" && "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
         variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
         variant === "ghost" && "text-primary hover:bg-accent",
@@ -85,7 +87,7 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
 export function LinkBtn({ to, params, variant = "primary", children, className }: { to: string; params?: Record<string, string>; variant?: BtnVariant; children: ReactNode; className?: string }) {
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link to={to as any} params={params as any} className={cn("inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
+    <Link to={to as any} params={params as any} className={cn("press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
       variant === "primary" && "bg-primary text-primary-foreground hover:brightness-110",
       variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
       variant === "ghost" && "text-primary hover:bg-accent",
@@ -99,7 +101,7 @@ export function Card({ children, className, ...p }: { children: ReactNode; class
 export function Chip({ active, onClick, children, icon: Icon }: { active?: boolean; onClick?: () => void; children: ReactNode; icon?: LucideIcon }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick}
-      className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition",
+      className={cn("press inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition",
         active ? "border-gold bg-gold-soft text-accent-foreground" : "bg-card hover:bg-muted")}>
       {active ? <Check className="size-4" /> : Icon ? <Icon className="size-4" /> : null}
       {children}
@@ -190,8 +192,15 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 export function Steps({ step, total = 5 }: { step: number; total?: number }) {
   return (
     <div className="px-6 pb-2">
-      <div className="mb-1 text-xs text-muted-foreground">الخطوة {step} من {total}</div>
-      <div className="flex gap-1.5">{Array.from({ length: total }, (_, i) => <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < step ? "bg-primary" : "bg-border")} />)}</div>
+      <div className="flex items-center gap-2" aria-label={`الخطوة ${step} من ${total}`}>
+        <span className="ltr text-sm text-muted-foreground">{step}/{total}</span>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className="flex flex-1 items-center gap-2">
+            <span className={cn("grid size-7 shrink-0 place-items-center rounded-full border text-xs font-semibold transition-all duration-500", i + 1 === step ? "scale-110 border-primary bg-primary text-primary-foreground" : i < step ? "border-gold bg-gold-soft text-accent-foreground" : "bg-card text-muted-foreground")}>{i < step - 1 ? <Check className="size-3.5" /> : i + 1}</span>
+            {i < total - 1 && <span className={cn("h-px flex-1 transition-colors duration-500", i < step - 1 ? "bg-gold" : "bg-border")} />}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
