@@ -1,3 +1,4 @@
+import { cloudDeleteData, cloudSignOut } from "@/lib/cloud";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -49,7 +50,7 @@ function Privacy() {
         <input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} aria-label="اكتب حذف" className="mb-4 h-12 w-full rounded-[12px] border px-4" />
         {!otpStep ? <div className="grid grid-cols-2 gap-2"><Btn variant="danger" disabled={confirmText.trim() !== "حذف"} onClick={() => setOtpStep(true)}>متابعة التحقق للحذف</Btn><Btn variant="outline" onClick={() => setDel(false)}>إلغاء</Btn></div> : <>
           <input value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" dir="ltr" aria-label="رمز التحقق" placeholder="رمز التحقق (تجريبي: 123456)" className="mb-3 h-12 w-full rounded-[12px] border px-4 text-center" />
-          <Btn variant="danger" disabled={otp !== "123456"} onClick={() => { localStorage.removeItem("safqa-state-v1"); toast.success("تم حذف الحساب"); setState(() => ({ verified: false, phone: null, role: null })); nav({ to: "/welcome" }); }}>حذف الحساب نهائيًا</Btn></>}
+          <Btn variant="danger" disabled={otp !== "123456"} onClick={async () => { await cloudDeleteData(); await cloudSignOut(); localStorage.removeItem("safqa-state-v1"); toast.success("تم حذف الحساب"); setState(() => ({ verified: false, phone: null, role: null })); nav({ to: "/welcome" }); }}>حذف الحساب نهائيًا</Btn></>}
       </Sheet>
     </MobileFrame>
   );

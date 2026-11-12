@@ -35,7 +35,8 @@ function Phone() {
         </label>
         {err && <p role="alert" className="rounded-[12px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>
-      <Footer><Btn loading={loading} onClick={submit}>إرسال رمز التحقق</Btn></Footer>
+      <Footer><Btn loading={loading} onClick={submit}>إرسال رمز التحقق</Btn>
+        <Link to="/auth/account" className="mt-3 block text-center text-sm font-semibold text-primary underline">الدخول بالبريد الإلكتروني أو Google (حفظ بياناتك على كل أجهزتك)</Link></Footer>
     </MobileFrame>
   );
 }

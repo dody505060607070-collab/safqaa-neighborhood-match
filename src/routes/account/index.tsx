@@ -1,3 +1,4 @@
+import { cloudSignOut } from "@/lib/cloud";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bell, Building2, ChevronLeft, FileText, HelpCircle, Info, LifeBuoy, LogOut, Pencil, Shield } from "lucide-react";
 import { RequireAuth } from "@/components/safqa/guards";
@@ -22,7 +23,7 @@ function Account() {
         <div className="divide-y rounded-[18px] border bg-card">{items.map(([to, I, l]) => (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           <Link key={to} to={to as any} className="flex min-h-14 items-center gap-3 px-4"><I className="size-5 text-gold" /><span className="flex-1">{l}</span><ChevronLeft className="size-5 text-muted-foreground" /></Link>))}</div>
-        <button onClick={() => { setState(() => ({ verified: false, phone: null, role: null })); nav({ to: "/welcome" }); }} className="flex min-h-14 w-full items-center gap-3 rounded-[18px] border bg-card px-4 text-destructive"><LogOut className="size-5" />تسجيل الخروج</button>
+        <button onClick={async () => { await cloudSignOut(); setState(() => ({ verified: false, phone: null, role: null, cloudUser: null })); nav({ to: "/welcome" }); }} className="flex min-h-14 w-full items-center gap-3 rounded-[18px] border bg-card px-4 text-destructive"><LogOut className="size-5" />تسجيل الخروج</button>
         <p className="text-center text-xs text-muted-foreground">صفقة SAFQA • الإصدار 1.0.0</p>
       </Body>
       <BottomNav kind={app.role === "office" ? "office" : "client"} />
