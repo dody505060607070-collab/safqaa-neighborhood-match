@@ -5,7 +5,7 @@ export type PropType = "apartment" | "villa" | "land" | "floor" | "office" | "sh
 export type OfficeStatus = "pending" | "needs_info" | "rejected" | "approved" | "suspended";
 export type Entitlement = "trial_active" | "active" | "expired" | "cancel_scheduled";
 
-export interface MatchRequest { city: string; districts: string[]; type: PropType; purpose: Purpose; status: "active" | "closed" | "expired" | "draft" }
+export interface MatchRequest { city: string; districts: string[] | "all"; type: PropType; purpose: Purpose; status: "active" | "closed" | "expired" | "draft" }
 export interface MatchOffice {
   status: OfficeStatus;
   entitlement: Entitlement;
@@ -20,7 +20,7 @@ export function officeCanReceive(o: MatchOffice, r: MatchRequest): boolean {
   if (o.entitlement === "expired") return false;
   if (!o.types.includes(r.type) || !o.purposes.includes(r.purpose)) return false;
   return o.coverage.some(
-    (c) => c.city === r.city && (c.districts === "all" || r.districts.some((d) => (c.districts as string[]).includes(d))),
+    (c) => c.city === r.city && (c.districts === "all" || r.districts === "all" || r.districts.some((d) => (c.districts as string[]).includes(d))),
   );
 }
 

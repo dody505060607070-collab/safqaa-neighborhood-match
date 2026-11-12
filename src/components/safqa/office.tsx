@@ -13,7 +13,7 @@ export const asMatchOffice = (o: AppState["office"]): MatchOffice => ({
 });
 export function visibleRequests(app: AppState) {
   const mo = asMatchOffice(app.office);
-  return app.requests.filter((r) => officeCanReceive(mo, { city: r.city, districts: r.districts.includes("كل الأحياء") ? (mo.coverage.find((c) => c.city === r.city)?.districts as string[] | undefined) ?? [] : r.districts, type: r.type, purpose: r.purpose, status: r.status }) || (r.districts.includes("كل الأحياء") && officeCanReceive(mo, { ...r, districts: ["*"] }) ) || (r.districts.includes("كل الأحياء") && mo.coverage.some((c) => c.city === r.city) && officeCanReceive({ ...mo, coverage: [{ city: r.city, districts: "all" }] }, r)));
+  return app.requests.filter((r) => officeCanReceive(mo, { city: r.city, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts, type: r.type, purpose: r.purpose, status: r.status }));
 }
 /** Office pages: approved + entitled offices only, otherwise explain why. */
 export function OfficeGate({ children, needEntitlement = true }: { children: ReactNode; needEntitlement?: boolean }) {

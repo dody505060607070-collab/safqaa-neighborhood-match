@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as SplashRouteImport } from './routes/splash'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
@@ -21,6 +22,8 @@ import { Route as MessagesIdRouteImport } from './routes/messages/$id'
 import { Route as RequestsIndexRouteImport } from './routes/requests/index'
 import { Route as OffersIdIndexRouteImport } from './routes/offers/$id/index'
 import { Route as OffersIdReportRouteImport } from './routes/offers/$id/report'
+import { Route as OfficeSetupDocumentsRouteImport } from './routes/office/setup/documents'
+import { Route as OfficeSetupProfileRouteImport } from './routes/office/setup/profile'
 import { Route as RequestsIdIndexRouteImport } from './routes/requests/$id/index'
 import { Route as RequestsIdCompareRouteImport } from './routes/requests/$id/compare'
 import { Route as RequestsNewDetailsRouteImport } from './routes/requests/new/details'
@@ -43,6 +46,11 @@ const ChooseRoleRoute = ChooseRoleRouteImport.update({
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplashRoute = SplashRouteImport.update({
@@ -90,6 +98,16 @@ const OffersIdReportRoute = OffersIdReportRouteImport.update({
   path: '/offers/$id/report',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfficeSetupDocumentsRoute = OfficeSetupDocumentsRouteImport.update({
+  id: '/office/setup/documents',
+  path: '/office/setup/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeSetupProfileRoute = OfficeSetupProfileRouteImport.update({
+  id: '/office/setup/profile',
+  path: '/office/setup/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RequestsIdIndexRoute = RequestsIdIndexRouteImport.update({
   id: '/requests/$id/',
   path: '/requests/$id/',
@@ -135,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/choose-role': typeof ChooseRoleRoute
   '/home': typeof HomeRoute
+  '/partner': typeof PartnerRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -143,6 +162,8 @@ export interface FileRoutesByFullPath {
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/setup/documents': typeof OfficeSetupDocumentsRoute
+  '/office/setup/profile': typeof OfficeSetupProfileRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
   '/requests/new/details': typeof RequestsNewDetailsRoute
   '/requests/new/location': typeof RequestsNewLocationRoute
@@ -157,6 +178,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/choose-role': typeof ChooseRoleRoute
   '/home': typeof HomeRoute
+  '/partner': typeof PartnerRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -165,6 +187,8 @@ export interface FileRoutesByTo {
   '/messages': typeof MessagesIndexRoute
   '/requests': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/setup/documents': typeof OfficeSetupDocumentsRoute
+  '/office/setup/profile': typeof OfficeSetupProfileRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
   '/requests/new/details': typeof RequestsNewDetailsRoute
   '/requests/new/location': typeof RequestsNewLocationRoute
@@ -180,6 +204,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/choose-role': typeof ChooseRoleRoute
   '/home': typeof HomeRoute
+  '/partner': typeof PartnerRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -188,6 +213,8 @@ export interface FileRoutesById {
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
+  '/office/setup/documents': typeof OfficeSetupDocumentsRoute
+  '/office/setup/profile': typeof OfficeSetupProfileRoute
   '/requests/$id/compare': typeof RequestsIdCompareRoute
   '/requests/new/details': typeof RequestsNewDetailsRoute
   '/requests/new/location': typeof RequestsNewLocationRoute
@@ -204,6 +231,7 @@ export interface FileRouteTypes {
     | '/'
     | '/choose-role'
     | '/home'
+    | '/partner'
     | '/splash'
     | '/welcome'
     | '/auth/phone'
@@ -212,6 +240,8 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/requests/'
     | '/offers/$id/report'
+    | '/office/setup/documents'
+    | '/office/setup/profile'
     | '/requests/$id/compare'
     | '/requests/new/details'
     | '/requests/new/location'
@@ -226,6 +256,7 @@ export interface FileRouteTypes {
     | '/'
     | '/choose-role'
     | '/home'
+    | '/partner'
     | '/splash'
     | '/welcome'
     | '/auth/phone'
@@ -234,6 +265,8 @@ export interface FileRouteTypes {
     | '/messages'
     | '/requests'
     | '/offers/$id/report'
+    | '/office/setup/documents'
+    | '/office/setup/profile'
     | '/requests/$id/compare'
     | '/requests/new/details'
     | '/requests/new/location'
@@ -248,6 +281,7 @@ export interface FileRouteTypes {
     | '/'
     | '/choose-role'
     | '/home'
+    | '/partner'
     | '/splash'
     | '/welcome'
     | '/auth/phone'
@@ -256,6 +290,8 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/requests/'
     | '/offers/$id/report'
+    | '/office/setup/documents'
+    | '/office/setup/profile'
     | '/requests/$id/compare'
     | '/requests/new/details'
     | '/requests/new/location'
@@ -271,6 +307,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChooseRoleRoute: typeof ChooseRoleRoute
   HomeRoute: typeof HomeRoute
+  PartnerRoute: typeof PartnerRoute
   SplashRoute: typeof SplashRoute
   WelcomeRoute: typeof WelcomeRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
@@ -279,6 +316,8 @@ export interface RootRouteChildren {
   MessagesIndexRoute: typeof MessagesIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
   OffersIdReportRoute: typeof OffersIdReportRoute
+  OfficeSetupDocumentsRoute: typeof OfficeSetupDocumentsRoute
+  OfficeSetupProfileRoute: typeof OfficeSetupProfileRoute
   RequestsIdCompareRoute: typeof RequestsIdCompareRoute
   RequestsNewDetailsRoute: typeof RequestsNewDetailsRoute
   RequestsNewLocationRoute: typeof RequestsNewLocationRoute
@@ -311,6 +350,13 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/splash': {
@@ -376,6 +422,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OffersIdReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/office/setup/documents': {
+      id: '/office/setup/documents'
+      path: '/office/setup/documents'
+      fullPath: '/office/setup/documents'
+      preLoaderRoute: typeof OfficeSetupDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/setup/profile': {
+      id: '/office/setup/profile'
+      path: '/office/setup/profile'
+      fullPath: '/office/setup/profile'
+      preLoaderRoute: typeof OfficeSetupProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/requests/$id/': {
       id: '/requests/$id/'
       path: '/requests/$id'
@@ -439,6 +499,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChooseRoleRoute: ChooseRoleRoute,
   HomeRoute: HomeRoute,
+  PartnerRoute: PartnerRoute,
   SplashRoute: SplashRoute,
   WelcomeRoute: WelcomeRoute,
   AuthPhoneRoute: AuthPhoneRoute,
@@ -447,6 +508,8 @@ const rootRouteChildren: RootRouteChildren = {
   MessagesIndexRoute: MessagesIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
   OffersIdReportRoute: OffersIdReportRoute,
+  OfficeSetupDocumentsRoute: OfficeSetupDocumentsRoute,
+  OfficeSetupProfileRoute: OfficeSetupProfileRoute,
   RequestsIdCompareRoute: RequestsIdCompareRoute,
   RequestsNewDetailsRoute: RequestsNewDetailsRoute,
   RequestsNewLocationRoute: RequestsNewLocationRoute,

@@ -13,6 +13,8 @@ describe("request distribution", () => {
   it("closed request receives no new offers", () => expect(officeCanReceive(buraydah, { ...req, status: "closed" })).toBe(false));
   it("'all districts' covers any district of the city", () =>
     expect(officeCanReceive({ ...buraydah, coverage: [{ city: "بريدة", districts: "all" }] }, { ...req, districts: ["الإسكان"] })).toBe(true));
+  it("a request for all districts reaches any office covering the city", () =>
+    expect(officeCanReceive(buraydah, { ...req, districts: "all" })).toBe(true));
   it("purpose must match", () => expect(officeCanReceive(buraydah, { ...req, purpose: "buy" })).toBe(false));
   it("trial lasts 14 days", () => expect(trialEnd("2026-11-01T00:00:00.000Z")).toBe("2026-11-15T00:00:00.000Z"));
 });
