@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as LegalRouteImport } from './routes/legal'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as SplashRouteImport } from './routes/splash'
 import { Route as WelcomeRouteImport } from './routes/welcome'
@@ -20,13 +23,17 @@ import { Route as AccountEditRouteImport } from './routes/account/edit'
 import { Route as AccountPrivacyRouteImport } from './routes/account/privacy'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
 import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
+import { Route as HelpFaqRouteImport } from './routes/help/faq'
 import { Route as MessagesIndexRouteImport } from './routes/messages/index'
 import { Route as MessagesIdRouteImport } from './routes/messages/$id'
 import { Route as OfficeHomeRouteImport } from './routes/office/home'
 import { Route as OfficeSubscriptionRouteImport } from './routes/office/subscription'
 import { Route as OfficeTeamRouteImport } from './routes/office/team'
 import { Route as OfficeVerificationRouteImport } from './routes/office/verification'
+import { Route as OfficesIdRouteImport } from './routes/offices/$id'
 import { Route as RequestsIndexRouteImport } from './routes/requests/index'
+import { Route as SupportIndexRouteImport } from './routes/support/index'
+import { Route as SupportNewRouteImport } from './routes/support/new'
 import { Route as OffersIdIndexRouteImport } from './routes/offers/$id/index'
 import { Route as OffersIdReportRouteImport } from './routes/offers/$id/report'
 import { Route as OfficeOffersIndexRouteImport } from './routes/office/offers/index'
@@ -53,6 +60,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChooseRoleRoute = ChooseRoleRouteImport.update({
   id: '/choose-role',
   path: '/choose-role',
@@ -61,6 +73,16 @@ const ChooseRoleRoute = ChooseRoleRouteImport.update({
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerRoute = PartnerRouteImport.update({
@@ -103,6 +125,11 @@ const AuthVerifyRoute = AuthVerifyRouteImport.update({
   path: '/auth/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpFaqRoute = HelpFaqRouteImport.update({
+  id: '/help/faq',
+  path: '/help/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MessagesIndexRoute = MessagesIndexRouteImport.update({
   id: '/messages/',
   path: '/messages/',
@@ -133,9 +160,24 @@ const OfficeVerificationRoute = OfficeVerificationRouteImport.update({
   path: '/office/verification',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfficesIdRoute = OfficesIdRouteImport.update({
+  id: '/offices/$id',
+  path: '/offices/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RequestsIndexRoute = RequestsIndexRouteImport.update({
   id: '/requests/',
   path: '/requests/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportIndexRoute = SupportIndexRouteImport.update({
+  id: '/support/',
+  path: '/support/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportNewRoute = SupportNewRouteImport.update({
+  id: '/support/new',
+  path: '/support/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OffersIdIndexRoute = OffersIdIndexRouteImport.update({
@@ -241,8 +283,11 @@ const OfficeRequestsIdOfferRoute = OfficeRequestsIdOfferRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/choose-role': typeof ChooseRoleRoute
   '/home': typeof HomeRoute
+  '/legal': typeof LegalRoute
+  '/notifications': typeof NotificationsRoute
   '/partner': typeof PartnerRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
@@ -250,14 +295,18 @@ export interface FileRoutesByFullPath {
   '/account/privacy': typeof AccountPrivacyRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/help/faq': typeof HelpFaqRoute
   '/messages/$id': typeof MessagesIdRoute
   '/office/home': typeof OfficeHomeRoute
   '/office/subscription': typeof OfficeSubscriptionRoute
   '/office/team': typeof OfficeTeamRoute
   '/office/verification': typeof OfficeVerificationRoute
+  '/offices/$id': typeof OfficesIdRoute
+  '/support/new': typeof SupportNewRoute
   '/account/': typeof AccountIndexRoute
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
+  '/support/': typeof SupportIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
   '/office/offers/review': typeof OfficeOffersReviewRoute
   '/office/properties/new': typeof OfficePropertiesNewRoute
@@ -281,8 +330,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/choose-role': typeof ChooseRoleRoute
   '/home': typeof HomeRoute
+  '/legal': typeof LegalRoute
+  '/notifications': typeof NotificationsRoute
   '/partner': typeof PartnerRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
@@ -290,14 +342,18 @@ export interface FileRoutesByTo {
   '/account/privacy': typeof AccountPrivacyRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/help/faq': typeof HelpFaqRoute
   '/messages/$id': typeof MessagesIdRoute
   '/office/home': typeof OfficeHomeRoute
   '/office/subscription': typeof OfficeSubscriptionRoute
   '/office/team': typeof OfficeTeamRoute
   '/office/verification': typeof OfficeVerificationRoute
+  '/offices/$id': typeof OfficesIdRoute
+  '/support/new': typeof SupportNewRoute
   '/account': typeof AccountIndexRoute
   '/messages': typeof MessagesIndexRoute
   '/requests': typeof RequestsIndexRoute
+  '/support': typeof SupportIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
   '/office/offers/review': typeof OfficeOffersReviewRoute
   '/office/properties/new': typeof OfficePropertiesNewRoute
@@ -322,8 +378,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/choose-role': typeof ChooseRoleRoute
   '/home': typeof HomeRoute
+  '/legal': typeof LegalRoute
+  '/notifications': typeof NotificationsRoute
   '/partner': typeof PartnerRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
@@ -331,14 +390,18 @@ export interface FileRoutesById {
   '/account/privacy': typeof AccountPrivacyRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/help/faq': typeof HelpFaqRoute
   '/messages/$id': typeof MessagesIdRoute
   '/office/home': typeof OfficeHomeRoute
   '/office/subscription': typeof OfficeSubscriptionRoute
   '/office/team': typeof OfficeTeamRoute
   '/office/verification': typeof OfficeVerificationRoute
+  '/offices/$id': typeof OfficesIdRoute
+  '/support/new': typeof SupportNewRoute
   '/account/': typeof AccountIndexRoute
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
+  '/support/': typeof SupportIndexRoute
   '/offers/$id/report': typeof OffersIdReportRoute
   '/office/offers/review': typeof OfficeOffersReviewRoute
   '/office/properties/new': typeof OfficePropertiesNewRoute
@@ -364,8 +427,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/choose-role'
     | '/home'
+    | '/legal'
+    | '/notifications'
     | '/partner'
     | '/splash'
     | '/welcome'
@@ -373,14 +439,18 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/auth/phone'
     | '/auth/verify'
+    | '/help/faq'
     | '/messages/$id'
     | '/office/home'
     | '/office/subscription'
     | '/office/team'
     | '/office/verification'
+    | '/offices/$id'
+    | '/support/new'
     | '/account/'
     | '/messages/'
     | '/requests/'
+    | '/support/'
     | '/offers/$id/report'
     | '/office/offers/review'
     | '/office/properties/new'
@@ -404,8 +474,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/choose-role'
     | '/home'
+    | '/legal'
+    | '/notifications'
     | '/partner'
     | '/splash'
     | '/welcome'
@@ -413,14 +486,18 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/auth/phone'
     | '/auth/verify'
+    | '/help/faq'
     | '/messages/$id'
     | '/office/home'
     | '/office/subscription'
     | '/office/team'
     | '/office/verification'
+    | '/offices/$id'
+    | '/support/new'
     | '/account'
     | '/messages'
     | '/requests'
+    | '/support'
     | '/offers/$id/report'
     | '/office/offers/review'
     | '/office/properties/new'
@@ -444,8 +521,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/choose-role'
     | '/home'
+    | '/legal'
+    | '/notifications'
     | '/partner'
     | '/splash'
     | '/welcome'
@@ -453,14 +533,18 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/auth/phone'
     | '/auth/verify'
+    | '/help/faq'
     | '/messages/$id'
     | '/office/home'
     | '/office/subscription'
     | '/office/team'
     | '/office/verification'
+    | '/offices/$id'
+    | '/support/new'
     | '/account/'
     | '/messages/'
     | '/requests/'
+    | '/support/'
     | '/offers/$id/report'
     | '/office/offers/review'
     | '/office/properties/new'
@@ -485,8 +569,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ChooseRoleRoute: typeof ChooseRoleRoute
   HomeRoute: typeof HomeRoute
+  LegalRoute: typeof LegalRoute
+  NotificationsRoute: typeof NotificationsRoute
   PartnerRoute: typeof PartnerRoute
   SplashRoute: typeof SplashRoute
   WelcomeRoute: typeof WelcomeRoute
@@ -494,14 +581,18 @@ export interface RootRouteChildren {
   AccountPrivacyRoute: typeof AccountPrivacyRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
   AuthVerifyRoute: typeof AuthVerifyRoute
+  HelpFaqRoute: typeof HelpFaqRoute
   MessagesIdRoute: typeof MessagesIdRoute
   OfficeHomeRoute: typeof OfficeHomeRoute
   OfficeSubscriptionRoute: typeof OfficeSubscriptionRoute
   OfficeTeamRoute: typeof OfficeTeamRoute
   OfficeVerificationRoute: typeof OfficeVerificationRoute
+  OfficesIdRoute: typeof OfficesIdRoute
+  SupportNewRoute: typeof SupportNewRoute
   AccountIndexRoute: typeof AccountIndexRoute
   MessagesIndexRoute: typeof MessagesIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
+  SupportIndexRoute: typeof SupportIndexRoute
   OffersIdReportRoute: typeof OffersIdReportRoute
   OfficeOffersReviewRoute: typeof OfficeOffersReviewRoute
   OfficePropertiesNewRoute: typeof OfficePropertiesNewRoute
@@ -533,6 +624,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/choose-role': {
       id: '/choose-role'
       path: '/choose-role'
@@ -545,6 +643,20 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partner': {
@@ -603,6 +715,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help/faq': {
+      id: '/help/faq'
+      path: '/help/faq'
+      fullPath: '/help/faq'
+      preLoaderRoute: typeof HelpFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/messages/': {
       id: '/messages/'
       path: '/messages'
@@ -645,11 +764,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfficeVerificationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/offices/$id': {
+      id: '/offices/$id'
+      path: '/offices/$id'
+      fullPath: '/offices/$id'
+      preLoaderRoute: typeof OfficesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/requests/': {
       id: '/requests/'
       path: '/requests'
       fullPath: '/requests/'
       preLoaderRoute: typeof RequestsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/': {
+      id: '/support/'
+      path: '/support'
+      fullPath: '/support/'
+      preLoaderRoute: typeof SupportIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/new': {
+      id: '/support/new'
+      path: '/support/new'
+      fullPath: '/support/new'
+      preLoaderRoute: typeof SupportNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offers/$id/': {
@@ -797,8 +937,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ChooseRoleRoute: ChooseRoleRoute,
   HomeRoute: HomeRoute,
+  LegalRoute: LegalRoute,
+  NotificationsRoute: NotificationsRoute,
   PartnerRoute: PartnerRoute,
   SplashRoute: SplashRoute,
   WelcomeRoute: WelcomeRoute,
@@ -806,14 +949,18 @@ const rootRouteChildren: RootRouteChildren = {
   AccountPrivacyRoute: AccountPrivacyRoute,
   AuthPhoneRoute: AuthPhoneRoute,
   AuthVerifyRoute: AuthVerifyRoute,
+  HelpFaqRoute: HelpFaqRoute,
   MessagesIdRoute: MessagesIdRoute,
   OfficeHomeRoute: OfficeHomeRoute,
   OfficeSubscriptionRoute: OfficeSubscriptionRoute,
   OfficeTeamRoute: OfficeTeamRoute,
   OfficeVerificationRoute: OfficeVerificationRoute,
+  OfficesIdRoute: OfficesIdRoute,
+  SupportNewRoute: SupportNewRoute,
   AccountIndexRoute: AccountIndexRoute,
   MessagesIndexRoute: MessagesIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
+  SupportIndexRoute: SupportIndexRoute,
   OffersIdReportRoute: OffersIdReportRoute,
   OfficeOffersReviewRoute: OfficeOffersReviewRoute,
   OfficePropertiesNewRoute: OfficePropertiesNewRoute,
