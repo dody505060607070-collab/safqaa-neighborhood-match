@@ -10,3 +10,32 @@ export async function loadAdminData() {
   if (matches.error) throw new Error('تعذّر تحميل توزيع الطلبات');
   if (uid === getState().cloudUser) setState(() => ({ adminOffices: offices, adminMatches: matches.data ?? [] }));
 }
+export interface OfficeDetail {
+  office: AdminOffice;
+  profile: { manager?: string; email?: string; about?: string; address?: string; latitude?: number; longitude?: number };
+  subscription_ends_at: string | null;
+  entitlement: string;
+  metrics: Record<'matched_requests' | 'offers' | 'clients' | 'messages' | 'profile_views' | 'profile_visitors' | 'office_sessions', number>;
+  properties: import('./data').Property[];
+}
+export async function loadOfficeDetail(id: string): Promise<OfficeDetail | null> {
+  const { data, error } = await supabase.rpc('admin_office_detail', { _office: id });
+  if (error) throw new Error('تعذّر تحميل ملف المكتب');
+  return data as unknown as OfficeDetail | null;
+}
+export async function updateOfficeStatus(id: string, status: string, note: string) {
+  if (status !== 'approved' && !note.trim()) throw new Error('أضف ملاحظة توضح السبب');
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) throw new Error('سجّل الدخول');
+  const { error } = await supabase.from('office_profiles').update({ status, admin_note: note.trim() || null }).eq('user_id', id);
+  if (error) throw new Error('تعذّر تحديث حالة المكتب');
+  const logged = await supabase.from('audit_log').insert({ actor: auth.user.id, action: 'office_status', detail: { office: id, status, note } });
+  if (logged.error) throw new Error('حُفظ القرار، لكن تعذّر تسجيل الإجراء');
+  await loadAdminData();
+}
+export interface PublicOffice { id: string; name: string; city: string; verified: boolean; since: string; coverage: { city: string; districts: string[] | 'all' }[]; types: string[]; purposes: string[]; about: string; address: string; latitude?: number; longitude?: number }
+export async function loadPublicOffice(id: string): Promise<PublicOffice | null> {
+  const { data, error } = await supabase.rpc('public_office_profile', { _office: id });
+  if (error) throw new Error('تعذّر تحميل المكتب');
+  return data as unknown as PublicOffice | null;
+}

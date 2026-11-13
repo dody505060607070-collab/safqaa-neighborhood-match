@@ -4,16 +4,17 @@ import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Btn, Card, Chip, Footer, MobileFrame, Steps, TopBar } from "@/components/safqa/ui";
 import { REGIONS, TYPES } from "@/lib/data";
 import { seo } from "@/lib/seo";
-import { setState, useApp } from "@/lib/store";
+import { saveOfficeProfile, setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/office/setup/coverage")({ head: () => seo("نطاق الخدمة", "المدن والأحياء وأنواع العقار التي تخدمها."), component: () => <RequireAuth role="office"><Coverage /></RequireAuth> });
 const CITIES = Object.values(REGIONS).flatMap((c) => Object.entries(c));
 function Coverage() {
-  const { office } = useApp();
+  const { office, cloudUser } = useApp();
   const nav = useNavigate();
   const [cov, setCov] = useState(office.coverage);
   const [types, setTypes] = useState<string[]>(office.types);
   const [purposes, setPurposes] = useState<string[]>(office.purposes);
+  const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
   const editing = office.status !== "none";
   const tog = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -24,11 +25,18 @@ function Coverage() {
     const next = tog(cur, d);
     return { ...x, districts: next.length === all.length ? "all" : next };
   }));
-  const submit = () => {
+  const submit = async () => {
+    if (loading) return;
     if (!cov.length || !types.length || !purposes.length) return setErr("اختر مدينة ونوع عقار وغرضًا واحدًا على الأقل");
     if (cov.some((c) => c.districts !== "all" && c.districts.length === 0)) return setErr("اختر حيًا لكل مدينة أو كل الأحياء");
-    setState((s) => ({ office: { ...s.office, coverage: cov, types, purposes, status: s.office.status === "none" ? "pending" : s.office.status } }));
-    nav({ to: editing ? "/office/home" : "/office/verification" });
+    setLoading(true); setErr('');
+    const next = { ...office, coverage: cov, types, purposes, status: office.status === 'none' || office.status === 'needs_info' ? 'pending' as const : office.status };
+    try {
+      if (cloudUser) await saveOfficeProfile(next);
+      else setState(() => ({ office: next }));
+      await nav({ to: editing && next.status === 'approved' ? '/office/home' : '/office/verification' });
+    } catch (e) { setErr(e instanceof Error ? e.message : 'تعذّر إرسال المكتب'); }
+    finally { setLoading(false); }
   };
   return (
     <MobileFrame>
@@ -48,7 +56,7 @@ function Coverage() {
         <div className="flex gap-2"><Chip active={purposes.includes("rent")} onClick={() => setPurposes(tog(purposes, "rent"))}>إيجار</Chip><Chip active={purposes.includes("buy")} onClick={() => setPurposes(tog(purposes, "buy"))}>بيع</Chip></div>
         {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
       </Body>
-      <Footer><Btn onClick={submit}>{editing ? "حفظ النطاق" : "إرسال للمراجعة"}</Btn></Footer>
+      <Footer><Btn loading={loading} onClick={() => void submit()}>{editing ? "حفظ النطاق" : "إرسال للمراجعة"}</Btn></Footer>
     </MobileFrame>
   );
 }

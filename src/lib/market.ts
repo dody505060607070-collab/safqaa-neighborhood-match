@@ -39,6 +39,16 @@ export async function saveRequest(req: Req): Promise<Req> {
   return result;
 }
 
+export async function saveOfficeProfile(office: AppState['office']) {
+  const me = getState().cloudUser;
+  if (!me) throw new Error('سجّل الدخول بحساب حقيقي لإرسال تسجيل المكتب');
+  const { data, error } = await supabase.from('office_profiles').upsert({ user_id: me, name: office.name, city: office.city, cr: office.cr, fal: office.fal, phone: office.phone, coverage: office.coverage as never, types: office.types, purposes: office.purposes, docs: office.docs as never, status: office.status === 'none' ? 'pending' : office.status }).select('*').single();
+  if (error || !data) throw new Error('تعذّر حفظ المكتب؛ بياناتك محفوظة، حاول مجددًا');
+  apply(() => ({ office: { ...office, status: data.status as AppState['office']['status'] } }));
+  await import('./cloud').then(m => m.savePersonalState());
+  return data;
+}
+
 async function readAll<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>) {
   const rows: T[] = [];
   for (let from = 0; ; from += 200) {
@@ -56,7 +66,7 @@ async function pull() {
     readAll((from, to) => supabase.from("market_requests").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
     readAll((from, to) => supabase.from("market_offers").select("*").order("created_at", { ascending: true }).order("id").range(from, to)),
     readAll((from, to) => supabase.from("market_messages").select("*").order("created_at", { ascending: true }).order("id").range(from, to)),
-    supabase.from("office_profiles").select("status, approved_at").eq("user_id", me).maybeSingle(),
+    supabase.from("office_profiles").select("*").eq("user_id", me).maybeSingle(),
   ]);
   if (rq.error || of.error || ms.error) { console.warn("market pull", rq.error ?? of.error ?? ms.error); return; }
   const officeIds = [...new Set([...(of.data ?? []).map((o) => o.office_id), ...(ms.data ?? []).map((m) => m.office_id)].filter((x) => x !== me))];
@@ -98,8 +108,8 @@ async function pull() {
       threads.push({ ...t, messages: [...server, ...pending], unread: t.unread + fresh });
     }
     for (const [key, g] of groups) if (!used.has(key)) threads.unshift({ id: `c-${g.requestId}-${g.officeId}`, requestId: g.requestId, officeId: g.officeId, unread: g.msgs.filter((m) => m.from === "them").length, messages: g.msgs });
-    const office = op.data && s.office.status !== "none"
-      ? { ...s.office, status: op.data.status as AppState["office"]["status"], trialEndsAt: op.data.approved_at ? trialEnd(op.data.approved_at) : null, entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
+    const office = op.data
+      ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: op.data.approved_at ? trialEnd(op.data.approved_at) : null, entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
       : s.office;
     return { requests, offers, threads, office };
   });
