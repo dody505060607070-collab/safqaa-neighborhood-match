@@ -10,7 +10,7 @@ export const Route = createFileRoute("/notifications")({ head: () => seo("الإ
 function Notifs() {
   const nf = useNotifications();
   const items = nf.items;
-  useEffect(() => { if (nf.unread) { const t = setTimeout(nf.markAllRead, 1200); return () => clearTimeout(t); } }, [nf.unread]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (nf.unread) { const t = setTimeout(nf.markAllRead, 1200); return () => clearTimeout(t); } return undefined; }, [nf.unread]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <MobileFrame>
       <TopBar title="الإشعارات" />

@@ -8,7 +8,7 @@ import { watchPresence } from "@/lib/track";
 
 export const Route = createFileRoute("/admin/insights")({ head: () => seo("مركز المتابعة", "الأرقام الحية والتقرير اليومي ورحلة المستخدمين."), component: Insights });
 
-type M = Record<string, number> & { top_cities: { city: string; n: number }[]; top_exit_pages: { path: string; n: number }[]; top_pages: { path: string; n: number }[]; daily: { d: string; requests: number; offers: number; opens: number }[] };
+type M = { users_total: number; users_today: number; users_yesterday: number; requests_today: number; requests_yesterday: number; requests_week: number; offers_today: number; offers_week: number; requests_with_offer_pct: number; requests_no_offer_24h: number; offices_pending: number; offices_approved: number; subs_ending_7d: number; subs_expired: number; contracts_new: number; opens_today: number; active_15m: number; top_cities: { city: string; n: number }[]; top_exit_pages: { path: string; n: number }[]; top_pages: { path: string; n: number }[]; daily: { d: string; requests: number; offers: number; opens: number }[] };
 const PAGE: Record<string, string> = { "/": "شاشة البداية", "/welcome": "الترحيب", "/choose-role": "اختيار الحساب", "/auth/phone": "رقم الجوال", "/auth/account": "تسجيل الدخول", "/home": "الرئيسية", "/requests/new/type": "طلب جديد: النوع", "/requests/new/location": "طلب جديد: الموقع", "/requests/new/specs": "طلب جديد: المواصفات", "/requests/new/details": "طلب جديد: التفاصيل", "/requests/new/review": "طلب جديد: المراجعة", "/messages": "الرسائل", "/account": "حسابي", "/office/home": "لوحة المكتب" };
 const pageName = (p: string) => PAGE[p] ?? p;
 const delta = (a: number, b: number) => (b === 0 ? (a > 0 ? "جديد" : "—") : `${a >= b ? "+" : ""}${Math.round(((a - b) / b) * 100)}%`);
