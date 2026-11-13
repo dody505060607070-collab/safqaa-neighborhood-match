@@ -65,6 +65,7 @@ import { Route as RequestsNewReviewRouteImport } from './routes/requests/new/rev
 import { Route as RequestsNewSpecsRouteImport } from './routes/requests/new/specs'
 import { Route as RequestsNewSuccessRouteImport } from './routes/requests/new/success'
 import { Route as RequestsNewTypeRouteImport } from './routes/requests/new/type'
+import { Route as ApiPublicPushDispatchRouteImport } from './routes/api/public/push/dispatch'
 import { Route as OfficeRequestsIdIndexRouteImport } from './routes/office/requests/$id/index'
 import { Route as OfficeRequestsIdOfferRouteImport } from './routes/office/requests/$id/offer'
 
@@ -348,6 +349,11 @@ const RequestsNewTypeRoute = RequestsNewTypeRouteImport.update({
   path: '/requests/new/type',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPushDispatchRoute = ApiPublicPushDispatchRouteImport.update({
+  id: '/api/public/push/dispatch',
+  path: '/api/public/push/dispatch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OfficeRequestsIdIndexRoute = OfficeRequestsIdIndexRouteImport.update({
   id: '/office/requests/$id/',
   path: '/office/requests/$id/',
@@ -416,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/office/properties/': typeof OfficePropertiesIndexRoute
   '/office/requests/': typeof OfficeRequestsIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
+  '/api/public/push/dispatch': typeof ApiPublicPushDispatchRoute
   '/office/requests/$id/offer': typeof OfficeRequestsIdOfferRoute
   '/office/requests/$id/': typeof OfficeRequestsIdIndexRoute
 }
@@ -476,6 +483,7 @@ export interface FileRoutesByTo {
   '/office/properties': typeof OfficePropertiesIndexRoute
   '/office/requests': typeof OfficeRequestsIndexRoute
   '/requests/$id': typeof RequestsIdIndexRoute
+  '/api/public/push/dispatch': typeof ApiPublicPushDispatchRoute
   '/office/requests/$id/offer': typeof OfficeRequestsIdOfferRoute
   '/office/requests/$id': typeof OfficeRequestsIdIndexRoute
 }
@@ -537,6 +545,7 @@ export interface FileRoutesById {
   '/office/properties/': typeof OfficePropertiesIndexRoute
   '/office/requests/': typeof OfficeRequestsIndexRoute
   '/requests/$id/': typeof RequestsIdIndexRoute
+  '/api/public/push/dispatch': typeof ApiPublicPushDispatchRoute
   '/office/requests/$id/offer': typeof OfficeRequestsIdOfferRoute
   '/office/requests/$id/': typeof OfficeRequestsIdIndexRoute
 }
@@ -599,6 +608,7 @@ export interface FileRouteTypes {
     | '/office/properties/'
     | '/office/requests/'
     | '/requests/$id/'
+    | '/api/public/push/dispatch'
     | '/office/requests/$id/offer'
     | '/office/requests/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -659,6 +669,7 @@ export interface FileRouteTypes {
     | '/office/properties'
     | '/office/requests'
     | '/requests/$id'
+    | '/api/public/push/dispatch'
     | '/office/requests/$id/offer'
     | '/office/requests/$id'
   id:
@@ -719,6 +730,7 @@ export interface FileRouteTypes {
     | '/office/properties/'
     | '/office/requests/'
     | '/requests/$id/'
+    | '/api/public/push/dispatch'
     | '/office/requests/$id/offer'
     | '/office/requests/$id/'
   fileRoutesById: FileRoutesById
@@ -780,6 +792,7 @@ export interface RootRouteChildren {
   OfficePropertiesIndexRoute: typeof OfficePropertiesIndexRoute
   OfficeRequestsIndexRoute: typeof OfficeRequestsIndexRoute
   RequestsIdIndexRoute: typeof RequestsIdIndexRoute
+  ApiPublicPushDispatchRoute: typeof ApiPublicPushDispatchRoute
   OfficeRequestsIdOfferRoute: typeof OfficeRequestsIdOfferRoute
   OfficeRequestsIdIndexRoute: typeof OfficeRequestsIdIndexRoute
 }
@@ -1178,6 +1191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestsNewTypeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/push/dispatch': {
+      id: '/api/public/push/dispatch'
+      path: '/api/public/push/dispatch'
+      fullPath: '/api/public/push/dispatch'
+      preLoaderRoute: typeof ApiPublicPushDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/office/requests/$id/': {
       id: '/office/requests/$id/'
       path: '/office/requests/$id'
@@ -1252,6 +1272,7 @@ const rootRouteChildren: RootRouteChildren = {
   OfficePropertiesIndexRoute: OfficePropertiesIndexRoute,
   OfficeRequestsIndexRoute: OfficeRequestsIndexRoute,
   RequestsIdIndexRoute: RequestsIdIndexRoute,
+  ApiPublicPushDispatchRoute: ApiPublicPushDispatchRoute,
   OfficeRequestsIdOfferRoute: OfficeRequestsIdOfferRoute,
   OfficeRequestsIdIndexRoute: OfficeRequestsIdIndexRoute,
 }
