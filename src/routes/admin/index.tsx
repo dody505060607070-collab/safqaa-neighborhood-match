@@ -18,7 +18,7 @@ function Overview() {
     <AdminShell title="نظرة عامة" actions={<div className="flex items-center gap-2 text-sm"><input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="h-10 rounded-[10px] border px-2" aria-label="من" />–<input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="h-10 rounded-[10px] border px-2" aria-label="إلى" /></div>}>
       <p className="text-sm text-muted-foreground">الفترة: {dateAr(from)} – {dateAr(to)}. الأرقام محسوبة من البيانات الحالية.</p>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="طلبات في الفترة" value={reqs.length} /><Stat label="عروض" value={app.offers.filter((o) => reqs.some((r) => r.id === o.requestId)).length} />
+        <Stat featured label="طلبات في الفترة" value={reqs.length} /><Stat label="عروض" value={app.offers.filter((o) => reqs.some((r) => r.id === o.requestId)).length} />
         <Stat label="مكاتب معتمدة" value={OFFICES.length + (app.office.status === "approved" ? 1 : 0)} /><Stat label="مكاتب قيد المراجعة" value={app.office.status === "pending" ? 1 : 0} />
       </div>
       <div className="overflow-x-auto rounded-[18px] border bg-card"><table className="w-full text-sm"><thead className="bg-muted"><tr>{["الطلب", "النوع", "المدينة", "الحالة", "التاريخ"].map((h) => <th key={h} className="p-3 text-start">{h}</th>)}</tr></thead>
