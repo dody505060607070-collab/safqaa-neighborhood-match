@@ -19,15 +19,31 @@ export function trackView(path: string) {
 
 // Live presence: every open app joins one shared room; the admin dashboard counts members.
 let room: ReturnType<typeof supabase.channel> | null = null;
+let lastPath = "/";
+const watchers = new Set<(list: { path: string }[]) => void>();
+function ensureRoom() {
+  if (room) return room;
+  const ch = supabase.channel("safqa-presence", { config: { presence: { key: session() } } });
+  // Listeners must be attached before subscribe(); fan out to any number of watchers.
+  ch.on("presence", { event: "sync" }, () => {
+    const st = ch.presenceState<{ path: string }>();
+    const list = Object.values(st).flatMap((v) => (v[0] ? [{ path: v[0].path }] : []));
+    watchers.forEach((w) => w(list));
+  });
+  ch.subscribe((st) => { if (st === "SUBSCRIBED") void ch.track({ path: lastPath }); });
+  room = ch;
+  return ch;
+}
 export function joinPresence(path: string) {
   if (typeof window === "undefined") return;
-  if (!room) {
-    room = supabase.channel("safqa-presence", { config: { presence: { key: session() } } });
-    room.subscribe((st) => { if (st === "SUBSCRIBED") void room?.track({ path }); });
-  } else void room.track({ path });
+  lastPath = path;
+  const had = !!room;
+  const ch = ensureRoom();
+  if (had) void ch.track({ path }).catch(() => {});
 }
 export function watchPresence(cb: (list: { path: string }[]) => void) {
-  const ch = room ?? supabase.channel("safqa-presence", { config: { presence: { key: session() } } });
-  ch.on("presence", { event: "sync" }, () => { const st = ch.presenceState<{ path: string }>(); cb(Object.values(st).flatMap((v) => (v[0] ? [{ path: v[0].path }] : []))); });
-  if (!room) { room = ch; ch.subscribe((s) => { if (s === "SUBSCRIBED") void ch.track({ path: location.pathname }); }); }
+  if (typeof window === "undefined") return () => {};
+  watchers.add(cb);
+  ensureRoom();
+  return () => { watchers.delete(cb); };
 }
