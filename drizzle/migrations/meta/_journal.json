@@ -71,6 +71,13 @@
       "when": 1794568563515,
       "tag": "0009_account_cleanup_request_attachment_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794572187139,
+      "tag": "0010_bind_attachment_reads_to_participants",
+      "breakpoints": true
     }
   ]
 }
