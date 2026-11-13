@@ -24,7 +24,7 @@ function Staff() {
     toast.success(ok); void qc.invalidateQueries({ queryKey: ["staff-phones"] }); return true;
   };
   const add = async () => {
-    const e = toE164(phone, cc); if (!e) return toast.error("أدخل رقم جوال صحيح");
+    const e = toE164(phone, cc); if (!e) { toast.error("أدخل رقم جوال صحيح"); return; }
     if (await run(() => supabase.rpc("staff_phone_set", { _phone: e, _role: role }), "تمت الإضافة. تُفعّل الصلاحية فور دخوله برقمه")) setPhone("");
   };
   if (isSuper === false) return <AdminShell title="الصلاحيات والأدوار"><Card><p className="text-muted-foreground">إدارة الصلاحيات متاحة للمالك فقط.</p></Card></AdminShell>;
