@@ -8,8 +8,7 @@ import logoSrc from "@/assets/safqa-logo.png";
 import logoClear from "@/assets/safqa-logo-clear.png";
 import { useState, useRef } from "react";
 import { useT, useTn } from "@/lib/prefs";
-import { notifItems } from "@/lib/notifs";
-import { useApp } from "@/lib/store";
+import { useNotifications } from "@/lib/notifications";
 
 /** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
 export function Logo({ size = "md", animate, boxed }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean }) {
@@ -272,8 +271,8 @@ export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
   );
 }
 export function BellLink() {
-  const app = useApp();
   const t = useT();
+  const nf = useNotifications();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -282,17 +281,17 @@ export function BellLink() {
     document.addEventListener("mousedown", close); document.addEventListener("keydown", close);
     return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
   }, [open]);
-  const items = notifItems(app).slice(0, 4);
+  const items = nf.items.slice(0, 5);
   return (
     <div ref={box} className="relative">
-      <button type="button" aria-label={t("الإشعارات")} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="relative grid size-12 place-items-center rounded-full hover:bg-muted">
-        <Bell className="size-6" />{items.length > 0 && <span className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-primary ring-2 ring-background" />}
+      <button type="button" aria-label={t("الإشعارات")} aria-expanded={open} onClick={() => { setOpen((o) => !o); if (!open) setTimeout(nf.markAllRead, 1500); }} className="relative grid size-12 place-items-center rounded-full hover:bg-muted">
+        <Bell className="size-6" />{nf.unread > 0 && <span className="absolute end-1.5 top-1.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground ring-2 ring-background">{nf.unread > 9 ? "9+" : nf.unread}</span>}
       </button>
       {open && (
         <div role="menu" className="anim-drop absolute end-0 top-14 z-40 w-[min(340px,calc(100vw-24px))] overflow-hidden rounded-[18px] border bg-popover shadow-xl">
           {items.length === 0 ? <p className="p-5 text-center text-sm text-muted-foreground">{t("لا توجد إشعارات")}</p> : items.map((n, i) => (
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            <Link key={i} role="menuitem" to={n.to as any} params={n.params as any} onClick={() => setOpen(false)} className="flex gap-3 border-b p-3 hover:bg-muted">
+            <Link key={n.id ?? i} role="menuitem" to={n.to as any} params={n.params as any} onClick={() => setOpen(false)} className={cn("flex gap-3 border-b p-3 hover:bg-muted", n.unread && "bg-gold-soft/40")}>
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gold-soft"><n.icon className="size-4 text-accent-foreground" /></span>
               <span className="min-w-0"><span className="block truncate text-sm font-semibold">{n.title}</span><span className="block truncate text-xs text-muted-foreground">{n.body}</span></span>
             </Link>))}
