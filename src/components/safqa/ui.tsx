@@ -144,11 +144,12 @@ export function TextArea({ label, ...p }: React.TextareaHTMLAttributes<HTMLTextA
   );
 }
 export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
+  const t = useT();
   return (
     <div role="tablist" className="flex rounded-[14px] border bg-card p-1">
       {options.map((o) => (
         <button key={o.id} role="tab" aria-selected={value === o.id} onClick={() => onChange(o.id)}
-          className={cn("h-10 flex-1 rounded-[10px] font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{o.label}</button>
+          className={cn("h-10 flex-1 rounded-[10px] font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(o.label)}</button>
       ))}
     </div>
   );
@@ -171,10 +172,11 @@ export function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   return <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold-soft text-accent-foreground"><Icon className="size-6" strokeWidth={1.5} /></span>;
 }
 export function Empty({ icon: Icon = Inbox, title, desc, action }: { icon?: LucideIcon; title: string; desc?: string; action?: ReactNode }) {
+  const t = useT();
   return (
     <div className="flex flex-col items-center gap-2 rounded-[18px] border border-dashed bg-card px-6 py-10 text-center">
       <Icon className="size-10 text-gold" strokeWidth={1.3} />
-      <p className="font-semibold">{title}</p>{desc && <p className="text-sm text-muted-foreground">{desc}</p>}
+      <p className="font-semibold">{t(title)}</p>{desc && <p className="text-sm text-muted-foreground">{t(desc)}</p>}
       {action && <div className="mt-2 w-full max-w-60">{action}</div>}
     </div>
   );
@@ -212,10 +214,12 @@ export function Steps({ step, total = 5 }: { step: number; total?: number }) {
   );
 }
 export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
-  return <section className="space-y-3"><div className="flex items-center justify-between"><h2 className="text-lg font-bold">{title}</h2>{action}</div>{children}</section>;
+  const t = useT();
+  return <section className="space-y-3"><div className="flex items-center justify-between"><h2 className="text-lg font-bold">{t(title)}</h2>{action}</div>{children}</section>;
 }
 export function Row({ label, value }: { label: string; value: ReactNode }) {
-  return <div className="flex justify-between gap-4 py-2 text-sm"><span className="text-muted-foreground">{label}</span><span className="text-end font-medium">{value}</span></div>;
+  const t = useT();
+  return <div className="flex justify-between gap-4 py-2 text-sm"><span className="text-muted-foreground">{t(label)}</span><span className="text-end font-medium">{value}</span></div>;
 }
 export function Toggle({ checked, onChange, label, desc }: { checked: boolean; onChange: (v: boolean) => void; label: string; desc?: string }) {
   return (
