@@ -1,7 +1,8 @@
 # Roadmap
-- [ ] Log 17:05: finish video-inspired dashboard presentation, audit all previous prompt details, authenticated screenshots and employee/task edit/upload verification.
+- [x] Log 17:05: video-inspired glass dashboard, authenticated screenshots of admin pages, employee/task save/edit/upload/read/drag verification, package create/edit verification; 30 focused tests pass.
 - [x] Log 2026-11-13 16:59: employee directory, detailed editable administration tasks (date/time, urgency, optional links/files), automatic WhatsApp queue, glass dashboard, packages and monitoring improvements, complete request details.
-- [ ] Verify new employee/task save, private file read and WhatsApp recipient delivery: requesting user has no mintable account; needs owner sign-in in preview. No real WhatsApp message sent.
+- [x] Verified new employee/task save, edit, private file upload/open, date/urgency/link persistence and status drag with owner's injected session; removed temporary test rows/files.
+- [ ] WhatsApp recipient delivery is unverified: configured server reports disconnected; owner must link phone. Resend/history/review controls added; private message attachment URLs expire after 15 minutes.
 - [x] Add verified-owner dashboard entry in account and return-to-app navigation (22 tests pass; signed-out access checked; owner session check needs preview sign-in)
 - [ ] Complete launch audit requested in log 2026-11-13 13:08 (authenticated checks need preview sign-in; delegated marketplace access, strict CSP/MFA and device measurements remain pending)
 - [ ] Finish desktop and signed-in page audit (54 mobile routes checked in demo; admin account needed)
