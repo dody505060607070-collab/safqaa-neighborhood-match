@@ -28,6 +28,6 @@ export function joinPresence(path: string) {
 }
 export function watchPresence(cb: (list: { path: string }[]) => void) {
   const ch = room ?? supabase.channel("safqa-presence", { config: { presence: { key: session() } } });
-  ch.on("presence", { event: "sync" }, () => { const st = ch.presenceState<{ path: string }>(); cb(Object.values(st).map((v) => v[0]).filter(Boolean)); });
+  ch.on("presence", { event: "sync" }, () => { const st = ch.presenceState<{ path: string }>(); cb(Object.values(st).flatMap((v) => (v[0] ? [{ path: v[0].path }] : []))); });
   if (!room) { room = ch; ch.subscribe((s) => { if (s === "SUBSCRIBED") void ch.track({ path: location.pathname }); }); }
 }
