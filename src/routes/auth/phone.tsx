@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Body, Btn, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
+import { Body, Btn, Field, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
 import { toSaudiE164 } from "@/lib/phone";
 import { seo } from "@/lib/seo";
 import { getState, setState } from "@/lib/store";
@@ -10,6 +10,7 @@ export const Route = createFileRoute("/auth/phone")({ head: () => seo("دخول�
 export const validSaudiMobile = (v: string) => /^5\d{8}$/.test(v);
 function Phone() {
   const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
   const [agree, setAgree] = useState(false);
   const [err, setErr] = useState<string>();
   const [loading, setLoading] = useState(false);
@@ -18,13 +19,14 @@ function Phone() {
     const e164 = toSaudiE164(phone);
     const digits = e164 ? e164.slice(4) : "";
     if (!validSaudiMobile(digits)) return setErr("أدخل رقم جوال سعودي صحيح يبدأ بـ 5 ومكوّن من 9 أرقام");
+    if (name.trim().length < 2) return setErr("أدخل اسمك");
     if (!agree) return setErr("يلزم الموافقة على الشروط والأحكام وسياسة الخصوصية");
     setErr(undefined); setLoading(true);
     setTimeout(() => {
       // No SMS code for now: phone entry signs in directly (demo session, never admin).
       const st = getState(); const role = demoRole(st.role);
       const dest = st.afterAuth?.startsWith("/admin") ? "/home" : st.afterAuth ?? (role === "office" ? "/partner" : "/home");
-      setState(() => ({ phone: digits, verified: true, role, afterAuth: null }));
+      setState(() => ({ name: name.trim(), phone: digits, verified: true, role, afterAuth: null }));
       nav({ to: dest });
     }, 400);
   };
@@ -33,6 +35,7 @@ function Phone() {
       <TopBar />
       <PageHead title="دخولك بخطوة" sub="الدخول برقم الجوال مباشرة (تجريبي) — رمز التحقق غير مفعّل حاليًا" />
       <Body>
+        <Field label="الاسم" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">
           <span dir="ltr" className="shrink-0 whitespace-nowrap font-semibold">🇸🇦 +966</span><span className="h-6 w-px bg-border" />
           <input inputMode="numeric" autoComplete="tel-national" aria-label="رقم الجوال" placeholder="5X XXX XXXX" value={phone} maxLength={16}
