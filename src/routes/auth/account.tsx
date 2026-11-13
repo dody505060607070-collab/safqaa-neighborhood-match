@@ -15,7 +15,7 @@ function Account() {
   const nav = useNavigate();
   const go = () => { const s = getState(); const role = s.role ?? "client";
     // Every account must register a phone number (e.g. after Google sign-in).
-    if (!s.phone) { setState(() => ({ role })); nav({ to: "/auth/phone" }); return; }
+    if (!s.phone) { setState(() => ({ role })); nav({ to: "/auth/complete" }); return; }
     setState(() => ({ verified: true, afterAuth: null })); nav({ to: s.afterAuth ?? (role === "office" ? "/partner" : "/home") }); };
   const submit = async () => {
     setErr(undefined); setInfo(undefined);

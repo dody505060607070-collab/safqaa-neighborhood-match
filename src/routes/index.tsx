@@ -13,8 +13,8 @@ function Splash() {
   useEffect(() => {
     if (!app.ready) return;
     const t = setTimeout(() => {
-      if (!app.verified) nav({ to: app.cloudUser && !app.phone ? "/auth/phone" : "/welcome" });
-      else if (!app.phone) nav({ to: "/auth/phone" });
+      if (!app.verified) nav({ to: app.cloudUser && !app.phone ? "/auth/complete" : "/welcome" });
+      else if (!app.phone) nav({ to: app.cloudUser ? "/auth/complete" : "/auth/phone" });
       else nav({ to: app.role === "office" ? "/office/home" : app.role === "admin" ? "/admin" : "/home" });
     }, 1400);
     return () => clearTimeout(t);
