@@ -5,11 +5,9 @@ import { useEffect } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Empty, MobileFrame, TopBar } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
-import { useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/notifications")({ head: () => seo("الإشعارات", "آخر التحديثات على طلباتك."), component: () => <RequireAuth><Notifs /></RequireAuth> });
 function Notifs() {
-  const app = useApp();
   const nf = useNotifications();
   const items = nf.items;
   useEffect(() => { if (nf.unread) { const t = setTimeout(nf.markAllRead, 1200); return () => clearTimeout(t); } }, [nf.unread]); // eslint-disable-line react-hooks/exhaustive-deps
