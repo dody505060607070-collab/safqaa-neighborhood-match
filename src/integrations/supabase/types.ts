@@ -232,6 +232,7 @@ export type Database = {
           id: string
           kind: string
           link: string | null
+          pushed_at: string | null
           read_at: string | null
           title: string
           user_id: string
@@ -242,6 +243,7 @@ export type Database = {
           id?: string
           kind: string
           link?: string | null
+          pushed_at?: string | null
           read_at?: string | null
           title: string
           user_id: string
@@ -252,6 +254,7 @@ export type Database = {
           id?: string
           kind?: string
           link?: string | null
+          pushed_at?: string | null
           read_at?: string | null
           title?: string
           user_id?: string
@@ -360,6 +363,27 @@ export type Database = {
           name?: string
           period?: string
           price_sar?: number | null
+        }
+        Relationships: []
+      }
+      push_tokens: {
+        Row: {
+          platform: string
+          token: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          platform?: string
+          token: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          platform?: string
+          token?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
