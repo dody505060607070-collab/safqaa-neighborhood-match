@@ -62,11 +62,10 @@ export function startCloudSync() {
   started = true;
   supabase.auth.onAuthStateChange((_e, session) => {
     const id = session?.user.id ?? null;
-    if (id && id !== userId) { restoring = new Promise<void>((resolve, reject) => setTimeout(() => onSignedIn(id, session?.user.email, session?.user.phone).then(resolve, reject), 0)); void restoring.then(markAuthChecked).catch(() => { clearAccountState(); markAuthChecked(); }); }
+    if (id && id !== userId) { userId = id; restoring = new Promise<void>((resolve, reject) => setTimeout(() => onSignedIn(id, session?.user.email, session?.user.phone).then(resolve, reject), 0)); void restoring.then(markAuthChecked).catch(() => { userId = null; clearAccountState(); markAuthChecked(); }); }
     if (!id && userId) { userId = null; clearTimeout(timer); stopMarket(); clearAccountState(); }
   });
-  void supabase.auth.getSession().then(({ data }) => { if (!data.session) markAuthChecked(); }).catch(markAuthChecked);
-  setTimeout(markAuthChecked, 4000);
+  void supabase.auth.getSession().then(({ data }) => { if (!data.session) { if (getState().cloudUser || getState().role === 'admin') clearAccountState(); markAuthChecked(); } }).catch(() => { clearAccountState(); markAuthChecked(); });
   subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push().catch(() => {}), 800); });
 }
 export async function cloudSignOut() { const uid = userId; userId = null; clearTimeout(timer); stopMarket(); if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)).catch(() => {}); await supabase.auth.signOut(); clearAccountState(); }

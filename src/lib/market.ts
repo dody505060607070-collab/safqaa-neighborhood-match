@@ -177,6 +177,7 @@ export function startMarket(id: string) {
     .subscribe();
 }
 export function stopMarket() {
+  clearTimeout(pullTimer); clearTimeout(pushTimer);
   uid = null; synced.clear(); unsub?.(); unsub = null;
   if (channel) { void supabase.removeChannel(channel); channel = null; }
 }

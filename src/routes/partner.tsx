@@ -10,8 +10,10 @@ function Partner() {
   const app = useApp();
   const nav = useNavigate();
   const start = () => {
+    if (!app.ready) return;
+    if (app.role === 'admin') { nav({ to: '/admin' }); return; }
     if (!app.verified) { setState(() => ({ role: "office", afterAuth: "/office/setup/profile" })); nav({ to: "/auth/phone" }); return; }
-    setState(() => ({ role: "office" })); nav({ to: app.office.status === "none" ? "/office/setup/profile" : "/office/verification" });
+    setState(() => ({ role: "office" })); nav({ to: app.office.status === "approved" ? "/office/home" : app.office.status === "none" ? "/office/setup/profile" : "/office/verification" });
   };
   return (
     <MobileFrame>
@@ -24,7 +26,7 @@ function Partner() {
         })}
         <p className="rounded-[12px] bg-gold-soft p-3 text-sm">تجربة مجانية 14 يومًا تبدأ بعد اعتماد المكتب، مرة واحدة لكل منشأة.</p>
       </Body>
-      <Footer><Btn onClick={start}>تسجيل مكتب</Btn></Footer>
+      <Footer><Btn disabled={!app.ready} onClick={start}>{app.role === 'office' && app.office.status === 'approved' ? 'لوحة المكتب' : 'تسجيل مكتب'}</Btn></Footer>
     </MobileFrame>
   );
 }
