@@ -13,7 +13,10 @@ function Account() {
   const [email, setEmail] = useState(""); const [pass, setPass] = useState("");
   const [err, setErr] = useState<string>(); const [info, setInfo] = useState<string>(); const [loading, setLoading] = useState(false);
   const nav = useNavigate();
-  const go = () => { const s = getState(); const role = s.role ?? "client"; setState(() => ({ verified: true, afterAuth: null })); nav({ to: s.afterAuth ?? (role === "office" ? "/partner" : "/home") }); };
+  const go = () => { const s = getState(); const role = s.role ?? "client";
+    // Every account must register a phone number (e.g. after Google sign-in).
+    if (!s.phone) { setState(() => ({ role })); nav({ to: "/auth/phone" }); return; }
+    setState(() => ({ verified: true, afterAuth: null })); nav({ to: s.afterAuth ?? (role === "office" ? "/partner" : "/home") }); };
   const submit = async () => {
     setErr(undefined); setInfo(undefined);
     if (!/^\S+@\S+\.\S+$/.test(email)) return setErr("أدخل بريدًا إلكترونيًا صحيحًا");

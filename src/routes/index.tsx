@@ -13,11 +13,12 @@ function Splash() {
   useEffect(() => {
     if (!app.ready) return;
     const t = setTimeout(() => {
-      if (!app.verified) nav({ to: "/welcome" });
+      if (!app.verified) nav({ to: app.cloudUser && !app.phone ? "/auth/phone" : "/welcome" });
+      else if (!app.phone) nav({ to: "/auth/phone" });
       else nav({ to: app.role === "office" ? "/office/home" : app.role === "admin" ? "/admin" : "/home" });
     }, 1400);
     return () => clearTimeout(t);
-  }, [app.ready, app.verified, app.role, nav]);
+  }, [app.ready, app.verified, app.role, app.phone, app.cloudUser, nav]);
   return (
     <MobileFrame dark>
       <div className="flex flex-1 flex-col items-center justify-center gap-8 animate-in fade-in duration-700">
