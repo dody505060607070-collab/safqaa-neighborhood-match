@@ -57,6 +57,13 @@
       "when": 1794567365320,
       "tag": "0007_push_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794568338603,
+      "tag": "0008_office_team_tasks_private_attachments",
+      "breakpoints": true
     }
   ]
 }

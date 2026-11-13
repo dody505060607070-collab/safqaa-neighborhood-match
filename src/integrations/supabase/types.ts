@@ -106,6 +106,7 @@ export type Database = {
       }
       market_messages: {
         Row: {
+          attachments: Json
           body: string
           client_id: string | null
           created_at: string
@@ -116,6 +117,7 @@ export type Database = {
           sender_id: string
         }
         Insert: {
+          attachments?: Json
           body?: string
           client_id?: string | null
           created_at?: string
@@ -126,6 +128,7 @@ export type Database = {
           sender_id?: string
         }
         Update: {
+          attachments?: Json
           body?: string
           client_id?: string | null
           created_at?: string
@@ -260,6 +263,44 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      office_members: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          office_id: string
+          role: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          office_id: string
+          role?: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          office_id?: string
+          role?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "office_members_office_id_fkey"
+            columns: ["office_id"]
+            isOneToOne: false
+            referencedRelation: "office_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
       }
       office_profiles: {
         Row: {
@@ -494,11 +535,56 @@ export type Database = {
         }
         Relationships: []
       }
+      work_tasks: {
+        Row: {
+          assignee: string | null
+          created_at: string
+          due_at: string | null
+          id: string
+          office_id: string | null
+          source_key: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assignee?: string | null
+          created_at?: string
+          due_at?: string | null
+          id?: string
+          office_id?: string | null
+          source_key?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assignee?: string | null
+          created_at?: string
+          due_at?: string | null
+          id?: string
+          office_id?: string | null
+          source_key?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_tasks_office_id_fkey"
+            columns: ["office_id"]
+            isOneToOne: false
+            referencedRelation: "office_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      accept_office_invite: { Args: { _id: string }; Returns: undefined }
       admin_metrics: { Args: never; Returns: Json }
       has_role: {
         Args: {
@@ -508,6 +594,15 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _uid: string }; Returns: boolean }
+      manage_office_member: {
+        Args: {
+          _email: string
+          _office: string
+          _remove?: boolean
+          _role: string
+        }
+        Returns: undefined
+      }
       notify: {
         Args: {
           _body: string
@@ -536,6 +631,8 @@ export type Database = {
           user_id: string
         }[]
       }
+      office_team_manager: { Args: { _office: string }; Returns: boolean }
+      office_team_member: { Args: { _office: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "office" | "client" | "super_admin"
