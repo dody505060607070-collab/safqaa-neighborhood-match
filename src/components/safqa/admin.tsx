@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake } from "lucide-react";
+import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
 import { Logo } from "./ui";
@@ -122,7 +122,7 @@ export function Stat({ label, value, sub, featured, to }: { label: string; value
   const body = (
     <>
       {featured && <Hatch className="absolute bottom-0 start-0 h-20 w-28 text-primary-foreground/40" />}
-      <div className="relative flex items-start justify-between"><p className={cn("text-[15px]", featured ? "" : "text-foreground")}>{label}</p>{to && <span className={cn("grid size-6 place-items-center rounded-full border", featured ? "border-primary-foreground/70" : "border-foreground/70")}><ArrowRight className="size-3 ltr:rotate-180" /></span>}</div>
+      <div className="relative flex items-start justify-between"><p className={cn("text-[15px]", featured ? "" : "text-foreground")}>{label}</p>{to && <span className={cn("grid size-6 place-items-center rounded-full border", featured ? "border-primary-foreground/70" : "border-foreground/70")}><ChevronLeft className="size-3.5 ltr:rotate-180" /></span>}</div>
       <p className="relative mt-2 text-[34px] font-bold leading-none">{typeof value === "number" ? <CountUp value={value} /> : value}</p>
       {sub && <p className={cn("relative mt-4 text-[11px]", featured ? "opacity-85" : "text-muted-foreground")}>{sub}</p>}
     </>
