@@ -1,11 +1,15 @@
 import { supabase } from "@/integrations/supabase/client";
 import { getState, setState } from "./store";
 import type { Tables } from "@/integrations/supabase/types";
+import { toE164 } from './phone';
+import { taskDetails } from './task-details';
 export type TeamMember = Tables<"office_members">;
 export type WorkTask = Tables<"work_tasks">;
+export type AdminEmployee = Tables<'admin_employees'>;
+export type TaskDelivery = Tables<'task_deliveries'>;
 export async function loadWork() {
   const uid = getState().cloudUser;
-  if (!uid) { setState(() => ({ team: [], tasks: [] })); return; }
+  if (!uid) { setState(() => ({ team: [], tasks: [], employees: [], taskDeliveries: [] })); return; }
   const members = await supabase.from("office_members").select("*").order("created_at");
   if (members.error) throw new Error("تعذّر تحميل الفريق والمهام");
   const tasks: WorkTask[] = [];
@@ -15,7 +19,26 @@ export async function loadWork() {
     tasks.push(...result.data);
     if (result.data.length < 200) break;
   }
-  if (getState().cloudUser === uid) setState(() => ({ team: members.data, tasks }));
+  const [employees, deliveries] = await Promise.all([supabase.from('admin_employees').select('*').order('created_at'), supabase.from('task_deliveries').select('*').order('created_at', { ascending: false }).limit(500)]);
+  if (employees.error || deliveries.error) throw new Error('تعذّر تحميل الموظفين والإرسال');
+  if (getState().cloudUser === uid) setState(() => ({ team: members.data, tasks, employees: employees.data ?? [], taskDeliveries: deliveries.data ?? [] }));
+}
+export async function saveEmployee(input: { id?: string; name: string; phone: string; job_title: string; active: boolean }) {
+  const phone = toE164(input.phone);
+  if (!phone) throw new Error('أدخل رقم جوال صحيحًا مع رمز الدولة');
+  const row = { ...input, phone, name: input.name.trim() };
+  const result = input.id ? await supabase.from('admin_employees').update(row).eq('id', input.id).select().single() : await supabase.from('admin_employees').insert(row).select().single();
+  if (result.error) throw new Error('تعذّر حفظ الموظف؛ ربما الرقم مكرر');
+  await loadWork();
+}
+export type DetailedTask = { id?: string; title: string; description: string; due_at: string | null; priority: string; employee_id: string | null; links: string[]; attachment_paths: string[]; status: string };
+export async function saveDetailedTask(input: DetailedTask) {
+  const row = { title: input.title.trim(), due_at: input.due_at, status: input.status, ...taskDetails(input) };
+  const result = input.id ? await supabase.from('work_tasks').update(row).eq('id', input.id).is('office_id', null).select().single() : await supabase.from('work_tasks').insert({ ...row, office_id: null }).select().single();
+  if (result.error) throw new Error('تعذّر حفظ المهمة');
+  await loadWork();
+  if (!row.employee_id) return { state: 'unassigned' };
+  try { const { sendTaskNow } = await import('./task-delivery.functions'); const delivery = await sendTaskNow({ data: { taskId: result.data.id } }); await loadWork(); return delivery; } catch { return { state: 'pending' }; }
 }
 export async function manageMember(email: string, role: string, remove = false) {
   const office = getState().cloudUser;

@@ -41,6 +41,8 @@
   --color-sidebar-border: var(--border);
   --color-sidebar-accent: var(--accent);
   --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-bento-deep: var(--bento-deep);
+  --color-glass: var(--glass);
 }
 
 :root {
@@ -163,6 +165,9 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
   --accent: #E5F3EA; --accent-foreground: #134B33; --gold-soft: #E5F3EA;
   --success: #1F6747; --success-soft: #E5F3EA; --border: #E6EBE5; --input: #E6EBE5;
   --bento-deep: #134B33; --bento-green: #1F6747;
+  --glass: color-mix(in oklab, var(--card) 72%, transparent);
+  --glass-shadow: 0 8px 28px color-mix(in oklab, var(--foreground) 6%, transparent);
+  background-image: linear-gradient(125deg, var(--background), var(--accent), var(--background));
 }
 .dark .admin-bento {
   --background: #0F1A15; --card: #16241D; --popover: #16241D; --foreground: #E4EEE8;
@@ -171,7 +176,9 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
   --accent-foreground: #BFE5CF; --gold-soft: #1E3A2C; --border: #24372D; --input: #24372D;
   --bento-deep: #134B33; --bento-green: #1F6747;
 }
-.admin-bento main section, .admin-bento main .rounded-\[18px\] { border-radius: 22px; }
+.admin-glass, .admin-bento main [class*="bg-card"], .admin-bento aside { background-color: var(--glass); backdrop-filter: blur(20px) saturate(120%); box-shadow: var(--glass-shadow); }
+.admin-modal { margin: auto; box-shadow: var(--glass-shadow); }
+.admin-modal::backdrop { background: color-mix(in oklab, var(--foreground) 35%, transparent); backdrop-filter: blur(6px); }
 .bento-hatch { background-image: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in oklab, white 22%, transparent) 7px 8px); }
 .admin-bento .safqa-page { animation: safqa-page-enter 280ms cubic-bezier(.22,1,.36,1) both; }
 .admin-bento main > *, .admin-bento main > .grid > * {

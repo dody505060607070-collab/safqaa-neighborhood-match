@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_employees: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          job_title: string
+          name: string
+          phone: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          job_title?: string
+          name: string
+          phone: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          job_title?: string
+          name?: string
+          phone?: string
+        }
+        Relationships: []
+      }
       app_events: {
         Row: {
           created_at: string
@@ -556,6 +583,53 @@ export type Database = {
         }
         Relationships: []
       }
+      task_deliveries: {
+        Row: {
+          accepted_at: string | null
+          attempts: number
+          created_at: string
+          error: string | null
+          id: string
+          next_attempt_at: string
+          payload: Json
+          phone: string
+          state: string
+          task_id: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: string
+          next_attempt_at?: string
+          payload: Json
+          phone: string
+          state?: string
+          task_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: string
+          next_attempt_at?: string
+          payload?: Json
+          phone?: string
+          state?: string
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_deliveries_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "work_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -622,10 +696,15 @@ export type Database = {
       work_tasks: {
         Row: {
           assignee: string | null
+          attachment_paths: string[]
           created_at: string
+          description: string
           due_at: string | null
+          employee_id: string | null
           id: string
+          links: string[]
           office_id: string | null
+          priority: string
           source_key: string | null
           status: string
           title: string
@@ -633,10 +712,15 @@ export type Database = {
         }
         Insert: {
           assignee?: string | null
+          attachment_paths?: string[]
           created_at?: string
+          description?: string
           due_at?: string | null
+          employee_id?: string | null
           id?: string
+          links?: string[]
           office_id?: string | null
+          priority?: string
           source_key?: string | null
           status?: string
           title: string
@@ -644,16 +728,28 @@ export type Database = {
         }
         Update: {
           assignee?: string | null
+          attachment_paths?: string[]
           created_at?: string
+          description?: string
           due_at?: string | null
+          employee_id?: string | null
           id?: string
+          links?: string[]
           office_id?: string | null
+          priority?: string
           source_key?: string | null
           status?: string
           title?: string
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "work_tasks_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "admin_employees"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "work_tasks_office_id_fkey"
             columns: ["office_id"]
@@ -670,6 +766,27 @@ export type Database = {
     Functions: {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
       admin_metrics: { Args: never; Returns: Json }
+      claim_task_deliveries: {
+        Args: { _task?: string }
+        Returns: {
+          accepted_at: string | null
+          attempts: number
+          created_at: string
+          error: string | null
+          id: string
+          next_attempt_at: string
+          payload: Json
+          phone: string
+          state: string
+          task_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "task_deliveries"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       delete_own_app_data: { Args: never; Returns: undefined }
       has_role: {
         Args: {

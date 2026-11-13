@@ -36,6 +36,8 @@ export const Route = createFileRoute("/api/public/push/dispatch")({
         if (denied) return denied;
         const lovableKey = process.env["LOVABLE_API_KEY"], fcmKey = process.env["FIREBASE_MESSAGING_API_KEY"];
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { dispatchTaskDeliveries } = await import("@/lib/task-delivery.server");
+        await dispatchTaskDeliveries(supabaseAdmin);
         const wa = await sendWhatsappNotifications(supabaseAdmin);
         if (!lovableKey || !fcmKey) return Response.json({ push: "not configured", wa });
         const since = new Date(Date.now() - 24 * 3600e3).toISOString();
