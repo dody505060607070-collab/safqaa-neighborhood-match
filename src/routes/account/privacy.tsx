@@ -6,6 +6,7 @@ import { Body, Btn, Card, MobileFrame, Sheet, Toggle, TopBar } from "@/component
 import { officeById } from "@/lib/data";
 import { dateAr } from "@/lib/format";
 import { seo } from "@/lib/seo";
+import { enablePush } from "@/lib/push";
 import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/account/privacy")({ head: () => seo("الخصوصية والإشعارات", "تحكم بموافقاتك وإشعاراتك وحذف الحساب."), component: () => <RequireAuth><Privacy /></RequireAuth> });
@@ -16,9 +17,9 @@ function Privacy() {
   const setPref = (k: keyof typeof app.prefs, v: boolean) => setState((s) => ({ prefs: { ...s.prefs, [k]: v } }));
   const push = async (v: boolean) => {
     if (!v) return setPref("push", false);
-    if (typeof Notification === "undefined") return setPermMsg("المتصفح لا يدعم الإشعارات. ستتوفر في تطبيق الجوال.");
-    const r = await Notification.requestPermission();
-    if (r === "granted") { setPref("push", true); setPermMsg(""); } else setPermMsg("رفضت إذن الإشعارات. فعّله من إعدادات الجهاز ← التطبيقات ← صفقة ← الإشعارات.");
+    const r = await enablePush();
+    if (r === "registered") { setPref("push", true); setPermMsg(""); }
+    else setPermMsg({ "web-unsupported": "إشعارات الهاتف تعمل داخل تطبيق صفقة على الجوال. في المتصفح تصلك الإشعارات داخل الجرس.", denied: "رفضت إذن الإشعارات. فعّله من إعدادات الجهاز ← التطبيقات ← صفقة ← الإشعارات.", "signed-out": "سجّل الدخول أولًا لتفعيل الإشعارات.", error: "تعذّر تسجيل الجهاز للإشعارات، حاول مرة أخرى." }[r]);
   };
   const shares = Object.entries(app.phoneShares).filter(([, v]) => v);
   return (
