@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add verified-owner dashboard entry in account and return-to-app navigation (log 2026-11-13 14:33)
 - [ ] Complete launch audit requested in log 2026-11-13 13:08 (authenticated checks need preview sign-in; delegated marketplace access, strict CSP/MFA and device measurements remain pending)
 - [ ] Finish desktop and signed-in page audit (54 mobile routes checked in demo; admin account needed)
 - [ ] Verify authenticated request/offer/chat journeys (needs signed-in preview account)
