@@ -24,13 +24,38 @@ const fmtTime = (iso: string) => new Intl.DateTimeFormat("ar-SA-u-nu-latn", { ho
 const enqueue = (fn: () => Promise<void>) => { queue = queue.then(fn).catch((e) => console.warn("market sync", e)); return queue; };
 const apply = (fn: (s: AppState) => Partial<AppState>) => { applying = true; try { setState(fn); } finally { applying = false; } };
 
+export async function saveRequest(req: Req): Promise<Req> {
+  const { data: auth, error: authError } = await supabase.auth.getUser();
+  if (authError || !auth.user) throw new Error("سجّل الدخول بحساب حقيقي لإرسال الطلب");
+  const { ownerId: _owner, ...data } = req;
+  const { data: saved, error } = await supabase.from("market_requests").upsert({
+    id: req.id, client_id: auth.user.id, data: data as never, city: req.city,
+    type: req.type, purpose: req.purpose, districts: req.districts,
+    status: req.status, updated_at: new Date().toISOString(),
+  }).select("*").single();
+  if (error || !saved) throw new Error("تعذّر حفظ الطلب؛ مسودتك محفوظة، حاول مجددًا");
+  const result = { ...(saved.data as unknown as Req), id: saved.id, ownerId: saved.client_id, demo: false };
+  synced.set(`r:${result.id}`, reqJson(result));
+  return result;
+}
+
+async function readAll<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>) {
+  const rows: T[] = [];
+  for (let from = 0; ; from += 200) {
+    const result = await read(from, from + 199);
+    if (result.error) return { data: null, error: result.error };
+    rows.push(...(result.data ?? []));
+    if ((result.data?.length ?? 0) < 200) return { data: rows, error: null };
+  }
+}
+
 async function pull() {
   if (!uid) return;
   const me = uid;
   const [rq, of, ms, op] = await Promise.all([
-    supabase.from("market_requests").select("*").order("created_at", { ascending: false }),
-    supabase.from("market_offers").select("*").order("created_at", { ascending: true }),
-    supabase.from("market_messages").select("*").order("created_at", { ascending: true }),
+    readAll((from, to) => supabase.from("market_requests").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
+    readAll((from, to) => supabase.from("market_offers").select("*").order("created_at", { ascending: true }).order("id").range(from, to)),
+    readAll((from, to) => supabase.from("market_messages").select("*").order("created_at", { ascending: true }).order("id").range(from, to)),
     supabase.from("office_profiles").select("status, approved_at").eq("user_id", me).maybeSingle(),
   ]);
   if (rq.error || of.error || ms.error) { console.warn("market pull", rq.error ?? of.error ?? ms.error); return; }
@@ -99,8 +124,7 @@ async function push() {
     if (o.officeId === "me") {
       const { clientId: _c, officeId: _f, ...data } = o;
       const { error } = await supabase.from("market_offers").upsert({ id: o.id, request_id: o.requestId, office_id: me, data: data as never, status: o.status, updated_at: new Date().toISOString() });
-      if (error) console.warn("offer sync", error.message);
-      synced.set(key, j);
+      if (error) console.warn("offer sync", error.message); else synced.set(key, j);
     } else if (synced.has(key)) {
       const { error } = await supabase.from("market_offers").update({ status: o.status }).eq("id", o.id);
       if (error) console.warn("offer status sync", error.message); else synced.set(key, j);
@@ -109,7 +133,8 @@ async function push() {
   for (const t of s.threads) {
     if (isDemoThread(t)) continue;
     for (let i = 0; i < t.messages.length; i++) {
-      const m = t.messages[i]!;
+      const m = t.messages[i];
+      if (!m) continue;
       if (m.sid || m.from !== "me" || (!m.text && !m.offerId)) continue;
       const { data, error } = await supabase.from("market_messages").insert({ request_id: t.requestId, office_id: t.officeId === "me" ? me : t.officeId, body: m.text, offer_id: m.offerId ?? null }).select("id").single();
       if (error) { console.warn("message sync", error.message); continue; }
