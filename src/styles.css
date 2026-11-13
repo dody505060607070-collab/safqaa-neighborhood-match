@@ -108,13 +108,14 @@
 @utility type-caret { &::after { content: "|"; margin-inline-start: 2px; color: var(--gold); animation: caret 1s steps(1) infinite; } }
 
 /* Scroll reveal: JS adds .reveal, then .is-in when visible. Alternates sides. */
-.reveal { opacity: 0; transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); transform: translateY(22px); }
-.reveal[data-side="start"] { transform: translateX(36px); }
-.reveal[data-side="end"] { transform: translateX(-36px); }
+.reveal { transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+.js-reveal .reveal:not(.is-in) { opacity: 0; transform: translateY(22px); }
+.js-reveal .reveal[data-side="start"]:not(.is-in) { transform: translateX(36px); }
+.js-reveal .reveal[data-side="end"]:not(.is-in) { transform: translateX(-36px); }
 .reveal.is-in { opacity: 1; transform: none; }
 .press { transition: transform .15s; } .press:active { transform: scale(.97); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .js-reveal .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; }
 }

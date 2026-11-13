@@ -39,8 +39,14 @@ export function useScrollReveal(dep?: unknown) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
-    if (!root || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+    if (!root) return;
+    const showAll = () => root.querySelectorAll(".reveal:not(.is-in)").forEach((el) => el.classList.add("is-in"));
+    if (typeof IntersectionObserver === "undefined") return;
+    document.documentElement.classList.add("js-reveal");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.01 });
+    // Safety net: content must never stay hidden if the observer misses an element.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const armFallback = () => { if (timer) clearTimeout(timer); timer = setTimeout(showAll, 1200); };
     const scan = () => {
       root.querySelectorAll<HTMLElement>("main > *:not(.reveal), main > section > *:not(h2):not(.reveal), [data-reveal]:not(.reveal)").forEach((el, i) => {
         if (el.closest("[role=dialog]") || el.tagName === "DIV" && el.classList.contains("sticky")) return;
@@ -49,11 +55,12 @@ export function useScrollReveal(dep?: unknown) {
         el.style.transitionDelay = `${Math.min(i, 6) * 60}ms`;
         io.observe(el);
       });
+      armFallback();
     };
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(root, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
+    return () => { io.disconnect(); mo.disconnect(); if (timer) clearTimeout(timer); showAll(); };
   }, [dep]);
   return ref;
 }

@@ -7,14 +7,15 @@ import { initials } from "@/lib/format";
 import logoSrc from "@/assets/safqa-logo.png";
 
 export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean }) {
-  const s = size === "lg" ? 140 : size === "md" ? 88 : 44;
+  const s = size === "lg" ? 160 : size === "md" ? 104 : 72;
   return (
-    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("rounded-[22%] object-cover shadow-sm", animate && "anim-pop")} style={{ width: s, height: s }} />
+    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("mx-auto block rounded-[22%] object-contain shadow-md ring-1 ring-gold/30", animate && "anim-pop")} style={{ width: s, height: s }} />
   );
 }
 
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
-  const ref = useScrollReveal();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const ref = useScrollReveal(pathname);
   return (
     <div ref={ref} className={cn("min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
