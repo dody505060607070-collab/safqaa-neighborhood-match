@@ -8,7 +8,7 @@ import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/admin/requests")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
   head: () => seo("الطلبات والتوزيع", "مراجعة المطابقة والتسليم."), component: Requests,
 });
 const sel = "h-12 w-full rounded-[14px] border bg-card px-4 text-sm";

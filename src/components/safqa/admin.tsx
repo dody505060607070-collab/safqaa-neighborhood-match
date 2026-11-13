@@ -160,6 +160,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
     const d = ref.current; if (!d) return;
     if (req) { setShown(req); opener.current = document.activeElement; if (!d.open) d.showModal(); requestAnimationFrame(() => setOpen(true)); }
     else if (d.open) { setOpen(false); const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420; const t = setTimeout(() => { d.close(); (opener.current as HTMLElement | null)?.focus?.(); }, delay); return () => clearTimeout(t); }
+    return undefined;
   }, [req]);
   const r = shown;
   const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
