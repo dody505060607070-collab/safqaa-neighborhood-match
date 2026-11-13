@@ -77,3 +77,4 @@ export const changeWorkTask = (id: string, status: string) => import("./work").t
 
 export const uploadPrivateAttachment = (file: File) => import("./attachments").then((m) => m.uploadFile(file));
 export const getAttachmentUrl = (path: string) => import("./attachments").then((m) => m.openFile(path));
+export function clearAccountState() { replaceState({ ...initial, role: null, verified: false, cloudUser: null, name: "", email: "", requests: [], offers: [], threads: [], properties: [] }); }
