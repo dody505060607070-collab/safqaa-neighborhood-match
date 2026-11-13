@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Body, Btn, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
+import { toSaudiE164 } from "@/lib/phone";
 import { seo } from "@/lib/seo";
 import { getState, setState } from "@/lib/store";
 import { demoRole } from "@/lib/demo-auth";
@@ -14,7 +15,8 @@ function Phone() {
   const [loading, setLoading] = useState(false);
   const nav = useNavigate();
   const submit = () => {
-    const digits = phone.replace(/\D/g, "").replace(/^0/, "");
+    const e164 = toSaudiE164(phone);
+    const digits = e164 ? e164.slice(4) : "";
     if (!validSaudiMobile(digits)) return setErr("أدخل رقم جوال سعودي صحيح يبدأ بـ 5 ومكوّن من 9 أرقام");
     if (!agree) return setErr("يلزم الموافقة على الشروط والأحكام وسياسة الخصوصية");
     setErr(undefined); setLoading(true);
@@ -33,7 +35,7 @@ function Phone() {
       <Body>
         <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">
           <span dir="ltr" className="shrink-0 whitespace-nowrap font-semibold">🇸🇦 +966</span><span className="h-6 w-px bg-border" />
-          <input inputMode="numeric" autoComplete="tel-national" aria-label="رقم الجوال" placeholder="5X XXX XXXX" value={phone} maxLength={10}
+          <input inputMode="numeric" autoComplete="tel-national" aria-label="رقم الجوال" placeholder="5X XXX XXXX" value={phone} maxLength={16}
             onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ""))} className="h-full flex-1 bg-transparent text-lg outline-none" />
         </div>
         <label className="flex items-start gap-3 text-sm">
