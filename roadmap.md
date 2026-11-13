@@ -1,9 +1,9 @@
 # Roadmap
-- [ ] Complete remaining launch work requested in log 2026-11-13 13:08: request submission reliability, paginated lists, office team permissions, task inbox, private attachments, verified deletion, and authenticated checks; external services remain blocked on their setup.
+- [ ] Complete launch audit requested in log 2026-11-13 13:08 (authenticated checks need preview sign-in; delegated marketplace access, strict CSP/MFA and device measurements remain pending)
 - [ ] Finish desktop and signed-in page audit (54 mobile routes checked in demo; admin account needed)
 - [ ] Verify authenticated request/offer/chat journeys (needs signed-in preview account)
-- [ ] Implement durable request/chat attachments (currently explicitly unavailable)
-- [ ] Implement verified permanent account deletion (currently explicitly unavailable)
+- [x] Private request/chat attachments implemented; real-account upload/read remains unverified (needs preview sign-in)
+- [x] Authenticated permanent account deletion implemented; destructive end-to-end check needs a disposable test account
 - [x] Explain WhatsApp QR/instance integration; user chose to defer
 - [x] Compare original design reference sheets with mobile pages
 - [ ] WhatsApp notifications (deferred by user)
@@ -20,15 +20,17 @@
 - [x] Real notifications (offers, messages, requests, office status, contracts) + live bell
 - [x] Admin insights: live presence, daily report, wins/losses, exits, CSV export; look preview; WhatsApp setup page
 - [ ] WhatsApp via user's Hostinger server (needs server type, instance, API URL, key)
-- [ ] Phone push notifications (needs Firebase account + native app build)
-- [ ] Staff roles, task inbox, automations, morning report delivery by WhatsApp
+- [ ] Verify phone push delivery (Firebase connected; needs native app build and device)
+- [x] Durable team invitations and task inbox; automatic office-review and contract-follow-up tasks
+- [ ] Full delegated marketplace permissions for office staff (not yet implemented)
+- [ ] Morning report delivery by WhatsApp (needs configured server and recipient consent)
 
 ## Production readiness (log 2026-11-13 12:45) — remaining
 - [x] Use `toSaudiE164` in phone sign-in
-- [ ] Server-side rate limits (login, request creation, contact reveal) — needs edge/KV choice
-- [ ] Strict CSP after testing; MFA for admin accounts
-- [ ] Idempotency key on request creation; pagination on market lists
+- [ ] Server-side attempt limits — no standard limiter; needs agreement on limits and durable ad-hoc tradeoff
+- [ ] Strict CSP and admin MFA (implementation pending; needs authenticated regression checks)
+- [x] Retry-safe draft request identity and acknowledged cloud save; paginated request views and bounded market read batches
 - [ ] Performance measurement (LCP/INP/CLS) on real devices
 - [x] Owner emails granted admin (2 emails)
 - [x] Phone push via Firebase (needs native build with google-services.json / APNs key)
-- [ ] Office team permissions + task inbox
+- [x] Office team/task permissions enforced by database; invitations require confirmed email

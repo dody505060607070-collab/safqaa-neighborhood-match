@@ -48,3 +48,8 @@ use the editor.
 - WhatsApp server credentials live in the admin-only `whatsapp_config` row and are used only inside admin-checked server functions (`src/lib/whatsapp.functions.ts`); the API key is never returned to the browser.
 - Owner/admin can also be granted by confirmed email via `owner_emails` (DB trigger), mirroring `owner_phones`.
 - Phone push: devices register FCM tokens in `push_tokens` (`src/lib/push.ts`, native only); a per-minute cron hits `/api/public/push/dispatch` (cron-secret auth) which sends unpushed `notifications` rows through the Firebase connector and marks `pushed_at`.
+
+- Request submission uses a persistent draft identity and awaits the acknowledged market write before navigating; retries must not create a second row.
+- Team and task screens access durable state through store wrappers backed by work.ts; membership RPCs and task RLS enforce permissions, and team roles never imply platform admin authority.
+- Private attachment paths are stored on requests/messages; signed URLs are short-lived and Storage RLS follows the containing record's read access.
+- Account deletion accepts only a literal confirmation, takes identity from authenticated middleware, removes owned files through Storage, cleans app rows transactionally, then deletes the auth identity; sign-out clears cached personal state.
