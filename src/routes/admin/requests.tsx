@@ -1,28 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AdminShell } from "@/components/safqa/admin";
-import { OFFICES, purposeLabel, typeLabel } from "@/lib/data";
-import { range } from "@/lib/format";
-import { officeCanReceive } from "@/lib/matching";
-import { asMatchOffice } from "@/components/safqa/office";
+import { useState } from "react";
+import { FileText } from "lucide-react";
+import { AdminShell, Card, Pill, RequestDrawer, statusLabel, useMatchedOffices } from "@/components/safqa/admin";
+import { purposeLabel, typeLabel, type Req } from "@/lib/data";
+import { num } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/admin/requests")({ head: () => seo("الطلبات والتوزيع", "مراجعة المطابقة والتسليم."), component: Requests });
-const DEMO_COVER = { aldiyar: "بريدة", almaskan: "بريدة", alofoq: "بريدة" } as Record<string, string>;
+export const Route = createFileRoute("/admin/requests")({
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  head: () => seo("الطلبات والتوزيع", "مراجعة المطابقة والتسليم."), component: Requests,
+});
+const sel = "h-12 w-full rounded-[14px] border bg-card px-4 text-sm";
 function Requests() {
   const app = useApp();
-  const offices = [
-    ...OFFICES.map((o) => ({ name: o.name, m: { status: "approved" as const, entitlement: "active" as const, coverage: [{ city: DEMO_COVER[o.id]!, districts: "all" as const }], types: ["apartment" as const, "villa" as const], purposes: ["rent" as const, "buy" as const] } })),
-    ...(app.office.status !== "none" ? [{ name: app.office.name + " (حسابك)", m: asMatchOffice(app.office) }] : []),
-  ];
+  const { q: q0 } = Route.useSearch();
+  const [q, setQ] = useState(q0 ?? "");
+  const [status, setStatus] = useState("");
+  const [type, setType] = useState("");
+  const [open, setOpen] = useState<Req | null>(() => (q0 ? app.requests.find((r) => r.id === q0) ?? null : null));
+  const match = useMatchedOffices();
+  const list = app.requests.filter((r) => (!q || r.id.toLowerCase().includes(q.toLowerCase()) || r.city.includes(q)) && (!status || r.status === status) && (!type || r.type === type));
   return (
     <AdminShell title="الطلبات والتوزيع">
-      <p className="text-sm text-muted-foreground">المطابقة: مكتب معتمد + غير موقوف + استحقاق فعّال + مدينة/حي ضمن النطاق + نوع وغرض مطابقان.</p>
-      <div className="overflow-x-auto rounded-[18px] border bg-card"><table className="w-full text-sm"><thead className="bg-muted"><tr>{["الطلب", "التفاصيل", "الميزانية", "المكاتب المطابقة", "العروض"].map((h) => <th key={h} className="p-3 text-start">{h}</th>)}</tr></thead>
-        <tbody>{app.requests.map((r) => { const matched = offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts })); return (
-          <tr key={r.id} className="border-t align-top"><td className="ltr p-3">{r.id}</td><td className="p-3">{typeLabel(r.type)} {purposeLabel(r.purpose)} • {r.city}</td><td className="p-3">{range(r.min, r.max, r.period)}</td>
-            <td className="p-3">{r.status !== "active" ? <span className="text-muted-foreground">مغلق — لا توزيع</span> : matched.length ? matched.map((m) => <div key={m.name}>{m.name}</div>) : <span className="text-destructive">لا يوجد مكتب مطابق</span>}</td>
-            <td className="p-3">{app.offers.filter((o) => o.requestId === r.id).length}</td></tr>); })}</tbody></table></div>
+      <Card><p className="flex items-center gap-4 text-[15px]"><FileText className="size-[18px] text-muted-foreground" />المطابقة حسب اعتماد المكتب واستحقاقه ونطاقه ونوع الطلب</p></Card>
+      <Card title="الطلبات الحالية">
+        <div className="mb-6 grid gap-5 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="رقم الطلب أو المدينة" aria-label="بحث" className={sel} />
+          <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="الحالة" className={sel}><option value="">الحالة: الكل</option><option value="active">نشط</option><option value="closed">مغلق</option><option value="expired">منتهي</option></select>
+          <select value={type} onChange={(e) => setType(e.target.value)} aria-label="نوع العقار" className={sel}><option value="">نوع العقار: الكل</option>{[...new Set(app.requests.map((r) => r.type))].map((t) => <option key={t} value={t}>{typeLabel(t)}</option>)}</select>
+        </div>
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="bg-muted text-xs text-muted-foreground">{["الطلب", "المدينة", "الميزانية", "المكاتب المطابقة", "العروض", "الحالة"].map((h, i) => <th key={h} className={`p-4 text-start font-normal ${i === 0 ? "rounded-s-[12px]" : ""} ${i === 5 ? "rounded-e-[12px]" : ""}`}>{h}</th>)}</tr></thead>
+          <tbody>{list.map((r) => { const m = match(r); return (
+            <tr key={r.id} tabIndex={0} onClick={() => setOpen(r)} onKeyDown={(e) => e.key === "Enter" && setOpen(r)} className="cursor-pointer border-b hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-primary">
+              <td className="p-5 font-bold"><span className="ltr">{r.id}</span> • {typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-5">{r.city}</td><td className="ltr p-5 text-end">{num(r.min)} – {num(r.max)}</td>
+              <td className="p-5">{r.status !== "active" ? "مغلق — لا توزيع" : m.length ? m.map((x) => x.short).join("، ") : <span className="text-destructive">لا يوجد مكتب مطابق</span>}</td>
+              <td className="p-5">{app.offers.filter((o) => o.requestId === r.id).length}</td><td className="p-5"><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></td></tr>); })}</tbody></table>
+          {list.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات مطابقة</p>}</div>
+        <p className="mt-6 text-xs text-muted-foreground">اضغط صف الطلب لفتح التفاصيل في لوحة جانبية</p>
+      </Card>
+      <RequestDrawer req={open} onClose={() => setOpen(null)} />
     </AdminShell>
   );
 }

@@ -145,6 +145,7 @@ export function useMatchedOffices() {
   ];
   return (r: Req) => r.status !== "active" ? [] : offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts }));
 }
+export const offersLabel = (n: number) => (n === 1 ? "عرض واحد" : n === 2 ? "عرضان" : `${n} عروض`);
 export const statusLabel = (s: Req["status"]) => (s === "active" ? "نشط" : s === "closed" ? "مغلق" : s === "expired" ? "منتهي" : "مسودة");
 
 /** Side panel for a request: slides in (420ms), dims the page, traps and restores focus. */
@@ -163,7 +164,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
   const r = shown;
   const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
   const matched = r ? match(r) : [];
-  const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", `${offers} ${offers === 2 ? "" : "عروض"}`.trim() === "2" ? "عرضان" : `${offers} عروض`]] : [];
+  const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
   return (
     <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-labelledby="req-drawer-title"
       className={cn("admin-bento m-0 h-dvh max-h-none w-full max-w-[430px] bg-transparent p-0 backdrop:bg-foreground/0 backdrop:transition-colors backdrop:duration-200", open && "backdrop:bg-[#20392e]/30")} style={{ marginInlineStart: "auto" }}>
