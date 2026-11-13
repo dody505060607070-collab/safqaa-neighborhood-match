@@ -32,6 +32,7 @@ export function useUiPrefs(): UiPrefs {
 }
 
 const EN: Record<string, string> = {
+  'الموظفون': 'Employees', 'الموظفون والمهام': 'Employees & tasks', 'مهام مفتوحة': 'Open tasks', 'مهام مكتملة': 'Completed tasks', 'مهمة جديدة': 'New task', 'تعديل المهمة': 'Edit task', 'إضافة موظف': 'Add employee', 'تعديل الموظف': 'Edit employee', 'اسم الموظف': 'Employee name', 'المسمى الوظيفي (اختياري)': 'Job title (optional)', 'تفاصيل المهمة': 'Task details', 'مهمة عاجلة': 'Urgent task', 'روابط (اختياري)': 'Links (optional)', 'صورة أو ملف (اختياري)': 'Image or file (optional)', 'حفظ المهمة': 'Save task', 'حفظ الموظف': 'Save employee', 'بحث المهام': 'Search tasks', 'غير محدد': 'Unassigned', 'عاجلة': 'Urgent', 'قيد العمل': 'In progress', 'مفتوحة': 'Open', 'مكتملة': 'Completed', 'لا توجد مهام': 'No tasks', 'لا يوجد موظفون': 'No employees', 'نشط': 'Active', 'غير نشط': 'Inactive', 'تلقائية': 'Automatic', 'بانتظار إرسال واتساب': 'WhatsApp send pending', 'قبله خادم واتساب · الوصول غير مؤكد': 'Accepted by WhatsApp server · delivery unconfirmed', 'المهام': 'Tasks', 'المسؤول': 'Assignee', 'موعد المهمة': 'Due date', 'إزالة المرفقات': 'Remove attachments', 'إغلاق': 'Close',
   ...(SCREENS_EN as Record<string, string>),
   "الرئيسية": "Home", "طلباتي": "My requests", "الرسائل": "Messages", "حسابي": "Account", "الطلبات": "Requests", "عروضي": "My offers", "عقاراتي": "Properties",
   "الإشعارات": "Notifications", "عرض كل الإشعارات": "View all notifications", "لا توجد إشعارات": "No notifications", "رسالة جديدة": "New message",

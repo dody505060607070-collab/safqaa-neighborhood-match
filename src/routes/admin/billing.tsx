@@ -6,6 +6,9 @@ import { AdminShell } from "@/components/safqa/admin";
 import { periodLabel } from "@/components/safqa/plans";
 import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
+import { Btn } from '@/components/safqa/ui';
+import { Layers3, Plus, Check, CreditCard } from 'lucide-react';
+import { Stat } from '@/components/safqa/admin';
 
 export const Route = createFileRoute("/admin/billing")({ head: () => seo("الباقات والاشتراكات", "إدارة باقات المكاتب وتفعيل الاشتراكات."), component: Billing });
 const input = "h-11 rounded-[12px] border bg-card px-3";
@@ -34,26 +37,27 @@ function Billing() {
   };
   const now = Date.now();
   return (
-    <AdminShell title="الباقات والاشتراكات">
-      <section className="space-y-3 rounded-[22px] bg-card p-5">
+    <AdminShell title="الباقات والاشتراكات" subtitle="">
+      <div className="grid gap-4 sm:grid-cols-3"><Stat featured label="الباقات المتاحة" value={(plans.data ?? []).filter(x => x.active).length} /><Stat label="اشتراكات فعالة" value={(subs.data ?? []).filter(x => new Date(x.ends_at).getTime() > now).length} /><Stat label="اشتراكات منتهية" value={(subs.data ?? []).filter(x => new Date(x.ends_at).getTime() <= now).length} /></div>
+      <section className="space-y-4 border-y py-5">
         <h2 className="font-bold">الباقات</h2>
         <p className="text-sm text-muted-foreground">اترك السعر فارغًا لعرض «الأسعار قريبًا» للمكاتب.</p>
         <div className="flex flex-wrap gap-2">
           <input aria-label="اسم الباقة" placeholder="اسم الباقة" className={input} value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} />
           <select aria-label="المدة" className={input} value={p.period} onChange={(e) => setP({ ...p, period: e.target.value })}><option value="monthly">شهري</option><option value="yearly">سنوي</option></select>
           <input aria-label="السعر بالريال" placeholder="السعر (ريال)" inputMode="decimal" className={input} value={p.price} onChange={(e) => setP({ ...p, price: e.target.value })} />
-          <button onClick={() => void addPlan()} className="h-11 rounded-[12px] bg-primary px-4 font-semibold text-primary-foreground">إضافة</button>
+          <Btn onClick={() => void addPlan()} className="h-11 w-auto px-4"><Plus className="size-4" />إضافة باقة</Btn>
         </div>
-        {(plans.data ?? []).map((x) => <div key={x.id} className="flex items-center gap-3 border-t pt-2 text-sm"><b className="flex-1">{x.name}</b><span>{x.price_sar != null ? `${x.price_sar} ريال ${periodLabel(x.period)}` : "بدون سعر"}</span><button className="text-primary underline" onClick={() => void toggle(x.id, !x.active)}>{x.active ? "إيقاف" : "تفعيل"}</button></div>)}
       </section>
-      <section className="space-y-3 rounded-[22px] bg-card p-5">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{(plans.data ?? []).map(x => <article key={x.id} className="admin-glass flex min-h-64 flex-col rounded-lg border p-6" data-interactive><div className="flex items-center justify-between"><Layers3 className="size-6 text-primary" /><span className="rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground">{x.active ? 'متاحة' : 'موقوفة'}</span></div><h3 className="mt-5 break-words text-xl font-bold">{x.name}</h3><p className="mt-3 text-3xl font-bold">{x.price_sar != null ? x.price_sar.toLocaleString('ar-SA') : 'الأسعار قريبًا'}{x.price_sar != null && <span className="ms-2 text-sm font-normal text-muted-foreground">ريال</span>}</p><p className="mt-2 text-sm text-muted-foreground">{periodLabel(x.period)}</p><div className="mt-5 flex items-center gap-2 border-t pt-4 text-sm"><Check className="size-4 text-primary" />اشتراك للمكاتب العقارية</div><Btn className="mt-5 h-10" variant={x.active ? 'outline' : 'primary'} onClick={() => void toggle(x.id, !x.active)}>{x.active ? 'إيقاف الباقة' : 'تفعيل الباقة'}</Btn></article>)}</div>
+      <section className="space-y-4 border-y py-5">
         <h2 className="font-bold">تفعيل اشتراك بعد التعاقد</h2>
         <div className="flex flex-wrap gap-2">
           <input aria-label="معرّف حساب المكتب" placeholder="معرّف حساب المكتب" dir="ltr" className={input} value={s.office_user_id} onChange={(e) => setS({ ...s, office_user_id: e.target.value.trim() })} />
           <input aria-label="اسم المكتب" placeholder="اسم المكتب" className={input} value={s.office_name} onChange={(e) => setS({ ...s, office_name: e.target.value })} />
           <select aria-label="الباقة" className={input} value={s.plan_id} onChange={(e) => setS({ ...s, plan_id: e.target.value })}><option value="">بدون باقة</option>{(plans.data ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
           <input aria-label="تاريخ الانتهاء" type="date" className={input} value={s.ends_at} onChange={(e) => setS({ ...s, ends_at: e.target.value })} />
-          <button onClick={() => void activate()} className="h-11 rounded-[12px] bg-primary px-4 font-semibold text-primary-foreground">تفعيل</button>
+          <Btn onClick={() => void activate()} className="h-11 w-auto px-4"><CreditCard className="size-4" />تفعيل</Btn>
         </div>
         <p className="text-xs text-muted-foreground">معرّف حساب المكتب يظهر للمكتب في صفحة «حسابي».</p>
         {(subs.data ?? []).map((x) => <div key={x.id} className="flex items-center gap-3 border-t pt-2 text-sm"><b className="flex-1">{x.office_name}</b><span>حتى {new Date(x.ends_at).toLocaleDateString("ar-SA")}</span><span className={new Date(x.ends_at).getTime() > now ? "font-semibold text-primary" : "text-destructive"}>{new Date(x.ends_at).getTime() > now ? "فعّال" : "منتهي"}</span></div>)}
