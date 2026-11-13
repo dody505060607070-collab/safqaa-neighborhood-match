@@ -1,0 +1,30 @@
+CREATE FUNCTION public.delete_own_app_data() RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE _uid uuid:=auth.uid(); BEGIN IF _uid IS NULL THEN RAISE EXCEPTION 'Unauthorized'; END IF;
+DELETE FROM public.work_tasks WHERE office_id=_uid; UPDATE public.work_tasks SET assignee=NULL WHERE assignee=_uid;
+DELETE FROM public.office_members WHERE user_id=_uid OR office_id=_uid;
+DELETE FROM public.market_messages WHERE client_id=_uid OR office_id=_uid OR sender_id=_uid;
+DELETE FROM public.market_offers WHERE client_id=_uid OR office_id=_uid;
+DELETE FROM public.market_requests WHERE client_id=_uid;
+DELETE FROM public.office_profiles WHERE user_id=_uid;
+DELETE FROM public.notifications WHERE user_id=_uid;
+DELETE FROM public.push_tokens WHERE user_id=_uid;
+DELETE FROM public.app_events WHERE user_id=_uid;
+DELETE FROM public.user_state WHERE user_id=_uid;
+DELETE FROM public.user_roles WHERE user_id=_uid;
+DELETE FROM public.contract_requests WHERE user_id=_uid;
+DELETE FROM public.subscriptions WHERE office_user_id=_uid;
+UPDATE public.subscriptions SET created_by=NULL WHERE created_by=_uid;
+UPDATE public.audit_log SET actor=NULL WHERE actor=_uid;
+END $$;
+REVOKE ALL ON FUNCTION public.delete_own_app_data() FROM PUBLIC; GRANT EXECUTE ON FUNCTION public.delete_own_app_data() TO authenticated;
+CREATE FUNCTION public.market_request_validate() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ DECLARE _path text; BEGIN
+IF NEW.city='' OR NEW.type NOT IN ('apartment','villa','floor','land','office','shop') OR NEW.purpose NOT IN ('rent','buy') OR NEW.status NOT IN ('active','closed','expired','draft') THEN RAISE EXCEPTION 'Invalid request'; END IF;
+IF coalesce((NEW.data->>'min')::numeric,0)<=0 OR coalesce((NEW.data->>'max')::numeric,0)<(NEW.data->>'min')::numeric THEN RAISE EXCEPTION 'Invalid budget'; END IF;
+IF NEW.data ? 'attachments' THEN IF jsonb_typeof(NEW.data->'attachments')<>'array' THEN RAISE EXCEPTION 'Invalid attachments'; END IF;
+FOR _path IN SELECT jsonb_array_elements_text(NEW.data->'attachments') LOOP IF split_part(_path,'/',1)<>NEW.client_id::text THEN RAISE EXCEPTION 'Invalid attachment owner'; END IF; END LOOP; END IF;
+RETURN NEW; END $$;
+CREATE TRIGGER market_request_validate BEFORE INSERT OR UPDATE ON public.market_requests FOR EACH ROW EXECUTE FUNCTION public.market_request_validate();
+CREATE FUNCTION public.market_message_attachment_validate() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ DECLARE _path text; BEGIN
+IF jsonb_typeof(NEW.attachments)<>'array' THEN RAISE EXCEPTION 'Invalid attachments'; END IF;
+FOR _path IN SELECT jsonb_array_elements_text(NEW.attachments) LOOP IF split_part(_path,'/',1)<>NEW.sender_id::text THEN RAISE EXCEPTION 'Invalid attachment owner'; END IF; END LOOP;
+RETURN NEW; END $$;
+CREATE TRIGGER market_message_attachment_validate BEFORE INSERT OR UPDATE ON public.market_messages FOR EACH ROW EXECUTE FUNCTION public.market_message_attachment_validate();

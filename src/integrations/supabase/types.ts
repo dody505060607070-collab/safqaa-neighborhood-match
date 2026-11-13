@@ -586,6 +586,7 @@ export type Database = {
     Functions: {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
       admin_metrics: { Args: never; Returns: Json }
+      delete_own_app_data: { Args: never; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
