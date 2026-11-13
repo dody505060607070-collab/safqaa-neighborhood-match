@@ -7,9 +7,9 @@ import { initials } from "@/lib/format";
 import logoSrc from "@/assets/safqa-logo.png";
 
 export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean }) {
-  const s = size === "lg" ? 160 : size === "md" ? 104 : 72;
+  const s = size === "lg" ? 160 : size === "md" ? 104 : 52;
   return (
-    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("mx-auto block rounded-[22%] object-contain shadow-md ring-1 ring-gold/30", animate && "anim-pop")} style={{ width: s, height: s }} />
+    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("block shrink-0 rounded-[22%] object-contain shadow-md ring-1 ring-gold/30", animate && "anim-pop")} style={{ width: s, height: s }} />
   );
 }
 
@@ -44,7 +44,7 @@ export function TopBar({ title, back = true, backTo, actions }: { title?: string
 export function PageHead({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="px-6 pb-4 pt-2 text-center">
-      <div className="anim-fade-up"><Logo size="sm" /></div>
+      <div className="anim-fade-up flex justify-center"><Logo size="md" /></div>
       <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={title} text={title} delay={120} /></h1>
       {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{sub}</p>}
     </div>
