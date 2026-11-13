@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { toSaudiE164 } from "@/lib/phone";
+import { loadWaCfg, waSendText } from "@/lib/wa-server";
 import { canSend, checkCodeState, OTP_TTL_MS, phoneLoginEmail } from "@/lib/otp";
 
 const digitsOf = (phone: string) => { const e = toSaudiE164(phone); if (!e) throw new Error("رقم جوال غير صالح"); return e.slice(1); };
@@ -8,14 +9,9 @@ const hash = async (salt: string, code: string) => hex(await crypto.subtle.diges
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 
 async function sendWhatsapp(db: any, digits: string, text: string): Promise<"sent" | "not_configured"> {
-  const { data: c } = await db.from("whatsapp_config").select("provider, api_url, instance, api_key").eq("id", 1).maybeSingle();
-  if (!c?.api_url || !c?.api_key) return "not_configured";
-  const isEvo = c.provider === "evolution";
-  const url = isEvo ? `${c.api_url}/message/sendText/${encodeURIComponent(c.instance)}` : `${c.api_url}/api/sendText`;
-  const headers: Record<string, string> = { "Content-Type": "application/json", ...(isEvo ? { apikey: c.api_key } : { "X-Api-Key": c.api_key }) };
-  const body = isEvo ? { number: digits, text } : { session: c.instance, chatId: `${digits}@c.us`, text };
-  const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
-  if (!res.ok) { const t = await res.text(); console.error(`WhatsApp send failed [${res.status}]: ${t.slice(0, 300)}`); throw new Error(`تعذّر إرسال الرمز عبر واتساب (${res.status})`); }
+  const c = await loadWaCfg(db);
+  if (!c) return "not_configured";
+  try { await waSendText(c, digits, text); } catch { throw new Error("تعذّر إرسال الرمز عبر واتساب"); }
   return "sent";
 }
 
