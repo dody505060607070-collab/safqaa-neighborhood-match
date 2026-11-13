@@ -32,13 +32,13 @@ export async function waStatus(c: WaCfg): Promise<{ connected: boolean; number: 
       const fj: any = await f.json().catch(() => null);
       const it = Array.isArray(fj) ? fj[0] : fj;
       const owner = it?.ownerJid ?? it?.instance?.owner ?? it?.owner ?? null;
-      number = owner ? String(owner).split("@")[0].split(":")[0] : null;
+      number = owner ? (String(owner).split(/[@:]/)[0] ?? null) : null;
     }
     return { connected: state === "open", number, state };
   }
   const r = await fetch(`${c.api_url}/api/sessions/${inst(c)}`, { headers: hdr(c), signal: AbortSignal.timeout(10000) });
   const j: any = await r.json().catch(() => ({}));
-  const id = j.me?.id ? String(j.me.id).split("@")[0] : null;
+  const id = j.me?.id ? (String(j.me.id).split("@")[0] ?? null) : null;
   return { connected: j.status === "WORKING", number: id, state: j.status ?? null };
 }
 
