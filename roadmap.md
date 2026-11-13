@@ -21,3 +21,10 @@
 - [ ] WhatsApp via user's Hostinger server (needs server type, instance, API URL, key)
 - [ ] Phone push notifications (needs Firebase account + native app build)
 - [ ] Staff roles, task inbox, automations, morning report delivery by WhatsApp
+
+## Production readiness (log 2026-11-13 12:45) — remaining
+- [ ] Use `toSaudiE164` in all phone inputs/auth
+- [ ] Server-side rate limits (login, request creation, contact reveal) — needs edge/KV choice
+- [ ] Strict CSP after testing; MFA for admin accounts
+- [ ] Idempotency key on request creation; pagination on market lists
+- [ ] Performance measurement (LCP/INP/CLS) on real devices
