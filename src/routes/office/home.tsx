@@ -12,7 +12,7 @@ function OfficeHome() {
   const app = useApp();
   const reqs = app.office.entitlement === "expired" ? [] : visibleRequests(app).filter(r => !r.demo);
   const mine = app.offers.filter((o) => o.officeId === "me" && !o.demo);
-  const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.filter(t => !t.officeId.startsWith("o")).length], ["عقارات", app.properties.filter(p => p.officeId === "me").length]] as const;
+  const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.filter(t => t.officeId === "me").length], ["عقارات", app.properties.length]] as const;
   return (
     <MobileFrame>
       <header className="flex h-16 items-center gap-3 px-4"><Logo size="sm" /><p className="flex-1 truncate font-semibold">{app.office.name}</p><BellLink /><Link to="/account" aria-label="حسابي" className="grid size-12 place-items-center"><Settings2 className="size-6" /></Link></header>
