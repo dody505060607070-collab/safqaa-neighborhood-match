@@ -766,6 +766,7 @@ export type Database = {
     Functions: {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
       admin_metrics: { Args: never; Returns: Json }
+      admin_office_detail: { Args: { _office: string }; Returns: Json }
       admin_request_matches: {
         Args: never
         Returns: {
@@ -842,6 +843,14 @@ export type Database = {
       }
       office_team_manager: { Args: { _office: string }; Returns: boolean }
       office_team_member: { Args: { _office: string }; Returns: boolean }
+      phone_auth_identity: {
+        Args: { _phone: string }
+        Returns: {
+          email: string
+          id: string
+        }[]
+      }
+      public_office_profile: { Args: { _office: string }; Returns: Json }
       request_task_resend: {
         Args: { _confirmed?: boolean; _task: string }
         Returns: undefined

@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 
 import { loadWaCfg, waSendText } from "@/lib/wa-server";
-import { toSaudiE164 } from "@/lib/phone";
+import { notificationRecipient } from "@/lib/notification-recipient";
 
-// Sends each new notification to the recipient's WhatsApp (auth phone, else office phone). Max 30/min to protect the number.
+// Office delivery uses the nominated office phone; other accounts use the confirmed auth phone.
 async function sendWhatsappNotifications(db: any) {
   const c = await loadWaCfg(db);
   if (!c) return { status: "not_configured" };
@@ -13,10 +13,12 @@ async function sendWhatsappNotifications(db: any) {
   let sent = 0, skipped = 0;
   const origin = "https://safqaa.lovable.app";
   for (const n of items ?? []) {
-    let phone: string | null = null;
-    const { data: u } = await db.auth.admin.getUserById(n.user_id);
-    phone = u?.user?.phone ? toSaudiE164(u.user.phone) ?? `+${u.user.phone}` : null;
-    if (!phone) { const { data: o } = await db.from("office_profiles").select("phone").eq("user_id", n.user_id).maybeSingle(); phone = o?.phone ? toSaudiE164(o.phone) : null; }
+    const [account, office] = await Promise.all([
+      db.auth.admin.getUserById(n.user_id),
+      db.from("office_profiles").select("phone").eq("user_id", n.user_id).maybeSingle(),
+    ]);
+    if (account.error || office.error) continue;
+    const phone = notificationRecipient(office.data?.phone, account.data?.user?.phone);
     try {
       if (phone) { await waSendText(c, phone.replace(/\D/g, ""), `*${n.title}*\n${n.body ?? ""}\n\n${origin}`); sent++; } else skipped++;
       await db.from("notifications").update({ whatsapp_sent_at: new Date().toISOString() }).eq("id", n.id);

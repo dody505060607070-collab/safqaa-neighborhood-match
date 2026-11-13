@@ -1,15 +1,17 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Body, Btn, Field, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
 import { COUNTRIES, toE164 } from "@/lib/phone";
 import { seo } from "@/lib/seo";
-import { getState, setState } from "@/lib/store";
+import { getState, setState, useApp } from "@/lib/store";
+import { accountDestination } from "@/lib/auth-access";
 import { demoRole } from "@/lib/demo-auth";
 import { sendPhoneCode } from "@/lib/phone-auth.functions";
 
 export const Route = createFileRoute("/auth/phone")({ head: () => seo("دخولك بخطوة", "أدخل رقم جوالك للدخول."), component: Phone });
 export const validSaudiMobile = (v: string) => /^5\d{8}$/.test(v);
 function Phone() {
+  const app = useApp();
   const [phone, setPhone] = useState("");
   const [cc, setCc] = useState("966");
   const [name, setName] = useState("");
@@ -18,7 +20,9 @@ function Phone() {
   const [loading, setLoading] = useState(false);
   const [off, setOff] = useState(false);
   const nav = useNavigate();
+  useEffect(() => { if (app.ready && app.verified && app.cloudUser) void nav({ to: accountDestination(app.role, app.office.status, app.afterAuth), replace: true }); }, [app.ready, app.verified, app.cloudUser, app.role, app.office.status, app.afterAuth, nav]);
   const submit = () => {
+    if (loading) return;
     const e164 = toE164(phone, cc);
     if (!e164) return setErr(cc === "966" ? "أدخل رقم جوال سعودي صحيح يبدأ بـ 5 ومكوّن من 9 أرقام" : "أدخل رقم جوال صحيح");
     const digits = e164.startsWith("+966") ? e164.slice(4) : e164;
@@ -33,9 +37,10 @@ function Phone() {
   };
   const demo = () => {
     // WhatsApp not connected: demo session only, never admin.
+    const e = toE164(phone, cc); if (!e) return;
     const st = getState(); const role = demoRole(st.role);
-    const dest = st.afterAuth?.startsWith("/admin") ? "/home" : st.afterAuth ?? (role === "office" ? "/partner" : "/home");
-    setState(() => ({ name: name.trim(), phone: (() => { const e = toE164(phone, cc)!; return e.startsWith("+966") ? e.slice(4) : e; })(), verified: true, role, afterAuth: null }));
+    const dest = accountDestination(role, st.office.status, st.afterAuth);
+    setState(() => ({ name: name.trim(), phone: e.startsWith("+966") ? e.slice(4) : e, verified: true, role, afterAuth: null }));
     nav({ to: dest });
   };
   return (

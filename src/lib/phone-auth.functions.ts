@@ -20,7 +20,8 @@ export const sendPhoneCode = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const db = await admin();
     const now = Date.now();
-    const { data: row } = await db.from("phone_otps").select("*").eq("phone", data.digits).maybeSingle();
+    const { data: row, error: readError } = await db.from("phone_otps").select("*").eq("phone", data.digits).maybeSingle();
+    if (readError) throw new Error("تعذّر قراءة حالة التحقق");
     const gate = canSend(row as any, now);
     if (!gate.ok) return { status: "wait" as const, waitSec: gate.waitSec };
     const code = String((crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) % 1_000_000).padStart(6, "0");
@@ -41,17 +42,32 @@ export const verifyPhoneCode = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const db = await admin();
     const now = Date.now();
-    const { data: row } = await db.from("phone_otps").select("*").eq("phone", data.digits).maybeSingle();
+    const { data: row, error: readError } = await db.from("phone_otps").select("*").eq("phone", data.digits).maybeSingle();
+    if (readError) throw new Error("تعذّر قراءة حالة التحقق");
     const st = checkCodeState(row as any, now);
     if (st !== "ok") return { ok: false as const, reason: st };
-    if ((await hash(row!.salt, data.code)) !== row!.code_hash) {
-      await db.from("phone_otps").update({ attempts: row!.attempts + 1 }).eq("phone", data.digits);
-      return { ok: false as const, reason: "wrong" as const, left: Math.max(0, 4 - row!.attempts) };
+    if (!row) return { ok: false as const, reason: "missing" as const };
+    if ((await hash(row.salt, data.code)) !== row.code_hash) {
+      const attempt = await db.from("phone_otps").update({ attempts: row.attempts + 1 }).eq("phone", data.digits);
+      if (attempt.error) throw new Error("تعذّر حفظ محاولة التحقق");
+      return { ok: false as const, reason: "wrong" as const, left: Math.max(0, 4 - row.attempts) };
     }
-    await db.from("phone_otps").delete().eq("phone", data.digits);
-    const email = phoneLoginEmail(data.digits);
-    const created = await db.auth.admin.createUser({ email, email_confirm: true, phone: data.digits, phone_confirm: true, user_metadata: data.name ? { full_name: data.name } : {} });
-    if (created.error && !/already|registered|exists/i.test(created.error.message)) throw new Error(created.error.message);
+    // Atomically consume this exact code; a parallel verification cannot reuse it.
+    const consumed = await db.from("phone_otps").delete().eq("phone", data.digits).eq("code_hash", row.code_hash).select("phone");
+    if (consumed.error) throw new Error("تعذّر إتمام التحقق");
+    if (!consumed.data?.length) return { ok: false as const, reason: "missing" as const };
+    const identity = await db.rpc("phone_auth_identity", { _phone: data.digits });
+    if (identity.error) throw new Error("تعذّر استعادة حساب الهاتف");
+    const existing = identity.data?.[0];
+    let email = existing?.email || phoneLoginEmail(data.digits);
+    if (existing) {
+      const updated = await db.auth.admin.updateUserById(existing.id, { phone: data.digits, phone_confirm: true, ...(!existing.email ? { email, email_confirm: true } : {}) });
+      if (updated.error) throw new Error("تعذّر تأكيد حساب الهاتف");
+    } else {
+      const created = await db.auth.admin.createUser({ email, email_confirm: true, phone: data.digits, phone_confirm: true, user_metadata: data.name ? { full_name: data.name } : {} });
+      if (created.error) throw new Error("تعذّر إنشاء حساب الهاتف");
+      email = created.data.user?.email || email;
+    }
     const link = await db.auth.admin.generateLink({ type: "magiclink", email });
     if (link.error || !link.data.properties?.hashed_token) throw new Error(link.error?.message ?? "تعذّر إنشاء جلسة الدخول");
     return { ok: true as const, tokenHash: link.data.properties.hashed_token };

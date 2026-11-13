@@ -2,54 +2,71 @@
 // All app reads/writes still go through store.ts; this only mirrors it.
 import { supabase } from "@/integrations/supabase/client";
 import { startMarket, stopMarket } from "./market";
+import { accountRole } from "./auth-access";
+import { toE164 } from "./phone";
 import { clearAccountState, getState, markAuthChecked, replaceState, subscribe, type AppState } from "./store";
 
 let userId: string | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let applying = false;
 let started = false;
+let restoring: Promise<void> = Promise.resolve();
 
 const SYNC_KEYS: (keyof AppState)[] = ["role", "name", "email", "phone", "properties", "favorites", "phoneShares", "draft", "office", "prefs", "tickets", "reports"];
 const pick = (s: AppState) => Object.fromEntries(SYNC_KEYS.map((k) => [k, s[k]]));
 
-async function onSignedIn(id: string, email: string | undefined) {
+async function onSignedIn(id: string, email: string | undefined, authPhone?: string) {
   userId = id;
-  const [{ data: row }, { data: roles }] = await Promise.all([
-    supabase.from("user_state").select("data").eq("user_id", id).maybeSingle(),
-    supabase.from("user_roles").select("role").eq("user_id", id),
-  ]);
-  const isAdmin = (roles ?? []).some((r) => r.role === "admin" || r.role === "super_admin");
-  const raw = (row?.data ?? null) as Partial<AppState> | null;
-  // Requests/offers/chats now live in the shared marketplace tables (market.ts), not in user_state.
-  const saved = raw ? (({ requests: _r, offers: _o, threads: _t, ...rest }) => rest)(raw) : null;
-  const local = getState();
   applying = true;
-  replaceState({
-    ...local, ...(saved ?? {}),
-    email: email || saved?.email || "",
-    team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
-    verified: true, cloudUser: id,
-    role: isAdmin ? "admin" : (saved?.role === "admin" ? "client" : saved?.role ?? (local.role === "admin" ? "client" : local.role) ?? "client"),
-  });
-  applying = false;
-  if (!saved) await push();
+  try {
+    const [stateResult, roleResult, officeResult] = await Promise.all([
+      supabase.from("user_state").select("data").eq("user_id", id).maybeSingle(),
+      supabase.from("user_roles").select("role").eq("user_id", id),
+      supabase.from("office_profiles").select("*").eq("user_id", id).maybeSingle(),
+    ]);
+    if (stateResult.error || roleResult.error || officeResult.error) throw new Error("تعذّر استعادة الحساب؛ أعد تحميل الصفحة");
+    if (userId !== id) return;
+    const isAdmin = (roleResult.data ?? []).some((r) => r.role === "admin" || r.role === "super_admin");
+    const raw = stateResult.data?.data as Partial<AppState> | undefined;
+    const saved = raw ? (({ requests: _r, offers: _o, threads: _t, ...rest }) => rest)(raw) : null;
+    const local = getState();
+    const intent = local.cloudUser && local.cloudUser !== id ? null : local.role;
+    if (local.cloudUser !== id) clearAccountState();
+    const base = getState();
+    const confirmed = authPhone ? toE164('+' + authPhone.replace(/^\+/, '')) : null;
+    const profile = officeResult.data;
+    const office = profile ? { ...base.office, ...(saved?.office ?? {}), name: profile.name, cr: profile.cr, fal: profile.fal, city: profile.city, phone: profile.phone, status: profile.status as AppState['office']['status'], coverage: profile.coverage as unknown as AppState['office']['coverage'], types: profile.types, purposes: profile.purposes, docs: profile.docs as Record<string, string> } : { ...base.office, ...(saved?.office ?? {}) };
+    replaceState({ ...base, ...(saved ?? {}), office,
+      name: saved?.name || local.name || '', email: email || saved?.email || '',
+      phone: confirmed ? (confirmed.startsWith('+966') ? confirmed.slice(4) : confirmed) : saved?.phone ?? null,
+      team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
+      verified: true, cloudUser: id, afterAuth: local.afterAuth,
+      role: accountRole(isAdmin, saved?.role, Boolean(profile), intent),
+    });
+  } finally { applying = false; }
   startMarket(id);
 }
+export async function restoreSignedInAccount(user: { id: string; email?: string; phone?: string }) {
+  if (userId === user.id) await restoring;
+  else { restoring = onSignedIn(user.id, user.email, user.phone); await restoring; }
+  if (getState().cloudUser !== user.id) throw new Error('تعذّر استعادة الحساب');
+}
+export async function savePersonalState() { await push(); }
 async function push() {
   if (!userId) return;
-  await supabase.from("user_state").upsert({ user_id: userId, data: pick(getState()) as never, updated_at: new Date().toISOString() });
+  const { error } = await supabase.from("user_state").upsert({ user_id: userId, data: pick(getState()) as never, updated_at: new Date().toISOString() });
+  if (error) throw new Error("تعذّر حفظ بيانات الحساب");
 }
 export function startCloudSync() {
   if (started || typeof window === "undefined") return;
   started = true;
   supabase.auth.onAuthStateChange((_e, session) => {
     const id = session?.user.id ?? null;
-    if (id && id !== userId) { userId = id; setTimeout(() => void onSignedIn(id, session?.user.email).finally(markAuthChecked), 0); }
-    if (!id && userId) { userId = null; stopMarket(); }
+    if (id && id !== userId) { userId = id; restoring = new Promise<void>((resolve, reject) => setTimeout(() => onSignedIn(id, session?.user.email, session?.user.phone).then(resolve, reject), 0)); void restoring.then(markAuthChecked).catch(() => { userId = null; clearAccountState(); markAuthChecked(); }); }
+    if (!id && userId) { userId = null; clearTimeout(timer); stopMarket(); clearAccountState(); }
   });
-  void supabase.auth.getSession().then(({ data }) => { if (!data.session) markAuthChecked(); }).catch(markAuthChecked);
-  setTimeout(markAuthChecked, 4000);
-  subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push(), 800); });
+  void supabase.auth.getSession().then(({ data }) => { if (!data.session) { if (getState().cloudUser || getState().role === 'admin') clearAccountState(); markAuthChecked(); } }).catch(() => { clearAccountState(); markAuthChecked(); });
+  subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push().catch(() => {}), 800); });
 }
 export async function cloudSignOut() { const uid = userId; userId = null; clearTimeout(timer); stopMarket(); if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)).catch(() => {}); await supabase.auth.signOut(); clearAccountState(); }
 export async function cloudDeleteData() { if (userId) await supabase.from("user_state").delete().eq("user_id", userId); }

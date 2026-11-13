@@ -10,9 +10,9 @@ import { useApp } from "@/lib/store";
 export const Route = createFileRoute("/office/home")({ head: () => seo("لوحة المكتب", "الطلبات الجديدة وإحصاءات نشاط مكتبك."), component: () => <OfficeGate needEntitlement={false}><OfficeHome /></OfficeGate> });
 function OfficeHome() {
   const app = useApp();
-  const reqs = app.office.entitlement === "expired" ? [] : visibleRequests(app);
-  const mine = app.offers.filter((o) => o.officeId === "me");
-  const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.length], ["عقارات", app.properties.length]] as const;
+  const reqs = app.office.entitlement === "expired" ? [] : visibleRequests(app).filter(r => !r.demo);
+  const mine = app.offers.filter((o) => o.officeId === "me" && !o.demo);
+  const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.filter(t => t.officeId === "me").length], ["عقارات", app.properties.length]] as const;
   return (
     <MobileFrame>
       <header className="flex h-16 items-center gap-3 px-4"><Logo size="sm" /><p className="flex-1 truncate font-semibold">{app.office.name}</p><BellLink /><Link to="/account" aria-label="حسابي" className="grid size-12 place-items-center"><Settings2 className="size-6" /></Link></header>
@@ -26,7 +26,7 @@ function OfficeHome() {
         <Section title="طلبات جديدة في نطاقك" action={<Link to="/office/requests" className="text-sm text-primary">الكل</Link>}>
           {reqs.length ? reqs.slice(0, 3).map((r) => <RequestCard key={r.id} r={r} offers={0} to="office" />) : <Empty title="لا توجد طلبات جديدة" desc="ستظهر هنا الطلبات المطابقة لنطاق خدمتك" action={<LinkBtn to="/office/setup/coverage" variant="outline">تعديل النطاق</LinkBtn>} />}
         </Section>
-        <div className="flex gap-2"><LinkBtn to="/office/tasks" variant="outline">مهام المكتب</LinkBtn><LinkBtn to="/office/team" variant="outline">فريق المكتب</LinkBtn><LinkBtn to="/office/setup/coverage" variant="outline">نطاق الخدمة</LinkBtn></div>
+        <div className="flex gap-2"><LinkBtn to="/office/setup/profile" variant="outline">ملف المكتب</LinkBtn><LinkBtn to="/office/tasks" variant="outline">مهام المكتب</LinkBtn><LinkBtn to="/office/team" variant="outline">فريق المكتب</LinkBtn><LinkBtn to="/office/setup/coverage" variant="outline">نطاق الخدمة</LinkBtn></div>
         <Pill tone="success">المكتب معتمد</Pill>
       </Body>
       <BottomNav kind="office" />
