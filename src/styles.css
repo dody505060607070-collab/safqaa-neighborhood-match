@@ -100,6 +100,7 @@
 @layer base {
   * { border-color: var(--color-border); }
   html, body { font-family: var(--font-sans); }
+  html { scroll-behavior: smooth; }
   body { background-color: var(--color-background); color: var(--color-foreground); -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
 }
@@ -140,6 +141,7 @@
 .press { transition: transform .15s; } .press:active { transform: scale(.97); }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal, .js-reveal .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; }
 }
