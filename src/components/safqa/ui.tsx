@@ -7,7 +7,7 @@ import { initials } from "@/lib/format";
 import logoSrc from "@/assets/safqa-logo.png";
 import logoClear from "@/assets/safqa-logo-clear.png";
 import { useState, useRef } from "react";
-import { useT } from "@/lib/prefs";
+import { useT, useTn } from "@/lib/prefs";
 import { notifItems } from "@/lib/notifs";
 import { useApp } from "@/lib/store";
 
@@ -38,20 +38,22 @@ export function BackButton({ to }: { to?: string }) {
   );
 }
 export function TopBar({ title, back = true, backTo, actions }: { title?: string; back?: boolean; backTo?: string; actions?: ReactNode }) {
+  const t = useT();
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-1 bg-background/95 px-3 backdrop-blur">
       {back ? <BackButton {...(backTo ? { to: backTo } : {})} /> : <div className="w-2" />}
-      <h1 className="flex-1 truncate text-lg font-semibold">{title}</h1>
+      <h1 className="flex-1 truncate text-lg font-semibold">{title && t(title)}</h1>
       {actions}
     </header>
   );
 }
 export function PageHead({ title, sub }: { title: string; sub?: string }) {
+  const t = useT();
   return (
     <div className="px-6 pb-4 pt-2 text-center">
       <div className="anim-fade-up flex justify-center"><Logo size="md" /></div>
-      <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={title} text={title} delay={120} /></h1>
-      {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{sub}</p>}
+      <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={t(title)} text={t(title)} delay={120} /></h1>
+      {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{t(sub)}</p>}
     </div>
   );
 }
@@ -64,6 +66,7 @@ export function Footer({ children }: { children: ReactNode }) {
 
 type BtnVariant = "primary" | "outline" | "ghost" | "danger" | "soft";
 export function Btn({ variant = "primary", loading, className, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; loading?: boolean }) {
+  const tn = useTn();
   return (
     <button
       {...p}
@@ -79,18 +82,19 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
       )}
     >
       {loading && <Loader2 className="size-5 animate-spin" />}
-      {children}
+      {Array.isArray(children) ? children.map((c, i) => <span key={i} className="contents">{tn(c)}</span>) : tn(children)}
     </button>
   );
 }
 export function LinkBtn({ to, params, variant = "primary", children, className }: { to: string; params?: Record<string, string>; variant?: BtnVariant; children: ReactNode; className?: string }) {
+  const tn = useTn();
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <Link to={to as any} params={params as any} className={cn("press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
       variant === "primary" && "bg-primary text-primary-foreground hover:brightness-110",
       variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
       variant === "ghost" && "text-primary hover:bg-accent",
-      variant === "soft" && "bg-accent text-accent-foreground", className)}>{children}</Link>
+      variant === "soft" && "bg-accent text-accent-foreground", className)}>{Array.isArray(children) ? children.map((c, i) => <span key={i} className="contents">{tn(c)}</span>) : tn(children)}</Link>
   );
 }
 
@@ -98,40 +102,44 @@ export function Card({ children, className, ...p }: { children: ReactNode; class
   return <div {...p} className={cn("rounded-[18px] border bg-card p-4", className)}>{children}</div>;
 }
 export function Chip({ active, onClick, children, icon: Icon }: { active?: boolean; onClick?: () => void; children: ReactNode; icon?: LucideIcon }) {
+  const tn = useTn();
   return (
     <button type="button" aria-pressed={active} onClick={onClick}
       className={cn("press inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition",
         active ? "border-gold bg-gold-soft text-accent-foreground" : "bg-card hover:bg-muted")}>
       {active ? <Check className="size-4" /> : Icon ? <Icon className="size-4" /> : null}
-      {children}
+      {tn(children)}
     </button>
   );
 }
 export function Choice({ active, onClick, title, desc, icon: Icon }: { active: boolean; onClick: () => void; title: string; desc?: string; icon: LucideIcon }) {
+  const t = useT();
   return (
     <button type="button" role="radio" aria-checked={active} onClick={onClick}
       className={cn("flex w-full items-center gap-3 rounded-[18px] border bg-card p-4 text-start transition", active && "border-gold bg-gold-soft/60 ring-1 ring-gold")}>
       <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", active ? "border-primary" : "border-muted-foreground/40")}>{active && <span className="size-3 rounded-full bg-primary" />}</span>
-      <span className="flex-1"><span className="block font-semibold">{title}</span>{desc && <span className="mt-0.5 block text-sm text-muted-foreground">{desc}</span>}</span>
+      <span className="flex-1"><span className="block font-semibold">{t(title)}</span>{desc && <span className="mt-0.5 block text-sm text-muted-foreground">{t(desc)}</span>}</span>
       <Icon className="size-8 text-foreground/80" strokeWidth={1.4} />
     </button>
   );
 }
 export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | undefined; hint?: string }) {
   const id = p.id ?? p.name ?? label;
+  const t = useT();
   return (
     <label htmlFor={id} className="block space-y-1.5">
-      <span className="text-sm font-medium">{label}</span>
+      <span className="text-sm font-medium">{t(label)}</span>
       <input id={id} {...p} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
       {error ? <span className="block text-sm text-destructive">{error}</span> : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
     </label>
   );
 }
 export function TextArea({ label, ...p }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
+  const t = useT();
   return (
     <label className="block space-y-1.5">
-      <span className="text-sm font-medium">{label}</span>
-      <textarea {...p} className="min-h-28 w-full rounded-[12px] border bg-card p-4 text-base outline-none focus:border-gold" />
+      <span className="text-sm font-medium">{t(label)}</span>
+      <textarea {...p} placeholder={p.placeholder && t(p.placeholder)} className="min-h-28 w-full rounded-[12px] border bg-card p-4 text-base outline-none focus:border-gold" />
     </label>
   );
 }

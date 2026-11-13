@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
+import SCREENS_EN from "./i18n-en.json";
 
 export type Lang = "ar" | "en";
 export type Theme = "light" | "dark";
@@ -31,6 +32,7 @@ export function useUiPrefs(): UiPrefs {
 }
 
 const EN: Record<string, string> = {
+  ...(SCREENS_EN as Record<string, string>),
   "الرئيسية": "Home", "طلباتي": "My requests", "الرسائل": "Messages", "حسابي": "Account", "الطلبات": "Requests", "عروضي": "My offers", "عقاراتي": "Properties",
   "الإشعارات": "Notifications", "عرض كل الإشعارات": "View all notifications", "لا توجد إشعارات": "No notifications", "رسالة جديدة": "New message",
   "تعديل البيانات": "Edit profile", "الخصوصية والإشعارات": "Privacy & notifications", "لوحة المكتب": "Office dashboard", "سجّل مكتبك العقاري": "Register your office",
@@ -42,4 +44,9 @@ const EN: Record<string, string> = {
 export function useT() {
   const { lang } = useUiPrefs();
   return (s: string) => (lang === "en" ? EN[s] ?? s : s);
+}
+/** Translate a node only when it is a plain string. */
+export function useTn() {
+  const t = useT();
+  return (n: ReactNode) => (typeof n === "string" ? t(n) : n);
 }
