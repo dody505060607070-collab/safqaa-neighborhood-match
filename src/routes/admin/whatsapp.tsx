@@ -27,7 +27,7 @@ function WhatsApp() {
 
   return (
     <AdminShell title="واتساب">
-      <section className="mx-auto max-w-md space-y-4 rounded-[18px] border bg-card p-6 text-center">
+      <section className="mx-auto max-w-md space-y-4 rounded-[22px] bg-card p-6 text-center">
         <MessageCircle className="mx-auto size-10 text-success" />
         {!st ? <p className="text-sm text-muted-foreground">جارٍ التحقق…</p>
           : !st.configured ? <p className="text-sm text-muted-foreground">خادم واتساب غير مفعّل بعد.</p>

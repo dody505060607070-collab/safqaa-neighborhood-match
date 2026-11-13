@@ -1,40 +1,84 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, UserCheck, CreditCard, Handshake, Building2, FileText, LayoutGrid, ShieldAlert, Wallet } from "lucide-react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
-import { Logo, DemoTag, LinkBtn } from "./ui";
+import { Logo } from "./ui";
+import { asMatchOffice } from "./office";
 import { useT } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
+import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
+import { officeCanReceive } from "@/lib/matching";
+import { initials, range } from "@/lib/format";
+import { useApp } from "@/lib/store";
 
-const NAV = [["/admin", LayoutGrid, "نظرة عامة"], ["/admin/tasks", ListTodo, "مهام الإدارة"], ["/admin/insights", Activity, "مركز المتابعة"], ["/admin/offices/mine", Building2, "مراجعة المكاتب (تجريبي)"], ["/admin/office-accounts", UserCheck, "حسابات المكاتب"], ["/admin/requests", FileText, "الطلبات والتوزيع"], ["/admin/contracts", Handshake, "طلبات التعاقد"], ["/admin/operations", Wallet, "الاشتراكات والبلاغات"], ["/admin/billing", CreditCard, "الباقات والاشتراكات"], ["/admin/preview", Eye, "معاينة الشكل"], ["/admin/whatsapp", MessageCircle, "واتساب"]] as const;
+/** Order, icons and subtitles follow the Bento design pack. */
+const NAV = [
+  ["/admin", LayoutGrid, "نظرة عامة", "كل ما تحتاجه لإدارة صفقة، في مكان واحد."],
+  ["/admin/tasks", SquareCheck, "مهام الإدارة", "خطوات صغيرة، ومتابعة أوضح."],
+  ["/admin/insights", Activity, "مركز المتابعة", "افهم ما يحدث، ثم اختر خطوتك التالية."],
+  ["/admin/offices/mine", SquareCheck, "مراجعة المكاتب", "راجع بيانات المكتب واتخذ القرار بثقة."],
+  ["/admin/office-accounts", Building2, "حسابات المكاتب", "المكاتب المسجلة وحالة كل حساب."],
+  ["/admin/requests", FileText, "الطلبات والتوزيع", "كل طلب، والمكاتب المناسبة له."],
+  ["/admin/contracts", Handshake, "طلبات التعاقد", "طلبات المكاتب الراغبة في التعاقد."],
+  ["/admin/operations", Wallet, "الاشتراكات والبلاغات", "حالة الاشتراكات والبلاغات الواردة."],
+  ["/admin/billing", CreditCard, "الباقات والاشتراكات", "إعداد بسيط للباقات والاشتراكات."],
+  ["/admin/preview", LayoutGrid, "معاينة الشكل", "شاهد الشاشات كما يراها المستخدم."],
+  ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
+] as const;
+void ListTodo; void Eye;
 
-export function AdminShell({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
+export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const t = useT();
-  const isActive = (to: string) => (to === "/admin" ? path === to : path.startsWith(to.replace("/mine", "")));
+  const nav = useNavigate();
+  const [q, setQ] = useState("");
+  const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
+  const current = NAV.find(([to]) => isActive(to));
+  const hits = q.trim() ? NAV.filter(([, , l]) => l.includes(q.trim())) : [];
+  const go = () => {
+    const s = q.trim(); if (!s) return;
+    if (/^sf-?\d+/i.test(s)) void nav({ to: "/admin/requests", search: { q: s.toUpperCase() } as never });
+    else if (hits[0]) void nav({ to: hits[0][0] as never });
+    else void nav({ to: "/admin/requests", search: { q: s } as never });
+    setQ("");
+  };
   return (
     <RequireAuth role="admin">
       <div className="admin-bento flex min-h-dvh overflow-x-clip bg-background text-foreground">
-        <aside className="hidden w-64 shrink-0 flex-col border-e bg-card px-4 py-6 md:flex">
-          <div className="px-2"><Logo size="sm" /><p className="mt-1 text-xs tracking-widest text-muted-foreground">SAFQA</p></div>
-          <p className="mx-2 mb-5 mt-5 rounded-[12px] bg-muted px-3 py-2 text-xs text-muted-foreground">إدارة المنصة</p>
-          <nav className="space-y-1">{NAV.map(([to, I, l]) => { const a = isActive(to); return (
-            <Link key={to} to={to as never} aria-current={a ? "page" : undefined} className={cn("relative flex h-11 items-center gap-3 rounded-[14px] px-3 text-sm transition-colors", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-4 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-5" />{l}</Link>); })}</nav>
+        <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col bg-card px-3 pb-5 pt-6 md:flex">
+          <div className="pe-3 text-start"><Logo size="sm" /><p className="mt-2 text-[11px] tracking-[0.2em] text-muted-foreground">SAFQA</p></div>
+          <p className="mb-5 mt-6 rounded-[10px] bg-muted px-3 py-2 text-xs text-muted-foreground">إدارة المنصة</p>
+          <nav className="space-y-1 overflow-y-auto">{NAV.map(([to, I, l]) => { const a = isActive(to); return (
+            <Link key={to} to={to as never} aria-current={a ? "page" : undefined} className={cn("relative flex h-11 items-center gap-3 rounded-[12px] px-3 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} />{l}</Link>); })}</nav>
           <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
-            <div className="bento-hatch pointer-events-none absolute inset-0 opacity-40" />
-            <p className="relative flex items-center gap-1 text-xs opacity-90"><ShieldAlert className="size-4" />كل إجراء يُسجّل في سجل التدقيق</p>
+            <BentoLines className="absolute inset-x-0 bottom-0 h-20 w-full opacity-50" />
+            <LayoutGrid className="relative ms-auto size-5 opacity-80" strokeWidth={1.5} />
+            <Link to="/admin/preview" className="relative mt-2 block font-bold">معاينة التصميم</Link>
+            <p className="relative mt-1 text-[11px] opacity-80">بيانات توضيحية فقط</p>
+            <Link to="/account" className="relative mt-1 flex items-center gap-1 text-[11px] opacity-90 hover:underline">{t("العودة للتطبيق")} <ArrowRight className="size-3 rotate-180 ltr:rotate-0" /></Link>
           </div>
         </aside>
-        <div className="min-w-0 flex-1">
-          <header className="flex min-h-16 flex-wrap items-center gap-3 px-4 pt-4 md:px-8">
-            <span className="text-xs text-muted-foreground">الإدارة</span><div className="flex-1" />{actions}<DemoTag />
-            <LinkBtn to="/account" variant="ghost" className="h-10 w-auto shrink-0 rounded-full px-3 text-sm"><ArrowRight className="size-4 ltr:rotate-180" />{t("العودة للتطبيق")}</LinkBtn>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="flex items-center gap-4 px-4 pt-5 md:px-9">
+            <form onSubmit={(e) => { e.preventDefault(); go(); }} className="relative w-full max-w-[600px]">
+              <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن طلب، مكتب، أو صفحة..." aria-label="بحث" className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
+              {hits.length > 0 && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-[14px] border bg-card p-1 shadow-lg">{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-[10px] px-3 py-2 text-sm hover:bg-muted">{l}</Link></li>)}</ul>}
+            </form>
+            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">الإدارة</span>
+            <div className="ms-auto flex items-center gap-3">{actions}
+              <Link to="/admin/insights" aria-label="التنبيهات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
+              <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">ع ر</Link>
+            </div>
           </header>
-          <nav className="flex gap-1 overflow-x-auto px-4 py-2 md:hidden">{NAV.map(([to, , l]) => <Link key={to} to={to as never} className={cn("whitespace-nowrap rounded-full border px-3 py-1.5 text-sm", isActive(to) ? "border-primary bg-accent font-bold text-accent-foreground" : "bg-card")}>{l}</Link>)}</nav>
-          <div key={path} className="safqa-page px-4 pb-10 md:px-8">
-            <h1 className="mb-1 mt-4 text-[28px] font-bold leading-tight md:text-[30px]">{title}</h1>
-            <p className="mb-6 text-sm text-muted-foreground">صفقة / {title}</p>
-            <main className="space-y-6">{children}</main>
+          <nav className="flex gap-1 overflow-x-auto px-4 pt-3 md:hidden">{NAV.map(([to, , l]) => <Link key={to} to={to as never} className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm", isActive(to) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{l}</Link>)}</nav>
+          <div key={path} className="safqa-page flex flex-1 flex-col px-4 pb-6 md:px-9">
+            <div className="mb-8 mt-8 flex items-start gap-4">
+              <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{title}</h1><p className="mt-3 text-sm text-muted-foreground">{subtitle ?? current?.[3]}</p></div>
+              <span className="rounded-full bg-accent px-6 py-1.5 text-xs text-accent-foreground">بيانات تجريبية</span>
+            </div>
+            <main className="flex-1 space-y-5">{children}</main>
+            <p className="mt-8 text-xs text-muted-foreground">صفقة / {title}</p>
           </div>
         </div>
       </div>
@@ -42,12 +86,20 @@ export function AdminShell({ title, children, actions }: { title: string; childr
   );
 }
 
-/** Counts once to the real value (700ms); non-numeric values render as-is. */
-function CountUp({ value }: { value: number }) {
+/** Hand-drawn style geometric lines used on the deep green cards. */
+export function BentoLines({ className }: { className?: string }) {
+  return <svg viewBox="0 0 200 80" preserveAspectRatio="none" className={cn("pointer-events-none", className)} aria-hidden fill="none" stroke="currentColor" strokeWidth=".6">{[0, 6, 12, 18, 24, 30].map((o) => <path key={o} d={`M-10 ${70 - o} C 50 ${40 - o}, 120 ${90 - o}, 210 ${30 - o}`} />)}</svg>;
+}
+export function Hatch({ className }: { className?: string }) {
+  return <svg viewBox="0 0 100 60" className={cn("pointer-events-none", className)} aria-hidden stroke="currentColor" strokeWidth=".8">{Array.from({ length: 14 }, (_, i) => <line key={i} x1={i * 8 - 30} y1="0" x2={i * 8 + 30} y2="60" />)}</svg>;
+}
+
+/** Counts once (700ms ease-out) to the real value; respects reduced motion. */
+export function CountUp({ value }: { value: number }) {
   const [n, setN] = useState(value);
   const done = useRef(false);
   useEffect(() => {
-    if (done.current || typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(value); return; }
+    if (done.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(value); return; }
     done.current = true;
     const start = performance.now(); let raf = 0;
     const step = (now: number) => { const p = Math.min(1, (now - start) / 700); setN(Math.round(value * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(step); };
@@ -57,13 +109,80 @@ function CountUp({ value }: { value: number }) {
   return <>{n.toLocaleString("en-US")}</>;
 }
 
-export function Stat({ label, value, sub, featured }: { label: string; value: ReactNode; sub?: string; featured?: boolean }) {
+export function Card({ title, icon, action, children, className, deep }: { title?: ReactNode; icon?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; deep?: boolean }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-[22px] p-5", featured ? "bg-[var(--bento-deep)] text-primary-foreground" : "border bg-card")}>
-      {featured && <div className="bento-hatch pointer-events-none absolute -bottom-6 -start-6 h-24 w-40 opacity-50" />}
-      <p className={cn("relative text-sm", featured ? "opacity-90" : "text-muted-foreground")}>{label}</p>
-      <p className="relative mt-2 text-4xl font-bold">{typeof value === "number" ? <CountUp value={value} /> : value}</p>
-      {sub && <p className={cn("relative mt-1 text-xs", featured ? "opacity-80" : "text-muted-foreground")}>{sub}</p>}
-    </div>
+    <section className={cn("relative overflow-hidden rounded-[22px] p-6", deep ? "bg-[var(--bento-deep)] text-primary-foreground" : "bg-card", className)}>
+      {(title || icon || action) && <div className="mb-4 flex items-start gap-3"><h2 className="min-w-0 flex-1 text-lg font-bold">{title}</h2>{action}{icon && <span className={cn("[&_svg]:size-[18px]", deep ? "opacity-90" : "text-muted-foreground")}>{icon}</span>}</div>}
+      {children}
+    </section>
   );
+}
+
+export function Stat({ label, value, sub, featured, to }: { label: string; value: ReactNode; sub?: string; featured?: boolean; to?: string }) {
+  const body = (
+    <>
+      {featured && <Hatch className="absolute bottom-0 start-0 h-20 w-28 text-primary-foreground/40" />}
+      <div className="relative flex items-start justify-between"><p className={cn("text-[15px]", featured ? "" : "text-foreground")}>{label}</p>{to && <span className={cn("grid size-6 place-items-center rounded-full border", featured ? "border-primary-foreground/70" : "border-foreground/70")}><ArrowRight className="size-3 ltr:rotate-180" /></span>}</div>
+      <p className="relative mt-2 text-[34px] font-bold leading-none">{typeof value === "number" ? <CountUp value={value} /> : value}</p>
+      {sub && <p className={cn("relative mt-4 text-[11px]", featured ? "opacity-85" : "text-muted-foreground")}>{sub}</p>}
+    </>
+  );
+  const cls = cn("relative block overflow-hidden rounded-[22px] p-5", featured ? "bg-[var(--bento-deep)] text-primary-foreground" : "bg-card");
+  return to ? <Link to={to as never} data-interactive className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
+}
+
+export function Pill({ children, muted }: { children: ReactNode; muted?: boolean }) {
+  return <span className={cn("inline-block rounded-full px-5 py-1 text-xs", muted ? "bg-muted text-muted-foreground" : "bg-accent text-accent-foreground")}>{children}</span>;
+}
+
+const DEMO_COVER = { aldiyar: "بريدة", almaskan: "بريدة", alofoq: "بريدة" } as Record<string, string>;
+/** Offices that would receive a request, mirroring the server's office_can_receive rule. */
+export function useMatchedOffices() {
+  const app = useApp();
+  const offices = [
+    ...OFFICES.map((o) => ({ name: o.name, short: o.name.replace("مكتب ", "").replace(" العقاري", ""), m: { status: "approved" as const, entitlement: "active" as const, coverage: [{ city: DEMO_COVER[o.id]!, districts: "all" as const }], types: ["apartment" as const, "villa" as const], purposes: ["rent" as const, "buy" as const] } })),
+    ...(app.office.status !== "none" ? [{ name: app.office.name + " (حسابك)", short: app.office.name, m: asMatchOffice(app.office) }] : []),
+  ];
+  return (r: Req) => r.status !== "active" ? [] : offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts }));
+}
+export const offersLabel = (n: number) => (n === 1 ? "عرض واحد" : n === 2 ? "عرضان" : `${n} عروض`);
+export const statusLabel = (s: Req["status"]) => (s === "active" ? "نشط" : s === "closed" ? "مغلق" : s === "expired" ? "منتهي" : "مسودة");
+
+/** Side panel for a request: slides in (420ms), dims the page, traps and restores focus. */
+export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef<Element | null>(null);
+  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState<Req | null>(null);
+  const app = useApp();
+  const match = useMatchedOffices();
+  useEffect(() => {
+    const d = ref.current; if (!d) return;
+    if (req) { setShown(req); opener.current = document.activeElement; if (!d.open) d.showModal(); requestAnimationFrame(() => setOpen(true)); }
+    else if (d.open) { setOpen(false); const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420; const t = setTimeout(() => { d.close(); (opener.current as HTMLElement | null)?.focus?.(); }, delay); return () => clearTimeout(t); }
+    return undefined;
+  }, [req]);
+  const r = shown;
+  const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
+  const matched = r ? match(r) : [];
+  const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
+  return (
+    <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-labelledby="req-drawer-title"
+      className={cn("admin-bento m-0 h-dvh max-h-none w-full max-w-[430px] bg-transparent p-0 backdrop:bg-foreground/0 backdrop:transition-colors backdrop:duration-200", open && "backdrop:bg-[#20392e]/30")} style={{ marginInlineStart: "auto" }}>
+      <div className={cn("flex h-full flex-col bg-card p-7 text-foreground transition-transform duration-[420ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", open ? "translate-x-0" : "ltr:translate-x-full rtl:-translate-x-full")}>
+        <div className="flex items-start justify-between"><h2 id="req-drawer-title" className="text-2xl font-bold">تفاصيل الطلب</h2><button autoFocus onClick={onClose} aria-label="إغلاق" className="grid size-9 place-items-center rounded-full hover:bg-muted"><X className="size-5" /></button></div>
+        {r && <>
+          <div className="mt-8 flex items-center justify-between"><span className="ltr text-lg font-bold text-primary">{r.id}</span><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></div>
+          <dl className="mt-6 flex-1 overflow-y-auto">{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl>
+          <div className="mt-6 rounded-[18px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
+          <Link to="/admin/requests" search={{ q: r.id } as never} onClick={onClose} className="mt-6 grid h-11 place-items-center rounded-full bg-primary font-bold text-primary-foreground">عرض الطلب</Link>
+        </>}
+      </div>
+    </dialog>
+  );
+}
+
+export function Initials({ name, tone = 0 }: { name: string; tone?: number }) {
+  const bg = ["bg-accent text-accent-foreground", "bg-[#E9E8F5] text-[#3E3D6B]", "bg-[#F5EDE0] text-[#6B5432]"][tone % 3];
+  return <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-[11px] font-bold", bg)}>{initials(name)}</span>;
 }

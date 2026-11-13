@@ -1,29 +1,70 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AdminShell, Stat } from "@/components/safqa/admin";
-import { OFFICES, purposeLabel, typeLabel } from "@/lib/data";
-import { dateAr } from "@/lib/format";
+import { ArrowLeft, Building2, CalendarDays, Check, LineChart, MessageCircle } from "lucide-react";
+import { AdminShell, BentoLines, Card, Initials, Pill, RequestDrawer, Stat, offersLabel } from "@/components/safqa/admin";
+import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
+import { num } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/admin/")({ head: () => seo("لوحة الإدارة", "نظرة عامة على المنصة."), component: Overview });
+
 function Overview() {
   const app = useApp();
   const today = new Date().toISOString().slice(0, 10);
   const [from, setFrom] = useState(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10));
   const [to, setTo] = useState(today);
+  const [open, setOpen] = useState<Req | null>(null);
   const inRange = (iso: string) => iso.slice(0, 10) >= from && iso.slice(0, 10) <= to;
   const reqs = app.requests.filter((r) => inRange(r.createdAt));
+  const offers = (id: string) => app.offers.filter((o) => o.requestId === id).length;
+  const pending = app.office.status === "pending" ? 1 : 0;
+  const openTasks = app.tasks.filter((t) => t.status !== "done");
+  const cities = Object.entries(reqs.reduce<Record<string, number>>((a, r) => ({ ...a, [r.city]: (a[r.city] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
+  const maxCity = Math.max(1, ...cities.map((c) => c[1]));
+  const dates = <div className="flex items-center gap-1 text-xs"><input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="h-9 rounded-full bg-card px-3" aria-label="من" />–<input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="h-9 rounded-full bg-card px-3" aria-label="إلى" /></div>;
   return (
-    <AdminShell title="نظرة عامة" actions={<div className="flex items-center gap-2 text-sm"><input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="h-10 rounded-[10px] border px-2" aria-label="من" />–<input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="h-10 rounded-[10px] border px-2" aria-label="إلى" /></div>}>
-      <p className="text-sm text-muted-foreground">الفترة: {dateAr(from)} – {dateAr(to)}. الأرقام محسوبة من البيانات الحالية.</p>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat featured label="طلبات في الفترة" value={reqs.length} /><Stat label="عروض" value={app.offers.filter((o) => reqs.some((r) => r.id === o.requestId)).length} />
-        <Stat label="مكاتب معتمدة" value={OFFICES.length + (app.office.status === "approved" ? 1 : 0)} /><Stat label="مكاتب قيد المراجعة" value={app.office.status === "pending" ? 1 : 0} />
+    <AdminShell title="نظرة عامة" actions={dates}>
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat featured to="/admin/requests" label="الطلبات" value={reqs.length} sub="في الفترة المحددة" />
+        <Stat to="/admin/requests" label="العروض" value={app.offers.filter((o) => reqs.some((r) => r.id === o.requestId)).length} sub="على الطلبات الحالية" />
+        <Stat to="/admin/office-accounts" label="المكاتب" value={OFFICES.length + (app.office.status === "approved" ? 1 : 0)} sub="معتمدة • بيانات تجريبية" />
+        <Stat to="/admin/offices/mine" label="قيد المراجعة" value={pending} sub={pending ? "مكتب ينتظر الاعتماد" : "لا توجد طلبات جديدة"} />
       </div>
-      <div className="overflow-x-auto rounded-[18px] border bg-card"><table className="w-full text-sm"><thead className="bg-muted"><tr>{["الطلب", "النوع", "المدينة", "الحالة", "التاريخ"].map((h) => <th key={h} className="p-3 text-start">{h}</th>)}</tr></thead>
-        <tbody>{reqs.map((r) => <tr key={r.id} className="border-t"><td className="ltr p-3">{r.id}</td><td className="p-3">{typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-3">{r.city}</td><td className="p-3">{r.status}</td><td className="p-3">{dateAr(r.createdAt)}</td></tr>)}</tbody></table>
-        {reqs.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات في هذه الفترة</p>}</div>
+
+      <div className="grid gap-5 xl:grid-cols-[1fr_1.6fr]">
+        <Card className="xl:order-2" title="أحدث الطلبات" action={<Link to="/admin/requests" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">عرض الكل <ArrowLeft className="size-3 ltr:rotate-180" /></Link>}>
+          <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="bg-muted text-xs text-muted-foreground">{["رقم الطلب", "نوع العقار", "المدينة", "الميزانية المطلوبة", "العروض"].map((h, i) => <th key={h} className={`p-3 text-start font-normal ${i === 0 ? "rounded-s-[12px]" : ""} ${i === 4 ? "rounded-e-[12px]" : ""}`}>{h}</th>)}</tr></thead>
+            <tbody>{reqs.filter((r) => r.status === "active").slice(0, 4).map((r) => <tr key={r.id} tabIndex={0} onClick={() => setOpen(r)} onKeyDown={(e) => e.key === "Enter" && setOpen(r)} className="cursor-pointer border-b last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-primary">
+              <td className="ltr p-4 text-start text-primary">{r.id}</td><td className="p-4 font-bold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-4">{r.city}</td><td className="ltr p-4 text-end">{num(r.min)} – {num(r.max)}</td><td className="p-4"><Pill>{offersLabel(offers(r.id))}</Pill></td></tr>)}</tbody></table>
+            {reqs.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات في هذه الفترة</p>}</div>
+        </Card>
+        <Card className="xl:order-1" title="متابعة اليوم" icon={<CalendarDays />}>
+          {openTasks.length ? <ul className="space-y-2 text-sm">{openTasks.slice(0, 4).map((t) => <li key={t.id} className="rounded-[12px] bg-muted px-3 py-2">{t.title}</li>)}<li><Link to="/admin/tasks" className="text-xs text-primary">كل المهام</Link></li></ul>
+            : <div className="py-6 text-center"><span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary"><Check className="size-5" /></span><p className="mt-5 text-xl font-bold">كل شيء تحت المتابعة</p><p className="mt-3 text-sm text-muted-foreground">لا توجد مهام مضافة حاليًا</p></div>}
+        </Card>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-3">
+        <Card className="lg:order-3" title="المكاتب في المعاينة" icon={<Building2 />}>
+          <ul className="divide-y">{OFFICES.map((o, i) => <li key={o.id} className="flex items-center gap-3 py-3"><Initials name={o.name.replace("مكتب ", "")} tone={i} /><div><p className="text-sm">{o.name}</p><p className="mt-1 text-[11px] text-muted-foreground">معتمد • {o.city}</p></div></li>)}</ul>
+          <p className="mt-2 text-[11px] text-muted-foreground">بيانات تجريبية</p>
+        </Card>
+        <Card className="lg:order-2" title="الطلبات حسب المدينة" icon={<LineChart />}>
+          <p className="-mt-2 mb-6 text-xs text-muted-foreground">{reqs.length === 2 ? "طلبان" : `${reqs.length} طلب`} ضمن الفترة المحددة</p>
+          <ul className="space-y-6">{cities.map(([c, n], i) => <li key={c} className="grid grid-cols-[4rem_1fr] items-center gap-4 text-sm"><span>{c}</span>
+            <div className="h-9 overflow-hidden rounded-full bg-accent"><div className="safqa-bar relative h-full rounded-full" style={{ width: `${(n / maxCity) * 100}%`, ["--i" as string]: i }}>
+              <div className={i % 2 ? "absolute inset-0 rounded-full border border-primary/40 bg-[repeating-linear-gradient(120deg,transparent_0_6px,var(--bento-green)_6px_7px)]" : "absolute inset-0 rounded-full bg-primary"} /><b className={`relative px-4 leading-9 ${i % 2 ? "text-primary" : "text-primary-foreground"}`}>{n}</b></div></div></li>)}
+            {cities.length === 0 && <li className="text-sm text-muted-foreground">لا توجد طلبات</li>}</ul>
+        </Card>
+        <Card className="lg:order-1" deep icon={<MessageCircle />}>
+          <BentoLines className="absolute inset-x-0 bottom-0 h-32 w-full text-primary-foreground/40" />
+          <div className="relative"><p className="text-2xl font-bold">واتساب</p><span className="mt-4 inline-block rounded-full bg-primary-foreground/15 px-8 py-1 text-xs">غير متحقق</span>
+            <p className="mt-4 text-xs opacity-90">راجع اتصال الحساب قبل تفعيل الرسائل</p>
+            <Link to="/admin/whatsapp" className="mt-6 grid h-10 place-items-center rounded-full border border-primary-foreground/70 text-sm hover:bg-primary-foreground/10">إدارة الاتصال ←</Link></div>
+        </Card>
+      </div>
+      <RequestDrawer req={open} onClose={() => setOpen(null)} />
     </AdminShell>
   );
 }
