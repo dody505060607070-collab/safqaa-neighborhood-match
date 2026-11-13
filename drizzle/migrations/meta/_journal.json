@@ -78,6 +78,13 @@
       "when": 1794572187139,
       "tag": "0010_bind_attachment_reads_to_participants",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794573561781,
+      "tag": "0011_whatsapp_phone_otp",
+      "breakpoints": true
     }
   ]
 }
