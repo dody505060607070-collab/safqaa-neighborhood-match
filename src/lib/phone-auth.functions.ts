@@ -1,9 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
-import { toSaudiE164 } from "@/lib/phone";
+import { toE164 } from "@/lib/phone";
 import { loadWaCfg, waSendText } from "@/lib/wa-server";
 import { canSend, checkCodeState, OTP_TTL_MS, phoneLoginEmail } from "@/lib/otp";
 
-const digitsOf = (phone: string) => { const e = toSaudiE164(phone); if (!e) throw new Error("رقم جوال غير صالح"); return e.slice(1); };
+const digitsOf = (phone: string) => { const e = toE164(phone); if (!e) throw new Error("رقم جوال غير صالح"); return e.slice(1); };
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 const hash = async (salt: string, code: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${code}`)));
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
