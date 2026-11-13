@@ -312,6 +312,18 @@ export type Database = {
         }
         Relationships: []
       }
+      owner_emails: {
+        Row: {
+          email: string
+        }
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
       owner_phones: {
         Row: {
           phone: string
@@ -428,6 +440,33 @@ export type Database = {
           data?: Json
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      whatsapp_config: {
+        Row: {
+          api_key: string
+          api_url: string
+          id: number
+          instance: string
+          provider: string
+          updated_at: string
+        }
+        Insert: {
+          api_key: string
+          api_url: string
+          id?: number
+          instance: string
+          provider?: string
+          updated_at?: string
+        }
+        Update: {
+          api_key?: string
+          api_url?: string
+          id?: number
+          instance?: string
+          provider?: string
+          updated_at?: string
         }
         Relationships: []
       }
