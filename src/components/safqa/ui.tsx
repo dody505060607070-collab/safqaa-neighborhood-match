@@ -9,15 +9,16 @@ import logoSrc from "@/assets/safqa-logo.png";
 export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean }) {
   const s = size === "lg" ? 140 : size === "md" ? 88 : 44;
   return (
-    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("object-contain", animate && "anim-pop")} style={{ width: s, height: s }} />
+    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("rounded-[22%] object-cover shadow-sm", animate && "anim-pop")} style={{ width: s, height: s }} />
   );
 }
 
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
   const ref = useScrollReveal();
   return (
-    <div ref={ref} className={cn("min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background")}>
-      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{children}</div>
+    <div ref={ref} className={cn("min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
+      {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
+      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:border-x md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground md:border-gold/20" : "bg-background")}>{children}</div>
     </div>
   );
 }
@@ -173,7 +174,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 animate-in fade-in" onClick={onClose}>
-      <div role="dialog" aria-modal aria-label={title} onClick={(e) => e.stopPropagation()} className="max-h-[90dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[24px] bg-card p-6 safe-bottom animate-in slide-in-from-bottom">
+      <div role="dialog" aria-modal aria-label={title} onClick={(e) => e.stopPropagation()} className="max-h-[90dvh] w-full max-w-[480px] md:max-w-[640px] overflow-y-auto rounded-t-[24px] md:rounded-[24px] md:mb-8 bg-card p-6 safe-bottom animate-in slide-in-from-bottom">
         <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold">{title}</h2>
           <button aria-label="إغلاق" onClick={onClose} className="grid size-12 place-items-center rounded-full hover:bg-muted"><X className="size-5" /></button></div>
         {children}
