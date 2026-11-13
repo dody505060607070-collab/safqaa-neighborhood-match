@@ -4,19 +4,18 @@ import { toast } from "sonner";
 import { Body, Btn, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
 import { getState, setState, useApp } from "@/lib/store";
-import { demoRole } from "@/lib/demo-auth";
+import { supabase } from "@/integrations/supabase/client";
+import { sendPhoneCode, verifyPhoneCode } from "@/lib/phone-auth.functions";
 
 export const Route = createFileRoute("/auth/verify")({ head: () => seo("رمز التحقق", "أدخل الرمز المكوّن من 6 أرقام."), component: Verify });
-// SMS provider is not connected yet: demo mode uses a fixed code and says so on screen.
-const DEMO_CODE = "123456";
-const MAX_TRIES = 5;
+const REASONS: Record<string, string> = { missing: "اطلب رمزًا جديدًا", expired: "انتهت صلاحية الرمز، اطلب رمزًا جديدًا", locked: "تجاوزت حد المحاولات، اطلب رمزًا جديدًا" };
 function Verify() {
   const app = useApp();
   const nav = useNavigate();
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [left, setLeft] = useState(60);
-  const [tries, setTries] = useState(0);
   const [err, setErr] = useState<string>();
+  const [loading, setLoading] = useState(false);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   useEffect(() => { if (left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
   useEffect(() => { if (app.ready && !app.phone) nav({ to: "/auth/phone" }); }, [app.ready, app.phone, nav]);
@@ -25,21 +24,34 @@ function Verify() {
     if (d.length > 1) { const arr = d.slice(0, 6).split(""); setCode([...arr, ...Array(6 - arr.length).fill("")]); refs.current[Math.min(arr.length, 5)]?.focus(); return; }
     const next = [...code]; next[i] = d; setCode(next); if (d && i < 5) refs.current[i + 1]?.focus();
   };
-  const confirm = () => {
-    if (tries >= MAX_TRIES) return;
+  const confirm = async () => {
     const c = code.join("");
     if (c.length < 6) return setErr("أدخل الرمز كاملًا");
-    if (c !== DEMO_CODE) { setTries(tries + 1); return setErr(tries + 1 >= MAX_TRIES ? "تجاوزت حد المحاولات. حاول لاحقًا." : `الرمز غير صحيح. المحاولات المتبقية: ${MAX_TRIES - tries - 1}`); }
-    const s = getState();
-    const role = demoRole(s.role);
-    const dest = s.afterAuth?.startsWith("/admin") ? "/home" : s.afterAuth ?? (role === "office" ? "/partner" : "/home");
-    setState(() => ({ verified: true, role, afterAuth: null }));
-    nav({ to: dest });
+    setErr(undefined); setLoading(true);
+    try {
+      const s = getState();
+      const r = await verifyPhoneCode({ data: { phone: s.phone ?? "", code: c, name: s.name ?? "" } });
+      if (!r.ok) { setErr(r.reason === "wrong" ? `الرمز غير صحيح. المحاولات المتبقية: ${r.left}` : REASONS[r.reason]); return; }
+      const { data, error } = await supabase.auth.verifyOtp({ token_hash: r.tokenHash, type: "magiclink" });
+      if (error || !data.user) throw new Error(error?.message ?? "تعذّر تسجيل الدخول");
+      const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id);
+      const isAdmin = (roles ?? []).some((x) => x.role === "admin" || x.role === "super_admin");
+      const role = isAdmin ? "admin" : s.role === "office" ? "office" : "client";
+      setState(() => ({ verified: true, role, afterAuth: null }));
+      nav({ to: isAdmin ? "/admin" : s.afterAuth && !s.afterAuth.startsWith("/admin") ? s.afterAuth : role === "office" ? "/partner" : "/home" });
+    } catch (e) { setErr(e instanceof Error ? e.message : "تعذّر التحقق"); } finally { setLoading(false); }
+  };
+  const resend = async () => {
+    try {
+      const r = await sendPhoneCode({ data: { phone: getState().phone ?? "" } });
+      if (r.status === "sent") { setLeft(60); setCode(["", "", "", "", "", ""]); setErr(undefined); toast("أُرسل رمز جديد على واتساب"); }
+      else setErr(r.status === "wait" ? `انتظر ${r.waitSec} ثانية` : "إرسال الرمز عبر واتساب غير مفعّل");
+    } catch (e) { setErr(e instanceof Error ? e.message : "تعذّر الإرسال"); }
   };
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead title="أدخل الرمز التجريبي" sub="لم تُرسل رسالة نصية؛ هذا الدخول لتجربة الصفحات فقط" />
+      <PageHead title="أدخل رمز واتساب" sub="أرسلنا رمزًا من 6 أرقام إلى واتساب على رقمك" />
       <p className="-mt-3 text-center"><span className="ltr font-semibold">+966 {app.phone}</span></p>
       <Body className="pt-6">
         <div className="flex justify-center gap-2" dir="ltr">
@@ -52,13 +64,10 @@ function Verify() {
         {err && <p role="alert" className="text-center text-sm text-destructive">{err}</p>}
         <div className="text-center text-sm text-muted-foreground">
           {left > 0 ? <>إعادة إرسال الرمز بعد <span className="ltr">00:{String(left).padStart(2, "0")}</span></> :
-            <Btn variant="ghost" onClick={() => { setLeft(60); setTries(0); setErr(undefined); toast("أُعيدت المحاولات التجريبية؛ لم تُرسل رسالة نصية"); }}>إعادة المحاولة التجريبية</Btn>}
+            <Btn variant="ghost" onClick={resend}>إعادة إرسال الرمز</Btn>}
         </div>
-        <p className="rounded-[12px] border border-dashed border-gold bg-gold-soft/50 p-3 text-center text-xs text-accent-foreground">
-          خدمة الرسائل النصية غير مفعّلة بعد. وضع تجريبي: استخدم الرمز <span className="ltr font-bold">{DEMO_CODE}</span>
-        </p>
       </Body>
-      <Footer><Btn disabled={tries >= MAX_TRIES} onClick={confirm}>تأكيد</Btn></Footer>
+      <Footer><Btn loading={loading} onClick={confirm}>تأكيد</Btn></Footer>
     </MobileFrame>
   );
 }
