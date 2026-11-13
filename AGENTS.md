@@ -59,3 +59,6 @@ use the editor.
 - Sign-in is phone-only (WhatsApp code); `/auth/account` just redirects. Phones are normalized with `toE164` (Saudi default, other countries allowed) so non-Saudi staff numbers can sign in.
 - Staff phones live in `owner_phones(phone, role)`; only super_admin may change them via `staff_phone_set/remove/list` RPCs, roles apply only to confirmed auth phones.
 - Support tickets/complaints live in `support_tickets` (RLS: owner + staff); triggers notify admins on create and the user on reply. Screens use `src/lib/support.ts`.
+
+- Restore personal state and server-verified roles before choosing accountDestination; office_profiles establishes returning office identity so device-local role cannot override an existing account.
+- Per-office admin detail and safe public office profiles use scoped RPCs through store wrappers; measured activity labels distinguish views, sessions, conversations and offers rather than implying completed transactions.

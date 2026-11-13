@@ -1,41 +1,53 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FileText } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
-import { AdminShell } from "@/components/safqa/admin";
-import { Btn, Card, Pill, Row, TextArea } from "@/components/safqa/ui";
-import { dateAr } from "@/lib/format";
-import { trialEnd } from "@/lib/matching";
-import { seo } from "@/lib/seo";
-import { setState, useApp } from "@/lib/store";
+import { createFileRoute } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Building2, Phone, Mail, MapPin, Users, Eye, Inbox, MessageCircle } from 'lucide-react';
+import { toast } from 'sonner';
+import { AdminShell } from '@/components/safqa/admin';
+import { Btn, Card, Initials, LinkBtn, Pill, Row, TextArea } from '@/components/safqa/ui';
+import { loadOfficeDetail, updateOfficeStatus } from '@/lib/store';
+import { dateAr } from '@/lib/format';
+import { trialEnd } from '@/lib/matching';
+import { toE164 } from '@/lib/phone';
+import { seo } from '@/lib/seo';
+import { useT } from '@/lib/prefs';
 
-export const Route = createFileRoute("/admin/offices/$id")({ head: () => seo("مراجعة مكتب", "اعتماد أو استكمال أو رفض المكتب."), component: Review });
+export const Route = createFileRoute('/admin/offices/$id')({ head: () => seo('ملف المكتب العقاري', 'بيانات المكتب ونشاطه واشتراكه ومراجعة اعتماده.'), component: Review });
+const states: Record<string, string> = { approved: 'معتمد', pending: 'قيد المراجعة', needs_info: 'بحاجة لاستكمال', rejected: 'مرفوض', suspended: 'موقوف' };
 function Review() {
-  const { office } = useApp();
-  const [note, setNote] = useState("");
-  const [log, setLog] = useState<{ action: string; at: string; note: string }[]>([]);
-  const act = (status: "approved" | "needs_info" | "rejected" | "suspended", label: string) => {
-    if (status !== "approved" && !note.trim()) { toast.error("أضف ملاحظة توضح السبب"); return; }
-    const now = new Date().toISOString();
-    setState((s) => ({ office: { ...s.office, status, ...(status === "approved" && !s.office.trialEndsAt ? { entitlement: "trial_active" as const, trialEndsAt: trialEnd(now) } : {}) } }));
-    setLog([{ action: label, at: now, note }, ...log]); setNote(""); toast.success(`تم: ${label}`);
+  const { id } = Route.useParams();
+  const t = useT();
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const detail = useQuery({ queryKey: ['admin-office-detail', id], queryFn: () => loadOfficeDetail(id), retry: false });
+  const act = async (status: string) => {
+    if (busy) return;
+    setBusy(true);
+    try { await updateOfficeStatus(id, status, note); await detail.refetch(); toast.success(t('حُفظ القرار')); }
+    catch (e) { toast.error(e instanceof Error ? e.message : t('تعذّر التحديث')); }
+    finally { setBusy(false); }
   };
-  if (office.status === "none") return <AdminShell title="مراجعة المكاتب"><Card>لا توجد طلبات تسجيل مكاتب حاليًا.</Card></AdminShell>;
-  return (
-    <AdminShell title={`مراجعة: ${office.name}`}>
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2"><div className="mb-2 flex items-center justify-between"><h2 className="font-bold">بيانات المنشأة</h2><Pill tone={office.status === "approved" ? "success" : office.status === "rejected" || office.status === "suspended" ? "danger" : "gold"}>{office.status}</Pill></div>
-          <Row label="الاسم" value={office.name} /><Row label="السجل التجاري" value={<span className="ltr">{office.cr}</span>} /><Row label="رخصة فال" value={<span className="ltr">{office.fal}</span>} />
-          <Row label="المدينة" value={office.city} /><Row label="النطاق" value={office.coverage.map((c) => `${c.city} (${c.districts === "all" ? "كل الأحياء" : c.districts.join("، ")})`).join(" • ")} />
-          <Row label="الأنواع" value={office.types.join("، ")} /><Row label="فحص التكرار" value="لا توجد منشأة سابقة بنفس السجل" />
-          {office.trialEndsAt && <Row label="نهاية التجربة" value={dateAr(office.trialEndsAt)} />}</Card>
-        <Card><h2 className="mb-2 font-bold">المستندات (صلاحية خاصة)</h2>
-          {Object.entries(office.docs).map(([k, v]) => <div key={k} className="flex items-center gap-2 py-1.5 text-sm"><FileText className="size-4 text-primary" />{v}</div>)}
-          <p className="mt-2 text-xs text-muted-foreground">الاطلاع على المستندات يُسجّل في سجل التدقيق.</p></Card>
-      </div>
-      <Card className="space-y-3"><TextArea label="ملاحظة القرار" value={note} onChange={(e) => setNote(e.target.value)} />
-        <div className="grid gap-2 sm:grid-cols-4"><Btn onClick={() => act("approved", "اعتماد")}>اعتماد</Btn><Btn variant="outline" onClick={() => act("needs_info", "طلب استكمال")}>طلب استكمال</Btn><Btn variant="danger" onClick={() => act("rejected", "رفض")}>رفض</Btn><Btn variant="ghost" onClick={() => act("suspended", "إيقاف")}>إيقاف</Btn></div></Card>
-      <Card><h2 className="mb-2 font-bold">سجل التدقيق</h2>{log.length === 0 ? <p className="text-sm text-muted-foreground">لا توجد إجراءات في هذه الجلسة.</p> : log.map((l, i) => <Row key={i} label={`${l.action}${l.note ? " — " + l.note : ""}`} value={dateAr(l.at)} />)}</Card>
-    </AdminShell>
-  );
+  const d = detail.data;
+  if (!d) return <AdminShell title={t('ملف المكتب')}><div className="py-12 text-center">{detail.isPending ? t('جارٍ التحميل…') : detail.isError ? t('تعذّر تحميل ملف المكتب') : t('المكتب غير موجود')}<div className="mt-4"><LinkBtn to="/admin/office-accounts" variant="outline">{t('حسابات المكاتب')}</LinkBtn></div></div></AdminShell>;
+  const o = d.office;
+  const phone = toE164(o.phone);
+  const end = d.subscription_ends_at ?? (o.approved_at ? trialEnd(o.approved_at) : null);
+  const days = end ? Math.max(0, Math.ceil((new Date(end).getTime() - Date.now()) / 86400000)) : 0;
+  const coverage = o.coverage as unknown as { city: string; districts: string[] | 'all' }[];
+  const hasMap = typeof d.profile.latitude === 'number' && typeof d.profile.longitude === 'number';
+  const mapQuery = hasMap ? `${d.profile.latitude},${d.profile.longitude}` : '';
+  const stats = [ [Eye, 'زيارات الملف', d.metrics.profile_views], [Users, 'زوار الملف', d.metrics.profile_visitors], [Building2, 'جلسات المكتب', d.metrics.office_sessions], [Inbox, 'طلبات مطابقة', d.metrics.matched_requests], [MessageCircle, 'عملاء المحادثات', d.metrics.clients], [Inbox, 'عروض مرسلة', d.metrics.offers] ] as const;
+  return <AdminShell title={o.name || t('ملف المكتب')}>
+    <div className="flex flex-wrap items-center gap-4 border-b pb-5"><Initials name={o.name} size={72} /><div className="min-w-0 flex-1"><h1 className="text-2xl font-bold">{o.name}</h1><p className="text-muted-foreground">{o.city} · {t(d.profile.manager || 'المسؤول غير محدد')}</p></div><Pill tone={o.status === 'approved' ? 'success' : 'gold'}>{t(states[o.status] ?? o.status)}</Pill><LinkBtn to="/admin/office-accounts" variant="outline">{t('حسابات المكاتب')}</LinkBtn></div>
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{stats.map(([Icon, label, count]) => <Card key={label}><Icon className="mb-2 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t(label)}</p><p className="text-3xl font-bold">{count}</p></Card>)}</div>
+    <div className="grid gap-6 lg:grid-cols-2">
+      <section className="space-y-3"><h2 className="text-lg font-bold">{t('بيانات المنشأة')}</h2><Row label={t('السجل التجاري')} value={o.cr || '—'} /><Row label={t('رخصة فال')} value={o.fal || '—'} /><Row label={t('المسؤول')} value={d.profile.manager || '—'} /><Row label={t('رقم واتساب لاستقبال الطلبات')} value={<span dir="ltr">{phone || '—'}</span>} /><Row label={t('البريد الإلكتروني')} value={d.profile.email || '—'} /><p className="text-sm leading-relaxed">{d.profile.about || t('لم تُضف نبذة عن المكتب')}</p>
+        <div className="flex flex-wrap gap-3">{phone && <><a className="inline-flex items-center gap-2 text-primary underline" href={`tel:${phone}`}><Phone className="size-4" />{t('اتصال')}</a><a className="inline-flex items-center gap-2 text-primary underline" href={`https://wa.me/${phone.slice(1)}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" />{t('واتساب')}</a></>}{d.profile.email && <a href={`mailto:${d.profile.email}`} className="inline-flex items-center gap-2 text-primary underline"><Mail className="size-4" />{t('البريد الإلكتروني')}</a>}</div>
+      </section>
+      <section className="space-y-3"><h2 className="text-lg font-bold">{t('الاشتراك ونطاق الخدمة')}</h2><Row label={t('الحالة')} value={t(d.entitlement === 'active' ? 'اشتراك نشط' : d.entitlement === 'trial_active' ? 'تجربة مجانية نشطة' : 'لا يوجد اشتراك نشط')} /><Row label={t('ينتهي في')} value={end ? dateAr(end) : '—'} /><Row label={t('الأيام المتبقية')} value={days} /><Row label={t('النطاق')} value={coverage.map(c => `${c.city} (${c.districts === 'all' ? t('كل الأحياء') : c.districts.join('، ')})`).join(' • ') || '—'} /><Row label={t('الأنواع')} value={o.types.join('، ') || '—'} /><Row label={t('رسائل المحادثات')} value={d.metrics.messages} /></section>
+    </div>
+    <section className="space-y-3 border-t pt-5"><h2 className="flex items-center gap-2 text-lg font-bold"><MapPin className="size-5" />{t('موقع المكتب')}</h2><p className="text-sm text-muted-foreground">{d.profile.address || t('العنوان غير مضاف')}</p>{hasMap ? <><iframe title={t('موقع المكتب')} loading="lazy" referrerPolicy="no-referrer" src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} className="h-64 w-full rounded-lg border" /><a className="text-primary underline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}>{t('فتح الخريطة')}</a></> : <p className="text-sm text-muted-foreground">{t('الموقع غير مضاف')}</p>}</section>
+    <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('عقارات المكتب')}</h2>{d.properties.filter(p => p.officeId === 'me').length ? <div className="grid gap-3 sm:grid-cols-2">{d.properties.filter(p => p.officeId === 'me').map(p => <Card key={p.id}><h3 className="font-semibold">{p.title}</h3><Row label={t('المدينة')} value={p.city} /><Row label={t('السعر')} value={p.price} /><Pill>{t(p.status)}</Pill></Card>)}</div> : <p className="text-sm text-muted-foreground">{t('لا توجد عقارات مسجلة')}</p>}</section>
+    <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('مراجعة المكتب')}</h2>{o.admin_note && <p className="text-sm">{o.admin_note}</p>}<TextArea label={t('ملاحظة القرار')} value={note} onChange={e => setNote(e.target.value)} /><div className="grid gap-2 sm:grid-cols-4"><Btn disabled={busy} onClick={() => void act('approved')}>{t('اعتماد')}</Btn><Btn disabled={busy} variant="outline" onClick={() => void act('needs_info')}>{t('طلب استكمال')}</Btn><Btn disabled={busy} variant="danger" onClick={() => void act('rejected')}>{t('رفض')}</Btn><Btn disabled={busy} variant="ghost" onClick={() => void act('suspended')}>{t('إيقاف')}</Btn></div></section>
+  </AdminShell>;
 }
