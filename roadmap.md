@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Logs 19:15: connect MotionSites first, restore logo-gold identity with restrained green, enlarge original logo across shared page layouts, add original-logo variants and coordinated motion; verify admin/public pages on desktop/mobile and reduced motion.
 - [x] Log 17:16: role-specific sign-in restore, existing-phone identity reuse, durable office contact/profile save, private office documents and real per-office metrics; owner navigation, signed-out guard and directory-to-detail flow verified on desktop/mobile, 52 tests pass; temporary office removed.
 - [ ] End-to-end client/office phone-code sign-in and city-matched recipient delivery require a connected WhatsApp number; never report an accepted send as delivered.
 - [x] Log 17:05: video-inspired glass dashboard, authenticated screenshots of admin pages, employee/task save/edit/upload/read/drag verification, package create/edit verification; 30 focused tests pass.
