@@ -239,6 +239,7 @@ export type Database = {
           read_at: string | null
           title: string
           user_id: string
+          whatsapp_sent_at: string | null
         }
         Insert: {
           body?: string
@@ -250,6 +251,7 @@ export type Database = {
           read_at?: string | null
           title: string
           user_id: string
+          whatsapp_sent_at?: string | null
         }
         Update: {
           body?: string
@@ -261,6 +263,7 @@ export type Database = {
           read_at?: string | null
           title?: string
           user_id?: string
+          whatsapp_sent_at?: string | null
         }
         Relationships: []
       }
