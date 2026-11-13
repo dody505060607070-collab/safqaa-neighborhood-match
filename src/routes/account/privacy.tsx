@@ -1,18 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/safqa/guards";
-import { Body, Btn, Card, MobileFrame, Sheet, Toggle, TopBar } from "@/components/safqa/ui";
+import { Body, Btn, Card, Field, MobileFrame, Sheet, Toggle, TopBar } from "@/components/safqa/ui";
 import { officeById } from "@/lib/data";
 import { dateAr } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { enablePush } from "@/lib/push";
-import { setState, useApp } from "@/lib/store";
+import { clearAccountState, setState, useApp } from "@/lib/store";
+import { cloudSignOut } from "@/lib/cloud";
+import { deleteAccount } from "@/lib/account.functions";
 
 export const Route = createFileRoute("/account/privacy")({ head: () => seo("الخصوصية والإشعارات", "تحكم بموافقاتك وإشعاراتك وحذف الحساب."), component: () => <RequireAuth><Privacy /></RequireAuth> });
 function Privacy() {
   const app = useApp();
   const [del, setDel] = useState(false);
+  const [confirmation, setConfirmation] = useState(""); const [deleting, setDeleting] = useState(false); const [deleteError, setDeleteError] = useState("");
+  const removeAccount = useServerFn(deleteAccount); const nav = useNavigate();
   const [permMsg, setPermMsg] = useState("");
   const setPref = (k: keyof typeof app.prefs, v: boolean) => setState((s) => ({ prefs: { ...s.prefs, [k]: v } }));
   const push = async (v: boolean) => {
@@ -40,9 +45,14 @@ function Privacy() {
           <p className="mt-2 text-xs text-muted-foreground">الإيقاف يمنع الظهور مستقبلًا ولا يمحو نسخة سبق أن رآها المكتب.</p></Card>
         <Btn variant="ghost" className="text-destructive" onClick={() => setDel(true)}>حذف الحساب</Btn>
       </Body>
-      <Sheet open={del} onClose={() => setDel(false)} title="حذف الحساب غير مفعّل">
-        <p className="mb-4 text-sm">الحذف النهائي غير متاح بعد. لم يُحذف حسابك أو طلباتك أو محادثاتك؛ الرمز التجريبي لا يثبت هويتك ولا يحذف الحساب.</p>
-        <Btn variant="outline" onClick={() => setDel(false)}>إغلاق</Btn>
+      <Sheet open={del} onClose={() => { if (!deleting) setDel(false); }} title="حذف الحساب">
+        {!app.cloudUser ? <p className="mb-4 text-sm">الدخول التجريبي لا يثبت هويتك؛ سجّل الدخول بحساب حقيقي لحذفه.</p> : <>
+          <p className="mb-4 text-sm">سيُحذف حسابك وطلباتك وعروضك ومحادثاتك وملفاتك نهائيًا. لا يمكن التراجع عن الحذف.</p>
+          <Field label="اكتب حذف للتأكيد" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} />
+          {deleteError && <p role="alert" className="my-3 text-sm text-destructive">{deleteError}</p>}
+          <Btn className="my-3" variant="danger" loading={deleting} disabled={confirmation !== "حذف"} onClick={async () => { setDeleting(true); setDeleteError(""); try { await removeAccount({ data: { confirmation: "حذف" } }); await cloudSignOut(); clearAccountState(); await nav({ to: "/welcome" }); toast.success("تم حذف الحساب"); } catch(e) { setDeleteError(e instanceof Error ? e.message : "تعذّر حذف الحساب"); } finally { setDeleting(false); } }}>حذف الحساب نهائيًا</Btn>
+        </>}
+        <Btn variant="outline" disabled={deleting} onClick={() => setDel(false)}>إلغاء</Btn>
       </Sheet>
     </MobileFrame>
   );

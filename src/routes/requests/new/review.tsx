@@ -5,7 +5,7 @@ import { Body, Btn, Card, Footer, MobileFrame, PageHead, Row, TopBar } from "@/c
 import { purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { range } from "@/lib/format";
 import { seo } from "@/lib/seo";
-import { getState, nextRequestId, resetDraft, setState, useApp } from "@/lib/store";
+import { getState, resetDraft, setState, submitRequest, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/requests/new/review")({ head: () => seo("مراجعة الطلب", "راجع طلبك قبل الإرسال."), component: Review });
 function Edit({ to }: { to: string }) {
@@ -21,21 +21,26 @@ function Review() {
   const [err, setErr] = useState("");
   const inflight = useRef(false);
   const complete = d.purpose && d.type && d.city && d.min && d.max;
-  const submit = () => {
+  const submit = async () => {
     if (!complete) return setErr("الطلب غير مكتمل، أكمل الخطوات السابقة");
     if (!agree) return setErr("يلزم الموافقة على إرسال الطلب للمكاتب المطابقة");
     if (!app.verified) { setState(() => ({ afterAuth: "/requests/new/review" })); nav({ to: "/auth/phone" }); return; }
     if (inflight.current) return; // prevent duplicate submit
-    inflight.current = true; setLoading(true);
-    setTimeout(() => {
+    inflight.current = true; setLoading(true); setErr("");
+    try {
       const s = getState();
-      const id = d.editingId ?? nextRequestId(s.requests);
-      const req: Req = { id, purpose: d.purpose!, type: d.type!, region: d.region ?? "", city: d.city!, districts: d.allDistricts ? ["كل الأحياء"] : d.districts,
-        min: d.min!, max: d.max!, period: d.purpose === "rent" ? "yearly" : "once", areaMin: d.areaMin ?? 0, areaMax: d.areaMax ?? 0, rooms: d.rooms ?? 3, baths: d.baths ?? 2,
-        family: d.family ?? "عائلي", title: d.title ?? "", category: d.category ?? "سكني", features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: new Date().toISOString() };
-      setState((st) => ({ requests: d.editingId ? st.requests.map((r) => (r.id === id ? { ...r, ...req, createdAt: r.createdAt } : r)) : [req, ...st.requests] }));
-      nav({ to: "/requests/new/success", search: { id, edited: d.editingId ? 1 : 0 } }).then(resetDraft);
-    }, 700);
+      const { purpose, type, city, min, max } = d;
+      if (!purpose || !type || !city || !min || !max || min > max) throw new Error("تأكد من الموقع والميزانية ونوع الطلب");
+      const id = d.editingId ?? s.draft.submissionId ?? `SF-${crypto.randomUUID()}`;
+      setState((st) => ({ draft: { ...st.draft, submissionId: id } }));
+      const req: Req = { id, purpose, type, region: d.region ?? "", city, districts: d.allDistricts ? ["كل الأحياء"] : d.districts,
+        min, max, period: purpose === "rent" ? "yearly" : "once", areaMin: d.areaMin ?? 0, areaMax: d.areaMax ?? 0, rooms: d.rooms ?? 3, baths: d.baths ?? 2,
+        family: d.family ?? "عائلي", title: d.title ?? "", category: d.category ?? "سكني", attachments: d.attachments ?? [], features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: s.requests.find((r) => r.id === id)?.createdAt ?? new Date().toISOString() };
+      await submitRequest(req, !!d.editingId);
+      await nav({ to: "/requests/new/success", search: { id, edited: d.editingId ? 1 : 0 } });
+      resetDraft();
+    } catch (error) { setErr(error instanceof Error ? error.message : "تعذّر إرسال الطلب"); }
+    finally { inflight.current = false; setLoading(false); }
   };
   return (
     <MobileFrame>
@@ -53,7 +58,7 @@ function Review() {
           <Row label="الغرف ودورات المياه" value={`${d.rooms ?? 3} غرف • ${d.baths ?? 2} دورات مياه`} />
           <Row label="نوع السكن" value={d.family ?? "عائلي"} /></Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">تفاصيل إضافية</h3><Edit to="/requests/new/details" /></div>
-          {d.title && <Row label="العنوان" value={d.title} />}<Row label="المرفقات" value={(d.attachments ?? []).length ? `${d.attachments!.length} ملفات` : "—"} /><Row label="المميزات" value={d.features.join("، ") || "—"} /><Row label="الموعد" value={d.when ?? "—"} />
+          {d.title && <Row label="العنوان" value={d.title} />}<Row label="المرفقات" value={(d.attachments ?? []).length ? `${(d.attachments ?? []).length} ملفات` : "—"} /><Row label="المميزات" value={d.features.join("، ") || "—"} /><Row label="الموعد" value={d.when ?? "—"} />
           {d.notes && <p className="pt-2 text-sm text-muted-foreground">{d.notes}</p>}</Card>
         <p className="rounded-[12px] bg-gold-soft/60 p-3 text-sm">يظهر طلبك للمكاتب المعتمدة التي تخدم منطقتك، ولا يُشارك رقمك دون إذنك.</p>
         <label className="flex items-start gap-3 text-sm">

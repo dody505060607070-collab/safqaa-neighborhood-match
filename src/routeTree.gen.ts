@@ -31,6 +31,7 @@ import { Route as AdminOfficeAccountsRouteImport } from './routes/admin/office-a
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminPreviewRouteImport } from './routes/admin/preview'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
+import { Route as AdminTasksRouteImport } from './routes/admin/tasks'
 import { Route as AdminWhatsappRouteImport } from './routes/admin/whatsapp'
 import { Route as AuthAccountRouteImport } from './routes/auth/account'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
@@ -40,6 +41,7 @@ import { Route as MessagesIndexRouteImport } from './routes/messages/index'
 import { Route as MessagesIdRouteImport } from './routes/messages/$id'
 import { Route as OfficeHomeRouteImport } from './routes/office/home'
 import { Route as OfficeSubscriptionRouteImport } from './routes/office/subscription'
+import { Route as OfficeTasksRouteImport } from './routes/office/tasks'
 import { Route as OfficeTeamRouteImport } from './routes/office/team'
 import { Route as OfficeVerificationRouteImport } from './routes/office/verification'
 import { Route as OfficesIdRouteImport } from './routes/offices/$id'
@@ -179,6 +181,11 @@ const AdminRequestsRoute = AdminRequestsRouteImport.update({
   path: '/admin/requests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminTasksRoute = AdminTasksRouteImport.update({
+  id: '/admin/tasks',
+  path: '/admin/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
   id: '/admin/whatsapp',
   path: '/admin/whatsapp',
@@ -222,6 +229,11 @@ const OfficeHomeRoute = OfficeHomeRouteImport.update({
 const OfficeSubscriptionRoute = OfficeSubscriptionRouteImport.update({
   id: '/office/subscription',
   path: '/office/subscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeTasksRoute = OfficeTasksRouteImport.update({
+  id: '/office/tasks',
+  path: '/office/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfficeTeamRoute = OfficeTeamRouteImport.update({
@@ -386,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/auth/account': typeof AuthAccountRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -394,6 +407,7 @@ export interface FileRoutesByFullPath {
   '/messages/$id': typeof MessagesIdRoute
   '/office/home': typeof OfficeHomeRoute
   '/office/subscription': typeof OfficeSubscriptionRoute
+  '/office/tasks': typeof OfficeTasksRoute
   '/office/team': typeof OfficeTeamRoute
   '/office/verification': typeof OfficeVerificationRoute
   '/offices/$id': typeof OfficesIdRoute
@@ -447,6 +461,7 @@ export interface FileRoutesByTo {
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/auth/account': typeof AuthAccountRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -455,6 +470,7 @@ export interface FileRoutesByTo {
   '/messages/$id': typeof MessagesIdRoute
   '/office/home': typeof OfficeHomeRoute
   '/office/subscription': typeof OfficeSubscriptionRoute
+  '/office/tasks': typeof OfficeTasksRoute
   '/office/team': typeof OfficeTeamRoute
   '/office/verification': typeof OfficeVerificationRoute
   '/offices/$id': typeof OfficesIdRoute
@@ -509,6 +525,7 @@ export interface FileRoutesById {
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
   '/admin/requests': typeof AdminRequestsRoute
+  '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/auth/account': typeof AuthAccountRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -517,6 +534,7 @@ export interface FileRoutesById {
   '/messages/$id': typeof MessagesIdRoute
   '/office/home': typeof OfficeHomeRoute
   '/office/subscription': typeof OfficeSubscriptionRoute
+  '/office/tasks': typeof OfficeTasksRoute
   '/office/team': typeof OfficeTeamRoute
   '/office/verification': typeof OfficeVerificationRoute
   '/offices/$id': typeof OfficesIdRoute
@@ -572,6 +590,7 @@ export interface FileRouteTypes {
     | '/admin/operations'
     | '/admin/preview'
     | '/admin/requests'
+    | '/admin/tasks'
     | '/admin/whatsapp'
     | '/auth/account'
     | '/auth/phone'
@@ -580,6 +599,7 @@ export interface FileRouteTypes {
     | '/messages/$id'
     | '/office/home'
     | '/office/subscription'
+    | '/office/tasks'
     | '/office/team'
     | '/office/verification'
     | '/offices/$id'
@@ -633,6 +653,7 @@ export interface FileRouteTypes {
     | '/admin/operations'
     | '/admin/preview'
     | '/admin/requests'
+    | '/admin/tasks'
     | '/admin/whatsapp'
     | '/auth/account'
     | '/auth/phone'
@@ -641,6 +662,7 @@ export interface FileRouteTypes {
     | '/messages/$id'
     | '/office/home'
     | '/office/subscription'
+    | '/office/tasks'
     | '/office/team'
     | '/office/verification'
     | '/offices/$id'
@@ -694,6 +716,7 @@ export interface FileRouteTypes {
     | '/admin/operations'
     | '/admin/preview'
     | '/admin/requests'
+    | '/admin/tasks'
     | '/admin/whatsapp'
     | '/auth/account'
     | '/auth/phone'
@@ -702,6 +725,7 @@ export interface FileRouteTypes {
     | '/messages/$id'
     | '/office/home'
     | '/office/subscription'
+    | '/office/tasks'
     | '/office/team'
     | '/office/verification'
     | '/offices/$id'
@@ -756,6 +780,7 @@ export interface RootRouteChildren {
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminPreviewRoute: typeof AdminPreviewRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
+  AdminTasksRoute: typeof AdminTasksRoute
   AdminWhatsappRoute: typeof AdminWhatsappRoute
   AuthAccountRoute: typeof AuthAccountRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
@@ -764,6 +789,7 @@ export interface RootRouteChildren {
   MessagesIdRoute: typeof MessagesIdRoute
   OfficeHomeRoute: typeof OfficeHomeRoute
   OfficeSubscriptionRoute: typeof OfficeSubscriptionRoute
+  OfficeTasksRoute: typeof OfficeTasksRoute
   OfficeTeamRoute: typeof OfficeTeamRoute
   OfficeVerificationRoute: typeof OfficeVerificationRoute
   OfficesIdRoute: typeof OfficesIdRoute
@@ -953,6 +979,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/tasks': {
+      id: '/admin/tasks'
+      path: '/admin/tasks'
+      fullPath: '/admin/tasks'
+      preLoaderRoute: typeof AdminTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/whatsapp': {
       id: '/admin/whatsapp'
       path: '/admin/whatsapp'
@@ -1014,6 +1047,13 @@ declare module '@tanstack/react-router' {
       path: '/office/subscription'
       fullPath: '/office/subscription'
       preLoaderRoute: typeof OfficeSubscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/tasks': {
+      id: '/office/tasks'
+      path: '/office/tasks'
+      fullPath: '/office/tasks'
+      preLoaderRoute: typeof OfficeTasksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/office/team': {
@@ -1236,6 +1276,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminOperationsRoute: AdminOperationsRoute,
   AdminPreviewRoute: AdminPreviewRoute,
   AdminRequestsRoute: AdminRequestsRoute,
+  AdminTasksRoute: AdminTasksRoute,
   AdminWhatsappRoute: AdminWhatsappRoute,
   AuthAccountRoute: AuthAccountRoute,
   AuthPhoneRoute: AuthPhoneRoute,
@@ -1244,6 +1285,7 @@ const rootRouteChildren: RootRouteChildren = {
   MessagesIdRoute: MessagesIdRoute,
   OfficeHomeRoute: OfficeHomeRoute,
   OfficeSubscriptionRoute: OfficeSubscriptionRoute,
+  OfficeTasksRoute: OfficeTasksRoute,
   OfficeTeamRoute: OfficeTeamRoute,
   OfficeVerificationRoute: OfficeVerificationRoute,
   OfficesIdRoute: OfficesIdRoute,

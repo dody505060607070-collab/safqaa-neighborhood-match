@@ -2,7 +2,7 @@
 // All app reads/writes still go through store.ts; this only mirrors it.
 import { supabase } from "@/integrations/supabase/client";
 import { startMarket, stopMarket } from "./market";
-import { getState, markAuthChecked, replaceState, subscribe, type AppState } from "./store";
+import { clearAccountState, getState, markAuthChecked, replaceState, subscribe, type AppState } from "./store";
 
 let userId: string | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -26,7 +26,8 @@ async function onSignedIn(id: string, email: string | undefined) {
   applying = true;
   replaceState({
     ...local, ...(saved ?? {}),
-    email: saved?.email || local.email || email || "",
+    email: email || saved?.email || "",
+    team: [], tasks: [],
     verified: true, cloudUser: id,
     role: isAdmin ? "admin" : (saved?.role === "admin" ? "client" : saved?.role ?? (local.role === "admin" ? "client" : local.role) ?? "client"),
   });
@@ -50,7 +51,7 @@ export function startCloudSync() {
   setTimeout(markAuthChecked, 4000);
   subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push(), 800); });
 }
-export async function cloudSignOut() { const uid = userId; userId = null; stopMarket(); if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)).catch(() => {}); await supabase.auth.signOut(); }
+export async function cloudSignOut() { const uid = userId; userId = null; clearTimeout(timer); stopMarket(); if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)).catch(() => {}); await supabase.auth.signOut(); clearAccountState(); }
 export async function cloudDeleteData() { if (userId) await supabase.from("user_state").delete().eq("user_id", userId); }
 export async function uploadAttachment(file: File): Promise<string> {
   const { data } = await supabase.auth.getUser();

@@ -26,7 +26,7 @@ function OfficeHome() {
         <Section title="طلبات جديدة في نطاقك" action={<Link to="/office/requests" className="text-sm text-primary">الكل</Link>}>
           {reqs.length ? reqs.slice(0, 3).map((r) => <RequestCard key={r.id} r={r} offers={0} to="office" />) : <Empty title="لا توجد طلبات جديدة" desc="ستظهر هنا الطلبات المطابقة لنطاق خدمتك" action={<LinkBtn to="/office/setup/coverage" variant="outline">تعديل النطاق</LinkBtn>} />}
         </Section>
-        <div className="flex gap-2"><LinkBtn to="/office/team" variant="outline">فريق المكتب</LinkBtn><LinkBtn to="/office/setup/coverage" variant="outline">نطاق الخدمة</LinkBtn></div>
+        <div className="flex gap-2"><LinkBtn to="/office/tasks" variant="outline">مهام المكتب</LinkBtn><LinkBtn to="/office/team" variant="outline">فريق المكتب</LinkBtn><LinkBtn to="/office/setup/coverage" variant="outline">نطاق الخدمة</LinkBtn></div>
         <Pill tone="success">المكتب معتمد</Pill>
       </Body>
       <BottomNav kind="office" />

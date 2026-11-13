@@ -1,6 +1,7 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Bell, Building2, Check, FileText, Home, LayoutGrid, MessageCircle, User, X, Loader2, Inbox, Tag, type LucideIcon } from "lucide-react";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { toSaudiE164 } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
@@ -129,7 +130,7 @@ export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInpu
   const v = String(p.value ?? "").trim();
   const auto = !touched || !v ? undefined
     : p.type === "email" && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? "صيغة البريد الإلكتروني غير صحيحة"
-    : p.type === "tel" && !/^0?5\d{8}$/.test(v.replace(/\s/g, "")) ? "رقم جوال سعودي غير صحيح (مثال: 05XXXXXXXX)"
+    : p.type === "tel" && !toSaudiE164(v) ? "رقم جوال سعودي غير صحيح (مثال: 05XXXXXXXX)"
     : p.inputMode === "numeric" && !/^[\d٠-٩,.\s]+$/.test(v) ? "أدخل أرقامًا فقط"
     : p.required && v.length < 2 ? "هذه الخانة مطلوبة" : undefined;
   error = error ?? auto;
