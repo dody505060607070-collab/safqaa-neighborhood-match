@@ -37,7 +37,7 @@ export const OFFICES: Office[] = [
 const MY_OFFICE: Office = { id: "me", name: "مكتبي", city: "", verified: true, since: "2026", about: "" };
 const REMOTE = new Map<string, Office>();
 export function registerOffices(list: Office[]) { for (const o of list) REMOTE.set(o.id, o); }
-const UNKNOWN = (id: string): Office => ({ id, name: "مكتب عقاري", city: "", verified: true, since: "", about: "" });
+const UNKNOWN = (id: string): Office => ({ id, name: "مكتب عقاري", city: "", verified: false, since: "", about: "" });
 export const officeById = (id: string): Office | undefined => (id === "me" ? MY_OFFICE : OFFICES.find((o) => o.id === id) ?? REMOTE.get(id) ?? UNKNOWN(id || "unknown"));
 
 export const SEED_REQUESTS: Req[] = [
