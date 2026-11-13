@@ -21,7 +21,7 @@ function Splash() {
   return (
     <MobileFrame dark>
       <div className="flex flex-1 flex-col items-center justify-center gap-8 animate-in fade-in duration-700">
-        <Logo size="lg" animate />
+        <Logo size="lg" animate boxed />
         <div className="h-px w-12 origin-center bg-gold anim-fade-up [animation-delay:600ms]" />
         <p className="text-xl"><Words text="عقارك يبدأ بطلب" delay={800} step={140} /></p>
       </div>
