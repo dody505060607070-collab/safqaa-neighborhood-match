@@ -2,7 +2,8 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
-import { Logo } from "./ui";
+import { Logo, Btn } from "./ui";
+import { Attachments } from './attachments';
 import { asMatchOffice } from "./office";
 import { useT } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
@@ -169,11 +170,12 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
   const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
   const matched = r ? match(r) : [];
   const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
+  if (r) rows.push(['عنوان الطلب', r.title || '—'], ['التصنيف', r.category || '—'], ['المنطقة', r.region], ['المساحة', `${r.areaMin} – ${r.areaMax} م²`], ['الغرف / دورات المياه', `${r.rooms} / ${r.baths}`], ['السكن', r.family || '—'], ['المميزات', r.features.join('، ') || '—'], ['الموعد المطلوب', r.when || '—'], ['التفاصيل', <p key="notes" className="whitespace-pre-wrap break-words">{r.notes || '—'}</p>], ['تاريخ الطلب', new Date(r.createdAt).toLocaleString()], ['المرفقات', <Attachments key="files" paths={r.attachments} />]);
   return (
     <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-labelledby="req-drawer-title"
-      className={cn("admin-bento m-0 h-dvh max-h-none w-full max-w-[430px] bg-transparent p-0 backdrop:bg-foreground/0 backdrop:transition-colors backdrop:duration-200", open && "backdrop:bg-[#20392e]/30")} style={{ marginInlineStart: "auto" }}>
+      className={cn("admin-bento m-0 h-dvh max-h-none w-full max-w-[430px] bg-transparent p-0 backdrop:bg-foreground/0 backdrop:transition-colors backdrop:duration-200", open && "backdrop:bg-foreground/30")} style={{ marginInlineStart: "auto" }}>
       <div className={cn("flex h-full flex-col bg-card p-7 text-foreground transition-transform duration-[420ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", open ? "translate-x-0" : "ltr:translate-x-full rtl:-translate-x-full")}>
-        <div className="flex items-start justify-between"><h2 id="req-drawer-title" className="text-2xl font-bold">تفاصيل الطلب</h2><button autoFocus onClick={onClose} aria-label="إغلاق" className="grid size-9 place-items-center rounded-full hover:bg-muted"><X className="size-5" /></button></div>
+        <div className="flex items-start justify-between"><h2 id="req-drawer-title" className="text-2xl font-bold">تفاصيل الطلب</h2><Btn variant="ghost" autoFocus onClick={onClose} aria-label="إغلاق" className="size-9 p-0"><X className="size-5" /></Btn></div>
         {r && <>
           <div className="mt-8 flex items-center justify-between"><span className="ltr text-lg font-bold text-primary">{r.id}</span><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></div>
           <dl className="mt-6 flex-1 overflow-y-auto">{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl>

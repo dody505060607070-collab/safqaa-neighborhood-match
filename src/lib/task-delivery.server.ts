@@ -16,7 +16,7 @@ export async function dispatchTaskDeliveries(db: SupabaseClient<Database>, taskI
       const task = row.payload as unknown as { title: string; description: string; priority: string; due_at: string | null; status: string; links: string[]; attachment_paths: string[] };
       const urls: string[] = [];
       for (const path of task.attachment_paths ?? []) {
-        const result = await db.storage.from('attachments').createSignedUrl(path, 86400);
+        const result = await db.storage.from('attachments').createSignedUrl(path, 900);
         if (result.error) throw new Error(result.error.message);
         if (result.data?.signedUrl) urls.push(result.data.signedUrl);
       }
