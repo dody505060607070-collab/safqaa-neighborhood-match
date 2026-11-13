@@ -28,8 +28,8 @@ function Insights() {
     let alive = true;
     const load = async () => { const { data, error } = await supabase.rpc("admin_metrics"); if (!alive) return; if (error) setErr("تعذّر تحميل الأرقام. تأكد أنك مسجّل كمدير."); else setM(data as unknown as M); };
     void load(); const t = setInterval(load, 60000);
-    watchPresence((l) => alive && setLive(l));
-    return () => { alive = false; clearInterval(t); };
+    const stop = watchPresence((l) => alive && setLive(l));
+    return () => { alive = false; clearInterval(t); stop(); };
   }, []);
   if (err) return <AdminShell title="مركز المتابعة"><p className="rounded-[14px] bg-destructive-soft p-4 text-destructive">{err}</p></AdminShell>;
   if (!m) return <AdminShell title="مركز المتابعة"><div className="grid gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div></AdminShell>;
