@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Complete remaining launch work requested in log 2026-11-13 13:08: request submission reliability, paginated lists, office team permissions, task inbox, private attachments, verified deletion, and authenticated checks; external services remain blocked on their setup.
 - [ ] Finish desktop and signed-in page audit (54 mobile routes checked in demo; admin account needed)
 - [ ] Verify authenticated request/offer/chat journeys (needs signed-in preview account)
 - [ ] Implement durable request/chat attachments (currently explicitly unavailable)
