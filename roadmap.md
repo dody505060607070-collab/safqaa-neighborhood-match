@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Log 17:16: audit phone sign-in and role-specific return destinations; restore office contact/profile details; add durable per-office admin profiles and measured activity/subscription data.
-- [ ] Real WhatsApp code and city-matched recipient delivery require a connected WhatsApp number; never report an accepted send as delivered.
+- [x] Log 17:16: audit phone sign-in and role-specific return destinations; restore office contact/profile details; add durable per-office admin profiles and measured activity/subscription data; owner navigation and signed-out guards verified, 52 tests pass.
+- [ ] End-to-end client/office phone-code sign-in and city-matched recipient delivery require a connected WhatsApp number; never report an accepted send as delivered.
 - [x] Log 17:05: video-inspired glass dashboard, authenticated screenshots of admin pages, employee/task save/edit/upload/read/drag verification, package create/edit verification; 30 focused tests pass.
 - [x] Log 2026-11-13 16:59: employee directory, detailed editable administration tasks (date/time, urgency, optional links/files), automatic WhatsApp queue, glass dashboard, packages and monitoring improvements, complete request details.
 - [x] Verified new employee/task save, edit, private file upload/open, date/urgency/link persistence and status drag with owner's injected session; removed temporary test rows/files.

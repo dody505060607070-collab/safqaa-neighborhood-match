@@ -62,3 +62,5 @@ use the editor.
 
 - Restore personal state and server-verified roles before choosing accountDestination; office_profiles establishes returning office identity so device-local role cannot override an existing account.
 - Per-office admin detail and safe public office profiles use scoped RPCs through store wrappers; measured activity labels distinguish views, sessions, conversations and offers rather than implying completed transactions.
+- Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
+- Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
