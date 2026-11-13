@@ -1,3 +1,4 @@
+import { phoneDisplay } from "@/lib/phone";
 import { cloudSignOut } from "@/lib/cloud";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bell, Building2, ChevronLeft, FileText, HelpCircle, Info, LayoutDashboard, LifeBuoy, LogOut, Pencil, Shield } from "lucide-react";
@@ -25,7 +26,7 @@ function Account() {
     <MobileFrame>
       <PageHead title={t("حسابي")} />
       <Body>
-        <Card className="flex items-center gap-3"><Initials name={app.name} size={56} /><div><p className="text-lg font-bold">{app.name}</p><p className="ltr text-sm text-muted-foreground">+966 {app.phone}</p></div></Card>
+        <Card className="flex items-center gap-3"><Initials name={app.name} size={56} /><div><p className="text-lg font-bold">{app.name}</p><p className="ltr text-sm text-muted-foreground">{phoneDisplay(app.phone)}</p></div></Card>
         <div className="divide-y rounded-[18px] border bg-card">{items.map(([to, I, l]) => (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           <Link key={to} to={to as any} className="flex min-h-14 items-center gap-3 px-4"><I className="size-5 text-gold" /><span className="flex-1">{t(l)}</span><ChevronLeft className="size-5 text-muted-foreground ltr:rotate-180" /></Link>))}</div>

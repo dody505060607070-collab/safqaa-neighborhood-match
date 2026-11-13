@@ -16,7 +16,7 @@ function Complete() {
   const [code, setCode] = useState("+966");
   const [phone, setPhone] = useState("");
   const [err, setErr] = useState<string>();
-  useEffect(() => { if (app.ready && !app.cloudUser) nav({ to: "/auth/account" }); }, [app.ready, app.cloudUser, nav]);
+  useEffect(() => { if (app.ready && !app.cloudUser) nav({ to: "/auth/phone" }); }, [app.ready, app.cloudUser, nav]);
   useEffect(() => { if (app.name && !name) setName(app.name); }, [app.name]); // eslint-disable-line react-hooks/exhaustive-deps
   const submit = () => {
     const n = name.trim();

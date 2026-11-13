@@ -1,3 +1,4 @@
+import { phoneDisplay } from "@/lib/phone";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -52,7 +53,7 @@ function Verify() {
     <MobileFrame>
       <TopBar />
       <PageHead title="أدخل رمز واتساب" sub="أرسلنا رمزًا من 6 أرقام إلى واتساب على رقمك" />
-      <p className="-mt-3 text-center"><span className="ltr font-semibold">+966 {app.phone}</span></p>
+      <p className="-mt-3 text-center"><span className="ltr font-semibold">{phoneDisplay(app.phone)}</span></p>
       <Body className="pt-6">
         <div className="flex justify-center gap-2" dir="ltr">
           {code.map((c, i) => (
