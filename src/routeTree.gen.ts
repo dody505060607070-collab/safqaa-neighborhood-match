@@ -34,6 +34,7 @@ import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminTasksRouteImport } from './routes/admin/tasks'
 import { Route as AdminWhatsappRouteImport } from './routes/admin/whatsapp'
 import { Route as AuthAccountRouteImport } from './routes/auth/account'
+import { Route as AuthCompleteRouteImport } from './routes/auth/complete'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
 import { Route as AuthVerifyRouteImport } from './routes/auth/verify'
 import { Route as HelpFaqRouteImport } from './routes/help/faq'
@@ -194,6 +195,11 @@ const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
 const AuthAccountRoute = AuthAccountRouteImport.update({
   id: '/auth/account',
   path: '/auth/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCompleteRoute = AuthCompleteRouteImport.update({
+  id: '/auth/complete',
+  path: '/auth/complete',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthPhoneRoute = AuthPhoneRouteImport.update({
@@ -401,6 +407,7 @@ export interface FileRoutesByFullPath {
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/auth/account': typeof AuthAccountRoute
+  '/auth/complete': typeof AuthCompleteRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/help/faq': typeof HelpFaqRoute
@@ -464,6 +471,7 @@ export interface FileRoutesByTo {
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/auth/account': typeof AuthAccountRoute
+  '/auth/complete': typeof AuthCompleteRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/help/faq': typeof HelpFaqRoute
@@ -528,6 +536,7 @@ export interface FileRoutesById {
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/auth/account': typeof AuthAccountRoute
+  '/auth/complete': typeof AuthCompleteRoute
   '/auth/phone': typeof AuthPhoneRoute
   '/auth/verify': typeof AuthVerifyRoute
   '/help/faq': typeof HelpFaqRoute
@@ -593,6 +602,7 @@ export interface FileRouteTypes {
     | '/admin/tasks'
     | '/admin/whatsapp'
     | '/auth/account'
+    | '/auth/complete'
     | '/auth/phone'
     | '/auth/verify'
     | '/help/faq'
@@ -656,6 +666,7 @@ export interface FileRouteTypes {
     | '/admin/tasks'
     | '/admin/whatsapp'
     | '/auth/account'
+    | '/auth/complete'
     | '/auth/phone'
     | '/auth/verify'
     | '/help/faq'
@@ -719,6 +730,7 @@ export interface FileRouteTypes {
     | '/admin/tasks'
     | '/admin/whatsapp'
     | '/auth/account'
+    | '/auth/complete'
     | '/auth/phone'
     | '/auth/verify'
     | '/help/faq'
@@ -783,6 +795,7 @@ export interface RootRouteChildren {
   AdminTasksRoute: typeof AdminTasksRoute
   AdminWhatsappRoute: typeof AdminWhatsappRoute
   AuthAccountRoute: typeof AuthAccountRoute
+  AuthCompleteRoute: typeof AuthCompleteRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
   AuthVerifyRoute: typeof AuthVerifyRoute
   HelpFaqRoute: typeof HelpFaqRoute
@@ -998,6 +1011,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/account'
       fullPath: '/auth/account'
       preLoaderRoute: typeof AuthAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/complete': {
+      id: '/auth/complete'
+      path: '/auth/complete'
+      fullPath: '/auth/complete'
+      preLoaderRoute: typeof AuthCompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/phone': {
@@ -1279,6 +1299,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminTasksRoute: AdminTasksRoute,
   AdminWhatsappRoute: AdminWhatsappRoute,
   AuthAccountRoute: AuthAccountRoute,
+  AuthCompleteRoute: AuthCompleteRoute,
   AuthPhoneRoute: AuthPhoneRoute,
   AuthVerifyRoute: AuthVerifyRoute,
   HelpFaqRoute: HelpFaqRoute,
