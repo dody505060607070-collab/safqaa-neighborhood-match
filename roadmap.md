@@ -16,3 +16,8 @@
 - [x] Shared marketplace (requests/offers/chats across accounts) + live updates + owners' office approval page
 - [ ] Real SMS sign-in (deferred by user: email + Google sign-in for now)
 - [ ] In-app card payment (deferred by user: manual contracts for now; Paddle recommended when ready)
+- [x] Real notifications (offers, messages, requests, office status, contracts) + live bell
+- [x] Admin insights: live presence, daily report, wins/losses, exits, CSV export; look preview; WhatsApp setup page
+- [ ] WhatsApp via user's Hostinger server (needs server type, instance, API URL, key)
+- [ ] Phone push notifications (needs Firebase account + native app build)
+- [ ] Staff roles, task inbox, automations, morning report delivery by WhatsApp

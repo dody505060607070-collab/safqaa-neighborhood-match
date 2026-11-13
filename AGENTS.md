@@ -41,3 +41,5 @@ use the editor.
 - Owner (super_admin) role is granted only by a DB trigger when a confirmed auth phone matches `owner_phones`; never from client code. Packages, subscriptions and contract requests live in their own tables managed from /admin.
 - Language (ar/en) and light/dark theme live in `src/lib/prefs.ts` (device-local, applied to <html>); translate UI strings through its `useT()` dictionary so new screens can be translated incrementally.
 - The native apps are a Capacitor shell (`capacitor.config.ts`) loading the published URL, so web publishes update the apps without store resubmission.
+- Notifications are rows written only by DB triggers (`notify`/`notify_admins`, not client-callable); screens read them via `src/lib/notifications.ts` with realtime.
+- Admin analytics come from `app_events` (logged by `src/lib/track.ts`) and the admin-only `admin_metrics()` RPC; live presence uses the shared `safqa-presence` channel.
