@@ -50,7 +50,7 @@ export function startCloudSync() {
   setTimeout(markAuthChecked, 4000);
   subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push(), 800); });
 }
-export async function cloudSignOut() { userId = null; stopMarket(); await supabase.auth.signOut(); }
+export async function cloudSignOut() { const uid = userId; userId = null; stopMarket(); if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)).catch(() => {}); await supabase.auth.signOut(); }
 export async function cloudDeleteData() { if (userId) await supabase.from("user_state").delete().eq("user_id", userId); }
 export async function uploadAttachment(file: File): Promise<string> {
   const { data } = await supabase.auth.getUser();
