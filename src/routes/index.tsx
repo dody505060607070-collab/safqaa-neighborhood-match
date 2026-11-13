@@ -5,7 +5,7 @@ import { Words } from "@/components/safqa/motion";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/")({ head: () => seo("عقارك يبدأ بطلب", "صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية."), component: Splash });
+export const Route = createFileRoute("/")({ head: () => seo("عقارك يبدأ بطلب", "صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية.", "/"), component: Splash });
 
 function Splash() {
   const app = useApp();

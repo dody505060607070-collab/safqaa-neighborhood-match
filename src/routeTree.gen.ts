@@ -17,6 +17,7 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SplashRouteImport } from './routes/splash'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AccountIndexRouteImport } from './routes/account/index'
@@ -105,6 +106,11 @@ const NotificationsRoute = NotificationsRouteImport.update({
 const PartnerRoute = PartnerRouteImport.update({
   id: '/partner',
   path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplashRoute = SplashRouteImport.update({
@@ -362,6 +368,7 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
   '/partner': typeof PartnerRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/account/edit': typeof AccountEditRoute
@@ -421,6 +428,7 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
   '/partner': typeof PartnerRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/account/edit': typeof AccountEditRoute
@@ -481,6 +489,7 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
   '/partner': typeof PartnerRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/splash': typeof SplashRoute
   '/welcome': typeof WelcomeRoute
   '/account/edit': typeof AccountEditRoute
@@ -542,6 +551,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/notifications'
     | '/partner'
+    | '/sitemap.xml'
     | '/splash'
     | '/welcome'
     | '/account/edit'
@@ -601,6 +611,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/notifications'
     | '/partner'
+    | '/sitemap.xml'
     | '/splash'
     | '/welcome'
     | '/account/edit'
@@ -660,6 +671,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/notifications'
     | '/partner'
+    | '/sitemap.xml'
     | '/splash'
     | '/welcome'
     | '/account/edit'
@@ -720,6 +732,7 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   NotificationsRoute: typeof NotificationsRoute
   PartnerRoute: typeof PartnerRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SplashRoute: typeof SplashRoute
   WelcomeRoute: typeof WelcomeRoute
   AccountEditRoute: typeof AccountEditRoute
@@ -827,6 +840,13 @@ declare module '@tanstack/react-router' {
       path: '/partner'
       fullPath: '/partner'
       preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/splash': {
@@ -1184,6 +1204,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   NotificationsRoute: NotificationsRoute,
   PartnerRoute: PartnerRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SplashRoute: SplashRoute,
   WelcomeRoute: WelcomeRoute,
   AccountEditRoute: AccountEditRoute,
