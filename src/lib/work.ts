@@ -31,6 +31,12 @@ export async function saveEmployee(input: { id?: string; name: string; phone: st
   if (result.error) throw new Error('تعذّر حفظ الموظف؛ ربما الرقم مكرر');
   await loadWork();
 }
+export async function resendTask(id: string, confirmed: boolean) {
+  const queued = await supabase.rpc('request_task_resend', { _task: id, _confirmed: confirmed });
+  if (queued.error) throw new Error('حدد موظفًا نشطًا وتأكد من مراجعة الإرسال السابق');
+  const { sendTaskNow } = await import('./task-delivery.functions');
+  const result = await sendTaskNow({ data: { taskId: id } }); await loadWork(); return result;
+}
 export type DetailedTask = { id?: string; title: string; description: string; due_at: string | null; priority: string; employee_id: string | null; links: string[]; attachment_paths: string[]; status: string };
 export async function saveDetailedTask(input: DetailedTask) {
   const row = { title: input.title.trim(), due_at: input.due_at, status: input.status, ...taskDetails(input) };

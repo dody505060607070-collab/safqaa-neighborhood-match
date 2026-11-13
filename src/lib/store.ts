@@ -19,6 +19,7 @@ export interface AppState {
   team: TeamMember[]; tasks: WorkTask[];
   employees: AdminEmployee[]; taskDeliveries: TaskDelivery[];
   adminOffices: AdminOffice[];
+  adminMatches: { request_id: string; office_id: string }[];
 }
 const emptyDraft: Draft = { districts: [], features: [] };
 const initial: AppState = {
@@ -27,7 +28,7 @@ const initial: AppState = {
   favorites: [], phoneShares: {}, draft: emptyDraft, afterAuth: null,
   office: { name: "", cr: "", fal: "", city: "بريدة", phone: "", status: "none", entitlement: "trial_active", trialEndsAt: null, coverage: [], types: [], purposes: [], docs: {} },
   prefs: { push: false, email: true, whatsapp: false, marketing: false },
-  tickets: [], reports: [], team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [],
+  tickets: [], reports: [], team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
 };
 const KEY = "safqa-state-v1";
 let state: AppState = initial;
@@ -80,6 +81,7 @@ export const addWorkTask = (title: string, office: string | null, due: string, a
 export const changeWorkTask = (id: string, status: string) => import("./work").then((m) => m.updateTask(id, status));
 export const saveAdminEmployee = (input: { id?: string; name: string; phone: string; job_title: string; active: boolean }) => import('./work').then(m => m.saveEmployee(input));
 export const saveDetailedTask = (input: import('./work').DetailedTask) => import('./work').then(m => m.saveDetailedTask(input));
+export const resendWorkTask = (id: string, confirmed: boolean) => import('./work').then(m => m.resendTask(id, confirmed));
 
 export const uploadPrivateAttachment = (file: File) => import("./attachments").then((m) => m.uploadFile(file));
 export const getAttachmentUrl = (path: string) => import("./attachments").then((m) => m.openFile(path));

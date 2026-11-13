@@ -38,7 +38,6 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
-  const current = NAV.find(([to]) => isActive(to));
   const hits = q.trim() ? NAV.filter(([, , l]) => l.includes(q.trim())) : [];
   const go = () => {
     const s = q.trim(); if (!s) return;
@@ -149,7 +148,7 @@ export function useMatchedOffices() {
     ...OFFICES.map((o) => ({ name: o.name + ' · بيانات تجريبية', short: o.name.replace("مكتب ", "").replace(" العقاري", "") + ' (تجريبي)', m: { status: "approved" as const, entitlement: "active" as const, coverage: [{ city: DEMO_COVER[o.id] ?? '', districts: "all" as const }], types: ["apartment" as const, "villa" as const], purposes: ["rent" as const, "buy" as const] } })),
     ...(app.office.status !== "none" ? [{ name: app.office.name + " (حسابك)", short: app.office.name, m: asMatchOffice(app.office) }] : []),
   ];
-  return (r: Req) => r.status !== "active" ? [] : r.demo ? offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts })) : [];
+  return (r: Req) => r.status !== "active" ? [] : r.demo ? offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts })) : app.adminMatches.filter(x => x.request_id === r.id).flatMap(x => { const o = app.adminOffices.find(o => o.user_id === x.office_id); return o ? [{ name: o.name, short: o.name, m: asMatchOffice(app.office) }] : []; });
 }
 export const offersLabel = (n: number) => (n === 1 ? "عرض واحد" : n === 2 ? "عرضان" : `${n} عروض`);
 export const statusLabel = (s: Req["status"]) => (s === "active" ? "نشط" : s === "closed" ? "مغلق" : s === "expired" ? "منتهي" : "مسودة");
