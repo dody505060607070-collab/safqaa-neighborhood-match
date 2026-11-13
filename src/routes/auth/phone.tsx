@@ -36,7 +36,7 @@ function Phone() {
         <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">
           <span dir="ltr" className="shrink-0 whitespace-nowrap font-semibold">🇸🇦 +966</span><span className="h-6 w-px bg-border" />
           <input inputMode="numeric" autoComplete="tel-national" aria-label="رقم الجوال" placeholder="5X XXX XXXX" value={phone} maxLength={16}
-            onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ""))} className="h-full flex-1 bg-transparent text-lg outline-none" />
+            onChange={(e) => setPhone(e.target.value.replace(/[^0-9٠-٩۰-۹]/g, ""))} className="h-full flex-1 bg-transparent text-lg outline-none" />
         </div>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
