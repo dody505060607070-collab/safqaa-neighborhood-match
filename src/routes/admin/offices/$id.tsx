@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Building2, Phone, Mail, MapPin, Users, Eye, Inbox, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { Attachments } from '@/components/safqa/attachments';
 import { AdminShell } from '@/components/safqa/admin';
 import { Btn, Card, Initials, LinkBtn, Pill, Row, TextArea } from '@/components/safqa/ui';
 import { loadOfficeDetail, updateOfficeStatus } from '@/lib/store';
@@ -48,6 +49,7 @@ function Review() {
     </div>
     <section className="space-y-3 border-t pt-5"><h2 className="flex items-center gap-2 text-lg font-bold"><MapPin className="size-5" />{t('موقع المكتب')}</h2><p className="text-sm text-muted-foreground">{d.profile.address || t('العنوان غير مضاف')}</p>{hasMap ? <><iframe title={t('موقع المكتب')} loading="lazy" referrerPolicy="no-referrer" src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} className="h-64 w-full rounded-lg border" /><a className="text-primary underline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}>{t('فتح الخريطة')}</a></> : <p className="text-sm text-muted-foreground">{t('الموقع غير مضاف')}</p>}</section>
     <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('عقارات المكتب')}</h2>{d.properties.length ? <div className="grid gap-3 sm:grid-cols-2">{d.properties.map(p => <Card key={p.id}><h3 className="font-semibold">{p.title}</h3><Row label={t('المدينة')} value={p.city} /><Row label={t('السعر')} value={p.price} /><Pill>{t(p.available ? 'متاح' : 'غير متاح')}</Pill></Card>)}</div> : <p className="text-sm text-muted-foreground">{t('لا توجد عقارات مسجلة')}</p>}</section>
+    <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('مستندات المكتب')}</h2><Attachments paths={Object.values(o.docs as Record<string, string>).filter(path => path.includes('/'))} /></section>
     <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('مراجعة المكتب')}</h2>{o.admin_note && <p className="text-sm">{o.admin_note}</p>}<TextArea label={t('ملاحظة القرار')} value={note} onChange={e => setNote(e.target.value)} /><div className="grid gap-2 sm:grid-cols-4"><Btn disabled={busy} onClick={() => void act('approved')}>{t('اعتماد')}</Btn><Btn disabled={busy} variant="outline" onClick={() => void act('needs_info')}>{t('طلب استكمال')}</Btn><Btn disabled={busy} variant="danger" onClick={() => void act('rejected')}>{t('رفض')}</Btn><Btn disabled={busy} variant="ghost" onClick={() => void act('suspended')}>{t('إيقاف')}</Btn></div></section>
   </AdminShell>;
 }
