@@ -126,10 +126,18 @@ export function Choice({ active, onClick, title, desc, icon: Icon }: { active: b
 export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | undefined; hint?: string }) {
   const id = p.id ?? p.name ?? label;
   const t = useT();
+  const [touched, setTouched] = useState(false);
+  const v = String(p.value ?? "").trim();
+  const auto = !touched || !v ? undefined
+    : p.type === "email" && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? "صيغة البريد الإلكتروني غير صحيحة"
+    : p.type === "tel" && !/^0?5\d{8}$/.test(v.replace(/\s/g, "")) ? "رقم جوال سعودي غير صحيح (مثال: 05XXXXXXXX)"
+    : p.inputMode === "numeric" && !/^[\d٠-٩,.\s]+$/.test(v) ? "أدخل أرقامًا فقط"
+    : p.required && v.length < 2 ? "هذه الخانة مطلوبة" : undefined;
+  error = error ?? auto;
   return (
     <label htmlFor={id} className="block space-y-1.5">
       <span className="text-sm font-medium">{t(label)}</span>
-      <input id={id} {...p} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
+      <input id={id} {...p} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
       {error ? <span className="block text-sm text-destructive">{error}</span> : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
     </label>
   );

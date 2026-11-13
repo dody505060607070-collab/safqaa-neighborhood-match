@@ -272,5 +272,9 @@
 "هذه الصفحة متاحة لنوع حساب آخر.": "This page is for another account type.",
 "هل وجدت العقار المناسب؟": "Did you find the right property?",
 "وصف إضافي": "Additional description",
-"وصلنا طلبك": "We received your request"
+"وصلنا طلبك": "We received your request",
+"صيغة البريد الإلكتروني غير صحيحة": "Invalid email format",
+"رقم جوال سعودي غير صحيح (مثال: 05XXXXXXXX)": "Invalid Saudi mobile (e.g. 05XXXXXXXX)",
+"أدخل أرقامًا فقط": "Numbers only",
+"هذه الخانة مطلوبة": "This field is required"
 }
