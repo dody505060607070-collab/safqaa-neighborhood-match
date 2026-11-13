@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - Administrative employees are a staff-only contact directory, not platform roles; detailed tasks enqueue immutable WhatsApp payloads in task_deliveries, dispatched immediately and by the existing cron, with ambiguous sends retained for review rather than retried blindly.
+- Administrative office counts and real-request eligibility read through store-backed admin-data.ts; eligibility is calculated by the existing server rule, while demo request matches remain explicitly labeled and never imply actual delivery.
 - App state lives in `src/lib/store.ts`; screens read/write only through it. For signed-in accounts `src/lib/cloud.ts` mirrors personal settings to `user_state`, and `src/lib/market.ts` mirrors requests/offers/chat messages and the office profile to the shared `market_*` / `office_profiles` tables (with realtime), so screens never talk to tables directly.
 - Admin rights come only from `user_roles` (checked in cloud sync), never from client-editable state, so a signed-in user can't grant themselves admin.
 - Request-to-office distribution is enforced server-side by `office_can_receive()` (RLS on market tables) and mirrored client-side by the pure `officeCanReceive` in `src/lib/matching.ts` (with tests); change both together.

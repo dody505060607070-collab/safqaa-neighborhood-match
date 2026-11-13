@@ -12,6 +12,7 @@ export async function dispatchTaskDeliveries(db: SupabaseClient<Database>, taskI
   if (error) throw new Error(error.message);
   let accepted = 0;
   for (const row of data ?? []) {
+    let sendStarted = false;
     try {
       const task = row.payload as unknown as { title: string; description: string; priority: string; due_at: string | null; status: string; links: string[]; attachment_paths: string[] };
       const urls: string[] = [];
@@ -20,13 +21,14 @@ export async function dispatchTaskDeliveries(db: SupabaseClient<Database>, taskI
         if (result.error) throw new Error(result.error.message);
         if (result.data?.signedUrl) urls.push(result.data.signedUrl);
       }
+      sendStarted = true;
       await waSendText(cfg, row.phone.replace(/\D/g, ''), taskMessage(task, urls));
       const saved = await db.from('task_deliveries').update({ state: 'accepted', accepted_at: new Date().toISOString(), error: null }).eq('id', row.id);
       if (saved.error) throw new Error(saved.error.message);
       accepted++;
     } catch (e) {
       const msg = e instanceof Error ? e.message : 'تعذّر الإرسال';
-      const ambiguous = !msg.startsWith('WhatsApp ') || /^WhatsApp 5/.test(msg);
+      const ambiguous = sendStarted && (!msg.startsWith('WhatsApp ') || /^WhatsApp 5/.test(msg));
       const saved = await db.from('task_deliveries').update({ state: ambiguous ? 'unknown' : 'failed', error: msg, next_attempt_at: new Date(Date.now() + 60000 * row.attempts).toISOString() }).eq('id', row.id);
       if (saved.error) throw new Error(saved.error.message);
     }
