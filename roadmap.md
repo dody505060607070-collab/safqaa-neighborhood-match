@@ -16,7 +16,7 @@
 - [x] Subscriptions + manual activation from dashboard
 - [x] Logo + site icon
 - [x] Shared marketplace (requests/offers/chats across accounts) + live updates + owners' office approval page
-- [ ] Real SMS sign-in (deferred by user: email + Google sign-in for now)
+- [x] Phone-only sign-in via WhatsApp code; email and Google sign-in removed
 - [ ] In-app card payment (deferred by user: manual contracts for now; Paddle recommended when ready)
 - [x] Real notifications (offers, messages, requests, office status, contracts) + live bell
 - [x] Admin insights: live presence, daily report, wins/losses, exits, CSV export; look preview; WhatsApp setup page
@@ -36,3 +36,11 @@
 - [x] Phone push via Firebase (needs native build with google-services.json / APNs key)
 - [x] Office team/task permissions enforced by database; invitations require confirmed email
 - [ ] WhatsApp login codes: waiting for WhatsApp server details (link, instance, key) in admin → واتساب
+
+## Log 2026-11-13 15:30
+- [x] Remove email/Google sign-in; country picker for non-Saudi numbers
+- [x] Admin page to add/remove owner and admin phones with roles
+- [x] Complaints/support tickets reach the admin inbox with replies
+- [ ] Owner to send the two final super-admin numbers (current: +201222576172, +966558654332)
+- [ ] End-to-end city distribution check needs a real approved office account
+- [ ] Extra admin features: waiting for owner approval of the proposed list
