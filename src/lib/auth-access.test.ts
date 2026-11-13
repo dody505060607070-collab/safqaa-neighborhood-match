@@ -1,4 +1,12 @@
 import { expect, it } from 'vitest';
-import { needsPhoneCompletion } from './auth-access';
+import { needsPhoneCompletion, accountDestination, accountRole } from './auth-access';
 it('does not block a verified administrative account on phone profile completion', () => { expect(needsPhoneCompletion('verified-account', null, 'admin')).toBe(false); });
 it('requires phone completion for regular signed-in accounts', () => { expect(needsPhoneCompletion('verified-account', null, 'client')).toBe(true); });
+it('owner always lands on administration after verified sign in', () => { expect(accountDestination('admin', 'none', '/home')).toBe('/admin'); });
+it('approved office returns to its own dashboard', () => { expect(accountDestination('office', 'approved')).toBe('/office/home'); });
+it('pending office opens registration status', () => { expect(accountDestination('office', 'pending')).toBe('/office/verification'); });
+it('new office can explore before registration', () => { expect(accountDestination('office', 'none')).toBe('/partner'); });
+it('customer cannot return to an office or admin destination', () => { expect(accountDestination('client', 'none', '/office/home')).toBe('/home'); expect(accountDestination('client', 'none', '/admin')).toBe('/home'); });
+it('return destination cannot be an external URL or auth loop', () => { expect(accountDestination('client', 'none', '//example.com')).toBe('/home'); expect(accountDestination('client', 'none', '/auth/verify')).toBe('/home'); });
+it('real office record restores office account even on a new device', () => { expect(accountRole(false, undefined, true, 'client')).toBe('office'); });
+it('client editable admin role never grants administration', () => { expect(accountRole(false, 'admin', false, 'admin')).toBe('client'); });

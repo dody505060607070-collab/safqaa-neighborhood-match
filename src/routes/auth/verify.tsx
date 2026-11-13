@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { Body, Btn, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
 import { getState, setState, useApp } from "@/lib/store";
+import { accountDestination } from "@/lib/auth-access";
+import { restoreSignedInAccount } from "@/lib/cloud";
 import { supabase } from "@/integrations/supabase/client";
 import { sendPhoneCode, verifyPhoneCode } from "@/lib/phone-auth.functions";
 
@@ -26,6 +28,7 @@ function Verify() {
     const next = [...code]; next[i] = d; setCode(next); if (d && i < 5) refs.current[i + 1]?.focus();
   };
   const confirm = async () => {
+    if (loading) return;
     const c = code.join("");
     if (c.length < 6) return setErr("أدخل الرمز كاملًا");
     setErr(undefined); setLoading(true);
@@ -35,11 +38,11 @@ function Verify() {
       if (!r.ok) { setErr(r.reason === "wrong" ? `الرمز غير صحيح. المحاولات المتبقية: ${r.left}` : REASONS[r.reason]); return; }
       const { data, error } = await supabase.auth.verifyOtp({ token_hash: r.tokenHash, type: "magiclink" });
       if (error || !data.user) throw new Error(error?.message ?? "تعذّر تسجيل الدخول");
-      const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id);
-      const isAdmin = (roles ?? []).some((x) => x.role === "admin" || x.role === "super_admin");
-      const role = isAdmin ? "admin" : s.role === "office" ? "office" : "client";
-      setState(() => ({ verified: true, role, afterAuth: null }));
-      nav({ to: isAdmin ? "/admin" : s.afterAuth && !s.afterAuth.startsWith("/admin") ? s.afterAuth : role === "office" ? "/partner" : "/home" });
+      await restoreSignedInAccount(data.user);
+      const restored = getState();
+      const destination = accountDestination(restored.role, restored.office.status, s.afterAuth);
+      setState(() => ({ afterAuth: null }));
+      await nav({ to: destination });
     } catch (e) { setErr(e instanceof Error ? e.message : "تعذّر التحقق"); } finally { setLoading(false); }
   };
   const resend = async () => {

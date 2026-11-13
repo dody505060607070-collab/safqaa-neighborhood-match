@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Body, Btn, Field, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
-import { toSaudiE164 } from "@/lib/phone";
+import { toE164 } from "@/lib/phone";
+import { accountDestination, needsPhoneCompletion } from "@/lib/auth-access";
 import { seo } from "@/lib/seo";
-import { getState, setState, useApp } from "@/lib/store";
+import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/auth/complete")({ head: () => seo("أكمل بياناتك", "أدخل اسمك ورقم جوالك لإكمال حسابك."), component: Complete });
 
@@ -16,28 +17,19 @@ function Complete() {
   const [code, setCode] = useState("+966");
   const [phone, setPhone] = useState("");
   const [err, setErr] = useState<string>();
-  useEffect(() => { if (app.ready && !app.cloudUser) nav({ to: "/auth/phone" }); }, [app.ready, app.cloudUser, nav]);
+  useEffect(() => { if (!app.ready) return; if (!app.cloudUser) nav({ to: "/auth/phone", replace: true }); else if (!needsPhoneCompletion(app.cloudUser, app.phone, app.role)) nav({ to: accountDestination(app.role, app.office.status, app.afterAuth), replace: true }); }, [app.ready, app.cloudUser, app.phone, app.role, app.office.status, app.afterAuth, nav]);
   useEffect(() => { if (app.name && !name) setName(app.name); }, [app.name]); // eslint-disable-line react-hooks/exhaustive-deps
   const submit = () => {
     const n = name.trim();
     if (n.length < 2) return setErr("أدخل اسمك");
     const cc = latin(code).replace(/[^\d]/g, "");
     if (!cc || cc.length > 4) return setErr("أدخل رمز دولة صحيح مثل +966 أو +20");
-    let stored: string;
-    if (cc === "966") {
-      const e = toSaudiE164(phone);
-      if (!e) return setErr("أدخل رقم جوال سعودي صحيح يبدأ بـ 5 ومكوّن من 9 أرقام");
-      stored = e.slice(4);
-    } else {
-      const d = latin(phone).replace(/\D/g, "").replace(/^0+/, "");
-      if (d.length < 6 || d.length > 12) return setErr("أدخل رقم جوال صحيح");
-      stored = `+${cc}${d}`;
-    }
+    const normalized = toE164(phone, cc);
+    if (!normalized) return setErr("أدخل رقم جوال صحيح");
     setErr(undefined);
-    const st = getState(); const role = st.role ?? "client";
-    const dest = st.afterAuth && !st.afterAuth.startsWith("/auth") ? st.afterAuth : role === "office" ? "/partner" : role === "admin" ? "/admin" : "/home";
-    setState(() => ({ name: n, phone: stored, verified: true, role, afterAuth: null }));
-    nav({ to: dest });
+    // Profile entry never proves phone ownership: a WhatsApp code is required.
+    setState(() => ({ name: n, phone: normalized.startsWith('+966') ? normalized.slice(4) : normalized, verified: false }));
+    nav({ to: '/auth/phone' });
   };
   return (
     <MobileFrame>
