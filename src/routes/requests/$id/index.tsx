@@ -26,7 +26,7 @@ function Detail() {
   if (!r) return <MobileFrame><TopBar backTo="/requests" /><Body><Empty title="الطلب غير موجود" action={<LinkBtn to="/requests">طلباتي</LinkBtn>} /></Body></MobileFrame>;
   const Icon = typeIcon(r.type);
   const edit = () => {
-    setState(() => ({ draft: { editingId: r.id, title: r.title, category: r.category === "تجاري" ? "تجاري" : "سكني", attachments: r.attachments, purpose: r.purpose, type: r.type, region: r.region, city: r.city, districts: r.districts.filter((d) => d !== "كل الأحياء"), allDistricts: r.districts.includes("كل الأحياء"), min: r.min, max: r.max, areaMin: r.areaMin, areaMax: r.areaMax, rooms: r.rooms, baths: r.baths, family: r.family, features: r.features, when: r.when, notes: r.notes } }));
+    setState(() => ({ draft: { editingId: r.id, title: r.title ?? "", category: r.category === "تجاري" ? "تجاري" : "سكني", attachments: r.attachments ?? [], purpose: r.purpose, type: r.type, region: r.region, city: r.city, districts: r.districts.filter((d) => d !== "كل الأحياء"), allDistricts: r.districts.includes("كل الأحياء"), min: r.min, max: r.max, areaMin: r.areaMin, areaMax: r.areaMax, rooms: r.rooms, baths: r.baths, family: r.family, features: r.features, when: r.when, notes: r.notes } }));
     nav({ to: "/requests/new/type" });
   };
   return (

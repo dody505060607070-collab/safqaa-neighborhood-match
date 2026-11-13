@@ -3,7 +3,7 @@ import { Download, Paperclip } from "lucide-react";
 import { toast } from "sonner";
 import { Btn } from "./ui";
 import { getAttachmentUrl } from "@/lib/store";
-export function Attachments({ paths }: { paths?: string[] }) {
+export function Attachments({ paths }: { paths?: string[] | undefined }) {
   const [busy, setBusy] = useState("");
   if (!paths?.length) return null;
   return <div className="space-y-2">{paths.map((path) => <Btn key={path} variant="outline" className="h-auto min-h-11 justify-start text-start text-sm" loading={busy === path} onClick={async () => {

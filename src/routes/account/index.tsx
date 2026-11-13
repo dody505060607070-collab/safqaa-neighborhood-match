@@ -16,6 +16,7 @@ function Account() {
   const t = useT();
   const items = [
     ["/account/edit", Pencil, "تعديل البيانات"], ["/notifications", Bell, "الإشعارات"], ["/account/privacy", Shield, "الخصوصية والإشعارات"],
+    ["/office/team", Building2, "فريق المكتب"], ["/office/tasks", FileText, "مهام المكتب"],
     ...(app.role === "office" ? [["/office/home", Building2, "لوحة المكتب"]] : [["/partner", Building2, "سجّل مكتبك العقاري"]]),
     ["/support", LifeBuoy, "الدعم والمساعدة"], ["/help/faq", HelpCircle, "الأسئلة الشائعة"], ["/about", Info, "من نحن"], ["/legal", FileText, "الشروط والخصوصية"],
   ] as [string, typeof Pencil, string][];
