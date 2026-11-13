@@ -6,9 +6,16 @@ export type WorkTask = Tables<"work_tasks">;
 export async function loadWork() {
   const uid = getState().cloudUser;
   if (!uid) { setState(() => ({ team: [], tasks: [] })); return; }
-  const [members, tasks] = await Promise.all([supabase.from("office_members").select("*").order("created_at"), supabase.from("work_tasks").select("*").order("created_at", { ascending: false }).limit(500)]);
-  if (members.error || tasks.error) throw new Error("تعذّر تحميل الفريق والمهام");
-  if (getState().cloudUser === uid) setState(() => ({ team: members.data, tasks: tasks.data }));
+  const members = await supabase.from("office_members").select("*").order("created_at");
+  if (members.error) throw new Error("تعذّر تحميل الفريق والمهام");
+  const tasks: WorkTask[] = [];
+  for (let from = 0; ; from += 200) {
+    const result = await supabase.from("work_tasks").select("*").order("created_at", { ascending: false }).order("id").range(from, from + 199);
+    if (result.error) throw new Error("تعذّر تحميل الفريق والمهام");
+    tasks.push(...result.data);
+    if (result.data.length < 200) break;
+  }
+  if (getState().cloudUser === uid) setState(() => ({ team: members.data, tasks }));
 }
 export async function manageMember(email: string, role: string, remove = false) {
   const office = getState().cloudUser;
