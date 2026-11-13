@@ -40,7 +40,7 @@ function Insights() {
   const todo = [m.offices_pending > 0 && `${m.offices_pending} مكتب ينتظر الاعتماد`, m.contracts_new > 0 && `${m.contracts_new} طلب تعاقد جديد`, m.subs_ending_7d > 0 && `${m.subs_ending_7d} اشتراك ينتهي خلال 7 أيام`, m.requests_no_offer_24h > 0 && `متابعة ${m.requests_no_offer_24h} طلب بلا عروض مع المكاتب`].filter(Boolean) as string[];
   return (
     <AdminShell title="مركز المتابعة" actions={<button onClick={() => csv(m.daily, "safqa-daily.csv")} className="flex h-10 items-center gap-2 rounded-[10px] border px-3 text-sm"><Download className="size-4" />تصدير Excel</button>}>
-      <section className="rounded-[18px] border bg-gold-soft/50 p-5">
+      <section className="rounded-[18px] border bg-card p-6">
         <h2 className="flex items-center gap-2 text-lg font-bold"><Sun className="size-5 text-primary" />تقرير اليوم — {new Date().toLocaleDateString("ar-SA-u-nu-latn", { weekday: "long", day: "numeric", month: "long" })}</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           <div><p className="font-semibold">ماذا حدث آخر 24 ساعة</p><ul className="mt-1 list-disc space-y-1 ps-5 text-sm"><li>{m.users_today} مستخدم جديد ({delta(m.users_today, m.users_yesterday)} عن أمس)</li><li>{m.requests_today} طلب جديد ({delta(m.requests_today, m.requests_yesterday)})</li><li>{m.offers_today} عرض جديد</li><li>{m.opens_today} مرة فتح للتطبيق</li></ul></div>
@@ -58,21 +58,21 @@ function Insights() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-[18px] border bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold"><TrendingUp className="size-5 text-success" />ما يكسبنا</h2><ul className="space-y-2 text-sm">{wins.length ? wins.map((x) => <li key={x}>• {x}</li>) : <li className="text-muted-foreground">لا توجد بيانات كافية بعد</li>}</ul></section>
-        <section className="rounded-[18px] border bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold"><TrendingDown className="size-5 text-destructive" />ما يخسرنا</h2><ul className="space-y-2 text-sm">{losses.length ? losses.map((x) => <li key={x}>• {x}</li>) : <li className="text-muted-foreground">لا توجد مشاكل واضحة</li>}</ul></section>
+        <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold"><TrendingUp className="size-5 text-success" />ما يكسبنا</h2><ul className="space-y-2 text-sm">{wins.length ? wins.map((x) => <li key={x}>• {x}</li>) : <li className="text-muted-foreground">لا توجد بيانات كافية بعد</li>}</ul></section>
+        <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold"><TrendingDown className="size-5 text-destructive" />ما يخسرنا</h2><ul className="space-y-2 text-sm">{losses.length ? losses.map((x) => <li key={x}>• {x}</li>) : <li className="text-muted-foreground">لا توجد مشاكل واضحة</li>}</ul></section>
       </div>
 
-      <section className="rounded-[18px] border bg-card p-5">
+      <section className="rounded-[22px] bg-card p-5">
         <h2 className="mb-4 font-bold">آخر 14 يوم</h2>
         <div className="flex h-40 items-end gap-1.5 overflow-x-auto">{m.daily.map((d) => (
           <div key={d.d} className="flex min-w-8 flex-1 flex-col items-center gap-1" title={`${d.d}: ${d.opens} فتح • ${d.requests} طلب • ${d.offers} عرض`}>
             <div className="flex h-32 w-full items-end justify-center gap-0.5">
-              <span className="w-1/3 rounded-t bg-gold" style={{ height: `${(d.opens / maxDay) * 100}%` }} />
-              <span className="w-1/3 rounded-t bg-primary" style={{ height: `${(d.requests / maxDay) * 100}%` }} />
-              <span className="w-1/3 rounded-t bg-success" style={{ height: `${(d.offers / maxDay) * 100}%` }} />
+              <span className="w-1/3 safqa-vbar rounded-t bg-primary/30" style={{ height: `${(d.opens / maxDay) * 100}%` }} />
+              <span className="w-1/3 safqa-vbar rounded-t bg-primary" style={{ height: `${(d.requests / maxDay) * 100}%` }} />
+              <span className="w-1/3 safqa-vbar rounded-t bg-[var(--bento-deep)]" style={{ height: `${(d.offers / maxDay) * 100}%` }} />
             </div><span className="text-[10px] text-muted-foreground">{d.d.slice(8, 10)}</span>
           </div>))}</div>
-        <p className="mt-2 flex gap-4 text-xs"><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-gold" />فتح التطبيق</span><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-primary" />طلبات</span><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-success" />عروض</span></p>
+        <p className="mt-2 flex gap-4 text-xs"><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-primary/30" />فتح التطبيق</span><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-primary" />طلبات</span><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-success" />عروض</span></p>
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -85,5 +85,5 @@ function Insights() {
   );
 }
 function List({ title, rows, empty, icon }: { title: string; rows: [string, number][]; empty: string; icon?: React.ReactNode }) {
-  return <section className="rounded-[18px] border bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold">{icon}{title}</h2>{rows.length ? <ul className="divide-y text-sm">{rows.map(([k, v]) => <li key={k} className="flex justify-between py-2"><span className="truncate">{k}</span><span className="font-bold">{v}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{empty}</p>}</section>;
+  return <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold">{icon}{title}</h2>{rows.length ? <ul className="divide-y text-sm">{rows.map(([k, v]) => <li key={k} className="flex justify-between py-2"><span className="truncate">{k}</span><span className="font-bold">{v}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{empty}</p>}</section>;
 }

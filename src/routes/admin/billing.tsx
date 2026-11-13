@@ -35,7 +35,7 @@ function Billing() {
   const now = Date.now();
   return (
     <AdminShell title="الباقات والاشتراكات">
-      <section className="space-y-3 rounded-[18px] border bg-card p-5">
+      <section className="space-y-3 rounded-[22px] bg-card p-5">
         <h2 className="font-bold">الباقات</h2>
         <p className="text-sm text-muted-foreground">اترك السعر فارغًا لعرض «الأسعار قريبًا» للمكاتب.</p>
         <div className="flex flex-wrap gap-2">
@@ -46,7 +46,7 @@ function Billing() {
         </div>
         {(plans.data ?? []).map((x) => <div key={x.id} className="flex items-center gap-3 border-t pt-2 text-sm"><b className="flex-1">{x.name}</b><span>{x.price_sar != null ? `${x.price_sar} ريال ${periodLabel(x.period)}` : "بدون سعر"}</span><button className="text-primary underline" onClick={() => void toggle(x.id, !x.active)}>{x.active ? "إيقاف" : "تفعيل"}</button></div>)}
       </section>
-      <section className="space-y-3 rounded-[18px] border bg-card p-5">
+      <section className="space-y-3 rounded-[22px] bg-card p-5">
         <h2 className="font-bold">تفعيل اشتراك بعد التعاقد</h2>
         <div className="flex flex-wrap gap-2">
           <input aria-label="معرّف حساب المكتب" placeholder="معرّف حساب المكتب" dir="ltr" className={input} value={s.office_user_id} onChange={(e) => setS({ ...s, office_user_id: e.target.value.trim() })} />
