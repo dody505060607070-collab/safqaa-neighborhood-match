@@ -35,3 +35,4 @@
 - [x] Owner emails granted admin (2 emails)
 - [x] Phone push via Firebase (needs native build with google-services.json / APNs key)
 - [x] Office team/task permissions enforced by database; invitations require confirmed email
+- [ ] WhatsApp login codes: waiting for WhatsApp server details (link, instance, key) in admin → واتساب
