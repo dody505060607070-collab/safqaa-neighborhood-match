@@ -1,0 +1,3 @@
+CREATE OR REPLACE FUNCTION public.phone_auth_identity(_phone text) RETURNS TABLE(id uuid,email text) LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT u.id,u.email::text FROM auth.users u WHERE regexp_replace(u.phone,'[^0-9]','','g')=_phone LIMIT 1; $$;
+REVOKE ALL ON FUNCTION public.phone_auth_identity(text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.phone_auth_identity(text) TO service_role;
