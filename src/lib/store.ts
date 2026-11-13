@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { SEED_OFFERS, SEED_PROPERTIES, SEED_REQUESTS, SEED_THREADS, type Offer, type Property, type Req, type Thread } from "./data";
 import type { OfficeStatus, Entitlement } from "./matching";
+import type { TeamMember, WorkTask } from "./work";
 
 export type Role = "client" | "office" | "admin";
 export interface Draft { submissionId?: string; category?: "سكني" | "تجاري"; title?: string; attachments?: string[]; purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
@@ -14,6 +15,7 @@ export interface AppState {
   tickets: { id: string; subject: string; body: string; status: "open" | "closed"; at: string }[];
   reports: { id: string; offerId: string; reason: string; at: string }[];
   cloudUser?: string | null;
+  team: TeamMember[]; tasks: WorkTask[];
 }
 const emptyDraft: Draft = { districts: [], features: [] };
 const initial: AppState = {
@@ -22,7 +24,7 @@ const initial: AppState = {
   favorites: [], phoneShares: {}, draft: emptyDraft, afterAuth: null,
   office: { name: "", cr: "", fal: "", city: "بريدة", phone: "", status: "none", entitlement: "trial_active", trialEndsAt: null, coverage: [], types: [], purposes: [], docs: {} },
   prefs: { push: false, email: true, whatsapp: false, marketing: false },
-  tickets: [], reports: [],
+  tickets: [], reports: [], team: [], tasks: [],
 };
 const KEY = "safqa-state-v1";
 let state: AppState = initial;
@@ -66,3 +68,9 @@ export async function submitRequest(req: Req, editing = false) {
     : [saved, ...st.requests] }));
   return saved;
 }
+
+export const refreshWork = () => import("./work").then((m) => m.loadWork());
+export const saveTeamMember = (email: string, role: string, remove = false) => import("./work").then((m) => m.manageMember(email, role, remove));
+export const acceptTeamInvite = (id: string) => import("./work").then((m) => m.acceptInvite(id));
+export const addWorkTask = (title: string, office: string | null, due: string, assignee: string | null) => import("./work").then((m) => m.createTask(title, office, due, assignee));
+export const changeWorkTask = (id: string, status: string) => import("./work").then((m) => m.updateTask(id, status));
