@@ -27,7 +27,7 @@ export const sendPhoneCode = createServerFn({ method: "POST" })
     const { data: row } = await db.from("phone_otps").select("*").eq("phone", data.digits).maybeSingle();
     const gate = canSend(row as any, now);
     if (!gate.ok) return { status: "wait" as const, waitSec: gate.waitSec };
-    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
+    const code = String((crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) % 1_000_000).padStart(6, "0");
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer);
     const sent = await sendWhatsapp(db, data.digits, `رمز الدخول إلى صفقة: ${code}\nصالح لمدة 10 دقائق. لا تشاركه مع أحد.`);
     if (sent === "not_configured") return { status: "not_configured" as const };
