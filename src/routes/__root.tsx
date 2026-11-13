@@ -1,3 +1,4 @@
+import { trackView } from "@/lib/track";
 import { loadUiPrefs } from "@/lib/prefs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -131,6 +132,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => { startCloudSync(); loadUiPrefs(); }, []);
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  useEffect(() => { trackView(pathname); }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
