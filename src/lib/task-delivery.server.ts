@@ -8,7 +8,7 @@ export async function dispatchTaskDeliveries(db: SupabaseClient<Database>, taskI
   // A crashed send has an ambiguous outcome: retain for review, never blindly resend.
   const stale = await db.from('task_deliveries').update({ state: 'unknown', error: 'انقطع الاتصال أثناء الإرسال؛ تحقق قبل إعادة الإرسال' }).eq('state', 'sending').lt('next_attempt_at', new Date().toISOString());
   if (stale.error) throw new Error(stale.error.message);
-  const { data, error } = await db.rpc('claim_task_deliveries', { _task: taskId ?? undefined });
+  const { data, error } = await db.rpc('claim_task_deliveries', taskId ? { _task: taskId } : {});
   if (error) throw new Error(error.message);
   let accepted = 0;
   for (const row of data ?? []) {
