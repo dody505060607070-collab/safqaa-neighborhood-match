@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { officeCanReceive } from "@/lib/matching";
 import { initials, range } from "@/lib/format";
-import { useApp } from "@/lib/store";
+import { useApp, refreshWork, refreshAdminData } from "@/lib/store";
 
 /** Order, icons and subtitles follow the Bento design pack. */
 const NAV = [
@@ -31,6 +31,8 @@ const NAV = [
 void ListTodo; void Eye;
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
+  const app = useApp();
+  useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); const timer = setInterval(load, 30000); return () => clearInterval(timer); }, [app.cloudUser, app.role]);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const t = useT();
   const nav = useNavigate();
@@ -62,7 +64,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
           </div>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center gap-4 px-4 pt-5 md:px-9">
+          <header className="admin-toolbar flex items-center gap-4 px-4 pt-5 md:px-9">
             <form onSubmit={(e) => { e.preventDefault(); go(); }} className="relative w-full max-w-[600px]">
               <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن طلب، مكتب، أو صفحة..." aria-label="بحث" className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
@@ -71,13 +73,13 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
             <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">الإدارة</span>
             <div className="ms-auto flex items-center gap-3">{actions}
               <Link to="/admin/insights" aria-label="التنبيهات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
-              <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">ع ر</Link>
+              <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{initials(app.name)}</Link>
             </div>
           </header>
           <nav className="flex gap-1 overflow-x-auto px-4 pt-3 md:hidden">{NAV.map(([to, , l]) => <Link key={to} to={to as never} className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm", isActive(to) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{l}</Link>)}</nav>
           <div key={path} className="safqa-page flex flex-1 flex-col px-4 pb-6 md:px-9">
             <div className="mb-8 mt-8 flex items-start gap-4">
-              <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{title}</h1><p className="mt-3 text-sm text-muted-foreground">{subtitle ?? current?.[3]}</p></div>
+              <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{title}</h1>{subtitle && <p className="mt-3 text-sm text-muted-foreground">{subtitle}</p>}</div>
               <DataBadge />
             </div>
             <main className="flex-1 space-y-5">{children}</main>
@@ -131,7 +133,7 @@ export function Stat({ label, value, sub, featured, to }: { label: string; value
       {sub && <p className={cn("relative mt-4 text-[11px]", featured ? "opacity-85" : "text-muted-foreground")}>{sub}</p>}
     </>
   );
-  const cls = cn("relative block overflow-hidden rounded-[22px] p-5", featured ? "bg-[var(--bento-deep)] text-primary-foreground" : "bg-card");
+  const cls = cn("admin-stat relative block overflow-hidden p-5", featured ? "bg-bento-deep text-primary-foreground" : "bg-card");
   return to ? <Link to={to as never} data-interactive className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
@@ -144,10 +146,10 @@ const DEMO_COVER = { aldiyar: "بريدة", almaskan: "بريدة", alofoq: "ب�
 export function useMatchedOffices() {
   const app = useApp();
   const offices = [
-    ...OFFICES.map((o) => ({ name: o.name, short: o.name.replace("مكتب ", "").replace(" العقاري", ""), m: { status: "approved" as const, entitlement: "active" as const, coverage: [{ city: DEMO_COVER[o.id]!, districts: "all" as const }], types: ["apartment" as const, "villa" as const], purposes: ["rent" as const, "buy" as const] } })),
+    ...OFFICES.map((o) => ({ name: o.name + ' · بيانات تجريبية', short: o.name.replace("مكتب ", "").replace(" العقاري", "") + ' (تجريبي)', m: { status: "approved" as const, entitlement: "active" as const, coverage: [{ city: DEMO_COVER[o.id] ?? '', districts: "all" as const }], types: ["apartment" as const, "villa" as const], purposes: ["rent" as const, "buy" as const] } })),
     ...(app.office.status !== "none" ? [{ name: app.office.name + " (حسابك)", short: app.office.name, m: asMatchOffice(app.office) }] : []),
   ];
-  return (r: Req) => r.status !== "active" ? [] : offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts }));
+  return (r: Req) => r.status !== "active" ? [] : r.demo ? offices.filter((o) => officeCanReceive(o.m, { ...r, districts: r.districts.includes("كل الأحياء") ? "all" : r.districts })) : [];
 }
 export const offersLabel = (n: number) => (n === 1 ? "عرض واحد" : n === 2 ? "عرضان" : `${n} عروض`);
 export const statusLabel = (s: Req["status"]) => (s === "active" ? "نشط" : s === "closed" ? "مغلق" : s === "expired" ? "منتهي" : "مسودة");
