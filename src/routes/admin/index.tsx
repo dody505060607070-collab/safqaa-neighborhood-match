@@ -17,18 +17,20 @@ function Overview() {
   const [open, setOpen] = useState<Req | null>(null);
   const inRange = (iso: string) => iso.slice(0, 10) >= from && iso.slice(0, 10) <= to;
   const reqs = app.requests.filter((r) => inRange(r.createdAt));
+  const approvedOffices = app.adminOffices.filter(o => o.status === 'approved');
   const offers = (id: string) => app.offers.filter((o) => o.requestId === id).length;
-  const pending = app.office.status === "pending" ? 1 : 0;
+  const pending = app.adminOffices.filter(o => o.status === 'pending').length;
   const openTasks = app.tasks.filter((t) => t.status !== "done");
   const cities = Object.entries(reqs.reduce<Record<string, number>>((a, r) => ({ ...a, [r.city]: (a[r.city] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
   const maxCity = Math.max(1, ...cities.map((c) => c[1]));
   const dates = <div className="flex items-center gap-1 text-xs"><input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="h-9 rounded-full bg-card px-3" aria-label="من" />–<input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="h-9 rounded-full bg-card px-3" aria-label="إلى" /></div>;
   return (
     <AdminShell title="نظرة عامة" actions={dates}>
+      {reqs.some(r => r.demo) && <p className="text-xs text-muted-foreground">الطلبات والعروض المعروضة تتضمن بيانات تجريبية</p>}
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <Stat featured to="/admin/requests" label="الطلبات" value={reqs.length} sub="في الفترة المحددة" />
         <Stat to="/admin/requests" label="العروض" value={app.offers.filter((o) => reqs.some((r) => r.id === o.requestId)).length} sub="على الطلبات الحالية" />
-        <Stat to="/admin/office-accounts" label="المكاتب" value={OFFICES.length + (app.office.status === "approved" ? 1 : 0)} sub="معتمدة • بيانات تجريبية" />
+        <Stat to="/admin/office-accounts" label="المكاتب" value={approvedOffices.length} sub="مكاتب معتمدة فعلية" />
         <Stat to="/admin/offices/mine" label="قيد المراجعة" value={pending} sub={pending ? "مكتب ينتظر الاعتماد" : "لا توجد طلبات جديدة"} />
       </div>
 
@@ -46,9 +48,9 @@ function Overview() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <Card className="lg:order-3" title="المكاتب في المعاينة" icon={<Building2 />}>
-          <ul className="divide-y">{OFFICES.map((o, i) => <li key={o.id} className="flex items-center gap-3 py-3"><Initials name={o.name.replace("مكتب ", "")} tone={i} /><div><p className="text-sm">{o.name}</p><p className="mt-1 text-[11px] text-muted-foreground">معتمد • {o.city}</p></div></li>)}</ul>
-          <p className="mt-2 text-[11px] text-muted-foreground">بيانات تجريبية</p>
+        <Card className="lg:order-3" title="المكاتب المسجلة" icon={<Building2 />}>
+          <ul className="divide-y">{app.adminOffices.slice(0, 4).map((o, i) => <li key={o.user_id} className="flex items-center gap-3 py-3"><Initials name={o.name.replace("مكتب ", "")} tone={i} /><div><p className="text-sm">{o.name}</p><p className="mt-1 text-[11px] text-muted-foreground">{o.status === 'approved' ? 'معتمد' : 'قيد المتابعة'} • {o.city}</p></div></li>)}</ul>
+          {!app.adminOffices.length && <p className="py-6 text-sm text-muted-foreground">لا توجد مكاتب مسجلة</p>}
         </Card>
         <Card className="lg:order-2" title="الطلبات حسب المدينة" icon={<LineChart />}>
           <p className="-mt-2 mb-6 text-xs text-muted-foreground">{reqs.length === 2 ? "طلبان" : `${reqs.length} طلب`} ضمن الفترة المحددة</p>

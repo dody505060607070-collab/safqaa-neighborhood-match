@@ -27,7 +27,7 @@ async function onSignedIn(id: string, email: string | undefined) {
   replaceState({
     ...local, ...(saved ?? {}),
     email: email || saved?.email || "",
-    team: [], tasks: [],
+    team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
     verified: true, cloudUser: id,
     role: isAdmin ? "admin" : (saved?.role === "admin" ? "client" : saved?.role ?? (local.role === "admin" ? "client" : local.role) ?? "client"),
   });

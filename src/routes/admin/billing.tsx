@@ -7,7 +7,7 @@ import { periodLabel } from "@/components/safqa/plans";
 import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
 import { Btn } from '@/components/safqa/ui';
-import { Layers3, Plus, Check, CreditCard } from 'lucide-react';
+import { Layers3, Plus, Check, CreditCard, Pencil, X } from 'lucide-react';
 import { Stat } from '@/components/safqa/admin';
 
 export const Route = createFileRoute("/admin/billing")({ head: () => seo("الباقات والاشتراكات", "إدارة باقات المكاتب وتفعيل الاشتراكات."), component: Billing });
@@ -17,15 +17,17 @@ function Billing() {
   const qc = useQueryClient();
   const plans = useQuery({ queryKey: ["plans-admin"], queryFn: async () => (await supabase.from("plans").select("*").order("created_at")).data ?? [] });
   const subs = useQuery({ queryKey: ["subs"], queryFn: async () => (await supabase.from("subscriptions").select("*").order("ends_at", { ascending: false })).data ?? [] });
+  const [editId, setEditId] = useState<string | null>(null);
   const [p, setP] = useState({ name: "", period: "monthly", price: "" });
   const [s, setS] = useState({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" });
   const addPlan = async () => {
     if (p.name.trim().length < 2) { toast.error("أدخل اسم الباقة"); return; }
     const price = p.price ? Number(p.price) : null;
     if (price != null && !(price > 0)) { toast.error("السعر يجب أن يكون رقمًا موجبًا"); return; }
-    const { error } = await supabase.from("plans").insert({ name: p.name, period: p.period, price_sar: price });
+    const row = { name: p.name, period: p.period, price_sar: price };
+    const { error } = editId ? await supabase.from("plans").update(row).eq("id", editId) : await supabase.from("plans").insert(row);
     if (error) { toast.error("إدارة الباقات متاحة للمالكين فقط"); return; }
-    await audit("plan_create", p); setP({ name: "", period: "monthly", price: "" }); void qc.invalidateQueries({ queryKey: ["plans-admin"] });
+    await audit(editId ? "plan_edit" : "plan_create", p); setEditId(null); setP({ name: "", period: "monthly", price: "" }); void qc.invalidateQueries({ queryKey: ["plans-admin"] });
   };
   const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) { toast.error("للمالكين فقط"); return; } await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
   const activate = async () => {
@@ -46,10 +48,10 @@ function Billing() {
           <input aria-label="اسم الباقة" placeholder="اسم الباقة" className={input} value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} />
           <select aria-label="المدة" className={input} value={p.period} onChange={(e) => setP({ ...p, period: e.target.value })}><option value="monthly">شهري</option><option value="yearly">سنوي</option></select>
           <input aria-label="السعر بالريال" placeholder="السعر (ريال)" inputMode="decimal" className={input} value={p.price} onChange={(e) => setP({ ...p, price: e.target.value })} />
-          <Btn onClick={() => void addPlan()} className="h-11 w-auto px-4"><Plus className="size-4" />إضافة باقة</Btn>
+          <Btn onClick={() => void addPlan()} className="h-11 w-auto px-4"><Plus className="size-4" />{editId ? "حفظ الباقة" : "إضافة باقة"}</Btn>{editId && <Btn variant="ghost" className="h-11 w-auto" onClick={() => { setEditId(null); setP({ name: "", period: "monthly", price: "" }); }}><X className="size-4" />إلغاء</Btn>}
         </div>
       </section>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{(plans.data ?? []).map(x => <article key={x.id} className="admin-glass flex min-h-64 flex-col rounded-lg border p-6" data-interactive><div className="flex items-center justify-between"><Layers3 className="size-6 text-primary" /><span className="rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground">{x.active ? 'متاحة' : 'موقوفة'}</span></div><h3 className="mt-5 break-words text-xl font-bold">{x.name}</h3><p className="mt-3 text-3xl font-bold">{x.price_sar != null ? x.price_sar.toLocaleString('ar-SA') : 'الأسعار قريبًا'}{x.price_sar != null && <span className="ms-2 text-sm font-normal text-muted-foreground">ريال</span>}</p><p className="mt-2 text-sm text-muted-foreground">{periodLabel(x.period)}</p><div className="mt-5 flex items-center gap-2 border-t pt-4 text-sm"><Check className="size-4 text-primary" />اشتراك للمكاتب العقارية</div><Btn className="mt-5 h-10" variant={x.active ? 'outline' : 'primary'} onClick={() => void toggle(x.id, !x.active)}>{x.active ? 'إيقاف الباقة' : 'تفعيل الباقة'}</Btn></article>)}</div>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{(plans.data ?? []).map(x => <article key={x.id} className="admin-glass flex min-h-64 flex-col rounded-lg border p-6" data-interactive><div className="flex items-center justify-between"><Layers3 className="size-6 text-primary" /><span className="rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground">{x.active ? 'متاحة' : 'موقوفة'}</span></div><div className="mt-5 flex items-center gap-2"><h3 className="min-w-0 flex-1 break-words text-xl font-bold">{x.name}</h3><Btn variant="ghost" className="size-8 p-0" aria-label="تعديل الباقة" title="تعديل الباقة" onClick={() => { setEditId(x.id); setP({ name: x.name, period: x.period, price: x.price_sar == null ? "" : String(x.price_sar) }); }}><Pencil className="size-4" /></Btn></div><p className="mt-3 text-3xl font-bold">{x.price_sar != null ? x.price_sar.toLocaleString('ar-SA') : 'الأسعار قريبًا'}{x.price_sar != null && <span className="ms-2 text-sm font-normal text-muted-foreground">ريال</span>}</p><p className="mt-2 text-sm text-muted-foreground">{periodLabel(x.period)}</p><div className="mt-5 flex items-center gap-2 border-t pt-4 text-sm"><Check className="size-4 text-primary" />اشتراك للمكاتب العقارية</div><Btn className="mt-5 h-10" variant={x.active ? 'outline' : 'primary'} onClick={() => void toggle(x.id, !x.active)}>{x.active ? 'إيقاف الباقة' : 'تفعيل الباقة'}</Btn></article>)}</div>
       <section className="space-y-4 border-y py-5">
         <h2 className="font-bold">تفعيل اشتراك بعد التعاقد</h2>
         <div className="flex flex-wrap gap-2">

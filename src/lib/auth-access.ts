@@ -1,0 +1,1 @@
+export const needsPhoneCompletion = (userId: string | null | undefined, phone: string | null, role: string | null) => Boolean(userId && !phone && role !== 'admin');
