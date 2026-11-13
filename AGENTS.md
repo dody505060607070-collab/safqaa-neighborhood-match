@@ -53,3 +53,4 @@ use the editor.
 - Team and task screens access durable state through store wrappers backed by work.ts; membership RPCs and task RLS enforce permissions, and team roles never imply platform admin authority.
 - Private attachment paths are stored on requests/messages; signed URLs are short-lived and Storage RLS follows the containing record's read access.
 - Account deletion accepts only a literal confirmation, takes identity from authenticated middleware, removes owned files through Storage, cleans app rows transactionally, then deletes the auth identity; sign-out clears cached personal state.
+- Phone sign-in uses WhatsApp codes (`src/lib/phone-auth.functions.ts`, rules in `src/lib/otp.ts`, service-only `phone_otps`); a verified code creates/uses a phone-confirmed account and returns a one-time magic-link token, so owner_phones admin rights come only from a really verified number.
