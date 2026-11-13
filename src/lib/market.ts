@@ -77,7 +77,7 @@ async function pull() {
     const officeId = m.office_id === me ? "me" : m.office_id;
     const key = `${m.request_id}|${officeId}`;
     const g = groups.get(key) ?? { requestId: m.request_id, officeId, msgs: [] };
-    g.msgs.push({ from: m.sender_id === me ? "me" : "them", text: m.body, at: fmtTime(m.created_at), ...(m.offer_id ? { offerId: m.offer_id } : {}), sid: m.id });
+    g.msgs.push({ from: m.sender_id === me ? "me" : "them", text: m.body, at: fmtTime(m.created_at), ...(m.offer_id ? { offerId: m.offer_id } : {}), sid: m.id, attachments: Array.isArray(m.attachments) ? m.attachments.filter((a): a is string => typeof a === "string") : [] });
     groups.set(key, g);
   }
 
@@ -135,8 +135,8 @@ async function push() {
     for (let i = 0; i < t.messages.length; i++) {
       const m = t.messages[i];
       if (!m) continue;
-      if (m.sid || m.from !== "me" || (!m.text && !m.offerId)) continue;
-      const { data, error } = await supabase.from("market_messages").insert({ request_id: t.requestId, office_id: t.officeId === "me" ? me : t.officeId, body: m.text, offer_id: m.offerId ?? null }).select("id").single();
+      if (m.sid || m.from !== "me" || (!m.text && !m.offerId && !m.attachments?.length)) continue;
+      const { data, error } = await supabase.from("market_messages").insert({ request_id: t.requestId, office_id: t.officeId === "me" ? me : t.officeId, body: m.text, attachments: m.attachments ?? [], offer_id: m.offerId ?? null }).select("id").single();
       if (error) { console.warn("message sync", error.message); continue; }
       apply((st) => ({ threads: st.threads.map((x) => (x.id === t.id ? { ...x, messages: x.messages.map((y, k) => (k === i ? { ...y, sid: data.id } : y)) } : x)) }));
     }

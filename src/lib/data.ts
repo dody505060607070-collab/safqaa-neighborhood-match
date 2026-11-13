@@ -20,7 +20,7 @@ export interface Req {
   id: string; purpose: Purpose; type: PropType; region: string; city: string; districts: string[];
   min: number; max: number; period: Period; areaMin: number; areaMax: number; rooms: number; baths: number;
   family: string; features: string[]; when: string; notes: string; title?: string; category?: string; status: "active" | "closed" | "expired" | "draft";
-  createdAt: string; demo?: boolean; ownerId?: string;
+  createdAt: string; demo?: boolean; ownerId?: string; attachments?: string[];
 }
 export interface Office { id: string; name: string; city: string; verified: boolean; since: string; about: string; rating?: number }
 export interface Offer {
@@ -54,7 +54,7 @@ export const SEED_OFFERS: Offer[] = [
   { id: "of-5", requestId: "SF-1018", officeId: "aldiyar", title: "فيلا درج داخلي", price: 1380000, period: "once", area: 340, rooms: 5, baths: 4, district: "الملقا", features: ["موقف"], missing: ["حوش"], payment: "تمويل", status: "sent", demo: true },
 ];
 
-export interface Msg { from: "me" | "them"; text: string; at: string; offerId?: string; sid?: string }
+export interface Msg { from: "me" | "them"; text: string; at: string; offerId?: string; sid?: string; attachments?: string[] }
 export interface Thread { id: string; officeId: string; requestId: string; unread: number; messages: Msg[] }
 export const SEED_THREADS: Thread[] = [
   { id: "t-1", officeId: "aldiyar", requestId: "SF-1024", unread: 1, messages: [

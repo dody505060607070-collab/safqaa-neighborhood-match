@@ -35,7 +35,7 @@ function Review() {
       setState((st) => ({ draft: { ...st.draft, submissionId: id } }));
       const req: Req = { id, purpose, type, region: d.region ?? "", city, districts: d.allDistricts ? ["كل الأحياء"] : d.districts,
         min, max, period: purpose === "rent" ? "yearly" : "once", areaMin: d.areaMin ?? 0, areaMax: d.areaMax ?? 0, rooms: d.rooms ?? 3, baths: d.baths ?? 2,
-        family: d.family ?? "عائلي", title: d.title ?? "", category: d.category ?? "سكني", features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: new Date().toISOString() };
+        family: d.family ?? "عائلي", title: d.title ?? "", category: d.category ?? "سكني", attachments: d.attachments ?? [], features: d.features, when: d.when ?? "مرن", notes: d.notes ?? "", status: "active", createdAt: s.requests.find((r) => r.id === id)?.createdAt ?? new Date().toISOString() };
       await submitRequest(req, !!d.editingId);
       await nav({ to: "/requests/new/success", search: { id, edited: d.editingId ? 1 : 0 } });
       resetDraft();

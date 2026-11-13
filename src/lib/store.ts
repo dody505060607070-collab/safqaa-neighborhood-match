@@ -74,3 +74,6 @@ export const saveTeamMember = (email: string, role: string, remove = false) => i
 export const acceptTeamInvite = (id: string) => import("./work").then((m) => m.acceptInvite(id));
 export const addWorkTask = (title: string, office: string | null, due: string, assignee: string | null) => import("./work").then((m) => m.createTask(title, office, due, assignee));
 export const changeWorkTask = (id: string, status: string) => import("./work").then((m) => m.updateTask(id, status));
+
+export const uploadPrivateAttachment = (file: File) => import("./attachments").then((m) => m.uploadFile(file));
+export const getAttachmentUrl = (path: string) => import("./attachments").then((m) => m.openFile(path));
