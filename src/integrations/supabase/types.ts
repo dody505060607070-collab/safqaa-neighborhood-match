@@ -373,13 +373,19 @@ export type Database = {
       }
       owner_phones: {
         Row: {
+          added_at: string
           phone: string
+          role: Database["public"]["Enums"]["app_role"]
         }
         Insert: {
+          added_at?: string
           phone: string
+          role?: Database["public"]["Enums"]["app_role"]
         }
         Update: {
+          added_at?: string
           phone?: string
+          role?: Database["public"]["Enums"]["app_role"]
         }
         Relationships: []
       }
@@ -507,6 +513,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      support_tickets: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          name: string
+          ref: string
+          reply: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          category: string
+          created_at?: string
+          id?: string
+          name?: string
+          ref?: string
+          reply?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          name?: string
+          ref?: string
+          reply?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       user_roles: {
         Row: {
@@ -670,6 +718,22 @@ export type Database = {
       }
       office_team_manager: { Args: { _office: string }; Returns: boolean }
       office_team_member: { Args: { _office: string }; Returns: boolean }
+      staff_phone_remove: { Args: { _phone: string }; Returns: undefined }
+      staff_phone_set: {
+        Args: { _phone: string; _role: Database["public"]["Enums"]["app_role"] }
+        Returns: undefined
+      }
+      staff_phones_list: {
+        Args: never
+        Returns: {
+          added_at: string
+          last_sign_in_at: string
+          name: string
+          phone: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "office" | "client" | "super_admin"

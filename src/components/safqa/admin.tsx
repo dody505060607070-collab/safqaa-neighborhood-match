@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft } from "lucide-react";
+import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
 import { Logo } from "./ui";
@@ -23,7 +23,9 @@ const NAV = [
   ["/admin/operations", Wallet, "الاشتراكات والبلاغات", "حالة الاشتراكات والبلاغات الواردة."],
   ["/admin/billing", CreditCard, "الباقات والاشتراكات", "إعداد بسيط للباقات والاشتراكات."],
   ["/admin/preview", LayoutGrid, "معاينة الشكل", "شاهد الشاشات كما يراها المستخدم."],
+  ["/admin/support", LifeBuoy, "الشكاوى والدعم", "شكاوى المستخدمين وتذاكرهم، والرد عليها."],
   ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
+  ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
 ] as const;
 void ListTodo; void Eye;
 

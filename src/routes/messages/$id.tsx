@@ -1,3 +1,4 @@
+import { phoneDisplay } from "@/lib/phone";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck, Paperclip, Phone, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -64,7 +65,7 @@ function Chat() {
         {shared ? <>
           <p className="mb-4 text-sm text-muted-foreground">شاركت رقمك مع {o.name}. إيقاف المشاركة يمنع ظهوره مستقبلًا، لكنه لا يمحو نسخة سبق أن رآها المكتب.</p>
           <Btn variant="danger" onClick={() => { setState((s) => ({ phoneShares: { ...s.phoneShares, [t.officeId]: null } })); setShare(false); toast("تم إيقاف المشاركة"); }}>إيقاف المشاركة</Btn></> : <>
-          <p className="mb-2 text-sm">سيظهر رقمك <span className="ltr font-bold">+966 {app.phone}</span> لـ <b>{o.name}</b> فقط.</p>
+          <p className="mb-2 text-sm">سيظهر رقمك <span className="ltr font-bold">{phoneDisplay(app.phone)}</span> لـ <b>{o.name}</b> فقط.</p>
           <p className="mb-4 text-sm text-muted-foreground">نسجّل موافقتك مع وقتها، ويمكنك إيقاف المشاركة المستقبلية في أي وقت.</p>
           <Btn onClick={() => { setState((s) => ({ phoneShares: { ...s.phoneShares, [t.officeId]: new Date().toISOString() } })); setShare(false); toast.success("تمت مشاركة رقمك مع المكتب"); }}>أوافق على مشاركة رقمي</Btn></>}
       </Sheet>
