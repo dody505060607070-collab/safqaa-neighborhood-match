@@ -32,7 +32,7 @@ function Phone() {
       <PageHead title="دخولك بخطوة" sub="الدخول برقم الجوال مباشرة (تجريبي) — رمز التحقق غير مفعّل حاليًا" />
       <Body>
         <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">
-          <span className="font-semibold">🇸🇦 +966</span><span className="h-6 w-px bg-border" />
+          <span dir="ltr" className="shrink-0 whitespace-nowrap font-semibold">🇸🇦 +966</span><span className="h-6 w-px bg-border" />
           <input inputMode="numeric" autoComplete="tel-national" aria-label="رقم الجوال" placeholder="5X XXX XXXX" value={phone} maxLength={10}
             onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ""))} className="h-full flex-1 bg-transparent text-lg outline-none" />
         </div>
