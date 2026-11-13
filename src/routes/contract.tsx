@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/contract")({ head: () => seo("التعاقد مع صفقة", "للمكاتب العقارية: اطلب التعاقد وتفعيل الاشتراك."), component: Contract });
+export const Route = createFileRoute("/contract")({ head: () => seo("التعاقد مع صفقة", "للمكاتب العقارية: اطلب التعاقد وتفعيل الاشتراك.", "/contract"), component: Contract });
 function Contract() {
   const app = useApp();
   const [f, setF] = useState({ company: app.office.name, contact_name: "", phone: app.office.phone || app.phone || "", email: app.email, city: app.office.city, notes: "" });

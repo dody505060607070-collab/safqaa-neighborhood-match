@@ -18,6 +18,18 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+const securityHeaders = createMiddleware().server(async ({ next }) => {
+  const result = await next();
+  const h = result.response?.headers;
+  if (h) {
+    h.set("X-Content-Type-Options", "nosniff");
+    h.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
+  }
+  return result;
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -33,5 +45,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, securityHeaders, csrfMiddleware],
 }));

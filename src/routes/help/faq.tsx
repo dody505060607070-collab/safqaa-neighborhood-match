@@ -5,7 +5,7 @@ import { Body, Empty, MobileFrame, Section, TopBar } from "@/components/safqa/ui
 import { FAQ } from "@/lib/data";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/help/faq")({ head: () => seo("الأسئلة الشائعة", "إجابات عن أكثر الأسئلة شيوعًا."), component: Faq });
+export const Route = createFileRoute("/help/faq")({ head: () => seo("الأسئلة الشائعة", "إجابات عن أكثر الأسئلة شيوعًا.", "/help/faq"), component: Faq });
 function Faq() {
   const [q, setQ] = useState("");
   const secs = FAQ.map((s) => ({ ...s, items: s.items.filter(([a, b]) => (a + b).includes(q)) })).filter((s) => s.items.length);

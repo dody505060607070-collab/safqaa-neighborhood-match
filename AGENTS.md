@@ -43,3 +43,5 @@ use the editor.
 - The native apps are a Capacitor shell (`capacitor.config.ts`) loading the published URL, so web publishes update the apps without store resubmission.
 - Notifications are rows written only by DB triggers (`notify`/`notify_admins`, not client-callable); screens read them via `src/lib/notifications.ts` with realtime.
 - Admin analytics come from `app_events` (logged by `src/lib/track.ts`) and the admin-only `admin_metrics()` RPC; live presence uses the shared `safqa-presence` channel.
+- Route head metadata goes through `seo()` in `src/lib/seo.ts`: pages are noindex unless their path is in `PUBLIC_PATHS`, which also drives canonical URLs and `/sitemap.xml`, so private pages never leak into search.
+- Saudi phone numbers are normalized to E.164 via `toSaudiE164` in `src/lib/phone.ts` (tested) before storage or comparison.

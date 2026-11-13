@@ -4,7 +4,7 @@ import villa from "@/assets/villa.jpg";
 import { Typewriter, Words } from "@/components/safqa/motion";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/welcome")({ head: () => seo("مرحبًا بك", "اطلب عقارك.. والعروض توصلك من مكاتب عقارية معتمدة."), component: Welcome });
+export const Route = createFileRoute("/welcome")({ head: () => seo("مرحبًا بك", "اطلب عقارك.. والعروض توصلك من مكاتب عقارية معتمدة.", "/welcome"), component: Welcome });
 function Welcome() {
   return (
     <MobileFrame>

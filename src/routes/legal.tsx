@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Body, Card, MobileFrame, Segmented, TopBar } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/legal")({ head: () => seo("الشروط والخصوصية", "الشروط والأحكام وسياسة الخصوصية."), component: Legal });
+export const Route = createFileRoute("/legal")({ head: () => seo("الشروط والخصوصية", "الشروط والأحكام وسياسة الخصوصية.", "/legal"), component: Legal });
 function Legal() {
   const [tab, setTab] = useState<"terms" | "privacy">("terms");
   return (

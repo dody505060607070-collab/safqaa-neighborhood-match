@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Body, Card, Logo, MobileFrame, TopBar } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/about")({ head: () => seo("من نحن", "صفقة سوق طلبات عقارية في السعودية."), component: About });
+export const Route = createFileRoute("/about")({ head: () => seo("من نحن", "صفقة سوق طلبات عقارية في السعودية.", "/about"), component: About });
 function About() {
   return (
     <MobileFrame>

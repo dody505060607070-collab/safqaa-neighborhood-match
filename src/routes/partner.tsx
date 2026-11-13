@@ -5,7 +5,7 @@ import villa from "@/assets/villa.jpg";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/partner")({ head: () => seo("انضم كشريك", "سجّل مكتبك العقاري واستقبل طلبات العملاء في نطاقك."), component: Partner });
+export const Route = createFileRoute("/partner")({ head: () => seo("انضم كشريك", "سجّل مكتبك العقاري واستقبل طلبات العملاء في نطاقك.", "/partner"), component: Partner });
 function Partner() {
   const app = useApp();
   const nav = useNavigate();
