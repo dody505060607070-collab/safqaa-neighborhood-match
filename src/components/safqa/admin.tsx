@@ -14,7 +14,7 @@ import { useApp } from "@/lib/store";
 /** Order, icons and subtitles follow the Bento design pack. */
 const NAV = [
   ["/admin", LayoutGrid, "نظرة عامة", "كل ما تحتاجه لإدارة صفقة، في مكان واحد."],
-  ["/admin/tasks", SquareCheck, "مهام الإدارة", "خطوات صغيرة، ومتابعة أوضح."],
+  ["/admin/tasks", SquareCheck, "الموظفون والمهام", ""],
   ["/admin/insights", Activity, "مركز المتابعة", "افهم ما يحدث، ثم اختر خطوتك التالية."],
   ["/admin/offices/mine", SquareCheck, "مراجعة المكاتب", "راجع بيانات المكتب واتخذ القرار بثقة."],
   ["/admin/office-accounts", Building2, "حسابات المكاتب", "المكاتب المسجلة وحالة كل حساب."],
@@ -77,7 +77,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
           <div key={path} className="safqa-page flex flex-1 flex-col px-4 pb-6 md:px-9">
             <div className="mb-8 mt-8 flex items-start gap-4">
               <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{title}</h1><p className="mt-3 text-sm text-muted-foreground">{subtitle ?? current?.[3]}</p></div>
-              <span className="rounded-full bg-accent px-6 py-1.5 text-xs text-accent-foreground">بيانات تجريبية</span>
+              <DataBadge />
             </div>
             <main className="flex-1 space-y-5">{children}</main>
             <p className="mt-8 text-xs text-muted-foreground">صفقة / {title}</p>
@@ -89,6 +89,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
 }
 
 /** Hand-drawn style geometric lines used on the deep green cards. */
+function DataBadge() { const app = useApp(); return <span className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-xs text-accent-foreground">{app.cloudUser ? 'متصل' : 'بيانات تجريبية'}</span>; }
 export function BentoLines({ className }: { className?: string }) {
   return <svg viewBox="0 0 200 80" preserveAspectRatio="none" className={cn("pointer-events-none", className)} aria-hidden fill="none" stroke="currentColor" strokeWidth=".6">{[0, 6, 12, 18, 24, 30].map((o) => <path key={o} d={`M-10 ${70 - o} C 50 ${40 - o}, 120 ${90 - o}, 210 ${30 - o}`} />)}</svg>;
 }

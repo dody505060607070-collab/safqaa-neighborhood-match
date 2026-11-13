@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/safqa/admin";
-import { Tasks } from "@/components/safqa/tasks";
+import { AdminTasks } from "@/components/safqa/admin-tasks";
 import { seo } from "@/lib/seo";
-export const Route = createFileRoute("/admin/tasks")({ head: () => seo("مهام الإدارة", "مراجعة المكاتب ومتابعة التعاقدات والمهام."), component: () => <AdminShell title="مهام الإدارة"><Tasks admin /></AdminShell> });
+export const Route = createFileRoute("/admin/tasks")({ head: () => seo("الموظفون ومهام الإدارة", "إدارة الموظفين وتفاصيل المهام ومواعيدها ومتابعة إرسالها."), component: () => <AdminShell title="الموظفون ومهام الإدارة" subtitle=""><AdminTasks /></AdminShell> });
