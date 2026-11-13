@@ -19,9 +19,9 @@ function HomePage() {
   const latest = active[0];
   return (
     <MobileFrame>
-      <header className="flex h-16 items-center gap-3 px-4">
-        <Logo size="sm" />
-        <p className="flex-1 text-base font-semibold">{app.verified ? `${t("مرحبًا")} ${app.name}` : t("مرحبًا بك")}</p>
+      <header className="flex min-h-20 items-center gap-3 border-b border-gold/20 px-4">
+        <Logo size="sm" variant="signature" />
+        <p className="min-w-0 flex-1 text-base font-semibold">{app.verified ? `${t("مرحبًا")} ${app.name}` : t("مرحبًا بك")}</p>
         <BellLink />
       </header>
       <Body>
