@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/public/push/dispatch")({
       POST: async ({ request }) => {
         const denied = await authenticateCronRequest(request);
         if (denied) return denied;
-        const lovableKey = process.env.LOVABLE_API_KEY, fcmKey = process.env.FIREBASE_MESSAGING_API_KEY;
+        const lovableKey = process.env["LOVABLE_API_KEY"], fcmKey = process.env["FIREBASE_MESSAGING_API_KEY"];
         if (!lovableKey || !fcmKey) return new Response("push not configured", { status: 500 });
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const since = new Date(Date.now() - 24 * 3600e3).toISOString();
