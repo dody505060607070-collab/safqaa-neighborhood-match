@@ -30,7 +30,7 @@ function Review() {
           <Row label="الأنواع" value={office.types.join("، ")} /><Row label="فحص التكرار" value="لا توجد منشأة سابقة بنفس السجل" />
           {office.trialEndsAt && <Row label="نهاية التجربة" value={dateAr(office.trialEndsAt)} />}</Card>
         <Card><h2 className="mb-2 font-bold">المستندات (صلاحية خاصة)</h2>
-          {Object.entries(office.docs).map(([k, v]) => <div key={k} className="flex items-center gap-2 py-1.5 text-sm"><FileText className="size-4 text-gold" />{v}</div>)}
+          {Object.entries(office.docs).map(([k, v]) => <div key={k} className="flex items-center gap-2 py-1.5 text-sm"><FileText className="size-4 text-primary" />{v}</div>)}
           <p className="mt-2 text-xs text-muted-foreground">الاطلاع على المستندات يُسجّل في سجل التدقيق.</p></Card>
       </div>
       <Card className="space-y-3"><TextArea label="ملاحظة القرار" value={note} onChange={(e) => setNote(e.target.value)} />
