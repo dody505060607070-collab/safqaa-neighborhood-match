@@ -1,1 +1,15 @@
 export const needsPhoneCompletion = (userId: string | null | undefined, phone: string | null, role: string | null) => Boolean(userId && !phone && role !== 'admin');
+
+export function accountDestination(role: string | null, status: string, afterAuth?: string | null) {
+  if (role === 'admin') return '/admin';
+  const safe = afterAuth?.startsWith('/') && !afterAuth.startsWith('//') && !afterAuth.startsWith('/auth') && !afterAuth.startsWith('/admin');
+  if (safe && afterAuth && (role === 'office' || !afterAuth.startsWith('/office'))) return afterAuth;
+  if (role !== 'office') return '/home';
+  return status === 'approved' ? '/office/home' : status === 'none' ? '/partner' : '/office/verification';
+}
+
+export function accountRole(staff: boolean, savedRole: string | null | undefined, hasOffice: boolean, intendedRole?: string | null): 'admin' | 'office' | 'client' {
+  if (staff) return 'admin';
+  if (hasOffice || savedRole === 'office') return 'office';
+  return savedRole === 'client' ? 'client' : intendedRole === 'office' ? 'office' : 'client';
+}
