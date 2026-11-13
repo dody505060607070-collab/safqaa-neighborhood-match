@@ -47,3 +47,4 @@ use the editor.
 - Saudi phone numbers are normalized to E.164 via `toSaudiE164` in `src/lib/phone.ts` (tested) before storage or comparison.
 - WhatsApp server credentials live in the admin-only `whatsapp_config` row and are used only inside admin-checked server functions (`src/lib/whatsapp.functions.ts`); the API key is never returned to the browser.
 - Owner/admin can also be granted by confirmed email via `owner_emails` (DB trigger), mirroring `owner_phones`.
+- Phone push: devices register FCM tokens in `push_tokens` (`src/lib/push.ts`, native only); a per-minute cron hits `/api/public/push/dispatch` (cron-secret auth) which sends unpushed `notifications` rows through the Firebase connector and marks `pushed_at`.
