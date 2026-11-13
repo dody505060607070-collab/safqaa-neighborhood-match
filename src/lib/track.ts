@@ -16,3 +16,18 @@ export function trackView(path: string) {
   if (!started) { started = true; void send("open", path); window.addEventListener("pagehide", () => void send("close", location.pathname)); }
   else void send("view", path);
 }
+
+// Live presence: every open app joins one shared room; the admin dashboard counts members.
+let room: ReturnType<typeof supabase.channel> | null = null;
+export function joinPresence(path: string) {
+  if (typeof window === "undefined") return;
+  if (!room) {
+    room = supabase.channel("safqa-presence", { config: { presence: { key: session() } } });
+    room.subscribe((st) => { if (st === "SUBSCRIBED") void room?.track({ path }); });
+  } else void room.track({ path });
+}
+export function watchPresence(cb: (list: { path: string }[]) => void) {
+  const ch = room ?? supabase.channel("safqa-presence", { config: { presence: { key: session() } } });
+  ch.on("presence", { event: "sync" }, () => { const st = ch.presenceState<{ path: string }>(); cb(Object.values(st).map((v) => v[0]).filter(Boolean)); });
+  if (!room) { room = ch; ch.subscribe((s) => { if (s === "SUBSCRIBED") void ch.track({ path: location.pathname }); }); }
+}
