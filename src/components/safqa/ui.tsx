@@ -5,12 +5,17 @@ import { cn } from "@/lib/utils";
 import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
 import logoSrc from "@/assets/safqa-logo.png";
+import logoClear from "@/assets/safqa-logo-clear.png";
+import { useState, useRef } from "react";
+import { useT } from "@/lib/prefs";
+import { notifItems } from "@/lib/notifs";
+import { useApp } from "@/lib/store";
 
-export function Logo({ size = "md", animate }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean }) {
-  const s = size === "lg" ? 160 : size === "md" ? 104 : 52;
-  return (
-    <img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className={cn("block shrink-0 rounded-[22%] object-contain shadow-md ring-1 ring-gold/30", animate && "anim-pop")} style={{ width: s, height: s }} />
-  );
+/** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
+export function Logo({ size = "md", animate, boxed }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean }) {
+  const s = size === "lg" ? 160 : size === "md" ? 96 : 44;
+  if (boxed) return <span className={cn("block shrink-0 rounded-[22%]", animate && "anim-logo-build logo-shine")} style={{ width: s, height: s }}><img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className="block size-full rounded-[22%] object-contain" /></span>;
+  return <span className={cn("block shrink-0", animate && "anim-logo-build logo-shine")} style={{ width: s, height: s }}><img src={logoClear} alt="صفقة SAFQA" width={s} height={s} className="block size-full object-contain" /></span>;
 }
 
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
@@ -27,8 +32,8 @@ export function MobileFrame({ children, dark }: { children: ReactNode; dark?: bo
 export function BackButton({ to }: { to?: string }) {
   const router = useRouter();
   return (
-    <button aria-label="رجوع" onClick={() => (to ? router.navigate({ to }) : router.history.back())} className="grid size-12 place-items-center rounded-full hover:bg-muted">
-      <ArrowRight className="size-6" />
+    <button aria-label={useT()("رجوع")} onClick={() => (to ? router.navigate({ to }) : router.history.back())} className="grid size-12 place-items-center rounded-full hover:bg-muted">
+      <ArrowRight className="size-6 ltr:rotate-180" />
     </button>
   );
 }
@@ -231,6 +236,7 @@ const OFFICE_NAV = [
 export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const items = kind === "office" ? OFFICE_NAV : CLIENT_NAV;
+  const t = useT();
   return (
     <nav aria-label="التنقل الرئيسي" className="sticky bottom-0 z-20 grid border-t bg-card safe-bottom" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
       {items.map((it) => {
@@ -238,7 +244,7 @@ export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
         return (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           <Link key={it.to} to={it.to as any} aria-current={active ? "page" : undefined} className={cn("flex min-h-14 flex-col items-center justify-center gap-0.5 pt-2 text-xs", active ? "font-bold text-primary" : "text-muted-foreground")}>
-            <it.icon className="size-6" strokeWidth={active ? 2 : 1.6} />{it.label}
+            <it.icon className="size-6" strokeWidth={active ? 2 : 1.6} />{t(it.label)}
           </Link>
         );
       })}
@@ -246,5 +252,33 @@ export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
   );
 }
 export function BellLink() {
-  return <Link to="/notifications" aria-label="الإشعارات" className="grid size-12 place-items-center rounded-full hover:bg-muted"><Bell className="size-6" /></Link>;
+  const app = useApp();
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", close); document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
+  }, [open]);
+  const items = notifItems(app).slice(0, 4);
+  return (
+    <div ref={box} className="relative">
+      <button type="button" aria-label={t("الإشعارات")} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="relative grid size-12 place-items-center rounded-full hover:bg-muted">
+        <Bell className="size-6" />{items.length > 0 && <span className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-primary ring-2 ring-background" />}
+      </button>
+      {open && (
+        <div role="menu" className="anim-drop absolute end-0 top-14 z-40 w-[min(340px,calc(100vw-24px))] overflow-hidden rounded-[18px] border bg-popover shadow-xl">
+          {items.length === 0 ? <p className="p-5 text-center text-sm text-muted-foreground">{t("لا توجد إشعارات")}</p> : items.map((n, i) => (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            <Link key={i} role="menuitem" to={n.to as any} params={n.params as any} onClick={() => setOpen(false)} className="flex gap-3 border-b p-3 hover:bg-muted">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gold-soft"><n.icon className="size-4 text-accent-foreground" /></span>
+              <span className="min-w-0"><span className="block truncate text-sm font-semibold">{n.title}</span><span className="block truncate text-xs text-muted-foreground">{n.body}</span></span>
+            </Link>))}
+          <Link to="/notifications" onClick={() => setOpen(false)} className="block p-3 text-center text-sm font-semibold text-primary hover:bg-muted">{t("عرض كل الإشعارات")}</Link>
+        </div>
+      )}
+    </div>
+  );
 }

@@ -1,21 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bell, MessageCircle, Tag, BadgeCheck } from "lucide-react";
+import { Bell } from "lucide-react";
+import { notifItems } from "@/lib/notifs";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Empty, MobileFrame, TopBar } from "@/components/safqa/ui";
-import { officeById } from "@/lib/data";
-import { price } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/notifications")({ head: () => seo("الإشعارات", "آخر التحديثات على طلباتك."), component: () => <RequireAuth><Notifs /></RequireAuth> });
 function Notifs() {
   const app = useApp();
-  const items = app.role === "office"
-    ? [{ icon: BadgeCheck, title: "حالة مكتبك", body: "اطّلع على حالة التحقق والاشتراك", to: "/office/verification" as const, params: undefined }]
-    : [
-      ...app.offers.filter((o) => o.status !== "withdrawn").slice(0, 4).map((o) => ({ icon: Tag, title: `عرض جديد على ${o.requestId}`, body: `${officeById(o.officeId)?.name} • ${price(o.price, o.period)}`, to: "/offers/$id" as const, params: { id: o.id } })),
-      ...app.threads.filter((t) => t.unread).map((t) => ({ icon: MessageCircle, title: "رسالة جديدة", body: officeById(t.officeId)?.name ?? "", to: "/messages/$id" as const, params: { id: t.id } })),
-    ];
+  const items = notifItems(app);
   return (
     <MobileFrame>
       <TopBar title="الإشعارات" />

@@ -73,6 +73,28 @@
   --ring: oklch(0.69 0.08 82);
 }
 
+.dark {
+  --background: oklch(0.16 0.004 90);
+  --foreground: oklch(0.95 0.006 95);
+  --card: oklch(0.21 0.005 90);
+  --card-foreground: oklch(0.95 0.006 95);
+  --popover: oklch(0.21 0.005 90);
+  --popover-foreground: oklch(0.95 0.006 95);
+  --primary: oklch(0.72 0.09 80);
+  --primary-foreground: oklch(0.14 0 0);
+  --secondary: oklch(0.12 0.003 90);
+  --secondary-foreground: oklch(0.95 0.006 95);
+  --muted: oklch(0.25 0.005 90);
+  --muted-foreground: oklch(0.72 0.008 95);
+  --accent: oklch(0.3 0.03 80);
+  --accent-foreground: oklch(0.88 0.06 85);
+  --gold-soft: oklch(0.28 0.035 80);
+  --destructive-soft: oklch(0.28 0.05 28);
+  --success-soft: oklch(0.27 0.04 155);
+  --border: oklch(0.3 0.006 90);
+  --input: oklch(0.3 0.006 90);
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html, body { font-family: var(--font-sans); }
@@ -119,3 +141,15 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal, .js-reveal .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; }
 }
+
+/* Logo builds itself on the splash screen */
+@keyframes logo-build { 0% { opacity: 0; clip-path: inset(100% 0 0 0); filter: blur(6px); transform: scale(.92); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes logo-shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+.anim-logo-build { animation: logo-build 1.3s cubic-bezier(.2,.8,.2,1) both; }
+.logo-shine { position: relative; overflow: hidden; }
+.logo-shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 55%, transparent), transparent); animation: logo-shine 1.1s 1.2s ease-out both; }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+.anim-drop { animation: drop-in .22s cubic-bezier(.2,.8,.2,1) both; transform-origin: top; }
+button, a { transition: transform .15s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+button:active:not(:disabled), a:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .anim-logo-build, .logo-shine::after, .anim-drop { animation: none; } button:active, a:active { transform: none; } }

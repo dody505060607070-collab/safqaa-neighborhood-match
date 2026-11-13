@@ -37,8 +37,8 @@ export const OFFICES: Office[] = [
 const MY_OFFICE: Office = { id: "me", name: "مكتبي", city: "", verified: true, since: "2026", about: "" };
 const REMOTE = new Map<string, Office>();
 export function registerOffices(list: Office[]) { for (const o of list) REMOTE.set(o.id, o); }
-const UNKNOWN = (id: string): Office => ({ id, name: "مكتب عقاري", city: "", verified: true, since: "", about: "" });
-export const officeById = (id: string): Office | undefined => (id === "me" ? MY_OFFICE : OFFICES.find((o) => o.id === id) ?? REMOTE.get(id) ?? (/^[0-9a-f-]{36}$/.test(id) ? UNKNOWN(id) : undefined));
+const UNKNOWN = (id: string): Office => ({ id, name: "مكتب عقاري", city: "", verified: false, since: "", about: "" });
+export const officeById = (id: string): Office | undefined => (id === "me" ? MY_OFFICE : OFFICES.find((o) => o.id === id) ?? REMOTE.get(id) ?? UNKNOWN(id || "unknown"));
 
 export const SEED_REQUESTS: Req[] = [
   { id: "SF-1024", purpose: "rent", type: "apartment", region: "القصيم", city: "بريدة", districts: ["الريان", "سلطانة"], min: 25000, max: 35000, period: "yearly", areaMin: 120, areaMax: 180, rooms: 3, baths: 2, family: "عائلي", features: ["مصعد", "موقف", "مطبخ راكب", "مكيفات"], when: "خلال شهر", notes: "", status: "active", createdAt: "2026-11-08T10:00:00Z", demo: true },
