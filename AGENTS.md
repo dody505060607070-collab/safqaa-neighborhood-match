@@ -36,7 +36,7 @@ use the editor.
 - Admin rights come only from `user_roles` (checked in cloud sync), never from client-editable state, so a signed-in user can't grant themselves admin.
 - Request-to-office distribution is enforced server-side by `office_can_receive()` (RLS on market tables) and mirrored client-side by the pure `officeCanReceive` in `src/lib/matching.ts` (with tests); change both together.
 - Office status/approval and entitlement are server-authoritative (`office_profiles_guard` trigger, `office_entitlement()`); offices cannot approve themselves.
-- Mobile screens wrap in `MobileFrame` (max 480px, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
+- Mobile screens wrap in `MobileFrame` (max 480px on phones, widening to 760px at md and 920px at lg, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
 - Unconnected services (SMS OTP, payments, WhatsApp, file storage) must show an explicit "not activated / demo" state, never fake success.
 - SMS demo role selection is restricted by `demoRole` to client/office; it cannot grant admin authority because only verified cloud roles authorize administration.
 
@@ -46,7 +46,7 @@ use the editor.
 - Notifications are rows written only by DB triggers (`notify`/`notify_admins`, not client-callable); screens read them via `src/lib/notifications.ts` with realtime.
 - Admin analytics come from `app_events` (logged by `src/lib/track.ts`) and the admin-only `admin_metrics()` RPC; live presence uses the shared `safqa-presence` channel.
 - Route head metadata goes through `seo()` in `src/lib/seo.ts`: pages are noindex unless their path is in `PUBLIC_PATHS`, which also drives canonical URLs and `/sitemap.xml`, so private pages never leak into search.
-- Saudi phone numbers are normalized to E.164 via `toSaudiE164` in `src/lib/phone.ts` (tested) before storage or comparison.
+- Phone numbers are normalized to E.164 via `toE164` (which uses `toSaudiE164` for Saudi numbers) in `src/lib/phone.ts` (tested) before storage or comparison.
 - WhatsApp server credentials live in the admin-only `whatsapp_config` row and are used only inside admin-checked server functions (`src/lib/whatsapp.functions.ts`); the API key is never returned to the browser.
 - Owner/admin can also be granted by confirmed email via `owner_emails` (DB trigger), mirroring `owner_phones`.
 - Phone push: devices register FCM tokens in `push_tokens` (`src/lib/push.ts`, native only); a per-minute cron hits `/api/public/push/dispatch` (cron-secret auth) which sends unpushed `notifications` rows through the Firebase connector and marks `pushed_at`.
