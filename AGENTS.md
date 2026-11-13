@@ -45,3 +45,5 @@ use the editor.
 - Admin analytics come from `app_events` (logged by `src/lib/track.ts`) and the admin-only `admin_metrics()` RPC; live presence uses the shared `safqa-presence` channel.
 - Route head metadata goes through `seo()` in `src/lib/seo.ts`: pages are noindex unless their path is in `PUBLIC_PATHS`, which also drives canonical URLs and `/sitemap.xml`, so private pages never leak into search.
 - Saudi phone numbers are normalized to E.164 via `toSaudiE164` in `src/lib/phone.ts` (tested) before storage or comparison.
+- WhatsApp server credentials live in the admin-only `whatsapp_config` row and are used only inside admin-checked server functions (`src/lib/whatsapp.functions.ts`); the API key is never returned to the browser.
+- Owner/admin can also be granted by confirmed email via `owner_emails` (DB trigger), mirroring `owner_phones`.
