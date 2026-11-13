@@ -39,3 +39,5 @@ use the editor.
 - SMS demo role selection is restricted by `demoRole` to client/office; it cannot grant admin authority because only verified cloud roles authorize administration.
 
 - Owner (super_admin) role is granted only by a DB trigger when a confirmed auth phone matches `owner_phones`; never from client code. Packages, subscriptions and contract requests live in their own tables managed from /admin.
+- Language (ar/en) and light/dark theme live in `src/lib/prefs.ts` (device-local, applied to <html>); translate UI strings through its `useT()` dictionary so new screens can be translated incrementally.
+- The native apps are a Capacitor shell (`capacitor.config.ts`) loading the published URL, so web publishes update the apps without store resubmission.
