@@ -15,7 +15,7 @@ function OfficeHome() {
   const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.filter(t => t.officeId === "me").length], ["عقارات", app.properties.length]] as const;
   return (
     <MobileFrame>
-      <header className="flex h-16 items-center gap-3 px-4"><Logo size="sm" /><p className="flex-1 truncate font-semibold">{app.office.name}</p><BellLink /><Link to="/account" aria-label="حسابي" className="grid size-12 place-items-center"><Settings2 className="size-6" /></Link></header>
+      <header className="flex min-h-20 items-center gap-3 border-b border-gold/20 px-4"><Logo size="sm" variant="mark" /><p className="min-w-0 flex-1 font-semibold">{app.office.name}</p><BellLink /><Link to="/account" aria-label="حسابي" className="grid size-12 shrink-0 place-items-center"><Settings2 className="size-6" /></Link></header>
       <Body>
         <Link to="/office/subscription" className="flex items-center justify-between rounded-[18px] bg-ink p-4 text-ink-foreground">
           <div><p className="text-sm opacity-80">الاشتراك</p><p className="font-bold text-gold">{app.office.entitlement === "trial_active" ? "تجربة مجانية نشطة" : app.office.entitlement === "expired" ? "انتهت التجربة" : "اشتراك نشط"}</p></div>

@@ -12,17 +12,18 @@ import { useT, useTn } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 
 /** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
-export function Logo({ size = "md", animate, boxed }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean }) {
-  const s = size === "lg" ? 160 : size === "md" ? 96 : 44;
-  if (boxed) return <span className={cn("block shrink-0 rounded-[22%]", animate && "anim-logo-build logo-shine")} style={{ width: s, height: s }}><img src={logoSrc} alt="صفقة SAFQA" width={s} height={s} className="block size-full rounded-[22%] object-contain" /></span>;
-  return <span className={cn("block shrink-0", animate && "anim-logo-build logo-shine")} style={{ width: s, height: s }}><img src={logoClear} alt="صفقة SAFQA" width={s} height={s} className="block size-full object-contain" /></span>;
+export function Logo({ size = "md", animate, boxed, variant = "full" }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature" }) {
+  return <span className={cn("safqa-logo shrink-0", `safqa-logo-${size}`, `safqa-logo-${variant}`, boxed && "safqa-logo-boxed", animate && "anim-logo-build logo-shine")}>
+    <img src={boxed ? logoSrc : logoClear} alt="صفقة SAFQA" width={545} height={545} className="safqa-logo-image" />
+    {variant === "signature" && <span aria-hidden className="safqa-signature-name">صفقة<span>SAFQA</span></span>}
+  </span>;
 }
 
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ref = useScrollReveal(pathname);
   return (
-    <div ref={ref} className={cn("min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
+    <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
       <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:border-x md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground md:border-gold/20" : "bg-background")}>{children}</div>
     </div>
@@ -40,10 +41,11 @@ export function BackButton({ to }: { to?: string }) {
 export function TopBar({ title, back = true, backTo, actions }: { title?: string; back?: boolean; backTo?: string; actions?: ReactNode }) {
   const t = useT();
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-1 bg-background/95 px-3 backdrop-blur">
+    <header className="safqa-topbar sticky top-0 z-20 flex min-h-20 items-center gap-1 border-b border-gold/20 bg-background/95 px-3 backdrop-blur">
       {back ? <BackButton {...(backTo ? { to: backTo } : {})} /> : <div className="w-2" />}
-      <h1 className="flex-1 truncate text-lg font-semibold">{title && t(title)}</h1>
+      <h1 className="min-w-0 flex-1 text-lg font-semibold">{title && t(title)}</h1>
       {actions}
+      {!actions && <Logo size="sm" variant={title ? "mark" : "signature"} />}
     </header>
   );
 }
@@ -99,7 +101,7 @@ export function LinkBtn({ to, params, variant = "primary", children, className }
 }
 
 export function Card({ children, className, ...p }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
-  return <div {...p} className={cn("rounded-[18px] border bg-card p-4", className)}>{children}</div>;
+  return <div {...p} className={cn("safqa-surface rounded-[18px] border bg-card p-4", className)}>{children}</div>;
 }
 export function Chip({ active, onClick, children, icon: Icon }: { active?: boolean; onClick?: () => void; children: ReactNode; icon?: LucideIcon }) {
   const tn = useTn();

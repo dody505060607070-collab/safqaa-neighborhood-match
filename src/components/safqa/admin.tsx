@@ -11,6 +11,7 @@ import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { officeCanReceive } from "@/lib/matching";
 import { initials, range } from "@/lib/format";
 import { useApp, refreshWork, refreshAdminData } from "@/lib/store";
+import { useScrollReveal } from "./motion";
 
 /** Order, icons and subtitles follow the Bento design pack. */
 const NAV = [
@@ -34,6 +35,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const app = useApp();
   useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); const timer = setInterval(load, 30000); return () => clearInterval(timer); }, [app.cloudUser, app.role]);
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const motionRef = useScrollReveal(path);
   const t = useT();
   const nav = useNavigate();
   const [q, setQ] = useState("");
@@ -48,10 +50,10 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   };
   return (
     <RequireAuth role="admin">
-      <div className="admin-bento flex min-h-dvh overflow-x-clip bg-background text-foreground">
+      <div ref={motionRef} className="admin-bento flex min-h-dvh overflow-x-clip bg-background text-foreground">
         <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col bg-card px-3 pb-5 pt-6 md:flex">
-          <div className="pe-3 text-start"><Logo size="sm" /><p className="mt-2 text-[11px] tracking-[0.2em] text-muted-foreground">SAFQA</p></div>
-          <p className="mb-5 mt-6 rounded-[10px] bg-muted px-3 py-2 text-xs text-muted-foreground">إدارة المنصة</p>
+          <Link to="/admin" aria-label="صفقة — لوحة التحكم" className="flex justify-center py-1"><Logo size="lg" animate /></Link>
+          <p className="mb-5 mt-3 border-y border-gold/25 px-3 py-2 text-center text-xs text-muted-foreground">إدارة المنصة</p>
           <nav className="space-y-1 overflow-y-auto">{NAV.map(([to, I, l]) => { const a = isActive(to); return (
             <Link key={to} to={to as never} aria-current={a ? "page" : undefined} className={cn("relative flex h-11 items-center gap-3 rounded-[12px] px-3 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} />{l}</Link>); })}</nav>
           <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
@@ -64,6 +66,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="admin-toolbar flex items-center gap-4 px-4 pt-5 md:px-9">
+            <Link to="/admin" aria-label="صفقة — لوحة التحكم" className="md:hidden"><Logo size="sm" variant="signature" /></Link>
             <form onSubmit={(e) => { e.preventDefault(); go(); }} className="relative w-full max-w-[600px]">
               <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن طلب، مكتب، أو صفحة..." aria-label="بحث" className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
@@ -82,7 +85,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
               <DataBadge />
             </div>
             <main className="flex-1 space-y-5">{children}</main>
-            <p className="mt-8 text-xs text-muted-foreground">صفقة / {title}</p>
+            <footer className="mt-8 flex items-center justify-between gap-4 border-t border-gold/20 pt-5"><Logo size="sm" variant="signature" /><p className="text-xs text-muted-foreground">صفقة / {title}</p></footer>
           </div>
         </div>
       </div>
@@ -189,6 +192,6 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
 }
 
 export function Initials({ name, tone = 0 }: { name: string; tone?: number }) {
-  const bg = ["bg-accent text-accent-foreground", "bg-[#E9E8F5] text-[#3E3D6B]", "bg-[#F5EDE0] text-[#6B5432]"][tone % 3];
+  const bg = ["bg-accent text-accent-foreground", "bg-muted text-foreground", "bg-success-soft text-success"][tone % 3];
   return <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-[11px] font-bold", bg)}>{initials(name)}</span>;
 }
