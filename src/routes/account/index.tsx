@@ -1,6 +1,6 @@
 import { cloudSignOut } from "@/lib/cloud";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Bell, Building2, ChevronLeft, FileText, HelpCircle, Info, LifeBuoy, LogOut, Pencil, Shield } from "lucide-react";
+import { Bell, Building2, ChevronLeft, FileText, HelpCircle, Info, LayoutDashboard, LifeBuoy, LogOut, Pencil, Shield } from "lucide-react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, BottomNav, Card, Initials, MobileFrame, PageHead } from "@/components/safqa/ui";
 import { seo } from "@/lib/seo";
@@ -15,6 +15,7 @@ function Account() {
   const ui = useUiPrefs();
   const t = useT();
   const items = [
+    ...(app.role === "admin" ? [["/admin", LayoutDashboard, "لوحة التحكم"]] : []),
     ["/account/edit", Pencil, "تعديل البيانات"], ["/notifications", Bell, "الإشعارات"], ["/account/privacy", Shield, "الخصوصية والإشعارات"],
     ["/office/team", Building2, "فريق المكتب"], ["/office/tasks", FileText, "مهام المكتب"],
     ...(app.role === "office" ? [["/office/home", Building2, "لوحة المكتب"]] : [["/partner", Building2, "سجّل مكتبك العقاري"]]),
