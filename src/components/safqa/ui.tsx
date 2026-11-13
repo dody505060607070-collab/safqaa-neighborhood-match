@@ -138,7 +138,7 @@ export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInpu
     <label htmlFor={id} className="block space-y-1.5">
       <span className="text-sm font-medium">{t(label)}</span>
       <input id={id} {...p} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
-      {error ? <span className="block text-sm text-destructive">{error}</span> : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
+      {error ? <span className="block text-sm text-destructive">{t(error)}</span> : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
     </label>
   );
 }
