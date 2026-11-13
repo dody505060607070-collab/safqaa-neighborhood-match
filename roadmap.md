@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Log 17:05: finish video-inspired dashboard presentation, audit all previous prompt details, authenticated screenshots and employee/task edit/upload verification.
 - [x] Log 2026-11-13 16:59: employee directory, detailed editable administration tasks (date/time, urgency, optional links/files), automatic WhatsApp queue, glass dashboard, packages and monitoring improvements, complete request details.
 - [ ] Verify new employee/task save, private file read and WhatsApp recipient delivery: requesting user has no mintable account; needs owner sign-in in preview. No real WhatsApp message sent.
 - [x] Add verified-owner dashboard entry in account and return-to-app navigation (22 tests pass; signed-out access checked; owner session check needs preview sign-in)
