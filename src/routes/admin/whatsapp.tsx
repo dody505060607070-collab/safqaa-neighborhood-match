@@ -5,6 +5,7 @@ import { CheckCircle2, MessageCircle, QrCode, Unplug } from "lucide-react";
 import { AdminShell } from "@/components/safqa/admin";
 import { seo } from "@/lib/seo";
 import { disconnectWhatsapp, fetchWhatsappQr, getWhatsappStatus } from "@/lib/whatsapp.functions";
+import { Btn } from '@/components/safqa/ui';
 
 export const Route = createFileRoute("/admin/whatsapp")({ head: () => seo("ربط واتساب", "ربط رقم واتساب بمسح رمز QR."), component: WhatsApp });
 
@@ -27,7 +28,7 @@ function WhatsApp() {
 
   return (
     <AdminShell title="واتساب">
-      <section className="mx-auto max-w-md space-y-4 rounded-[22px] bg-card p-6 text-center">
+      <section className="mx-auto max-w-md space-y-4 border-y py-6 text-center">
         <MessageCircle className="mx-auto size-10 text-success" />
         {!st ? <p className="text-sm text-muted-foreground">جارٍ التحقق…</p>
           : !st.configured ? <p className="text-sm text-muted-foreground">خادم واتساب غير مفعّل بعد.</p>
@@ -36,7 +37,7 @@ function WhatsApp() {
               <p className="flex items-center justify-center gap-2 font-bold text-success"><CheckCircle2 className="size-5" />مربوط</p>
               <p dir="ltr" className="text-lg font-bold">{st.number ? `+${st.number}` : "—"}</p>
               <p className="text-xs text-muted-foreground">رموز الدخول والإشعارات تُرسل من هذا الرقم.</p>
-              <button disabled={busy} onClick={onLogout} className="mx-auto flex items-center gap-2 rounded-[12px] border border-destructive px-4 py-2 text-sm font-bold text-destructive disabled:opacity-50"><Unplug className="size-4" />فصل الرقم</button>
+              <Btn variant="danger" loading={busy} onClick={onLogout} className="mx-auto w-auto"><Unplug className="size-4" />فصل الرقم</Btn>
             </>
           ) : (
             <>
@@ -44,7 +45,7 @@ function WhatsApp() {
               <div className="mx-auto grid aspect-square w-60 place-items-center rounded-[18px] border-2 border-dashed text-sm text-muted-foreground">
                 {qr ? <img src={qr} alt="رمز QR لربط واتساب" className="size-full rounded-[16px] object-contain p-2" /> : <span><QrCode className="mx-auto mb-2 size-12" />سيظهر رمز QR هنا</span>}
               </div>
-              <button disabled={busy} onClick={onQr} className="rounded-[12px] bg-primary px-4 py-2 text-sm font-bold text-primary-foreground disabled:opacity-50">إظهار رمز QR</button>
+              <Btn loading={busy} onClick={onQr} className="w-auto"><QrCode className="size-4" />إظهار رمز QR</Btn>
             </>
           )}
         {(msg || st?.error) && <p className="rounded-[12px] bg-muted p-3 text-sm">{msg ?? st?.error}</p>}

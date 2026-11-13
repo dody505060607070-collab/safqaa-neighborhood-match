@@ -211,3 +211,7 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
 .admin-bento .admin-stat { border: 1px solid var(--border); border-radius: 8px; }
 .admin-bento .admin-chart-card { border: 1px solid var(--border); border-radius: 8px; background: var(--glass); backdrop-filter: blur(20px); }
 .admin-bento .admin-kanban-column { min-height: 260px; background: color-mix(in oklab, var(--muted) 65%, transparent); border-radius: 8px; padding: 12px; }
+@media (max-width: 639px) {
+  .admin-bento main > .grid:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-bento .admin-stat { min-height: 110px; padding: 16px; }
+}
