@@ -8,6 +8,7 @@ import { watchPresence } from "@/lib/track";
 import operationsStill from '@/assets/operations-still.jpg';
 import { Btn } from '@/components/safqa/ui';
 import { useT, useUiPrefs, localeFor } from '@/lib/prefs';
+import { PeriodComparison } from '@/components/safqa/period-comparison';
 
 export const Route = createFileRoute("/admin/insights")({ head: () => seo("مركز المتابعة", "الأرقام الحية والتقرير اليومي ورحلة المستخدمين."), component: Insights });
 
@@ -89,6 +90,7 @@ function Insights() {
         <List title="أكثر المدن طلبًا" rows={m.top_cities.map((x) => [x.city, x.n])} empty="لا توجد طلبات" />
       </div>
       <List title="أكثر الصفحات زيارة (7 أيام)" rows={m.top_pages.map((x) => [pageName(x.path), x.n])} empty="لا توجد بيانات بعد" />
+      <PeriodComparison/>
     </AdminShell>
   );
 }

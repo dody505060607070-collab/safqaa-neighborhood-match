@@ -120,3 +120,4 @@ export const loadTickets = () => import('./support').then(m=>m.listTickets());
 export const updateSupportTicket = (...args: Parameters<typeof import('./support').updateTicket>) => import('./support').then(m=>m.updateTicket(...args));
 export const loadTicketConversation = (id:string) => import('./support').then(m=>m.ticketConversation(id));
 export const rateSupportTicket = (...args: Parameters<typeof import('./support').rateTicket>) => import('./support').then(m=>m.rateTicket(...args));
+export const loadPeriodMetrics = (from:string,to:string) => import('./admin-operations').then(m=>m.periodMetrics(from,to));
