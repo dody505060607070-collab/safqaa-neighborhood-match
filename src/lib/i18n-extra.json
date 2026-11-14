@@ -1006,5 +1006,349 @@
   "طلب جديد: المراجعة": {
     "en": "New request: review",
     "ur": "نئی درخواست: جائزہ"
+  },
+  "مركز المتابعة": {
+    "en": "Monitoring center",
+    "ur": "نگرانی مرکز"
+  },
+  "الشكاوى والدعم": {
+    "en": "Complaints & support",
+    "ur": "شکایات اور معاونت"
+  },
+  "واتساب": {
+    "en": "WhatsApp",
+    "ur": "WhatsApp"
+  },
+  "الصلاحيات والأدوار": {
+    "en": "Permissions & roles",
+    "ur": "اجازتیں اور کردار"
+  },
+  "للشراء": {
+    "en": "For purchase",
+    "ur": "خریداری کے لیے"
+  },
+  "للإيجار": {
+    "en": "For rent",
+    "ur": "کرایے کے لیے"
+  },
+  "عرض الكل": {
+    "en": "View all",
+    "ur": "سب دیکھیں"
+  },
+  "الكل": {
+    "en": "All",
+    "ur": "سب"
+  },
+  "الحالة": {
+    "en": "Status",
+    "ur": "حیثیت"
+  },
+  "التصنيف": {
+    "en": "Category",
+    "ur": "زمرہ"
+  },
+  "الموظفون ومهام الإدارة": {
+    "en": "Employees & administration tasks",
+    "ur": "ملازمین اور انتظامی کام"
+  },
+  "المكاتب التي سجّلت بحسابات حقيقية. الاعتماد يبدأ الفترة التجريبية (14 يومًا) ويجعل الطلبات المطابقة تصل للمكتب.": {
+    "en": "Offices registered with real accounts. Approval starts the 14-day trial and enables matching requests.",
+    "ur": "حقیقی اکاؤنٹس والے دفاتر۔ منظوری سے ۱۴ روزہ آزمائش شروع ہوتی ہے اور مماثل درخواستیں دستیاب ہوتی ہیں۔"
+  },
+  "أضف أرقام المالكين والمديرين. تُمنح الصلاحية فقط بعد أن يدخل صاحب الرقم برمز واتساب.": {
+    "en": "Add owner and administrator numbers. Permissions apply only after the number is verified with a WhatsApp code.",
+    "ur": "مالک اور منتظم کے نمبر شامل کریں۔ اجازتیں صرف WhatsApp کوڈ سے نمبر کی تصدیق کے بعد ملتی ہیں۔"
+  },
+  "إضافة رقم": {
+    "en": "Add number",
+    "ur": "نمبر شامل کریں"
+  },
+  "الأرقام الحالية": {
+    "en": "Current numbers",
+    "ur": "موجودہ نمبر"
+  },
+  "الرقم": {
+    "en": "Number",
+    "ur": "نمبر"
+  },
+  "الدور": {
+    "en": "Role",
+    "ur": "کردار"
+  },
+  "آخر دخول": {
+    "en": "Last sign-in",
+    "ur": "آخری سائن ان"
+  },
+  "مربوط": {
+    "en": "Linked",
+    "ur": "منسلک"
+  },
+  "غير مربوط": {
+    "en": "Not linked",
+    "ur": "غیر منسلک"
+  },
+  "رموز الدخول والإشعارات تُرسل من هذا الرقم.": {
+    "en": "Sign-in codes and notifications are sent from this number.",
+    "ur": "سائن ان کے کوڈ اور اطلاعات اس نمبر سے بھیجے جاتے ہیں۔"
+  },
+  "فصل الرقم": {
+    "en": "Disconnect number",
+    "ur": "نمبر منقطع کریں"
+  },
+  "جارٍ التحقق…": {
+    "en": "Checking…",
+    "ur": "چیک ہو رہا ہے…"
+  },
+  "خادم واتساب غير مفعّل بعد.": {
+    "en": "WhatsApp server is not activated yet.",
+    "ur": "WhatsApp سرور ابھی فعال نہیں ہے۔"
+  },
+  "سيظهر رمز QR هنا": {
+    "en": "The QR code will appear here",
+    "ur": "QR کوڈ یہاں ظاہر ہو گا"
+  },
+  "إظهار رمز QR": {
+    "en": "Show QR code",
+    "ur": "QR کوڈ دکھائیں"
+  },
+  "رمز QR لربط واتساب": {
+    "en": "QR code to link WhatsApp",
+    "ur": "WhatsApp منسلک کرنے کا QR کوڈ"
+  },
+  "إدارة الصلاحيات متاحة للمالك فقط.": {
+    "en": "Only the owner can manage permissions.",
+    "ur": "صرف مالک اجازتوں کا انتظام کر سکتا ہے۔"
+  },
+  "مالك (كل الصلاحيات)": {
+    "en": "Owner (all permissions)",
+    "ur": "مالک (تمام اجازتیں)"
+  },
+  "مدير (بدون إدارة الصلاحيات)": {
+    "en": "Administrator (cannot manage permissions)",
+    "ur": "منتظم (اجازتوں کا انتظام نہیں کر سکتا)"
+  },
+  "تغيير الدور": {
+    "en": "Change role",
+    "ur": "کردار تبدیل کریں"
+  },
+  "رمز الدولة": {
+    "en": "Country code",
+    "ur": "ملک کا کوڈ"
+  },
+  "لم يدخل بعد": {
+    "en": "Not signed in yet",
+    "ur": "ابھی سائن ان نہیں کیا"
+  },
+  "تم تغيير الدور": {
+    "en": "Role changed",
+    "ur": "کردار تبدیل ہو گیا"
+  },
+  "تم الحذف وسُحبت الصلاحيات": {
+    "en": "Removed and permissions revoked",
+    "ur": "ہٹا دیا گیا اور اجازتیں واپس لے لی گئیں"
+  },
+  "حذف الصلاحيات؟": {
+    "en": "Remove permissions?",
+    "ur": "اجازتیں ہٹائیں؟"
+  },
+  "لا يمكنك حذف رقمك": {
+    "en": "You cannot remove your own number",
+    "ur": "آپ اپنا نمبر نہیں ہٹا سکتے"
+  },
+  "لا يمكنك خفض صلاحية رقمك": {
+    "en": "You cannot reduce your own permissions",
+    "ur": "آپ اپنی اجازتیں کم نہیں کر سکتے"
+  },
+  "يجب أن يبقى مالك واحد على الأقل": {
+    "en": "At least one owner must remain",
+    "ur": "کم از کم ایک مالک باقی رہنا چاہیے"
+  },
+  "رقم غير صالح": {
+    "en": "Invalid number",
+    "ur": "غلط نمبر"
+  },
+  "هذه الصفحة للمالك فقط": {
+    "en": "This page is for the owner only",
+    "ur": "یہ صفحہ صرف مالک کے لیے ہے"
+  },
+  "تعذّر التنفيذ": {
+    "en": "Unable to complete action",
+    "ur": "کارروائی مکمل نہیں ہو سکی"
+  },
+  "أدخل رقم جوال صحيح": {
+    "en": "Enter a valid mobile number",
+    "ur": "درست موبائل نمبر درج کریں"
+  },
+  "تمت الإضافة. تُفعّل الصلاحية فور دخوله برقمه": {
+    "en": "Added. Permissions activate after sign-in with the verified number",
+    "ur": "شامل ہو گیا۔ تصدیق شدہ نمبر سے سائن ان کے بعد اجازتیں فعال ہوں گی"
+  },
+  "مفتوحة": {
+    "en": "Open",
+    "ur": "کھلی"
+  },
+  "قيد المعالجة": {
+    "en": "In progress",
+    "ur": "زیر کارروائی"
+  },
+  "مغلقة": {
+    "en": "Closed",
+    "ur": "بند"
+  },
+  "طلب جديد ·": {
+    "en": "new requests ·",
+    "ur": "نئی درخواستیں ·"
+  },
+  "عرض ·": {
+    "en": "offers ·",
+    "ur": "پیشکشیں ·"
+  },
+  "متواجد الآن": {
+    "en": "online now",
+    "ur": "اس وقت آن لائن"
+  },
+  "مستخدم جديد (": {
+    "en": "new users (",
+    "ur": "نئے صارفین ("
+  },
+  "عن أمس)": {
+    "en": "vs yesterday)",
+    "ur": "گزشتہ روز کے مقابلے میں)"
+  },
+  "طلب جديد (": {
+    "en": "new requests (",
+    "ur": "نئی درخواستیں ("
+  },
+  "عرض جديد": {
+    "en": "new offers",
+    "ur": "نئی پیشکشیں"
+  },
+  "مرة فتح للتطبيق": {
+    "en": "app opens",
+    "ur": "ایپ کھولنے کی تعداد"
+  },
+  "الطلبات اليوم أعلى من أمس": {
+    "en": "More requests today than yesterday",
+    "ur": "آج کی درخواستیں گزشتہ روز سے زیادہ ہیں"
+  },
+  "الاشتراك": {
+    "en": "Subscription",
+    "ur": "رکنیت"
+  },
+  "التفاصيل": {
+    "en": "Details",
+    "ur": "تفصیلات"
+  },
+  "السجل التجاري": {
+    "en": "Commercial registration",
+    "ur": "تجارتی رجسٹریشن"
+  },
+  "رقم رخصة فال": {
+    "en": "FAL license number",
+    "ur": "FAL لائسنس نمبر"
+  },
+  "تأكيد الإرسال": {
+    "en": "Confirm sending",
+    "ur": "ارسال کی تصدیق"
+  },
+  "تفاصيل الباقات": {
+    "en": "Package details",
+    "ur": "پیکیج کی تفصیلات"
+  },
+  "لم تُعتمد الأسعار بعد": {
+    "en": "Prices have not been approved yet",
+    "ur": "قیمتیں ابھی منظور نہیں ہوئیں"
+  },
+  "محادثاتك السابقة": {
+    "en": "Previous conversations",
+    "ur": "آپ کی سابقہ گفتگوئیں"
+  },
+  "مراجعة المحادثات والطلبات السابقة": {
+    "en": "Review previous conversations and requests",
+    "ur": "سابقہ گفتگوؤں اور درخواستوں کا جائزہ لیں"
+  },
+  "الدعم": {
+    "en": "Support",
+    "ur": "معاونت"
+  },
+  "تواصل مع فريق صفقة للمساعدة": {
+    "en": "Contact SAFQA for help",
+    "ur": "مدد کے لیے صفقة ٹیم سے رابطہ کریں"
+  },
+  "التجربة تبدأ بعد اعتماد المكتب": {
+    "en": "Trial starts after office approval",
+    "ur": "دفتر کی منظوری کے بعد آزمائش شروع ہوتی ہے"
+  },
+  "الباقة الأساسية": {
+    "en": "Basic package",
+    "ur": "بنیادی پیکیج"
+  },
+  "السعر لم يُعتمد بعد": {
+    "en": "Price not approved yet",
+    "ur": "قیمت ابھی منظور نہیں ہوئی"
+  },
+  "مزايا الباقة": {
+    "en": "Package benefits",
+    "ur": "پیکیج کے فوائد"
+  },
+  "وصول لطلبات نطاقك": {
+    "en": "Access requests in your coverage",
+    "ur": "اپنے دائرے کی درخواستوں تک رسائی"
+  },
+  "إرسال عروض على الطلبات": {
+    "en": "Send offers on requests",
+    "ur": "درخواستوں پر پیشکشیں بھیجیں"
+  },
+  "إدارة فريق المكتب": {
+    "en": "Manage office team",
+    "ur": "دفتر کی ٹیم کا انتظام"
+  },
+  "خيارات الاشتراك ستتاح بعد اعتماد آلية الدفع عبر المتاجر. لا يوجد خصم الآن.": {
+    "en": "Subscription options await approval of the store payment process. No charge now.",
+    "ur": "رکنیت کے اختیارات اسٹور کی ادائیگی کے طریقے کی منظوری کے بعد دستیاب ہوں گے۔ ابھی کوئی رقم نہیں کٹتی۔"
+  },
+  "14 يومًا بعد الاعتماد": {
+    "en": "14 days after approval",
+    "ur": "منظوری کے بعد ۱۴ دن"
+  },
+  "لن تتمكن من استقبال طلبات جديدة أو إرسال عروض حتى تفعيل اشتراكك، ويمكنك مراجعة محادثاتك السابقة.": {
+    "en": "You cannot receive new requests or send offers until your subscription is active. Previous conversations remain available.",
+    "ur": "رکنیت فعال ہونے تک نئی درخواستیں یا پیشکشیں دستیاب نہیں۔ سابقہ گفتگوئیں دیکھی جا سکتی ہیں۔"
+  },
+  "لأغراض الاختبار: يحاكي هذا انتهاء التجربة لترى القيود المطبقة. لا يمكن إعادة التجربة للمنشأة نفسها.": {
+    "en": "For testing: simulates trial expiration and its restrictions. A business cannot restart its trial.",
+    "ur": "آزمائش کے لیے: آزمائشی مدت ختم ہونے اور پابندیوں کی نقل۔ ایک کاروبار کی آزمائش دوبارہ شروع نہیں ہو سکتی۔"
+  },
+  "الصفحة غير موجودة": {
+    "en": "Page not found",
+    "ur": "صفحہ نہیں ملا"
+  },
+  "تعذّر تحميل الصفحة": {
+    "en": "Unable to load page",
+    "ur": "صفحہ لوڈ نہیں ہو سکا"
+  },
+  "إعادة المحاولة": {
+    "en": "Try again",
+    "ur": "دوبارہ کوشش کریں"
+  },
+  "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.": {
+    "en": "The page does not exist or has moved.",
+    "ur": "صفحہ موجود نہیں یا منتقل ہو گیا ہے۔"
+  },
+  "حدث خطأ غير متوقع. أعد المحاولة أو ارجع للرئيسية.": {
+    "en": "An unexpected error occurred. Try again or return home.",
+    "ur": "غیر متوقع خرابی ہوئی۔ دوبارہ کوشش کریں یا ہوم پر جائیں۔"
+  },
+  "المميزات": {
+    "en": "Features",
+    "ur": "خصوصیات"
+  },
+  "غرف": {
+    "en": "rooms",
+    "ur": "کمرے"
+  },
+  "دورات مياه": {
+    "en": "bathrooms",
+    "ur": "غسل خانے"
   }
 }
