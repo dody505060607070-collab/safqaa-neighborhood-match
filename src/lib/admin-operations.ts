@@ -32,6 +32,11 @@ export async function activateSubscription(office_user_id: string, office_name: 
   const r = await supabase.from('subscriptions').insert({ office_user_id, office_name, plan_id: plan_id || null, starts_at: starts, ends_at: new Date(`${ends_at.slice(0, 10)}T23:59:59`).toISOString(), source: opts.source ?? 'contract' }).select().single();
   if (r.error) throw new Error('تعذّر تفعيل الاشتراك'); return r.data;
 }
+export async function grantSubscription(input: { contract: string | null; office: string; starts: string; free: number; paid: number; amount: number | null; plan: string | null }) {
+  const r = await supabase.rpc('subscription_from_contract', { _contract: input.contract as string, _office: input.office, _starts: input.starts, _free: input.free, _paid: input.paid, _amount: input.amount as number, _plan: input.plan as string });
+  if (r.error) throw new Error(/Office not found/.test(r.error.message) ? 'هذا الحساب ليس مكتبًا بعد؛ حوّله إلى مكتب أولًا' : 'تعذّر حفظ الاشتراك؛ تحقق من الأيام والمبلغ وصلاحيتك');
+  return r.data;
+}
 export async function updateContract(id: string, patch: { employee_id?: string | null; follow_up_at?: string | null; status?: string; attachment_paths?: string[] }) {
   const r = await supabase.from('contract_requests').update(patch).eq('id', id).select().single(); if (r.error) throw new Error('تعذّر حفظ التعاقد'); return r.data;
 }
