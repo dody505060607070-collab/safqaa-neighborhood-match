@@ -26,9 +26,11 @@ import { Route as AccountPrivacyRouteImport } from './routes/account/privacy'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBillingRouteImport } from './routes/admin/billing'
 import { Route as AdminCatalogRouteImport } from './routes/admin/catalog'
+import { Route as AdminClientsRouteImport } from './routes/admin/clients'
 import { Route as AdminContractsRouteImport } from './routes/admin/contracts'
 import { Route as AdminInsightsRouteImport } from './routes/admin/insights'
 import { Route as AdminOfficeAccountsRouteImport } from './routes/admin/office-accounts'
+import { Route as AdminOfficeSignupsRouteImport } from './routes/admin/office-signups'
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminPreviewRouteImport } from './routes/admin/preview'
 import { Route as AdminQualityRouteImport } from './routes/admin/quality'
@@ -163,6 +165,11 @@ const AdminCatalogRoute = AdminCatalogRouteImport.update({
   path: '/admin/catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminClientsRoute = AdminClientsRouteImport.update({
+  id: '/admin/clients',
+  path: '/admin/clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminContractsRoute = AdminContractsRouteImport.update({
   id: '/admin/contracts',
   path: '/admin/contracts',
@@ -176,6 +183,11 @@ const AdminInsightsRoute = AdminInsightsRouteImport.update({
 const AdminOfficeAccountsRoute = AdminOfficeAccountsRouteImport.update({
   id: '/admin/office-accounts',
   path: '/admin/office-accounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOfficeSignupsRoute = AdminOfficeSignupsRouteImport.update({
+  id: '/admin/office-signups',
+  path: '/admin/office-signups',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminOperationsRoute = AdminOperationsRouteImport.update({
@@ -435,9 +447,11 @@ export interface FileRoutesByFullPath {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/catalog': typeof AdminCatalogRoute
+  '/admin/clients': typeof AdminClientsRoute
   '/admin/contracts': typeof AdminContractsRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
+  '/admin/office-signups': typeof AdminOfficeSignupsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
   '/admin/quality': typeof AdminQualityRoute
@@ -505,9 +519,11 @@ export interface FileRoutesByTo {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/catalog': typeof AdminCatalogRoute
+  '/admin/clients': typeof AdminClientsRoute
   '/admin/contracts': typeof AdminContractsRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
+  '/admin/office-signups': typeof AdminOfficeSignupsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
   '/admin/quality': typeof AdminQualityRoute
@@ -576,9 +592,11 @@ export interface FileRoutesById {
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/catalog': typeof AdminCatalogRoute
+  '/admin/clients': typeof AdminClientsRoute
   '/admin/contracts': typeof AdminContractsRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
+  '/admin/office-signups': typeof AdminOfficeSignupsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
   '/admin/quality': typeof AdminQualityRoute
@@ -648,9 +666,11 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/billing'
     | '/admin/catalog'
+    | '/admin/clients'
     | '/admin/contracts'
     | '/admin/insights'
     | '/admin/office-accounts'
+    | '/admin/office-signups'
     | '/admin/operations'
     | '/admin/preview'
     | '/admin/quality'
@@ -718,9 +738,11 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/billing'
     | '/admin/catalog'
+    | '/admin/clients'
     | '/admin/contracts'
     | '/admin/insights'
     | '/admin/office-accounts'
+    | '/admin/office-signups'
     | '/admin/operations'
     | '/admin/preview'
     | '/admin/quality'
@@ -788,9 +810,11 @@ export interface FileRouteTypes {
     | '/account/privacy'
     | '/admin/billing'
     | '/admin/catalog'
+    | '/admin/clients'
     | '/admin/contracts'
     | '/admin/insights'
     | '/admin/office-accounts'
+    | '/admin/office-signups'
     | '/admin/operations'
     | '/admin/preview'
     | '/admin/quality'
@@ -859,9 +883,11 @@ export interface RootRouteChildren {
   AccountPrivacyRoute: typeof AccountPrivacyRoute
   AdminBillingRoute: typeof AdminBillingRoute
   AdminCatalogRoute: typeof AdminCatalogRoute
+  AdminClientsRoute: typeof AdminClientsRoute
   AdminContractsRoute: typeof AdminContractsRoute
   AdminInsightsRoute: typeof AdminInsightsRoute
   AdminOfficeAccountsRoute: typeof AdminOfficeAccountsRoute
+  AdminOfficeSignupsRoute: typeof AdminOfficeSignupsRoute
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminPreviewRoute: typeof AdminPreviewRoute
   AdminQualityRoute: typeof AdminQualityRoute
@@ -1035,6 +1061,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/clients': {
+      id: '/admin/clients'
+      path: '/admin/clients'
+      fullPath: '/admin/clients'
+      preLoaderRoute: typeof AdminClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/contracts': {
       id: '/admin/contracts'
       path: '/admin/contracts'
@@ -1054,6 +1087,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/office-accounts'
       fullPath: '/admin/office-accounts'
       preLoaderRoute: typeof AdminOfficeAccountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/office-signups': {
+      id: '/admin/office-signups'
+      path: '/admin/office-signups'
+      fullPath: '/admin/office-signups'
+      preLoaderRoute: typeof AdminOfficeSignupsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/operations': {
@@ -1411,9 +1451,11 @@ const rootRouteChildren: RootRouteChildren = {
   AccountPrivacyRoute: AccountPrivacyRoute,
   AdminBillingRoute: AdminBillingRoute,
   AdminCatalogRoute: AdminCatalogRoute,
+  AdminClientsRoute: AdminClientsRoute,
   AdminContractsRoute: AdminContractsRoute,
   AdminInsightsRoute: AdminInsightsRoute,
   AdminOfficeAccountsRoute: AdminOfficeAccountsRoute,
+  AdminOfficeSignupsRoute: AdminOfficeSignupsRoute,
   AdminOperationsRoute: AdminOperationsRoute,
   AdminPreviewRoute: AdminPreviewRoute,
   AdminQualityRoute: AdminQualityRoute,

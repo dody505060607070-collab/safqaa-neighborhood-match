@@ -17,7 +17,7 @@ function Overview() {
   const [from, setFrom] = useState(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10));
   const [to, setTo] = useState(today);
   const [open, setOpen] = useState<Req | null>(null);
-  const users = useQuery({ queryKey: ["admin-users", "", 0], queryFn: () => loadAdminUsers("", 0), enabled: !!app.cloudUser && app.role === "admin", refetchInterval: 30000 });
+  const users = useQuery({ queryKey: ["admin-users", "", "", 0], queryFn: () => loadAdminUsers("", 0), enabled: !!app.cloudUser && app.role === "admin", refetchInterval: 30000 });
   const inRange = (iso: string) => iso.slice(0, 10) >= from && iso.slice(0, 10) <= to;
   const reqs = app.requests.filter((r) => inRange(r.createdAt));
   const approvedOffices = app.adminOffices.filter(o => o.status === 'approved');
