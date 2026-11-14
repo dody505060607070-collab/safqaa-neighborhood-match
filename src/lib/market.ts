@@ -3,8 +3,9 @@
 // read/write surface for screens; this module mirrors it both ways.
 import { supabase } from "@/integrations/supabase/client";
 import { OFFICES, registerOffices, type Msg, type Offer, type Req, type Thread } from "./data";
-import { getState, setState, subscribe, type AppState } from "./store";
+import { changedOnly, getState, setState, subscribe, type AppState } from "./store";
 import { officeHistoryAccess, trialEnd } from "./matching";
+import { pageHidden } from "./visibility";
 
 let uid: string | null = null;
 let unsub: (() => void) | null = null;
@@ -114,7 +115,7 @@ async function pull() {
       ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: op.data.approved_at ? trialEnd(op.data.approved_at) : null, entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
       : s.office;
     const revoked = op.data && !officeHistoryAccess(op.data.status as Parameters<typeof officeHistoryAccess>[0]);
-    return { requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office };
+    return changedOnly({ requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office }, s);
   });
 }
 
@@ -171,7 +172,7 @@ export function startMarket(id: string) {
   if (uid === id) return;
   stopMarket();
   uid = id;
-  refreshTimer = setInterval(schedulePull, 30000);
+  refreshTimer = setInterval(() => { if (!pageHidden()) schedulePull(); }, 30000);
   void enqueue(async () => { await pull(); await push(); await pull(); });
   unsub = subscribe(() => { if (applying || !uid) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => void enqueue(push), 400); });
   channel = supabase.channel(`market-${id}-${Math.random().toString(36).slice(2)}`)

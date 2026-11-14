@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { Chip, Sheet, Btn } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
-import { useCatalog } from "@/lib/data";
+import { useRegions } from "@/lib/regions";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 import { useT } from '@/lib/prefs';
@@ -11,7 +11,7 @@ import { useT } from '@/lib/prefs';
 export const Route = createFileRoute("/requests/new/location")({ head: () => seo("الموقع", "اختر المنطقة ثم المدينة ثم الأحياء."), component: Step });
 function Step() {
   const t = useT();
-  const { regions: REGIONS } = useCatalog();
+  const REGIONS = useRegions();
   const [cityQuery, setCityQuery] = useState('');
   const { draft } = useApp();
   const [open, setOpen] = useState(false);

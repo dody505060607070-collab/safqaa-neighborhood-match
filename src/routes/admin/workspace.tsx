@@ -11,7 +11,7 @@ import { recordData, type RecordKind } from '@/lib/admin-operations';
 import { leastLoadedEmployee, searchText } from '@/lib/admin-rules';
 import { dateAr } from '@/lib/format';
 import { seo } from '@/lib/seo';
-import branches from '@/assets/office-branches.jpg';
+import branches from '@/assets/office-branches.webp';
 
 export const Route = createFileRoute('/admin/workspace')({ head: () => seo('ساحة المتابعة', 'متابعة الطلبات والفروع والمستندات وسجل إجراءات الإدارة.'), component: Workspace });
 const modes = [{ id:'followup',label:'طلبات بلا عروض' },{id:'branch',label:'الفروع'},{id:'document',label:'صلاحية المستندات'},{id:'filter',label:'البحث المحفوظ'},{id:'audit',label:'سجل الإجراءات'},{id:'load',label:'عبء الفريق'}];

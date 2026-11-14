@@ -3,3 +3,5 @@
 - Office approval revocation removes historical marketplace reads and clears cached office history; expiration alone preserves approved-office history while blocking new distribution.
 - Catalog options are deactivated, not deleted, to preserve historic IDs; edits remain verified-staff-only.
 - Design previews use isolated fixtures without real sessions, persistence, cloud writes or analytics.
+- Background refreshes use `changedOnly` and `visibleInterval`; location lists stay in `regions.ts` and English place names load lazily, so syncing never re-renders every screen.
+- App images ship as WebP (logos lossless) for lighter pages with no visible quality change.

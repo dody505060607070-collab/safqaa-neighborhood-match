@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import logo from '@/assets/safqa-logo-clear.png';
+import logo from '@/assets/safqa-logo-clear.webp';
 
 /** Separate SVG layers reuse original pixels, including the metallic texture. */
 export function Opening({ mode, leaving }: { mode: 'first' | 'short' | 'reduced'; leaving: boolean }) {

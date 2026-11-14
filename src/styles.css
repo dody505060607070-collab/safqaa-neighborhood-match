@@ -179,6 +179,8 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
   --success: oklch(.7 .1 158); --success-soft: oklch(.27 .04 155); --bento-deep: oklch(.78 .08 80); --bento-green: var(--success);
 }
 .admin-glass, .admin-bento main [class*="bg-card"], .admin-bento aside { background-color: var(--glass); backdrop-filter: blur(20px) saturate(120%); box-shadow: var(--glass-shadow); }
+/* A glass card inside another card only sees a flat card colour behind it, so its blur is invisible but costly while scrolling. */
+.admin-bento main [class*="bg-card"] [class*="bg-card"], .admin-bento main .admin-glass [class*="bg-card"] { backdrop-filter: none; }
 .admin-modal { margin: auto; box-shadow: var(--glass-shadow); }
 .admin-modal::backdrop { background: color-mix(in oklab, var(--foreground) 35%, transparent); backdrop-filter: blur(6px); }
 .bento-hatch { background-image: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in oklab, var(--gold) 22%, transparent) 7px 8px); }

@@ -3,12 +3,13 @@ import { toast } from "sonner";
 import { Btn, Field, Pill, Segmented } from "./ui";
 import { useApp, addWorkTask, changeWorkTask, refreshWork } from "@/lib/store";
 import { useT } from "@/lib/prefs";
+import { visibleInterval } from "@/lib/visibility";
 export function Tasks({ admin = false }: { admin?: boolean }) {
   const app = useApp(); const t = useT();
   const [title, setTitle] = useState(""); const [due, setDue] = useState(""); const [assignee, setAssignee] = useState("");
   const [tab, setTab] = useState("open"); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
   const [selectedOffice, setSelectedOffice] = useState("");
-  useEffect(() => { void refreshWork().catch((e) => setError(e.message)); const timer = setInterval(() => void refreshWork().catch(() => {}), 15000); return () => clearInterval(timer); }, [app.cloudUser]);
+  useEffect(() => { void refreshWork().catch((e) => setError(e.message)); return visibleInterval(() => void refreshWork().catch(() => {}), 15000); }, [app.cloudUser]);
   const memberships = app.team.filter((m) => m.user_id === app.cloudUser && m.status === "active");
   const office = admin ? null : selectedOffice || (app.role === "office" ? app.cloudUser : memberships[0]?.office_id);
   const canCreate = admin || office === app.cloudUser || memberships.some((m) => m.office_id === office && m.role === "manager");

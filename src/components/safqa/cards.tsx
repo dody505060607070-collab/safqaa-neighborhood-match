@@ -5,7 +5,7 @@ import { officeById, purposeLabel, typeLabel } from "@/lib/data";
 import { price, range } from "@/lib/format";
 import type { PropType } from "@/lib/matching";
 import { DemoTag, IconTile, Pill } from "./ui";
-import apt from "@/assets/apartment.jpg";
+import apt from "@/assets/apartment.webp";
 
 export const typeIcon = (t: PropType) => ({ apartment: Building2, villa: Home, floor: Building, land: LandPlot, office: Building, shop: Store } as Record<string, typeof Building2>)[t] ?? Building2;
 export const statusPill = (s: Req["status"]) =>

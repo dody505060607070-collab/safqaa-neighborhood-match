@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LinkBtn, MobileFrame } from "@/components/safqa/ui";
-import villa from "@/assets/villa.jpg";
+import villa from "@/assets/villa.webp";
 import { Typewriter, Words } from "@/components/safqa/motion";
 import { seo } from "@/lib/seo";
 

@@ -62,3 +62,5 @@
 - [ ] Owner to send the two final super-admin numbers (current: +201222576172, +966558654332)
 - [ ] End-to-end city distribution check needs a real approved office account
 - [ ] Extra admin features: waiting for owner approval of the proposed list
+
+- [x] تسريع التطبيق ومنع التعليق: حفظ مجمّع، تجاهل البيانات المكررة، إيقاف التحديث عند إخفاء الصفحة، صور WebP، تحميل قوائم المدن عند الحاجة.

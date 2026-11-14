@@ -3,8 +3,8 @@ import { BadgeCheck, Bath, BedDouble, ChevronLeft, Flag, Heart, MapPin, MessageC
 import { useState } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Card, DemoTag, Empty, Footer, Initials, LinkBtn, MobileFrame, Section, TopBar } from "@/components/safqa/ui";
-import apt from "@/assets/apartment.jpg";
-import villa from "@/assets/villa.jpg";
+import apt from "@/assets/apartment.webp";
+import villa from "@/assets/villa.webp";
 import { officeById } from "@/lib/data";
 import { price } from "@/lib/format";
 import { seo } from "@/lib/seo";
@@ -50,7 +50,7 @@ function OfferDetail() {
       {gallery && <div role="dialog" aria-label="معرض الصور" className="fixed inset-0 z-50 flex flex-col bg-ink">
         <button aria-label="إغلاق" onClick={() => setGallery(false)} className="m-3 grid size-12 place-items-center self-end rounded-full text-ink-foreground"><X /></button>
         <div className="flex flex-1 snap-x snap-mandatory overflow-x-auto" onScroll={(e) => setIdx(Math.round(Math.abs(e.currentTarget.scrollLeft) / e.currentTarget.clientWidth))}>
-          {imgs.map((s, i) => <img key={i} src={s} alt="" className="w-full shrink-0 snap-center object-contain" />)}</div>
+          {imgs.map((s, i) => <img key={i} src={s} alt="" loading="lazy" decoding="async" width={1024} height={768} className="w-full shrink-0 snap-center object-contain" />)}</div>
         <p className="p-4 text-center text-ink-foreground"><span className="ltr">{idx + 1} / {imgs.length}</span></p></div>}
     </MobileFrame>
   );

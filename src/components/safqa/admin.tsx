@@ -8,13 +8,14 @@ import { asMatchOffice } from "./office";
 import { useT, useTn } from "@/lib/prefs";
 import { LanguagePicker } from './language-picker';
 import { cn } from "@/lib/utils";
+import { visibleInterval } from "@/lib/visibility";
 import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { officeCanReceive } from "@/lib/matching";
 import { initials, range } from "@/lib/format";
 import { useApp, refreshWork, refreshAdminData } from "@/lib/store";
 import { useScrollReveal } from "./motion";
-import architecture from '@/assets/office-architecture.jpg';
-import workday from '@/assets/property-workday.jpg';
+import architecture from '@/assets/office-architecture.webp';
+import workday from '@/assets/property-workday.webp';
 import { MatchReasons } from './match-reasons';
 
 /** Order, icons and subtitles follow the Bento design pack. */
@@ -47,7 +48,7 @@ const NAV_GROUPS = [
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const app = useApp();
-  useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); const timer = setInterval(load, 30000); return () => clearInterval(timer); }, [app.cloudUser, app.role]);
+  useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); return visibleInterval(load, 30000); }, [app.cloudUser, app.role]);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const motionRef = useScrollReveal(path);
   const t = useT();

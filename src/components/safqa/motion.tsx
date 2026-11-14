@@ -60,9 +60,12 @@ export function useScrollReveal(dep?: unknown) {
       armFallback();
     };
     scan();
-    const mo = new MutationObserver(scan);
+    // Coalesce bursts of DOM changes (typing, live updates) into one scan per frame.
+    let frame = 0;
+    const queueScan = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; scan(); }); };
+    const mo = new MutationObserver(queueScan);
     mo.observe(root, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); if (timer) clearTimeout(timer); showAll(); };
+    return () => { io.disconnect(); mo.disconnect(); if (frame) cancelAnimationFrame(frame); if (timer) clearTimeout(timer); showAll(); };
   }, [dep]);
   return ref;
 }

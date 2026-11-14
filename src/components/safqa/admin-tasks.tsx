@@ -7,6 +7,7 @@ import { Stat } from './admin';
 import { useApp, refreshWork, saveAdminEmployee, saveDetailedTask, changeWorkTask, uploadPrivateAttachment, resendWorkTask } from '@/lib/store';
 import type { DetailedTask, WorkTask } from '@/lib/work';
 import { useT } from '@/lib/prefs';
+import { visibleInterval } from '@/lib/visibility';
 import { leastLoadedEmployee } from '@/lib/admin-rules';
 const emptyTask: DetailedTask = { title: '', description: '', priority: 'normal', employee_id: null, due_at: null, links: [], attachment_paths: [], status: 'open' };
 const input = 'h-11 w-full rounded-lg border bg-card px-3 text-sm';
@@ -18,7 +19,7 @@ export function AdminTasks() {
   const [employee, setEmployee] = useState({ id: undefined as string | undefined, name: '', phone: '', job_title: '', active: true });
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   const taskDialog = useRef<HTMLDialogElement>(null); const employeeDialog = useRef<HTMLDialogElement>(null); const upload = useRef<HTMLInputElement>(null);
-  useEffect(() => { void refreshWork().catch(e => setError(e.message)); const timer = setInterval(() => void refreshWork().catch(() => {}), 15000); return () => clearInterval(timer); }, [app.cloudUser]);
+  useEffect(() => { void refreshWork().catch(e => setError(e.message)); return visibleInterval(() => void refreshWork().catch(() => {}), 15000); }, [app.cloudUser]);
   const all = app.tasks.filter(x => x.office_id === null);
   const tasks = all.filter(x => `${x.title} ${x.description}`.includes(query));
   const openTask = (task?: WorkTask) => { setError(''); setDraft(task ? { id: task.id, title: task.title, description: task.description, priority: task.priority, employee_id: task.employee_id, due_at: task.due_at, links: task.links, attachment_paths: task.attachment_paths, status: task.status } : { ...emptyTask }); setLinks(task?.links.join('\n') ?? ''); setDue(task?.due_at ? new Date(new Date(task.due_at).getTime() - new Date(task.due_at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''); taskDialog.current?.showModal(); };
