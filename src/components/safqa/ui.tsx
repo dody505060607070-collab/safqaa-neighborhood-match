@@ -10,6 +10,7 @@ import logoClear from "@/assets/safqa-logo-clear.png";
 import { useState, useRef } from "react";
 import { useT, useTn } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
+import { LanguagePicker } from './language-picker';
 
 /** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
 export function Logo({ size = "md", animate, boxed, variant = "full" }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature" }) {
@@ -45,6 +46,7 @@ export function TopBar({ title, back = true, backTo, actions }: { title?: string
       {back ? <BackButton {...(backTo ? { to: backTo } : {})} /> : <div className="w-2" />}
       <h1 className="min-w-0 flex-1 text-lg font-semibold">{title && t(title)}</h1>
       {actions}
+      <LanguagePicker />
       {!actions && <Logo size="sm" variant={title ? "mark" : "signature"} />}
     </header>
   );
@@ -53,6 +55,7 @@ export function PageHead({ title, sub }: { title: string; sub?: string }) {
   const t = useT();
   return (
     <div className="px-6 pb-4 pt-2 text-center">
+      <div className="flex justify-end"><LanguagePicker /></div>
       <div className="anim-fade-up flex justify-center"><Logo size="md" /></div>
       <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={t(title)} text={t(title)} delay={120} /></h1>
       {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{t(sub)}</p>}
@@ -60,7 +63,8 @@ export function PageHead({ title, sub }: { title: string; sub?: string }) {
   );
 }
 export function Body({ children, className }: { children: ReactNode; className?: string }) {
-  return <main className={cn("flex-1 space-y-4 px-6 pb-6", className)}>{children}</main>;
+  const tn = useTn();
+  return <main className={cn("flex-1 space-y-4 px-6 pb-6", className)}>{tn(children)}</main>;
 }
 export function Footer({ children }: { children: ReactNode }) {
   return <div className="sticky bottom-0 z-10 space-y-2 border-t bg-background/95 px-6 pt-3 backdrop-blur safe-bottom">{children}</div>;
@@ -101,7 +105,8 @@ export function LinkBtn({ to, params, variant = "primary", children, className }
 }
 
 export function Card({ children, className, ...p }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
-  return <div {...p} className={cn("safqa-surface rounded-[18px] border bg-card p-4", className)}>{children}</div>;
+  const tn = useTn();
+  return <div {...p} className={cn("safqa-surface rounded-[18px] border bg-card p-4", className)}>{tn(children)}</div>;
 }
 export function Chip({ active, onClick, children, icon: Icon }: { active?: boolean; onClick?: () => void; children: ReactNode; icon?: LucideIcon }) {
   const tn = useTn();
@@ -139,8 +144,8 @@ export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInpu
   return (
     <label htmlFor={id} className="block space-y-1.5">
       <span className="text-sm font-medium">{t(label)}</span>
-      <input id={id} {...p} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
-      {error ? <span className="block text-sm text-destructive">{t(error)}</span> : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
+      <input id={id} {...p} placeholder={p.placeholder && t(p.placeholder)} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
+      {error ? <span className="block text-sm text-destructive">{t(error)}</span> : hint ? <span className="block text-xs text-muted-foreground">{t(hint)}</span> : null}
     </label>
   );
 }
@@ -232,9 +237,10 @@ export function Row({ label, value }: { label: string; value: ReactNode }) {
   return <div className="flex justify-between gap-4 py-2 text-sm"><span className="text-muted-foreground">{t(label)}</span><span className="text-end font-medium">{value}</span></div>;
 }
 export function Toggle({ checked, onChange, label, desc }: { checked: boolean; onChange: (v: boolean) => void; label: string; desc?: string }) {
+  const t = useT();
   return (
     <label className="flex cursor-pointer items-center justify-between gap-3 py-3">
-      <span><span className="block font-medium">{label}</span>{desc && <span className="block text-xs text-muted-foreground">{desc}</span>}</span>
+      <span><span className="block font-medium">{t(label)}</span>{desc && <span className="block text-xs text-muted-foreground">{t(desc)}</span>}</span>
       <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className={cn("relative h-7 w-12 shrink-0 rounded-full transition", checked ? "bg-primary" : "bg-border")}>
         <span className={cn("absolute top-0.5 size-6 rounded-full bg-card shadow transition-all", checked ? "start-[22px]" : "start-0.5")} />
       </button>
