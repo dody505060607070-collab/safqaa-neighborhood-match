@@ -10,6 +10,7 @@ import { seo } from "@/lib/seo";
 import { Btn } from '@/components/safqa/ui';
 import { Layers3, Plus, Check, CreditCard, Pencil, X } from 'lucide-react';
 import { Stat } from '@/components/safqa/admin';
+import { useApp, loadAdminOperations, activateSubscription, changeSubscription } from '@/lib/store';
 
 export const Route = createFileRoute("/admin/billing")({ head: () => seo("الباقات والاشتراكات", "إدارة باقات المكاتب وتفعيل الاشتراكات."), component: Billing });
 const input = "h-11 rounded-[12px] border bg-card px-3";
@@ -17,6 +18,9 @@ async function audit(action: string, detail: object) { const { data: u } = await
 function Billing() {
   const t = useT();
   const qc = useQueryClient();
+  const app = useApp();
+  const operations = useQuery({queryKey:["admin-operations"],queryFn:loadAdminOperations,enabled:!!app.cloudUser});
+  const [change,setChange]=useState({id:"",action:"extend",end:"",reason:""});
   const plans = useQuery({ queryKey: ["plans-admin"], queryFn: async () => (await supabase.from("plans").select("*").order("created_at")).data ?? [] });
   const subs = useQuery({ queryKey: ["subs"], queryFn: async () => (await supabase.from("subscriptions").select("*").order("ends_at", { ascending: false })).data ?? [] });
   const [editId, setEditId] = useState<string | null>(null);
@@ -34,9 +38,7 @@ function Billing() {
   const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) { toast.error(t('للمالكين فقط')); return; } await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
   const activate = async () => {
     if (!/^[0-9a-f-]{36}$/i.test(s.office_user_id) || s.office_name.trim().length < 2 || !s.ends_at) { toast.error(t('أكمل بيانات الاشتراك (معرّف حساب المكتب، الاسم، تاريخ الانتهاء)')); return; }
-    const { data: u } = await supabase.auth.getUser();
-    const { error } = await supabase.from("subscriptions").insert({ office_user_id: s.office_user_id, office_name: s.office_name, plan_id: s.plan_id || null, ends_at: new Date(s.ends_at).toISOString(), source: "contract", created_by: u.user?.id ?? null });
-    if (error) { toast.error(t('تعذّر التفعيل')); return; }
+    try { await activateSubscription(s.office_user_id,s.office_name,s.plan_id,s.ends_at); } catch {toast.error(t("تعذّر التفعيل"));return;}
     await audit("subscription_activate", s); toast.success(t('تم تفعيل الاشتراك')); setS({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" }); void qc.invalidateQueries({ queryKey: ["subs"] });
   };
   const now = Date.now();
@@ -57,15 +59,15 @@ function Billing() {
       <section className="space-y-4 border-y py-5">
         <h2 className="font-bold">تفعيل اشتراك بعد التعاقد</h2>
         <div className="flex flex-wrap gap-2">
-          <input aria-label="معرّف حساب المكتب" placeholder="معرّف حساب المكتب" dir="ltr" className={input} value={s.office_user_id} onChange={(e) => setS({ ...s, office_user_id: e.target.value.trim() })} />
-          <input aria-label="اسم المكتب" placeholder="اسم المكتب" className={input} value={s.office_name} onChange={(e) => setS({ ...s, office_name: e.target.value })} />
+          <select aria-label="المكتب المشترك" className={input} value={s.office_user_id} onChange={e=>{const o=app.adminOffices.find(o=>o.user_id===e.target.value);setS({...s,office_user_id:e.target.value,office_name:o?.name??""});}}><option value="">اختر المكتب</option>{app.adminOffices.map(o=><option key={o.user_id} value={o.user_id}>{o.name} · {o.city}</option>)}</select>
           <select aria-label="الباقة" className={input} value={s.plan_id} onChange={(e) => setS({ ...s, plan_id: e.target.value })}><option value="">بدون باقة</option>{(plans.data ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
           <input aria-label="تاريخ الانتهاء" type="date" className={input} value={s.ends_at} onChange={(e) => setS({ ...s, ends_at: e.target.value })} />
           <Btn onClick={() => void activate()} className="h-11 w-auto px-4"><CreditCard className="size-4" />تفعيل</Btn>
         </div>
-        <p className="text-xs text-muted-foreground">معرّف حساب المكتب يظهر للمكتب في صفحة «حسابي».</p>
+        <p className="text-xs text-muted-foreground">تفعيل يدوي بعد التعاقد · لا يمثل تحصيل دفعة مالية</p>
         {(subs.data ?? []).map((x) => <div key={x.id} className="flex items-center gap-3 border-t pt-2 text-sm"><b className="flex-1">{x.office_name}</b><span>حتى {new Date(x.ends_at).toLocaleDateString("ar-SA")}</span><span className={new Date(x.ends_at).getTime() > now ? "font-semibold text-primary" : "text-destructive"}>{new Date(x.ends_at).getTime() > now ? "فعّال" : "منتهي"}</span></div>)}
       </section>
+      <section className="space-y-4 border-y py-5"><h2 className="font-bold">تجديد أو تغيير الاشتراك</h2><div className="flex flex-wrap gap-3"><select aria-label="الاشتراك المراد تغييره" className={input} value={change.id} onChange={e=>setChange({...change,id:e.target.value})}><option value="">اختر الاشتراك</option>{(operations.data?.subscriptions??[]).map(x=><option key={x.id} value={x.id}>{x.office_name} · {x.ends_at.slice(0,10)} · {x.lifecycle}</option>)}</select><select aria-label="إجراء الاشتراك" className={input} value={change.action} onChange={e=>setChange({...change,action:e.target.value})}>{[["extend","تمديد"],["renew","تجديد"],["suspend","تعليق"],["cancel","إلغاء"],["resume","استئناف"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><input aria-label="تاريخ الانتهاء الجديد" className={input} type="date" value={change.end} onChange={e=>setChange({...change,end:e.target.value})}/><input aria-label="سبب تغيير الاشتراك" className={input} placeholder="سبب التغيير" value={change.reason} onChange={e=>setChange({...change,reason:e.target.value})}/><Btn className="w-auto" disabled={!change.id||!change.reason.trim()} onClick={async()=>{if(["suspend","cancel"].includes(change.action)&&!confirm("تأكيد تغيير الاستحقاق؟"))return;try{await changeSubscription(change.id,change.action,change.end?new Date(change.end).toISOString():"",change.reason);await qc.invalidateQueries();toast.success("حُفظ تغيير الاشتراك");}catch(e){toast.error(e instanceof Error?e.message:"تعذّر");}}}>حفظ التغيير</Btn></div></section>
     </AdminShell>
   );
 }
