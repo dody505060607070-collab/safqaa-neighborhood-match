@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, ChevronLeft, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { HowItWorks } from "@/components/safqa/how-it-works";
-import { BellLink, Body, BottomNav, DemoTag, Empty, Initials, LinkBtn, Logo, MobileFrame, Section } from "@/components/safqa/ui";
+import { BellLink, Body, BottomNav, Empty, LinkBtn, Logo, MobileFrame, Section } from "@/components/safqa/ui";
 import { RequestCard } from "@/components/safqa/cards";
 import villa from "@/assets/villa.webp";
-import { OFFICES } from "@/lib/data";
 import { Marquee, Words } from "@/components/safqa/motion";
 import { purposeLabel, typeLabel } from "@/lib/data";
 import { range } from "@/lib/format";
@@ -42,15 +41,6 @@ function HomePage() {
         <Section title="طلبك النشط" action={active.length > 1 ? <Link to="/requests" className="text-sm text-primary">عرض الكل</Link> : undefined}>
           {!app.ready ? <div className="skeleton h-28" /> : latest ? <RequestCard r={latest} offers={app.offers.filter((o) => o.requestId === latest.id && o.status !== "withdrawn").length} /> :
             <Empty title="لا يوجد طلب نشط" desc="قدّم طلبك الأول وستتواصل معك مكاتب مدينتك" action={<LinkBtn to="/requests/new/type">طلب جديد</LinkBtn>} />}
-        </Section>
-        <Section title="مكاتب في منطقتك" action={<DemoTag />}>
-          {OFFICES.slice(0, 2).map((o) => (
-            <Link key={o.id} to="/offices/$id" params={{ id: o.id }} className="flex items-center gap-3 rounded-[18px] border bg-card p-4">
-              <Initials name={o.name} />
-              <div className="flex-1"><div className="flex items-center gap-1 font-bold">{o.name}<BadgeCheck className="size-4 text-gold" aria-label="معتمد" /></div><div className="text-sm text-muted-foreground">مكتب عقاري في {o.city}</div></div>
-              <ChevronLeft className="size-5 text-muted-foreground" />
-            </Link>
-          ))}
         </Section>
         <Link to="/partner" className="block rounded-[18px] bg-ink p-5 text-ink-foreground"><p className="font-bold text-gold">هل تمثّل مكتبًا عقاريًا؟</p><p className="mt-1 text-sm opacity-80">انضم كشريك واستقبل طلبات مدينتك على واتساب وداخل التطبيق</p></Link>
       </Body>

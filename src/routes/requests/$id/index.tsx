@@ -42,9 +42,7 @@ function Detail() {
           <Row label="الموقع المطلوب" value={`${r.city} • ${r.districts.map((d) => (d === "كل الأحياء" ? d : "حي " + d)).join("، ")}`} />
           <Row label="الميزانية" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
-          <Row label="الغرف" value={`${r.rooms} غرف • ${r.baths} دورات مياه • ${r.family}`} />
-          {r.features.length > 0 && <Row label="مميزات مفضلة" value={r.features.join("، ")} />}
-          <Row label="الموعد" value={r.when} /></Card>
+          <Row label="الفئة" value={r.category || "سكني"} /></Card>
         {offers.length === 0 ? (
           <div className="space-y-4 rounded-[18px] border bg-card p-6 text-center">
             <span className="anim-float mx-auto grid size-28 place-items-center rounded-full bg-gold-soft"><Clock className="size-14 text-gold" strokeWidth={1.2} /></span>

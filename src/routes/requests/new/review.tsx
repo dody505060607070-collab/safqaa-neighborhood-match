@@ -44,7 +44,7 @@ function Review() {
   };
   return (
     <MobileFrame>
-      <TopBar backTo="/requests/new/details" />
+      <TopBar backTo="/requests/new/specs" />
       <PageHead language={false} title="راجع طلبك" sub="تأكد من تفاصيل طلبك قبل الإرسال" />
       <Body className="pt-3">
         <Card><div className="flex justify-between"><h3 className="font-bold">نوع الطلب</h3><Edit to="/requests/new/type" /></div>
@@ -52,14 +52,10 @@ function Review() {
         <Card><div className="flex justify-between"><h3 className="font-bold">الموقع</h3><Edit to="/requests/new/location" /></div>
           <Row label="المدينة" value={[d.region, d.city].filter(Boolean).join(" • ") || "—"} />
           <Row label="الأحياء" value={d.allDistricts ? "كل الأحياء" : d.districts.join("، ") || "—"} /></Card>
-        <Card><div className="flex justify-between"><h3 className="font-bold">الميزانية والمواصفات</h3><Edit to="/requests/new/specs" /></div>
+        <Card><div className="flex justify-between"><h3 className="font-bold">الميزانية والمساحة</h3><Edit to="/requests/new/specs" /></div>
           <Row label="الميزانية" value={d.min && d.max ? range(d.min, d.max, d.purpose === "rent" ? "yearly" : "once") : "—"} />
           <Row label="المساحة" value={d.areaMin || d.areaMax ? `${d.areaMin ?? "—"} – ${d.areaMax ?? "—"} م²` : "—"} />
-          <Row label="الغرف ودورات المياه" value={`${d.rooms ?? 3} غرف • ${d.baths ?? 2} دورات مياه`} />
-          <Row label="نوع السكن" value={d.family ?? "عائلي"} /></Card>
-        <Card><div className="flex justify-between"><h3 className="font-bold">تفاصيل إضافية</h3><Edit to="/requests/new/details" /></div>
-          {d.title && <Row label="العنوان" value={d.title} />}<Row label="المرفقات" value={(d.attachments ?? []).length ? `${(d.attachments ?? []).length} ملفات` : "—"} /><Row label="المميزات" value={d.features.join("، ") || "—"} /><Row label="الموعد" value={d.when ?? "—"} />
-          {d.notes && <p className="pt-2 text-sm text-muted-foreground">{d.notes}</p>}</Card>
+</Card>
         <p className="rounded-[12px] bg-gold-soft/60 p-3 text-sm">يظهر طلبك للمكاتب المعتمدة التي تخدم منطقتك، ولا يُشارك رقمك دون إذنك.</p>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
