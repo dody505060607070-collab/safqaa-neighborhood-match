@@ -174,12 +174,17 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
   background-image: linear-gradient(125deg, var(--background), color-mix(in oklab, var(--gold-soft) 22%, var(--background)), var(--background));
 }
 .dark .admin-bento {
-  --background: oklch(.16 .004 90); --card: oklch(.21 .005 90); --popover: var(--card); --foreground: oklch(.95 .006 95);
-  --card-foreground: var(--foreground); --popover-foreground: var(--foreground); --primary: oklch(.72 .09 80); --primary-foreground: oklch(.14 0 0);
-  --muted: oklch(.25 .005 90); --secondary: var(--muted); --muted-foreground: oklch(.72 .008 95); --accent: oklch(.3 .03 80);
-  --accent-foreground: oklch(.88 .06 85); --gold-soft: var(--accent); --border: oklch(.3 .006 90); --input: var(--border);
-  --success: oklch(.7 .1 158); --success-soft: oklch(.27 .04 155); --bento-deep: oklch(.78 .08 80); --bento-green: var(--success);
+  /* Every dark surface in the dashboard is the exact black behind the logo; gold lines separate them. */
+  --background: oklch(0 0 0); --card: oklch(0 0 0); --popover: oklch(0 0 0); --foreground: oklch(.95 .006 95);
+  --card-foreground: var(--foreground); --popover-foreground: var(--foreground); --primary: oklch(.78 .08 80); --primary-foreground: oklch(0 0 0);
+  --muted: oklch(0 0 0); --secondary: oklch(0 0 0); --muted-foreground: oklch(.74 .01 90); --accent: oklch(0 0 0);
+  --accent-foreground: oklch(.86 .07 85); --gold-soft: oklch(0 0 0); --border: color-mix(in oklab, var(--gold) 26%, black); --input: var(--border);
+  --success: oklch(.7 .1 158); --success-soft: oklch(0 0 0); --destructive-soft: oklch(0 0 0); --bento-deep: oklch(.78 .08 80); --bento-green: var(--success);
+  --glass: oklch(0 0 0); --glass-shadow: none;
 }
+/* With black-on-black surfaces, selected/tinted items get a thin gold outline instead of a grey fill. */
+.dark .admin-bento :is(.bg-accent, .bg-muted, [class*="bg-accent/"], [class*="bg-muted/"]) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent); }
+.dark .admin-bento .admin-stat-tinted { background-image: none; }
 .admin-glass, .admin-bento main [class*="bg-card"], .admin-bento aside { background-color: var(--glass); backdrop-filter: blur(20px) saturate(120%); box-shadow: var(--glass-shadow); }
 /* A glass card inside another card only sees a flat card colour behind it, so its blur is invisible but costly while scrolling. */
 .admin-bento main [class*="bg-card"] [class*="bg-card"], .admin-bento main .admin-glass [class*="bg-card"] { backdrop-filter: none; }
@@ -308,11 +313,13 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 :root {
   --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none' stroke='%23D7B784' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-opacity='.075' stroke-width='1'%3E%3Cpath d='M0 150C107 90 213 90 320 150C427 210 533 210 640 150'/%3E%3Cpath d='M0 172C107 112 213 112 320 172C427 232 533 232 640 172'/%3E%3Cpath d='M0 194C107 134 213 134 320 194C427 254 533 254 640 194'/%3E%3Cpath d='M0 470C107 530 213 530 320 470C427 410 533 410 640 470'/%3E%3Cpath d='M0 492C107 552 213 552 320 492C427 432 533 432 640 492'/%3E%3C/g%3E%3Cg stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M430 330l40-34 40 34v46h-80z'/%3E%3Cpath d='M458 376v-22h24v22'/%3E%3Cpath d='M120 330h0M96 340l24-20 24 20M100 337v26h40v-26'/%3E%3Cpath d='M300 300v40M290 320h20'/%3E%3C/g%3E%3C/svg%3E");
 }
-.dark body, .dark .safqa-app, .dark .safqa-app > div, .dark .admin-bento {
+.dark body, .dark .safqa-app, .dark .safqa-app > div {
   background-image: var(--line-art), radial-gradient(120% 70% at 50% -10%, color-mix(in oklab, var(--gold) 9%, transparent), transparent 60%);
   background-size: 640px 640px, 100% 100%;
   background-attachment: fixed, fixed;
 }
+/* Dashboard: pure logo black with only the thin gold line pattern, no tinted glow. */
+.dark .admin-bento { background-color: oklch(0 0 0); background-image: var(--line-art); background-size: 640px 640px; background-attachment: fixed; }
 @media (max-width: 767px) { .dark .safqa-app, .dark .safqa-app > div { background-size: 420px 420px, 100% 100%; } }
 /* Same quiet line pattern on the other full-black surfaces (opening screen, dark cards). */
 .dark .bg-ink, .safqa-opening { background-image: var(--line-art); background-size: 420px 420px; }
