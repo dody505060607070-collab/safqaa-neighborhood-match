@@ -197,6 +197,13 @@
       "when": 1794622389698,
       "tag": "0027_admin_period_comparison",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1794667725581,
+      "tag": "0028_restore_catalog_option_access",
+      "breakpoints": true
     }
   ]
 }
