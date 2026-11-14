@@ -46,7 +46,7 @@ function Phone() {
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead title="دخولك بخطوة" sub="سنرسل لك رمز دخول على واتساب" />
+      <PageHead language={false} title="دخولك بخطوة" sub="سنرسل لك رمز دخول على واتساب" />
       <Body>
         <Field label="الاسم" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">

@@ -12,7 +12,7 @@ function ChooseRole() {
   return (
     <MobileFrame>
       <TopBar backTo="/welcome" />
-      <PageHead title="اختر نوع حسابك" sub="لنتمكن من تقديم تجربة مناسبة لك" />
+      <PageHead language={false} title="اختر نوع حسابك" sub="لنتمكن من تقديم تجربة مناسبة لك" />
       <Body>
         <div role="radiogroup" className="space-y-3">
           <Choice active={role === "client"} onClick={() => setRole("client")} icon={Home} title="أبحث عن عقار" desc="قدّم طلبًا لعقار بمواصفاتك واستقبل العروض من المكاتب العقارية" />

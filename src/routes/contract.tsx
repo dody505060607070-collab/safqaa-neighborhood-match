@@ -26,11 +26,11 @@ function Contract() {
     if (error) return setErr({ notes: "تعذّر الإرسال. حاول مجددًا." });
     setDone(true);
   };
-  if (done) return <MobileFrame><TopBar /><PageHead title="وصلنا طلبك" sub="سيتواصل معك فريق صفقة قريبًا لإتمام التعاقد وتفعيل الاشتراك." /><Body><LinkBtn to="/office/home">العودة</LinkBtn></Body></MobileFrame>;
+  if (done) return <MobileFrame><TopBar /><PageHead language={false} title="وصلنا طلبك" sub="سيتواصل معك فريق صفقة قريبًا لإتمام التعاقد وتفعيل الاشتراك." /><Body><LinkBtn to="/office/home">العودة</LinkBtn></Body></MobileFrame>;
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead title="التعاقد مع صفقة" sub="للمكاتب والشركات العقارية فقط" />
+      <PageHead language={false} title="التعاقد مع صفقة" sub="للمكاتب والشركات العقارية فقط" />
       <Body>
         <Field label="اسم المكتب / الشركة" {...b("company")} />
         <Field label="اسم المسؤول" {...b("contact_name")} />
