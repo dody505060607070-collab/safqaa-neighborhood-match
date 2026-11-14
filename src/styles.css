@@ -286,3 +286,20 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 .safqa-opening-short :is(.opening-symbol-final,.opening-name-ar,.opening-name-en,.opening-tagline span,.opening-plan,.opening-architecture circle), .safqa-opening-reduced :is(.opening-symbol-final,.opening-name-ar,.opening-name-en,.opening-tagline span,.opening-plan,.opening-architecture circle) { animation: opening-in 300ms var(--opening-ease) both; stroke-dashoffset: 0; }
 @media (max-height: 600px) { .opening-logo { width: 190px; } .opening-composition { gap: 24px; } .opening-tagline { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .safqa-opening * { animation-delay: 0ms !important; animation: none !important; opacity: 1; transform: none; translate: none; stroke-dashoffset: 0; } .opening-hand,.opening-house-draw { display: none; } }
+
+/* Hand-drawn request icons: strokes draw in, then re-draw in gold when chosen. */
+.drawn-icon path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawn-stroke 900ms cubic-bezier(.65,0,.35,1) forwards; }
+.drawn-icon-active { filter: drop-shadow(0 0 6px color-mix(in oklab, var(--gold) 45%, transparent)); animation: drawn-pop 500ms ease-out; }
+@keyframes drawn-stroke { to { stroke-dashoffset: 0; } }
+@keyframes drawn-pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .drawn-icon path { animation: none; stroke-dashoffset: 0; } .drawn-icon-active { animation: none; } }
+
+/* Pages with a top bar already show the logo and language picker once. */
+.safqa-app:has(.safqa-topbar) .safqa-pagehead-lang { display: none; }
+.safqa-app:has(.safqa-topbar .safqa-logo) .safqa-pagehead-logo { display: none; }
+
+/* Region chooser opens smoothly. */
+.safqa-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 380ms cubic-bezier(.22,1,.36,1), opacity 280ms ease; }
+.safqa-collapse[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.safqa-collapse > * { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .safqa-collapse { transition: none; } }
