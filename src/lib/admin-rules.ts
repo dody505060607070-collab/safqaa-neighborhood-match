@@ -1,0 +1,5 @@
+export const searchText = (values: (string | null | undefined)[], query: string) => values.some(v => (v ?? '').normalize('NFKC').toLocaleLowerCase().includes(query.trim().normalize('NFKC').toLocaleLowerCase()));
+export function leastLoadedEmployee(employees: { id: string; active: boolean }[], tasks: { employee_id: string | null; status: string }[]) {
+  return employees.filter(e => e.active).map(e => ({ id: e.id, load: tasks.filter(t => t.employee_id === e.id && !['done','completed','cancelled'].includes(t.status)).length })).sort((a,b) => a.load-b.load || a.id.localeCompare(b.id))[0]?.id ?? null;
+}
+export function subscriptionIsActive(s: { lifecycle: string; starts_at: string; ends_at: string }, now: number) { return s.lifecycle === 'active' && Date.parse(s.starts_at) <= now && Date.parse(s.ends_at) > now; }

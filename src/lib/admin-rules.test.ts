@@ -1,0 +1,5 @@
+import { expect, it } from 'vitest';
+import { searchText, leastLoadedEmployee, subscriptionIsActive } from './admin-rules';
+it('searches Arabic English and Urdu option names', () => { const names=['فيلا','Villa','ولا']; for(const q of ['فيلا','villa','ولا']) expect(searchText(names,q)).toBe(true); expect(searchText(names,'شقة')).toBe(false); });
+it('assigns least loaded active employee without counting completed work', () => { expect(leastLoadedEmployee([{id:'a',active:true},{id:'b',active:true},{id:'c',active:false}], [{employee_id:'a',status:'open'},{employee_id:'b',status:'done'}])).toBe('b'); });
+it('suspended and cancelled subscriptions do not grant active entitlement', () => { for(const lifecycle of ['suspended','cancelled']) expect(subscriptionIsActive({lifecycle,starts_at:'2026-01-01',ends_at:'2027-01-01'},Date.parse('2026-11-14'))).toBe(false); expect(subscriptionIsActive({lifecycle:'active',starts_at:'2026-01-01',ends_at:'2027-01-01'},Date.parse('2026-11-14'))).toBe(true); });

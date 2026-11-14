@@ -107,3 +107,12 @@ export const loadPublicOffice = (id: string) => import("./admin-data").then(m =>
 
 export const refreshCatalog = () => import("./catalog").then(m => m.loadCatalog());
 export const saveRequestOption = (input: CatalogOption) => import("./catalog").then(m => m.saveCatalogOption(input));
+export const loadAdminOperations = () => import('./admin-operations').then(m => m.loadOperations());
+export const saveAdminRecord = (...args: Parameters<typeof import('./admin-operations').saveRecord>) => import('./admin-operations').then(m => m.saveRecord(...args));
+export const removeAdminRecord = (id: string) => import('./admin-operations').then(m => m.removeRecord(id));
+export const changeSubscription = (...args: Parameters<typeof import('./admin-operations').changeSubscription>) => import('./admin-operations').then(m => m.changeSubscription(...args));
+export const activateSubscription = (...args: Parameters<typeof import('./admin-operations').activateSubscription>) => import('./admin-operations').then(m => m.activateSubscription(...args));
+export const updateContract = (...args: Parameters<typeof import('./admin-operations').updateContract>) => import('./admin-operations').then(m => m.updateContract(...args));
+export const decideReport = (...args: Parameters<typeof import('./admin-operations').decideReport>) => import('./admin-operations').then(m => m.decideReport(...args));
+export const createMarketReport = (...args: Parameters<typeof import('./admin-operations').createReport>) => import('./admin-operations').then(m => m.createReport(...args));
+export const loadMatchReasons = (id: string) => import('./admin-operations').then(m => m.matchReasons(id));
