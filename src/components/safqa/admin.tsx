@@ -206,7 +206,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
         <div className="flex items-start justify-between"><h2 id="req-drawer-title" className="text-2xl font-bold">تفاصيل الطلب</h2><Btn variant="ghost" autoFocus onClick={onClose} aria-label="إغلاق" className="size-9 p-0"><X className="size-5" /></Btn></div>
         {r && <>
           <div className="mt-8 flex items-center justify-between"><span className="ltr text-lg font-bold text-primary">{r.id}</span><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></div>
-          <div className="mt-6 flex-1 overflow-y-auto"><dl>{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl><MatchReasons id={r.id} demo={r.demo}/></div>
+          <div className="mt-6 flex-1 overflow-y-auto"><dl>{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl><MatchReasons id={r.id} demo={!!r.demo}/></div>
           <div className="mt-6 rounded-[18px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
           <Link to="/admin/requests" search={{ q: r.id } as never} onClick={onClose} className="mt-6 grid h-11 place-items-center rounded-full bg-primary font-bold text-primary-foreground">عرض الطلب</Link>
         </>}
