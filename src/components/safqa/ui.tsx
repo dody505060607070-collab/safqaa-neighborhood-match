@@ -267,9 +267,8 @@ const CLIENT_NAV = [
 const OFFICE_NAV = [
   { to: "/office/home", label: "الرئيسية", icon: LayoutGrid, match: ["/office/home"] },
   { to: "/office/requests", label: "الطلبات", icon: Inbox, match: ["/office/requests"] },
-  { to: "/office/offers", label: "عروضي", icon: Tag, match: ["/office/offers"] },
-  { to: "/office/properties", label: "عقاراتي", icon: Building2, match: ["/office/properties"] },
   { to: "/messages", label: "الرسائل", icon: MessageCircle, match: ["/messages"] },
+  { to: "/account", label: "حسابي", icon: User, match: ["/account", "/notifications", "/support", "/office/setup", "/office/team", "/office/tasks", "/office/subscription"] },
 ];
 export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
