@@ -1974,5 +1974,9 @@
   "رسائل جديدة من عميل": {
     "en": "New client message",
     "ur": "صارف کا نیا پیغام"
+  },
+  "كل الطلبات الجديدة في المدن التي تخدمها، بكل أنواع العقار": {
+    "en": "Every new request in the cities you serve, for all property types",
+    "ur": "آپ کے شہروں کی ہر نئی درخواست، ہر قسم کی جائیداد کے لیے"
   }
 }

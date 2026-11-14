@@ -21,7 +21,7 @@ function Partner() {
       <div className="relative h-56 overflow-hidden"><img src={villa} alt="" width={1024} height={768} className="anim-ken h-full w-full object-cover" /><div className="absolute inset-x-3 top-3 flex items-center justify-between"><span className="rounded-full bg-card/85 backdrop-blur"><BackButton /></span><LanguagePicker /></div></div>
       <div className="-mt-6 rounded-t-[28px] bg-background pt-4"><PageHead language={false} title="انضم كشريك" sub="طلبات عقارية من منطقتك" /></div>
       <Body>
-        {[[Inbox, "طلبات مطابقة لنطاقك", "تصلك الطلبات في المدن والأحياء وأنواع العقار التي تخدمها فقط"], [MapPinned, "حدد مدينتك", "اختر المنطقة والمدينة التي تخدمها فقط"], [MessageCircle, "تنبيه فوري على واتساب", "يصلك كل طلب جديد في مدينتك على واتساب وداخل التطبيق"], [MessageCircle, "تواصل مباشر", "تواصل مع العميل حول طلبه، ورقمه يظهر بموافقته"], [BadgeCheck, "شارة مكتب معتمد", "بعد التحقق من رخصة فال"]].map(([I, t, d], i) => {
+        {[[Inbox, "طلبات مطابقة لنطاقك", "كل الطلبات الجديدة في المدن التي تخدمها، بكل أنواع العقار"], [MapPinned, "حدد مدينتك", "اختر المنطقة والمدينة التي تخدمها فقط"], [MessageCircle, "تنبيه فوري على واتساب", "يصلك كل طلب جديد في مدينتك على واتساب وداخل التطبيق"], [MessageCircle, "تواصل مباشر", "تواصل مع العميل حول طلبه، ورقمه يظهر بموافقته"], [BadgeCheck, "شارة مكتب معتمد", "بعد التحقق من رخصة فال"]].map(([I, t, d], i) => {
           const Icon = I as typeof Inbox;
           return <Card key={i} className="flex gap-3"><Icon className="size-7 shrink-0 text-gold" strokeWidth={1.4} /><div><p className="font-bold">{t as string}</p><p className="text-sm text-muted-foreground">{d as string}</p></div></Card>;
         })}
