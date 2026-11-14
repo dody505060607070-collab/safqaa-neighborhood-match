@@ -24,7 +24,7 @@ function Inner({ children, need }: { children: ReactNode; need: boolean }) {
   if (office.status !== "approved")
     return <MobileFrame><div className="flex-1 p-6 pt-20"><Empty icon={ShieldCheck} title={office.status === "none" ? "أكمل تسجيل مكتبك" : "حساب المكتب غير معتمد بعد"} desc="لا يمكن الاطلاع على تفاصيل الطلبات قبل اعتماد المكتب." action={<LinkBtn to={office.status === "none" ? "/partner" : "/office/verification"}>{office.status === "none" ? "تسجيل المكتب" : "حالة التحقق"}</LinkBtn>} /></div><BottomNav kind="office" /></MobileFrame>;
   return <>
-    {need && office.entitlement === "expired" && <div className="mx-auto flex max-w-[480px] md:max-w-[760px] lg:max-w-[920px] items-center gap-2 bg-destructive-soft px-6 py-3 text-sm text-destructive"><AlertTriangle className="size-4" />انتهت الفترة التجريبية. لا تصلك طلبات جديدة ولا يمكنك إرسال عروض. <Link to="/office/subscription" className="font-bold underline">التفاصيل</Link></div>}
+    {need && office.entitlement === "expired" && <div className="mx-auto flex max-w-[480px] md:max-w-[760px] lg:max-w-[920px] items-center gap-2 bg-destructive-soft px-6 py-3 text-sm text-destructive"><AlertTriangle className="size-4" />انتهت مدة مكتبك، فلا تصلك طلبات جديدة حاليًا. <Link to="/support" className="font-bold underline">تواصل مع صفقة</Link></div>}
     {children}
   </>;
 }
