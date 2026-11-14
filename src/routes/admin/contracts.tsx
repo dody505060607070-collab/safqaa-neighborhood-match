@@ -1,3 +1,4 @@
+import { useT } from '@/lib/prefs';
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -8,13 +9,14 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/admin/contracts")({ head: () => seo("طلبات التعاقد", "متابعة طلبات التعاقد من المكاتب."), component: Contracts });
 const ST: Record<string, string> = { new: "جديد", contacted: "تم التواصل", contracted: "تم التعاقد", rejected: "مرفوض" };
 function Contracts() {
+  const t = useT();
   const qc = useQueryClient();
   const { data = [] } = useQuery({ queryKey: ["contracts"], queryFn: async () => (await supabase.from("contract_requests").select("*").order("created_at", { ascending: false })).data ?? [] });
   const setStatus = async (id: string, status: string) => {
     const { error } = await supabase.from("contract_requests").update({ status }).eq("id", id);
-    if (error) { toast.error("تعذّر التحديث"); return; }
+    if (error) { toast.error(t('تعذّر التحديث')); return; }
     const { data: u } = await supabase.auth.getUser();
-    await supabase.from("audit_log").insert({ actor: u.user!.id, action: "contract_status", detail: { id, status } });
+    if (u.user) await supabase.from("audit_log").insert({ actor: u.user.id, action: "contract_status", detail: { id, status } });
     void qc.invalidateQueries({ queryKey: ["contracts"] });
   };
   return (

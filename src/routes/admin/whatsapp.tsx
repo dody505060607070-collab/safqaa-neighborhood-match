@@ -6,12 +6,14 @@ import { AdminShell } from "@/components/safqa/admin";
 import { seo } from "@/lib/seo";
 import { disconnectWhatsapp, fetchWhatsappQr, getWhatsappStatus } from "@/lib/whatsapp.functions";
 import { Btn } from '@/components/safqa/ui';
+import { useT } from '@/lib/prefs';
 
 export const Route = createFileRoute("/admin/whatsapp")({ head: () => seo("ربط واتساب", "ربط رقم واتساب بمسح رمز QR."), component: WhatsApp });
 
 type St = Awaited<ReturnType<typeof getWhatsappStatus>>;
 
 function WhatsApp() {
+  const t = useT();
   const status = useServerFn(getWhatsappStatus), getQr = useServerFn(fetchWhatsappQr), logout = useServerFn(disconnectWhatsapp);
   const [st, setSt] = useState<St | null>(null);
   const [qr, setQr] = useState<string | null>(null);
@@ -24,7 +26,7 @@ function WhatsApp() {
 
   const run = async (fn: () => Promise<void>) => { setBusy(true); setMsg(null); try { await fn(); } catch (e: any) { setMsg(e?.message ?? "حدث خطأ"); } finally { setBusy(false); } };
   const onQr = () => run(async () => { const r = await getQr(); setQr(r.qr); setMsg(r.error ?? "افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز، وامسح الرمز."); });
-  const onLogout = () => { if (confirm("فصل الرقم الحالي؟")) run(async () => { await logout(); await refresh(); setMsg("تم فصل الرقم. يمكنك ربط رقم جديد."); }); };
+  const onLogout = () => { if (confirm(t('فصل الرقم الحالي؟'))) run(async () => { await logout(); await refresh(); setMsg(t('تم فصل الرقم. يمكنك ربط رقم جديد.')); }); };
 
   return (
     <AdminShell title="واتساب">

@@ -7,12 +7,15 @@ import { supabase } from "@/integrations/supabase/client";
 import { dateAr } from "@/lib/format";
 import { COUNTRIES, toE164 } from "@/lib/phone";
 import { seo } from "@/lib/seo";
+import { useT } from '@/lib/prefs';
+import { Btn } from '@/components/safqa/ui';
 
 export const Route = createFileRoute("/admin/staff")({ head: () => seo("الصلاحيات والأدوار", "أرقام المالكين والمديرين."), component: Staff });
 const ROLE: Record<string, string> = { super_admin: "مالك (كل الصلاحيات)", admin: "مدير (بدون إدارة الصلاحيات)" };
 const ERR: Record<string, string> = { "cannot remove yourself": "لا يمكنك حذف رقمك", "cannot demote yourself": "لا يمكنك خفض صلاحية رقمك", "last super admin": "يجب أن يبقى مالك واحد على الأقل", "invalid phone": "رقم غير صالح", "not allowed": "هذه الصفحة للمالك فقط" };
 
 function Staff() {
+  const t = useT();
   const qc = useQueryClient();
   const { data: isSuper } = useQuery({ queryKey: ["is-super"], queryFn: async () => { const { data: u } = await supabase.auth.getUser(); if (!u.user) return false; const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "super_admin"); return !!data?.length; } });
   const { data = [], isLoading } = useQuery({ queryKey: ["staff-phones"], enabled: !!isSuper, queryFn: async () => { const { data, error } = await supabase.rpc("staff_phones_list"); if (error) throw error; return data ?? []; } });
@@ -20,11 +23,11 @@ function Staff() {
   const run = async (fn: () => PromiseLike<{ error: { message: string } | null }>, ok: string) => {
     setBusy(true);
     const { error } = await fn(); setBusy(false);
-    if (error) { toast.error(ERR[Object.keys(ERR).find((k) => error.message.includes(k)) ?? ""] ?? "تعذّر التنفيذ"); return false; }
-    toast.success(ok); void qc.invalidateQueries({ queryKey: ["staff-phones"] }); return true;
+    if (error) { toast.error(t(ERR[Object.keys(ERR).find((k) => error.message.includes(k)) ?? ''] ?? 'تعذّر التنفيذ')); return false; }
+    toast.success(t(ok)); void qc.invalidateQueries({ queryKey: ['staff-phones'] }); return true;
   };
   const add = async () => {
-    const e = toE164(phone, cc); if (!e) { toast.error("أدخل رقم جوال صحيح"); return; }
+    const e = toE164(phone, cc); if (!e) { toast.error(t('أدخل رقم جوال صحيح')); return; }
     if (await run(() => supabase.rpc("staff_phone_set", { _phone: e, _role: role }), "تمت الإضافة. تُفعّل الصلاحية فور دخوله برقمه")) setPhone("");
   };
   if (isSuper === false) return <AdminShell title="الصلاحيات والأدوار"><Card><p className="text-muted-foreground">إدارة الصلاحيات متاحة للمالك فقط.</p></Card></AdminShell>;
@@ -37,7 +40,7 @@ function Staff() {
             <input aria-label="رقم الجوال" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="5X XXX XXXX" className="w-40 bg-transparent text-sm outline-none" />
           </div>
           <select aria-label="الدور" value={role} onChange={(e) => setRole(e.target.value as never)} className="h-11 rounded-[12px] border bg-background px-3 text-sm">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <button type="button" disabled={busy} onClick={() => void add()} className="h-11 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground disabled:opacity-50">إضافة</button>
+          <Btn disabled={busy} onClick={() => void add()} className="h-11 w-auto text-sm">{t('إضافة')}</Btn>
         </div>
       </Card>
       <Card title="الأرقام الحالية">
@@ -47,7 +50,7 @@ function Staff() {
             <td className="p-2">{r.name || (r.user_id ? "—" : <span className="text-muted-foreground">لم يدخل بعد</span>)}</td>
             <td className="p-2"><select aria-label="تغيير الدور" value={r.role} disabled={busy} onChange={(e) => void run(() => supabase.rpc("staff_phone_set", { _phone: r.phone, _role: e.target.value as never }), "تم تغيير الدور")} className="h-9 rounded-[10px] border bg-background px-2">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
             <td className="p-2 text-muted-foreground">{r.last_sign_in_at ? dateAr(r.last_sign_in_at) : "—"}</td>
-            <td className="p-2"><button type="button" disabled={busy} onClick={() => { if (confirm(`حذف صلاحيات +${r.phone}؟`)) void run(() => supabase.rpc("staff_phone_remove", { _phone: r.phone }), "تم الحذف وسُحبت الصلاحيات"); }} className="text-sm text-destructive underline">حذف</button></td>
+            <td className="p-2"><Btn variant="ghost" disabled={busy} onClick={() => { if (confirm(`${t('حذف الصلاحيات؟')} +${r.phone}`)) void run(() => supabase.rpc('staff_phone_remove', { _phone: r.phone }), 'تم الحذف وسُحبت الصلاحيات'); }} className="h-10 w-auto text-sm text-destructive">{t('حذف')}</Btn></td>
           </tr>)}</tbody></table></div>}
       </Card>
     </AdminShell>

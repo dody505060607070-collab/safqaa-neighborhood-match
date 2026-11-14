@@ -4,7 +4,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { OFFICES, registerOffices, type Msg, type Offer, type Req, type Thread } from "./data";
 import { getState, setState, subscribe, type AppState } from "./store";
-import { trialEnd } from "./matching";
+import { officeHistoryAccess, trialEnd } from "./matching";
 
 let uid: string | null = null;
 let unsub: (() => void) | null = null;
@@ -13,6 +13,7 @@ let queue: Promise<void> = Promise.resolve();
 let pullTimer: ReturnType<typeof setTimeout> | undefined;
 let pushTimer: ReturnType<typeof setTimeout> | undefined;
 let applying = false;
+let refreshTimer: ReturnType<typeof setInterval> | undefined;
 const synced = new Map<string, string>(); // key -> canonical json last confirmed by the server
 
 const DEMO_OFFICES = new Set(OFFICES.map((o) => o.id));
@@ -101,6 +102,7 @@ async function pull() {
     for (const t of s.threads.filter((x) => !isDemoThread(x))) {
       const key = `${t.requestId}|${t.officeId}`;
       const g = groups.get(key); used.add(key);
+      if (!g && op.data && !officeHistoryAccess(op.data.status as AppState['office']['status'] & Parameters<typeof officeHistoryAccess>[0]) && t.officeId === 'me') continue;
       const pending = t.messages.filter((m) => !m.sid);
       const server = g?.msgs ?? [];
       const known = new Set(t.messages.filter((m) => m.sid).map((m) => m.sid));
@@ -111,7 +113,8 @@ async function pull() {
     const office = op.data
       ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: op.data.approved_at ? trialEnd(op.data.approved_at) : null, entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
       : s.office;
-    return { requests, offers, threads, office };
+    const revoked = op.data && !officeHistoryAccess(op.data.status as Parameters<typeof officeHistoryAccess>[0]);
+    return { requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office };
   });
 }
 
@@ -168,16 +171,19 @@ export function startMarket(id: string) {
   if (uid === id) return;
   stopMarket();
   uid = id;
+  refreshTimer = setInterval(schedulePull, 30000);
   void enqueue(async () => { await pull(); await push(); await pull(); });
   unsub = subscribe(() => { if (applying || !uid) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => void enqueue(push), 400); });
   channel = supabase.channel(`market-${id}-${Math.random().toString(36).slice(2)}`)
     .on("postgres_changes", { event: "*", schema: "public", table: "market_requests" }, schedulePull)
     .on("postgres_changes", { event: "*", schema: "public", table: "market_offers" }, schedulePull)
     .on("postgres_changes", { event: "*", schema: "public", table: "market_messages" }, schedulePull)
+    .on("postgres_changes", { event: "*", schema: "public", table: "office_profiles", filter: `user_id=eq.${id}` }, schedulePull)
     .subscribe();
 }
 export function stopMarket() {
   clearTimeout(pullTimer); clearTimeout(pushTimer);
+  clearInterval(refreshTimer); refreshTimer = undefined;
   uid = null; synced.clear(); unsub?.(); unsub = null;
   if (channel) { void supabase.removeChannel(channel); channel = null; }
 }

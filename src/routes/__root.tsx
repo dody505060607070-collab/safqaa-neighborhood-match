@@ -33,7 +33,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">{t('الصفحة غير موجودة')}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          الصفحة التي تبحث عنها غير موجودة أو تم نقلها.
+          {t('الصفحة التي تبحث عنها غير موجودة أو تم نقلها.')}
         </p>
         <div className="mt-6">
           <Link
@@ -49,6 +49,7 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  const t = useT();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -59,10 +60,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          تعذّر تحميل الصفحة
+          {t('تعذّر تحميل الصفحة')}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          حدث خطأ غير متوقع. أعد المحاولة أو ارجع للرئيسية.
+          {t('حدث خطأ غير متوقع. أعد المحاولة أو ارجع للرئيسية.')}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Button
@@ -72,13 +73,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            إعادة المحاولة
+            {t('إعادة المحاولة')}
           </Button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            العودة للرئيسية
+            {t('العودة للرئيسية')}
           </a>
         </div>
       </div>

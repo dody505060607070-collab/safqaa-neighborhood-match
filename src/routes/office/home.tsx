@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Settings2 } from "lucide-react";
+import { Settings2, FileText, Handshake, MessageCircle, Building2 } from "lucide-react";
+import architecture from '@/assets/office-architecture.jpg';
 import { OfficeGate, visibleRequests } from "@/components/safqa/office";
 import { RequestCard } from "@/components/safqa/cards";
 import { BellLink, Body, BottomNav, Card, Empty, LinkBtn, Logo, MobileFrame, Pill, Section, DemoTag } from "@/components/safqa/ui";
@@ -17,15 +18,17 @@ function OfficeHome() {
   const reqs = app.office.entitlement === "expired" ? [] : visibleRequests(app).filter(r => preview || !r.demo);
   const mine = app.offers.filter((o) => o.officeId === "me" && !o.demo);
   const stats = [["طلبات مطابقة", reqs.length], ["عروض مرسلة", mine.length], ["محادثات", app.threads.filter(t => t.officeId === "me").length], ["عقارات", app.properties.length]] as const;
+  const icons = [FileText, Handshake, MessageCircle, Building2];
   return (
     <MobileFrame>
       <header className="flex min-h-20 items-center gap-2 border-b border-gold/20 px-3"><Logo size="sm" variant="mark" /><p className="min-w-0 flex-1 text-sm font-semibold">{app.office.name}</p><LanguagePicker /><BellLink /><Link to="/account" aria-label={t('حسابي')} className="grid size-10 shrink-0 place-items-center"><Settings2 className="size-5" /></Link></header>
       <Body>
+        <figure className="office-visual relative overflow-hidden rounded-lg border"><img src={architecture} alt={t('مجسم معماري توضيحي')} width={1536} height={1024} className="aspect-[3/1] w-full object-cover" /><figcaption className="absolute bottom-2 start-2 rounded bg-card/95 px-2 py-1 text-[10px] text-muted-foreground">{t('صورة توضيحية')}</figcaption></figure>
         <Link to="/office/subscription" className="flex items-center justify-between rounded-[18px] bg-ink p-4 text-ink-foreground">
           <div><p className="text-sm opacity-80">الاشتراك</p><p className="font-bold text-gold">{app.office.entitlement === "trial_active" ? "تجربة مجانية نشطة" : app.office.entitlement === "expired" ? "انتهت التجربة" : "اشتراك نشط"}</p></div>
           {app.office.trialEndsAt && <span className="text-xs opacity-80">حتى {dateAr(app.office.trialEndsAt)}</span>}
         </Link>
-        <div className="grid grid-cols-2 gap-3">{stats.map(([l, v]) => <Card key={l}><p className="text-sm text-muted-foreground">{l}</p><p className="text-2xl font-bold">{v}</p></Card>)}</div>
+        <div className="grid grid-cols-2 gap-3">{stats.map(([l, v], i) => { const I = icons[i] ?? FileText; return <Card key={l} className="office-stat"><span className="mb-3 grid size-9 place-items-center rounded-lg bg-accent text-primary"><I className="size-4" /></span><p className="text-sm text-muted-foreground">{t(l)}</p><p className="mt-1 text-2xl font-bold">{v}</p></Card>; })}</div>
         {preview ? <DemoTag /> : <p className="text-xs text-muted-foreground">{t('الأرقام محسوبة من بيانات حسابك الفعلية.')}</p>}
         <Section title="طلبات جديدة في نطاقك" action={<Link to="/office/requests" className="text-sm text-primary">الكل</Link>}>
           {reqs.length ? reqs.slice(0, 3).map((r) => <RequestCard key={r.id} r={r} offers={0} to="office" />) : <Empty title="لا توجد طلبات جديدة" desc="ستظهر هنا الطلبات المطابقة لنطاق خدمتك" action={<LinkBtn to="/office/setup/coverage" variant="outline">تعديل النطاق</LinkBtn>} />}

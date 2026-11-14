@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 import { watchPresence } from "@/lib/track";
 import operationsStill from '@/assets/operations-still.jpg';
 import { Btn } from '@/components/safqa/ui';
+import { useT, useUiPrefs, localeFor } from '@/lib/prefs';
 
 export const Route = createFileRoute("/admin/insights")({ head: () => seo("مركز المتابعة", "الأرقام الحية والتقرير اليومي ورحلة المستخدمين."), component: Insights });
 
@@ -24,6 +25,7 @@ function csv(rows: Record<string, unknown>[], name: string) {
 }
 
 function Insights() {
+  const t = useT(); const { lang } = useUiPrefs();
   const [m, setM] = useState<M | null>(null);
   const [err, setErr] = useState<string>();
   const [live, setLive] = useState<{ path: string }[]>([]);
@@ -38,9 +40,9 @@ function Insights() {
   if (!m) return <AdminShell title="مركز المتابعة"><div className="grid gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div></AdminShell>;
   const maxDay = Math.max(1, ...m.daily.map((d) => Math.max(d.requests, d.offers, d.opens)));
   const livePages = Object.entries(live.reduce<Record<string, number>>((a, x) => ({ ...a, [x.path]: (a[x.path] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
-  const wins = [m.requests_with_offer_pct >= 50 && `${m.requests_with_offer_pct}% من الطلبات وصلها عرض`, m.offices_approved > 0 && `${m.offices_approved} مكتب معتمد نشط`, m.requests_today > m.requests_yesterday && "الطلبات اليوم أعلى من أمس"].filter(Boolean) as string[];
-  const losses = [m.requests_no_offer_24h > 0 && `${m.requests_no_offer_24h} طلب نشط بدون أي عرض منذ أكثر من 24 ساعة`, m.subs_expired > 0 && `${m.subs_expired} اشتراك منتهي لم يُجدَّد`, m.requests_with_offer_pct < 50 && `فقط ${m.requests_with_offer_pct}% من الطلبات وصلها عرض`, m.top_exit_pages[0] && `أكثر صفحة يخرج منها الناس: ${pageName(m.top_exit_pages[0].path)}`].filter(Boolean) as string[];
-  const todo = [m.offices_pending > 0 && `${m.offices_pending} مكتب ينتظر الاعتماد`, m.contracts_new > 0 && `${m.contracts_new} طلب تعاقد جديد`, m.subs_ending_7d > 0 && `${m.subs_ending_7d} اشتراك ينتهي خلال 7 أيام`, m.requests_no_offer_24h > 0 && `متابعة ${m.requests_no_offer_24h} طلب بلا عروض مع المكاتب`].filter(Boolean) as string[];
+  const wins = [m.requests_with_offer_pct >= 50 && `${m.requests_with_offer_pct}% ${t('من الطلبات وصلها عرض')}`, m.offices_approved > 0 && `${m.offices_approved} ${t('مكتب معتمد نشط')}`, m.requests_today > m.requests_yesterday && t('الطلبات اليوم أعلى من أمس')].filter(Boolean) as string[];
+  const losses = [m.requests_no_offer_24h > 0 && `${m.requests_no_offer_24h} ${t('طلب نشط بدون أي عرض منذ أكثر من 24 ساعة')}`, m.subs_expired > 0 && `${m.subs_expired} ${t('اشتراك منتهي لم يُجدَّد')}`, m.requests_with_offer_pct < 50 && `${t('فقط')} ${m.requests_with_offer_pct}% ${t('من الطلبات وصلها عرض')}`, m.top_exit_pages[0] && `${t('أكثر صفحة يخرج منها الناس:')} ${t(pageName(m.top_exit_pages[0].path))}`].filter(Boolean) as string[];
+  const todo = [m.offices_pending > 0 && `${m.offices_pending} ${t('مكتب ينتظر الاعتماد')}`, m.contracts_new > 0 && `${m.contracts_new} ${t('طلب تعاقد جديد')}`, m.subs_ending_7d > 0 && `${m.subs_ending_7d} ${t('اشتراك ينتهي خلال 7 أيام')}`, m.requests_no_offer_24h > 0 && `${t('متابعة')} ${m.requests_no_offer_24h} ${t('طلب بلا عروض مع المكاتب')}`].filter(Boolean) as string[];
   return (
     <AdminShell title="مركز المتابعة" subtitle="" actions={<Btn variant="outline" onClick={() => csv(m.daily, "safqa-daily.csv")} className="h-10 w-auto px-3 text-sm"><Download className="size-4" />تصدير CSV</Btn>}>
       <div className="relative min-h-52 overflow-hidden rounded-lg border">
@@ -48,7 +50,7 @@ function Insights() {
         <div className="admin-glass relative m-5 w-fit max-w-[calc(100%-40px)] rounded-lg border p-5"><p className="text-xs font-semibold text-primary">صفقة / العمليات</p><h2 className="mt-2 text-2xl font-bold">نبض المنصة اليوم</h2><p className="mt-2 text-sm">{m.requests_today} طلب جديد · {m.offers_today} عرض · {live.length} متواجد الآن</p></div>
       </div>
       <section className="border-y py-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold"><Sun className="size-5 text-primary" />تقرير اليوم — {new Date().toLocaleDateString("ar-SA-u-nu-latn", { weekday: "long", day: "numeric", month: "long" })}</h2>
+        <h2 className="flex items-center gap-2 text-lg font-bold"><Sun className="size-5 text-primary" />{t('تقرير اليوم')} — {new Date().toLocaleDateString(localeFor(lang), { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           <div><p className="font-semibold">ماذا حدث آخر 24 ساعة</p><ul className="mt-1 list-disc space-y-1 ps-5 text-sm"><li>{m.users_today} مستخدم جديد ({delta(m.users_today, m.users_yesterday)} عن أمس)</li><li>{m.requests_today} طلب جديد ({delta(m.requests_today, m.requests_yesterday)})</li><li>{m.offers_today} عرض جديد</li><li>{m.opens_today} مرة فتح للتطبيق</li></ul></div>
           <div><p className="font-semibold">ما ينتظر فريقك اليوم</p><ul className="mt-1 list-disc space-y-1 ps-5 text-sm">{todo.length ? todo.map((x) => <li key={x}>{x}</li>) : <li>لا توجد مهام عاجلة</li>}</ul></div>
@@ -57,7 +59,7 @@ function Insights() {
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat featured label="المتواجدون الآن" value={<span className="flex items-center gap-2"><span className="size-3 animate-pulse rounded-full bg-success" />{live.length}</span>} sub={`${m.active_15m} جلسة نشطة آخر 15 دقيقة`} />
+        <Stat featured label="المتواجدون الآن" value={<span className="flex items-center gap-2"><span className="size-3 animate-pulse rounded-full bg-success" />{live.length}</span>} sub={`${m.active_15m} ${t('جلسة نشطة آخر 15 دقيقة')}`} />
         <Stat label="إجمالي المستخدمين" value={m.users_total} sub={`+${m.users_today} اليوم`} />
         <Stat label="طلبات هذا الأسبوع" value={m.requests_week} sub={`${m.offers_week} عرض`} />
         <Stat label="طلبات وصلها عرض" value={`${m.requests_with_offer_pct}%`} />
@@ -91,5 +93,6 @@ function Insights() {
   );
 }
 function List({ title, rows, empty, icon }: { title: string; rows: [string, number][]; empty: string; icon?: React.ReactNode }) {
-  return <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold">{icon}{title}</h2>{rows.length ? <ul className="divide-y text-sm">{rows.map(([k, v]) => <li key={k} className="flex justify-between py-2"><span className="truncate">{k}</span><span className="font-bold">{v}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{empty}</p>}</section>;
+  const t = useT();
+  return <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold">{icon}{t(title)}</h2>{rows.length ? <ul className="divide-y text-sm">{rows.map(([k, v]) => <li key={k} className="flex justify-between py-2"><span className="truncate">{t(k)}</span><span className="font-bold">{v}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{t(empty)}</p>}</section>;
 }

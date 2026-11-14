@@ -25,6 +25,8 @@ export function officeCanReceive(o: MatchOffice, r: MatchRequest): boolean {
 }
 
 export const TRIAL_DAYS = 14;
+/** Revoking approval removes history access; expiration only blocks new distribution. */
+export function officeHistoryAccess(status: OfficeStatus): boolean { return status === 'approved'; }
 export function trialEnd(approvedAtIso: string) {
   const d = new Date(approvedAtIso);
   d.setUTCDate(d.getUTCDate() + TRIAL_DAYS);

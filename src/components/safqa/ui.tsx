@@ -8,7 +8,7 @@ import { initials } from "@/lib/format";
 import logoSrc from "@/assets/safqa-logo.png";
 import logoClear from "@/assets/safqa-logo-clear.png";
 import { useState, useRef } from "react";
-import { useT, useTn } from "@/lib/prefs";
+import { useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 import { LanguagePicker } from './language-picker';
 
@@ -21,12 +21,13 @@ export function Logo({ size = "md", animate, boxed, variant = "full" }: { size?:
 }
 
 export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  const tn = useTn();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ref = useScrollReveal(pathname);
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
-      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:border-x md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground md:border-gold/20" : "bg-background")}>{children}</div>
+      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:border-x md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground md:border-gold/20" : "bg-background")}>{tn(children)}</div>
     </div>
   );
 }
@@ -67,15 +68,19 @@ export function Body({ children, className }: { children: ReactNode; className?:
   return <main className={cn("flex-1 space-y-4 px-6 pb-6", className)}>{tn(children)}</main>;
 }
 export function Footer({ children }: { children: ReactNode }) {
-  return <div className="sticky bottom-0 z-10 space-y-2 border-t bg-background/95 px-6 pt-3 backdrop-blur safe-bottom">{children}</div>;
+  const tn = useTn();
+  return <div className="sticky bottom-0 z-10 space-y-2 border-t bg-background/95 px-6 pt-3 backdrop-blur safe-bottom">{tn(children)}</div>;
 }
 
 type BtnVariant = "primary" | "outline" | "ghost" | "danger" | "soft";
 export function Btn({ variant = "primary", loading, className, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; loading?: boolean }) {
   const tn = useTn();
+  const { lang } = useUiPrefs();
   return (
     <button
       {...p}
+      aria-label={p['aria-label'] && translate(p['aria-label'], lang)}
+      title={p.title && translate(p.title, lang)}
       disabled={p.disabled || loading}
       className={cn(
         "press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition disabled:opacity-50",
@@ -171,15 +176,16 @@ export function Segmented<T extends string>({ value, onChange, options }: { valu
 }
 type Tone = "success" | "danger" | "gold" | "muted";
 export function Pill({ tone = "muted", children, icon: Icon }: { tone?: Tone; children: ReactNode; icon?: LucideIcon }) {
+  const tn = useTn();
   return (
     <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold",
       tone === "success" && "bg-success-soft text-success", tone === "danger" && "bg-destructive-soft text-destructive",
       tone === "gold" && "bg-gold-soft text-accent-foreground", tone === "muted" && "bg-muted text-muted-foreground")}>
-      {Icon ? <Icon className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}{children}
+      {Icon ? <Icon className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}{tn(children)}
     </span>
   );
 }
-export const DemoTag = () => <span className="rounded-md border border-dashed border-gold px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground">بيانات تجريبية</span>;
+export const DemoTag = () => <span className="rounded-md border border-dashed border-gold px-1.5 py-0.5 text-[10px] font-semibold text-accent-foreground">{useT()('بيانات تجريبية')}</span>;
 export function Initials({ name, size = 44 }: { name: string; size?: number }) {
   return <span style={{ width: size, height: size }} className="grid shrink-0 place-items-center rounded-full bg-gold-soft text-sm font-bold text-accent-foreground">{initials(name)}</span>;
 }
@@ -197,6 +203,7 @@ export function Empty({ icon: Icon = Inbox, title, desc, action }: { icon?: Luci
   );
 }
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const t = useT(); const tn = useTn();
   useEffect(() => {
     if (!open) return;
     const f = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -205,10 +212,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 animate-in fade-in" onClick={onClose}>
-      <div role="dialog" aria-modal aria-label={title} onClick={(e) => e.stopPropagation()} className="max-h-[90dvh] w-full max-w-[480px] md:max-w-[640px] overflow-y-auto rounded-t-[24px] md:rounded-[24px] md:mb-8 bg-card p-6 safe-bottom animate-in slide-in-from-bottom">
-        <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold">{title}</h2>
+      <div role="dialog" aria-modal aria-label={t(title)} onClick={(e) => e.stopPropagation()} className="max-h-[90dvh] w-full max-w-[480px] md:max-w-[640px] overflow-y-auto rounded-t-[24px] md:rounded-[24px] md:mb-8 bg-card p-6 safe-bottom animate-in slide-in-from-bottom">
+        <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold">{t(title)}</h2>
           <button aria-label="إغلاق" onClick={onClose} className="grid size-12 place-items-center rounded-full hover:bg-muted"><X className="size-5" /></button></div>
-        {children}
+        {tn(children)}
       </div>
     </div>
   );

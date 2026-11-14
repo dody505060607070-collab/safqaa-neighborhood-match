@@ -2,6 +2,7 @@ import { Children, Fragment, isValidElement, cloneElement, useSyncExternalStore,
 import SCREENS_EN from "./i18n-en.json";
 import SCREENS_UR from './i18n-ur.json';
 import LOCATION_EN from './location-labels-en.json';
+import EXTRA from './i18n-extra.json';
 import { isDesignPreview } from './design-preview';
 
 export type Lang = "ar" | "en" | "ur";
@@ -35,6 +36,9 @@ export function useUiPrefs(): UiPrefs {
   return useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => prefs, () => DEFAULTS);
 }
 
+export function currentLang(): Lang { return prefs.lang; }
+export function localeFor(lang: Lang): string { return lang === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : lang === 'ur' ? 'ur-PK-u-nu-latn-ca-gregory' : 'en-GB'; }
+
 const EN: Record<string, string> = {
 'ملف المكتب': 'Office profile', 'ملف المكتب العقاري': 'Real estate office profile', 'زيارات الملف': 'Profile views', 'زوار الملف': 'Profile visitors', 'جلسات المكتب': 'Office sessions', 'عملاء المحادثات': 'Conversation clients', 'عروض مرسلة': 'Sent offers', 'رسائل المحادثات': 'Chat messages', 'بيانات المنشأة': 'Business details', 'رقم واتساب لاستقبال الطلبات': 'WhatsApp number for requests', 'المسؤول غير محدد': 'Manager not specified', 'لم تُضف نبذة عن المكتب': 'No office description added', 'اتصال': 'Call', 'الاشتراك ونطاق الخدمة': 'Subscription & coverage', 'ينتهي في': 'Ends on', 'الأيام المتبقية': 'Days remaining', 'لا يوجد اشتراك نشط': 'No active subscription', 'موقع المكتب': 'Office location', 'العنوان غير مضاف': 'Address not added', 'الموقع غير مضاف': 'Location not added', 'فتح الخريطة': 'Open map', 'عقارات المكتب': 'Office properties', 'لا توجد عقارات مسجلة': 'No registered properties', 'مستندات المكتب': 'Office documents', 'مراجعة المكتب': 'Review office', 'حُفظ القرار': 'Decision saved', 'تعذّر تحميل ملف المكتب': 'Unable to load office profile',
   'سجل إرسال واتساب': 'WhatsApp send history', 'إرسال المهمة مجددًا': 'Resend task', 'توقف الإرسال بعد المحاولات؛ أعد الإرسال يدويًا': 'Retries exhausted; resend manually', 'تمت معالجة طلب الإرسال؛ راجع السجل': 'Send request processed; check history', 'إعادة الإرسال قد تكرر رسالة وصلت بالفعل. هل تريد المتابعة؟': 'Resending may duplicate a received message. Continue?',
@@ -60,18 +64,23 @@ export function translate(s: string, lang: Lang): string {
     try { const raw = localStorage.getItem('safqa-state-v1'); const option = raw ? JSON.parse(raw).catalogOptions?.find((o: { label_ar: string }) => o.label_ar === s) : null; const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom; } catch { /* missing catalog cache */ }
   }
   const dictionary: Record<string, string> = lang === 'ur' ? SCREENS_UR : EN;
-  const exact = dictionary[s]; if (exact) return exact;
-  const trimmed = s.trim(); const translation = dictionary[trimmed];
+  const additional = EXTRA as Record<string, { en: string; ur: string }>;
+  const exact = additional[s]?.[lang] ?? dictionary[s]; if (exact) return exact;
+  const trimmed = s.trim(); const translation = additional[trimmed]?.[lang] ?? dictionary[trimmed];
   if (translation) return s.replace(trimmed, translation);
+  const count = trimmed.match(/^([+\d,.]+)\s+(عروض|عرض|طلب|طلبات|اليوم)$/);
+  if (count) return `${count[1]} ${translate(count[2] === 'عرض' ? 'عروض' : count[2] === 'طلب' ? 'طلبات' : count[2] ?? '', lang)}`;
   return s;
 }
 export function translateNode(node: ReactNode, lang: Lang): ReactNode {
   if (typeof node === 'string') return translate(node, lang);
   if (Array.isArray(node)) return Children.map(node, n => translateNode(n, lang));
-  if (isValidElement(node) && (typeof node.type === 'string' || node.type === Fragment)) {
-    const element = node as ReactElement<{ children?: ReactNode; placeholder?: string; title?: string; 'aria-label'?: string }>;
+  if (isValidElement(node)) {
+    const element = node as ReactElement<{ children?: ReactNode; value?: string; placeholder?: string; title?: string; 'aria-label'?: string; 'data-user-content'?: boolean; 'data-no-translate'?: boolean }>;
     const props = element.props;
-    return cloneElement(element, { ...props, children: translateNode(props.children, lang), ...(props.placeholder ? { placeholder: translate(props.placeholder, lang) } : {}), ...(props.title ? { title: translate(props.title, lang) } : {}), ...(props['aria-label'] ? { 'aria-label': translate(props['aria-label'], lang) } : {}) });
+    if (props['data-user-content'] || props['data-no-translate']) return node;
+    const optionValue = node.type === 'option' && props.value === undefined && typeof props.children === 'string' ? { value: props.children } : {};
+    return cloneElement(element, { ...props, ...optionValue, ...('children' in props ? { children: translateNode(props.children, lang) } : {}), ...(props.placeholder ? { placeholder: translate(props.placeholder, lang) } : {}), ...(props.title ? { title: translate(props.title, lang) } : {}), ...(props['aria-label'] ? { 'aria-label': translate(props['aria-label'], lang) } : {}) });
   }
   return node;
 }
