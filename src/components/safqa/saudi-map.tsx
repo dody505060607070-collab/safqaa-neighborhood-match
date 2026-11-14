@@ -20,7 +20,7 @@ export function PlaceMap({ region, city, district, className }: { region?: strin
   const ok = useMapsReady();
   const { lang } = useUiPrefs();
   const t = useT();
-  if (ok === null) return <div className={cn('skeleton h-64', className)} />;
+  if (ok === null) return <div className={cn('animate-pulse rounded-[18px] bg-muted h-64', className)} />;
   if (!ok) return <Unavailable className={cn('h-64', className)} text={t('الخريطة تظهر في النسخة المنشورة من الموقع')} />;
   const label = district ? `${t('حي')} ${district} · ${city}` : city ? `${city} · ${region}` : region ?? t('المملكة العربية السعودية');
   return (
@@ -91,7 +91,7 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
     }, () => { setLocating(false); setNote(t('لم نتمكن من تحديد موقعك؛ اضغط على الخريطة بدلًا من ذلك')); }, { enableHighAccuracy: true, timeout: 10000 });
   };
 
-  if (ok === null) return <div className={cn('skeleton h-72', className)} />;
+  if (ok === null) return <div className={cn('animate-pulse rounded-[18px] bg-muted h-72', className)} />;
   if (!ok || failed) return <Unavailable className={cn('h-40', className)} text={t('الخريطة غير متاحة هنا؛ أدخل خط العرض والطول يدويًا')} />;
   return (
     <div className={cn('space-y-2', className)}>
