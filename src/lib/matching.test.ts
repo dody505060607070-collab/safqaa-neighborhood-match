@@ -16,6 +16,11 @@ describe("request distribution", () => {
   it("a request for all districts reaches any office covering the city", () =>
     expect(officeCanReceive(buraydah, { ...req, districts: "all" })).toBe(true));
   it("purpose must match", () => expect(officeCanReceive(buraydah, { ...req, purpose: "buy" })).toBe(false));
+  it("city-only office (no type or purpose chosen) receives every request in its city", () => {
+    const cityOnly: MatchOffice = { ...buraydah, coverage: [{ city: "بريدة", districts: "all" }], types: [], purposes: [] };
+    expect(officeCanReceive(cityOnly, { ...req, type: "villa", purpose: "buy" })).toBe(true);
+    expect(officeCanReceive(cityOnly, { ...req, city: "عنيزة" })).toBe(false);
+  });
   it("trial lasts 14 days", () => expect(trialEnd("2026-11-01T00:00:00.000Z")).toBe("2026-11-15T00:00:00.000Z"));
   it('revoked offices cannot read existing customer history', () => {
     expect(officeHistoryAccess('suspended')).toBe(false);

@@ -18,7 +18,8 @@ export function officeCanReceive(o: MatchOffice, r: MatchRequest): boolean {
   if (r.status !== "active") return false;
   if (o.status !== "approved") return false;
   if (o.entitlement === "expired") return false;
-  if (!o.types.includes(r.type) || !o.purposes.includes(r.purpose)) return false;
+  // An empty list means the office receives every type / purpose in its cities.
+  if ((o.types.length > 0 && !o.types.includes(r.type)) || (o.purposes.length > 0 && !o.purposes.includes(r.purpose))) return false;
   return o.coverage.some(
     (c) => c.city === r.city && (c.districts === "all" || r.districts === "all" || r.districts.some((d) => (c.districts as string[]).includes(d))),
   );
