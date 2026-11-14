@@ -65,5 +65,3 @@ use the editor.
 - Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
 - Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
 - Performance: store skips unchanged data and batches saves; hidden tabs pause refreshes; big location data loads only where needed (see src/lib/AGENTS.md).
-- Maps use the Google Maps connector: place display via Maps Embed (`src/lib/maps.ts`), office pin picking via Maps JS, geocoding only through the signed-in `geocodePlace` server function; maps are skipped on credential-bearing `-devserver-` hosts so preview keys never reach Google.
-- Offices contact requesters through request-linked chats (client replies allowed once the office has written, enforced in market_messages RLS); retired offer/property routes redirect, and an empty office types/purposes list means "all" in both `office_can_receive()` and `matching.ts`.
