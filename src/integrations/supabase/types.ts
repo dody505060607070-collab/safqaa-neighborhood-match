@@ -1099,6 +1099,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      subscription_is_active: {
+        Args: {
+          _ends: string
+          _lifecycle: string
+          _now: string
+          _starts: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "office" | "client" | "super_admin"
