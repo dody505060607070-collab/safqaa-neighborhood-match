@@ -141,6 +141,13 @@
       "when": 1794619374379,
       "tag": "0019_request_catalog_options",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1794619849300,
+      "tag": "0020_restrict_private_lookup_functions",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,8 @@ import { startCatalog } from '@/lib/catalog';
 import { Logo } from '@/components/safqa/ui';
 import { Button } from '@/components/ui/button';
 import { CookieConsent } from '@/components/safqa/cookie-consent';
+import { isDesignPreview } from '@/lib/design-preview';
+import { setUiPrefs } from '@/lib/prefs';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -139,16 +141,23 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { lang } = useUiPrefs();
-  useEffect(() => { startCloudSync(); loadUiPrefs(); startCatalog(); }, []);
+  useEffect(() => {
+    if (isDesignPreview()) {
+      const p = new URLSearchParams(location.search); const language = p.get('previewLang');
+      setUiPrefs({ lang: language === 'en' || language === 'ur' ? language : 'ar', theme: p.get('previewTheme') === 'dark' ? 'dark' : 'light' });
+      return;
+    }
+    startCloudSync(); loadUiPrefs(); startCatalog();
+  }, []);
   const pathname = useRouterState({ select: (st) => st.location.pathname });
-  useEffect(() => { const update = () => { trackView(pathname); joinPresence(pathname); }; update(); window.addEventListener('safqa-consent', update); return () => window.removeEventListener('safqa-consent', update); }, [pathname]);
+  useEffect(() => { if (isDesignPreview()) return; const update = () => { trackView(pathname); joinPresence(pathname); }; update(); window.addEventListener('safqa-consent', update); return () => window.removeEventListener('safqa-consent', update); }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-center" dir={lang === 'en' ? 'ltr' : 'rtl'} richColors />
-      <CookieConsent />
+      {!isDesignPreview() && <CookieConsent />}
     </QueryClientProvider>
   );
 }
