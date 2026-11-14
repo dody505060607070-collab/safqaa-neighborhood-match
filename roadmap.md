@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Log 2026-11-14 03:20: Saudi locations, durable admin request options, complete page preview, Arabic/English/Urdu, launch SEO/privacy/consent review and security fixes.
+- [x] Log 2026-11-14 03:20: 13 regions / 4,365 distinct city-settlement names and district source imported; admin choices saved/read back and deactivated with real owner session; office/client preview selectors and read-only fixtures, Urdu locale/RTL and shared translation wiring, canonical/sitemap correction and opt-in analytics; 59 tests pass, dependency scan clear, four private lookup exposures fixed.
+- [ ] Full page-by-page English/Urdu translation completion and every preview-state verification remain unfinished; missing dictionary strings must be translated and reviewed, not claimed complete.
 - [ ] Real Riyadh contact address and legal approval need owner-provided details; never invent an address or claim absolute security.
 - [x] Logs 19:15: MotionSites connected and catalog consulted (full prompts blocked by account's exhausted free allowance); logo-gold identity with restrained green, enlarged original-logo full/mark/signature variants and shared motion applied; authenticated admin/account desktop/mobile and reduced-motion checks pass, no runtime errors.
 - [x] Log 17:16: role-specific sign-in restore, existing-phone identity reuse, durable office contact/profile save, private office documents and real per-office metrics; owner navigation, signed-out guard and directory-to-detail flow verified on desktop/mobile, 52 tests pass; temporary office removed.

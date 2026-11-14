@@ -1,4 +1,4 @@
-import { Children, isValidElement, cloneElement, useSyncExternalStore, type ReactNode, type ReactElement } from "react";
+import { Children, Fragment, isValidElement, cloneElement, useSyncExternalStore, type ReactNode, type ReactElement } from "react";
 import SCREENS_EN from "./i18n-en.json";
 import SCREENS_UR from './i18n-ur.json';
 import LOCATION_EN from './location-labels-en.json';
@@ -56,6 +56,10 @@ export function useT() {
 }
 export function translate(s: string, lang: Lang): string {
   if (lang === 'ar') return s;
+  if (typeof window !== 'undefined') {
+    const raw = localStorage.getItem('safqa-state-v1');
+    try { const option = raw ? JSON.parse(raw).catalogOptions?.find((o: { label_ar: string }) => o.label_ar === s) : null; const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom; } catch { /* missing catalog cache */ }
+  }
   const dictionary: Record<string, string> = lang === 'ur' ? SCREENS_UR : EN;
   const exact = dictionary[s]; if (exact) return exact;
   const trimmed = s.trim(); const translation = dictionary[trimmed];
@@ -65,7 +69,7 @@ export function translate(s: string, lang: Lang): string {
 export function translateNode(node: ReactNode, lang: Lang): ReactNode {
   if (typeof node === 'string') return translate(node, lang);
   if (Array.isArray(node)) return Children.map(node, n => translateNode(n, lang));
-  if (isValidElement(node) && typeof node.type === 'string') {
+  if (isValidElement(node) && (typeof node.type === 'string' || node.type === Fragment)) {
     const element = node as ReactElement<{ children?: ReactNode; placeholder?: string; title?: string; 'aria-label'?: string }>;
     const props = element.props;
     return cloneElement(element, { ...props, children: translateNode(props.children, lang), ...(props.placeholder ? { placeholder: translate(props.placeholder, lang) } : {}), ...(props.title ? { title: translate(props.title, lang) } : {}), ...(props['aria-label'] ? { 'aria-label': translate(props['aria-label'], lang) } : {}) });
