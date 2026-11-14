@@ -7,6 +7,7 @@ import { seo } from "@/lib/seo";
 import { watchPresence } from "@/lib/track";
 import operationsStill from '@/assets/operations-still.jpg';
 import { Btn } from '@/components/safqa/ui';
+import { useT, useUiPrefs, localeFor } from '@/lib/prefs';
 
 export const Route = createFileRoute("/admin/insights")({ head: () => seo("مركز المتابعة", "الأرقام الحية والتقرير اليومي ورحلة المستخدمين."), component: Insights });
 
@@ -24,6 +25,7 @@ function csv(rows: Record<string, unknown>[], name: string) {
 }
 
 function Insights() {
+  const t = useT(); const { lang } = useUiPrefs();
   const [m, setM] = useState<M | null>(null);
   const [err, setErr] = useState<string>();
   const [live, setLive] = useState<{ path: string }[]>([]);
@@ -48,7 +50,7 @@ function Insights() {
         <div className="admin-glass relative m-5 w-fit max-w-[calc(100%-40px)] rounded-lg border p-5"><p className="text-xs font-semibold text-primary">صفقة / العمليات</p><h2 className="mt-2 text-2xl font-bold">نبض المنصة اليوم</h2><p className="mt-2 text-sm">{m.requests_today} طلب جديد · {m.offers_today} عرض · {live.length} متواجد الآن</p></div>
       </div>
       <section className="border-y py-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold"><Sun className="size-5 text-primary" />تقرير اليوم — {new Date().toLocaleDateString("ar-SA-u-nu-latn", { weekday: "long", day: "numeric", month: "long" })}</h2>
+        <h2 className="flex items-center gap-2 text-lg font-bold"><Sun className="size-5 text-primary" />{t('تقرير اليوم')} — {new Date().toLocaleDateString(localeFor(lang), { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           <div><p className="font-semibold">ماذا حدث آخر 24 ساعة</p><ul className="mt-1 list-disc space-y-1 ps-5 text-sm"><li>{m.users_today} مستخدم جديد ({delta(m.users_today, m.users_yesterday)} عن أمس)</li><li>{m.requests_today} طلب جديد ({delta(m.requests_today, m.requests_yesterday)})</li><li>{m.offers_today} عرض جديد</li><li>{m.opens_today} مرة فتح للتطبيق</li></ul></div>
           <div><p className="font-semibold">ما ينتظر فريقك اليوم</p><ul className="mt-1 list-disc space-y-1 ps-5 text-sm">{todo.length ? todo.map((x) => <li key={x}>{x}</li>) : <li>لا توجد مهام عاجلة</li>}</ul></div>
@@ -91,5 +93,6 @@ function Insights() {
   );
 }
 function List({ title, rows, empty, icon }: { title: string; rows: [string, number][]; empty: string; icon?: React.ReactNode }) {
-  return <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold">{icon}{title}</h2>{rows.length ? <ul className="divide-y text-sm">{rows.map(([k, v]) => <li key={k} className="flex justify-between py-2"><span className="truncate">{k}</span><span className="font-bold">{v}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{empty}</p>}</section>;
+  const t = useT();
+  return <section className="rounded-[22px] bg-card p-5"><h2 className="mb-3 flex items-center gap-2 font-bold">{icon}{t(title)}</h2>{rows.length ? <ul className="divide-y text-sm">{rows.map(([k, v]) => <li key={k} className="flex justify-between py-2"><span className="truncate">{t(k)}</span><span className="font-bold">{v}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{t(empty)}</p>}</section>;
 }

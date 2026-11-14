@@ -6,9 +6,11 @@ import { WizardShell } from "@/components/safqa/wizard";
 import { useCatalog } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
+import { useT } from '@/lib/prefs';
 
 export const Route = createFileRoute("/requests/new/location")({ head: () => seo("الموقع", "اختر المنطقة ثم المدينة ثم الأحياء."), component: Step });
 function Step() {
+  const t = useT();
   const { regions: REGIONS } = useCatalog();
   const [cityQuery, setCityQuery] = useState('');
   const { draft } = useApp();
@@ -29,10 +31,10 @@ function Step() {
         <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">{cities.filter(c => c.includes(cityQuery)).map((c) => <Chip key={c} active={draft.city === c} onClick={() => up({ city: c, districts: [], allDistricts: false })}>{c}</Chip>)}</div></>}
       {draft.city && <>
         <h3 className="font-semibold">الأحياء</h3>
-        <button onClick={() => setOpen(true)} className="flex h-12 w-full items-center gap-2 rounded-[12px] border bg-card px-4 text-muted-foreground"><Search className="size-5" />ابحث واختر الأحياء</button>
+        <Btn variant="outline" onClick={() => setOpen(true)} className="justify-start gap-2 px-4 text-muted-foreground"><Search className="size-5" />{t('ابحث واختر الأحياء')}</Btn>
         <div className="flex flex-wrap gap-2">
-          <Chip active={!!draft.allDistricts} onClick={() => up({ allDistricts: !draft.allDistricts, districts: [] })}>كل أحياء {draft.city}</Chip>
-          {draft.districts.map((d) => <Chip key={d} active onClick={() => toggle(d)}>حي {d}</Chip>)}
+          <Chip active={!!draft.allDistricts} onClick={() => up({ allDistricts: !draft.allDistricts, districts: [] })}>{t('كل أحياء')} {t(draft.city)}</Chip>
+          {draft.districts.map((d) => <Chip key={d} active onClick={() => toggle(d)}>{t('حي')} {t(d)}</Chip>)}
         </div>
       </>}
       {draft.city && (

@@ -176,6 +176,7 @@ export const statusLabel = (s: Req["status"]) => (s === "active" ? "نشط" : s 
 
 /** Side panel for a request: slides in (420ms), dims the page, traps and restores focus. */
 export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () => void }) {
+  const tn = useTn();
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<Element | null>(null);
   const [open, setOpen] = useState(false);
@@ -192,8 +193,8 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
   const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
   const matched = r ? match(r) : [];
   const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
-  if (r) rows.push(['عنوان الطلب', r.title || '—'], ['التصنيف', r.category || '—'], ['المنطقة', r.region], ['المساحة', `${r.areaMin} – ${r.areaMax} م²`], ['الغرف / دورات المياه', `${r.rooms} / ${r.baths}`], ['السكن', r.family || '—'], ['المميزات', r.features.join('، ') || '—'], ['الموعد المطلوب', r.when || '—'], ['التفاصيل', <p key="notes" className="whitespace-pre-wrap break-words">{r.notes || '—'}</p>], ['تاريخ الطلب', new Date(r.createdAt).toLocaleString()], ['المرفقات', <Attachments key="files" paths={r.attachments} />]);
-  return (
+  if (r) rows.push(['عنوان الطلب', <span data-user-content key="title">{r.title || '—'}</span>], ['التصنيف', r.category || '—'], ['المنطقة', r.region], ['المساحة', `${r.areaMin} – ${r.areaMax} م²`], ['الغرف / دورات المياه', `${r.rooms} / ${r.baths}`], ['السكن', r.family || '—'], ['المميزات', r.features.join('، ') || '—'], ['الموعد المطلوب', r.when || '—'], ['التفاصيل', <p data-user-content key="notes" className="whitespace-pre-wrap break-words">{r.notes || '—'}</p>], ['تاريخ الطلب', new Date(r.createdAt).toLocaleString()], ['المرفقات', <Attachments key="files" paths={r.attachments} />]);
+  return tn(
     <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-labelledby="req-drawer-title"
       className={cn("admin-bento m-0 h-dvh max-h-none w-full max-w-[430px] bg-transparent p-0 backdrop:bg-foreground/0 backdrop:transition-colors backdrop:duration-200", open && "backdrop:bg-foreground/30")} style={{ marginInlineStart: "auto" }}>
       <div className={cn("flex h-full flex-col bg-card p-7 text-foreground transition-transform duration-[420ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", open ? "translate-x-0" : "ltr:translate-x-full rtl:-translate-x-full")}>
