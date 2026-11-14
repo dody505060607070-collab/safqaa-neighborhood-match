@@ -305,7 +305,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 @media (prefers-reduced-motion: reduce) { .safqa-collapse { transition: none; } }
 
 /* Night theme: a quiet hand-drawn line pattern instead of flat black. */
-.dark {
+:root {
   --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none' stroke='%23D7B784' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-opacity='.075' stroke-width='1'%3E%3Cpath d='M0 150C107 90 213 90 320 150C427 210 533 210 640 150'/%3E%3Cpath d='M0 172C107 112 213 112 320 172C427 232 533 232 640 172'/%3E%3Cpath d='M0 194C107 134 213 134 320 194C427 254 533 254 640 194'/%3E%3Cpath d='M0 470C107 530 213 530 320 470C427 410 533 410 640 470'/%3E%3Cpath d='M0 492C107 552 213 552 320 492C427 432 533 432 640 492'/%3E%3C/g%3E%3Cg stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M430 330l40-34 40 34v46h-80z'/%3E%3Cpath d='M458 376v-22h24v22'/%3E%3Cpath d='M120 330h0M96 340l24-20 24 20M100 337v26h40v-26'/%3E%3Cpath d='M300 300v40M290 320h20'/%3E%3C/g%3E%3C/svg%3E");
 }
 .dark body, .dark .safqa-app, .dark .safqa-app > div, .dark .admin-bento {
@@ -316,4 +316,3 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 @media (max-width: 767px) { .dark .safqa-app, .dark .safqa-app > div { background-size: 420px 420px, 100% 100%; } }
 /* Same quiet line pattern on the other full-black surfaces (opening screen, dark cards). */
 .dark .bg-ink, .safqa-opening { background-image: var(--line-art); background-size: 420px 420px; }
-:root:not(.dark) .safqa-opening { --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"); }
