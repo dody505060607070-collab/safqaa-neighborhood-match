@@ -132,7 +132,7 @@ export function clearAccountState() { replaceState({ ...initial, role: null, ver
 export const saveOfficeProfile = (office: AppState["office"]) => import("./market").then(m => m.saveOfficeProfile(office));
 export const loadOfficeDetail = (id: string) => import("./admin-data").then(m => m.loadOfficeDetail(id));
 export const updateOfficeStatus = (id: string, status: string, note: string) => import("./admin-data").then(m => m.updateOfficeStatus(id, status, note));
-export const loadAdminUsers = (q: string, offset: number) => import("./admin-data").then(m => m.loadAdminUsers(q, offset));
+export const loadAdminUsers = (q: string, offset: number, kind: "client" | "office" | "staff" | "" = "") => import("./admin-data").then(m => m.loadAdminUsers(q, offset, kind));
 export const makeOfficeFromUser = (user: string, name: string, city: string, phone: string, approve: boolean) => import("./admin-data").then(m => m.makeOffice(user, name, city, phone, approve));
 export const loadPublicOffice = (id: string) => import("./admin-data").then(m => m.loadPublicOffice(id));
 
