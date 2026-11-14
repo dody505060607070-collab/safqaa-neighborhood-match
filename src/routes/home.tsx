@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, BadgeCheck, ChevronLeft, ClipboardList, Handshake, Inbox, Plus } from "lucide-react";
+import { BadgeCheck, ChevronLeft, Plus } from "lucide-react";
+import { HowItWorks } from "@/components/safqa/how-it-works";
 import { BellLink, Body, BottomNav, DemoTag, Empty, Initials, LinkBtn, Logo, MobileFrame, Section } from "@/components/safqa/ui";
 import { RequestCard } from "@/components/safqa/cards";
 import villa from "@/assets/villa.webp";
@@ -11,7 +12,7 @@ import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 import { useT } from "@/lib/prefs";
 
-export const Route = createFileRoute("/home")({ head: () => seo("الرئيسية", "اطلب عقارك الجديد وتابع العروض الواردة من المكاتب."), component: HomePage });
+export const Route = createFileRoute("/home")({ head: () => seo("الرئيسية", "اطلب عقارك الجديد وتواصل مباشرة مع مكاتب مدينتك."), component: HomePage });
 function HomePage() {
   const app = useApp();
   const t = useT();
@@ -32,12 +33,7 @@ function HomePage() {
             <Link to="/requests/new/type" className="press anim-fade-up [animation-delay:500ms] inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[14px] bg-primary px-4 text-sm font-semibold sm:px-5 sm:text-base text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
           </div>
         </div>
-        <div className="flex items-center justify-between rounded-[18px] border bg-card p-4 text-center text-xs">
-          {[[ClipboardList, "قدّم طلبك"], [Inbox, "استقبل العروض"], [Handshake, "اختر الأنسب"]].map(([I, l], i) => {
-            const Icon = I as typeof Inbox;
-            return <div key={i} className="flex items-center gap-3">{i > 0 && <ArrowLeft className="size-4 text-muted-foreground" />}<div className="flex flex-col items-center gap-1"><Icon className="anim-float size-7 text-foreground/80" style={{ animationDelay: `${i * 400}ms` }} strokeWidth={1.4} />{t(l as string)}</div></div>;
-          })}
-        </div>
+        <HowItWorks />
         <div data-reveal className="space-y-2">
           <p className="flex items-center gap-2 text-sm font-semibold"><span className="size-2 animate-pulse rounded-full bg-success" />أحدث الطلبات على صفقة <span className="text-xs font-normal text-muted-foreground">(بيانات تجريبية)</span></p>
           <Marquee>{app.requests.filter((r) => r.status === "active").map((r) => (
@@ -45,7 +41,7 @@ function HomePage() {
         </div>
         <Section title="طلبك النشط" action={active.length > 1 ? <Link to="/requests" className="text-sm text-primary">عرض الكل</Link> : undefined}>
           {!app.ready ? <div className="skeleton h-28" /> : latest ? <RequestCard r={latest} offers={app.offers.filter((o) => o.requestId === latest.id && o.status !== "withdrawn").length} /> :
-            <Empty title="لا يوجد طلب نشط" desc="قدّم طلبك الأول وستصلك العروض المناسبة" action={<LinkBtn to="/requests/new/type">طلب جديد</LinkBtn>} />}
+            <Empty title="لا يوجد طلب نشط" desc="قدّم طلبك الأول وستتواصل معك مكاتب مدينتك" action={<LinkBtn to="/requests/new/type">طلب جديد</LinkBtn>} />}
         </Section>
         <Section title="مكاتب في منطقتك" action={<DemoTag />}>
           {OFFICES.slice(0, 2).map((o) => (
@@ -56,7 +52,7 @@ function HomePage() {
             </Link>
           ))}
         </Section>
-        <Link to="/partner" className="block rounded-[18px] bg-ink p-5 text-ink-foreground"><p className="font-bold text-gold">هل تمثّل مكتبًا عقاريًا؟</p><p className="mt-1 text-sm opacity-80">انضم كشريك واستقبل طلبات العملاء في نطاقك</p></Link>
+        <Link to="/partner" className="block rounded-[18px] bg-ink p-5 text-ink-foreground"><p className="font-bold text-gold">هل تمثّل مكتبًا عقاريًا؟</p><p className="mt-1 text-sm opacity-80">انضم كشريك واستقبل طلبات مدينتك على واتساب وداخل التطبيق</p></Link>
       </Body>
       <BottomNav />
     </MobileFrame>
