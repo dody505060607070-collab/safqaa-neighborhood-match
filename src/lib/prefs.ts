@@ -68,16 +68,19 @@ export function translate(s: string, lang: Lang): string {
   const exact = additional[s]?.[lang] ?? dictionary[s]; if (exact) return exact;
   const trimmed = s.trim(); const translation = additional[trimmed]?.[lang] ?? dictionary[trimmed];
   if (translation) return s.replace(trimmed, translation);
+  const count = trimmed.match(/^([+\d,.]+)\s+(عروض|عرض|طلب|طلبات|اليوم)$/);
+  if (count) return `${count[1]} ${translate(count[2] === 'عرض' ? 'عروض' : count[2] === 'طلب' ? 'طلبات' : count[2] ?? '', lang)}`;
   return s;
 }
 export function translateNode(node: ReactNode, lang: Lang): ReactNode {
   if (typeof node === 'string') return translate(node, lang);
   if (Array.isArray(node)) return Children.map(node, n => translateNode(n, lang));
   if (isValidElement(node)) {
-    const element = node as ReactElement<{ children?: ReactNode; placeholder?: string; title?: string; 'aria-label'?: string; 'data-user-content'?: boolean; 'data-no-translate'?: boolean }>;
+    const element = node as ReactElement<{ children?: ReactNode; value?: string; placeholder?: string; title?: string; 'aria-label'?: string; 'data-user-content'?: boolean; 'data-no-translate'?: boolean }>;
     const props = element.props;
     if (props['data-user-content'] || props['data-no-translate']) return node;
-    return cloneElement(element, { ...props, ...('children' in props ? { children: translateNode(props.children, lang) } : {}), ...(props.placeholder ? { placeholder: translate(props.placeholder, lang) } : {}), ...(props.title ? { title: translate(props.title, lang) } : {}), ...(props['aria-label'] ? { 'aria-label': translate(props['aria-label'], lang) } : {}) });
+    const optionValue = node.type === 'option' && props.value === undefined && typeof props.children === 'string' ? { value: props.children } : {};
+    return cloneElement(element, { ...props, ...optionValue, ...('children' in props ? { children: translateNode(props.children, lang) } : {}), ...(props.placeholder ? { placeholder: translate(props.placeholder, lang) } : {}), ...(props.title ? { title: translate(props.title, lang) } : {}), ...(props['aria-label'] ? { 'aria-label': translate(props['aria-label'], lang) } : {}) });
   }
   return node;
 }

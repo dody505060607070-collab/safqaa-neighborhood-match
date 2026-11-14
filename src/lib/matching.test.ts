@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { officeCanReceive, trialEnd, type MatchOffice, type MatchRequest } from "./matching";
+import { officeCanReceive, officeHistoryAccess, trialEnd, type MatchOffice, type MatchRequest } from "./matching";
 
 const req: MatchRequest = { city: "بريدة", districts: ["الريان", "سلطانة"], type: "apartment", purpose: "rent", status: "active" };
 const buraydah: MatchOffice = { status: "approved", entitlement: "trial_active", coverage: [{ city: "بريدة", districts: ["الريان"] }], types: ["apartment"], purposes: ["rent"] };
@@ -17,4 +17,14 @@ describe("request distribution", () => {
     expect(officeCanReceive(buraydah, { ...req, districts: "all" })).toBe(true));
   it("purpose must match", () => expect(officeCanReceive(buraydah, { ...req, purpose: "buy" })).toBe(false));
   it("trial lasts 14 days", () => expect(trialEnd("2026-11-01T00:00:00.000Z")).toBe("2026-11-15T00:00:00.000Z"));
+  it('revoked offices cannot read existing customer history', () => {
+    expect(officeHistoryAccess('suspended')).toBe(false);
+    expect(officeHistoryAccess('rejected')).toBe(false);
+    expect(officeHistoryAccess('needs_info')).toBe(false);
+    expect(officeHistoryAccess('pending')).toBe(false);
+  });
+  it('approved offices retain history when their subscription expires', () => {
+    expect(officeHistoryAccess('approved')).toBe(true);
+    expect(officeCanReceive({ ...buraydah, entitlement: 'expired' }, req)).toBe(false);
+  });
 });
