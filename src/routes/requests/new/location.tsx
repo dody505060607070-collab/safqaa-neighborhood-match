@@ -28,7 +28,7 @@ function Step() {
       <div className="flex flex-wrap gap-2">{Object.keys(REGIONS).map((r) => <Chip key={r} active={draft.region === r} onClick={() => up({ region: r, city: undefined, districts: [] } as never)}>{r}</Chip>)}</div>
       {cities.length > 0 && <><h3 className="font-semibold">المدينة</h3>
         <input value={cityQuery} onChange={e => setCityQuery(e.target.value)} placeholder="ابحث عن مدينة أو قرية" aria-label="بحث المدن" className="h-12 w-full rounded-xl border bg-card px-4" />
-        <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">{cities.filter(c => c.includes(cityQuery)).map((c) => <Chip key={c} active={draft.city === c} onClick={() => up({ city: c, districts: [], allDistricts: false })}>{c}</Chip>)}</div></>}
+        <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">{cities.filter(c => c.includes(cityQuery) || t(c).toLocaleLowerCase().includes(cityQuery.toLocaleLowerCase())).map((c) => <Chip key={c} active={draft.city === c} onClick={() => up({ city: c, districts: [], allDistricts: false })}>{c}</Chip>)}</div></>}
       {draft.city && <>
         <h3 className="font-semibold">الأحياء</h3>
         <Btn variant="outline" onClick={() => setOpen(true)} className="justify-start gap-2 px-4 text-muted-foreground"><Search className="size-5" />{t('ابحث واختر الأحياء')}</Btn>
