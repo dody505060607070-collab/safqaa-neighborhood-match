@@ -183,6 +183,13 @@
       "when": 1794622236739,
       "tag": "0025_admin_operations_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1794622301828,
+      "tag": "0026_morning_report_queue",
+      "breakpoints": true
     }
   ]
 }

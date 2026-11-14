@@ -346,6 +346,50 @@ export type Database = {
         }
         Relationships: []
       }
+      morning_deliveries: {
+        Row: {
+          accepted_at: string | null
+          config_id: string
+          created_at: string
+          day: string
+          error: string | null
+          id: string
+          payload: string
+          phone: string
+          state: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          config_id: string
+          created_at?: string
+          day: string
+          error?: string | null
+          id?: string
+          payload: string
+          phone: string
+          state?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          config_id?: string
+          created_at?: string
+          day?: string
+          error?: string | null
+          id?: string
+          payload?: string
+          phone?: string
+          state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "morning_deliveries_config_id_fkey"
+            columns: ["config_id"]
+            isOneToOne: false
+            referencedRelation: "admin_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string
