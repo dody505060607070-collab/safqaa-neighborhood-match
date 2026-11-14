@@ -116,3 +116,7 @@ export const updateContract = (...args: Parameters<typeof import('./admin-operat
 export const decideReport = (...args: Parameters<typeof import('./admin-operations').decideReport>) => import('./admin-operations').then(m => m.decideReport(...args));
 export const createMarketReport = (...args: Parameters<typeof import('./admin-operations').createReport>) => import('./admin-operations').then(m => m.createReport(...args));
 export const loadMatchReasons = (id: string) => import('./admin-operations').then(m => m.matchReasons(id));
+export const loadTickets = () => import('./support').then(m=>m.listTickets());
+export const updateSupportTicket = (...args: Parameters<typeof import('./support').updateTicket>) => import('./support').then(m=>m.updateTicket(...args));
+export const loadTicketConversation = (id:string) => import('./support').then(m=>m.ticketConversation(id));
+export const rateSupportTicket = (...args: Parameters<typeof import('./support').rateTicket>) => import('./support').then(m=>m.rateTicket(...args));

@@ -32,10 +32,11 @@ const NAV = [
   ["/admin/support", LifeBuoy, "الشكاوى والدعم", "شكاوى المستخدمين وتذاكرهم، والرد عليها."],
   ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
   ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
+  ["/admin/workspace", ListTodo, "ساحة المتابعة", ""],
 ] as const;
 void ListTodo; void Eye;
 const NAV_GROUPS = [
-  { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights'] },
+  { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights', '/admin/workspace'] },
   { label: 'المكاتب والطلبات', paths: ['/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
   { label: 'التعاقد والاشتراكات', paths: ['/admin/contracts', '/admin/billing', '/admin/operations'] },
   { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp'] },
@@ -53,9 +54,11 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const [q, setQ] = useState("");
   const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
   const hits = q.trim() ? NAV.filter(([, , l]) => t(l).toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()) || l.includes(q.trim())) : [];
+  const officeHits=q.trim()?app.adminOffices.filter(o=>[o.name,o.city,o.phone].some(v=>v.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()))).slice(0,8):[];
   const go = () => {
     const s = q.trim(); if (!s) return;
     if (/^sf-?\d+/i.test(s)) void nav({ to: "/admin/requests", search: { q: s.toUpperCase() } as never });
+    else if (officeHits[0]) void nav({to:'/admin/offices/$id',params:{id:officeHits[0].user_id}});
     else if (hits[0]) void nav({ to: hits[0][0] as never });
     else void nav({ to: "/admin/requests", search: { q: s } as never });
     setQ("");
@@ -82,7 +85,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
             <form onSubmit={(e) => { e.preventDefault(); go(); }} className="relative w-full max-w-[600px]">
               <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ابحث عن طلب، مكتب، أو صفحة...')} aria-label={t('بحث')} className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
-              {hits.length > 0 && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-[14px] border bg-card p-1 shadow-lg">{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-[10px] px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
+              {(hits.length > 0 || officeHits.length>0) && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-lg border bg-card p-1 shadow-lg">{officeHits.map(o=><li key={o.user_id}><Link to="/admin/offices/$id" params={{id:o.user_id}} onClick={()=>setQ('')} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{o.name} · {o.city}</Link></li>)}{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
             </form>
             <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
             <div className="ms-auto flex max-w-full flex-wrap items-center gap-3">{tn(actions)}
