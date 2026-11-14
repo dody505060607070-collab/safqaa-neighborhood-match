@@ -6,7 +6,16 @@ import { seo } from "@/lib/seo";
 import { accountDestination, needsPhoneCompletion } from "@/lib/auth-access";
 import { useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/")({ head: () => seo("عقارك يبدأ بطلب", "صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية.", "/"), component: Splash });
+import openingLogo from "@/assets/safqa-logo-clear.webp";
+
+export const Route = createFileRoute("/")({
+  head: () => {
+    const page = seo("عقارك يبدأ بطلب", "صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية.", "/");
+    // The opening is built from the logo, so fetch it as early as possible.
+    return { ...page, links: [...page.links, { rel: "preload", as: "image", href: openingLogo, type: "image/webp", fetchPriority: "high" }] };
+  },
+  component: Splash,
+});
 
 function Splash() {
   const app = useApp();
