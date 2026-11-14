@@ -74,11 +74,20 @@ function load() {
 }
 export function setState(fn: (s: AppState) => Partial<AppState>) {
   if (isDesignPreview()) return;
-  state = { ...state, ...fn(state) };
+  const patch = fn(state);
+  // Nothing actually changed: skip re-rendering every screen.
+  if ((Object.keys(patch) as (keyof AppState)[]).every((k) => patch[k] === state[k])) return;
+  state = { ...state, ...patch };
   persistSoon();
   subs.forEach((f) => f());
 }
 export const getState = () => state;
+/** Keep only fields whose content differs, so background refreshes with identical data cause no re-render. */
+export function changedOnly(next: Partial<AppState>, current: AppState = state): Partial<AppState> {
+  const out: Partial<AppState> = {};
+  for (const k of Object.keys(next) as (keyof AppState)[]) if (next[k] !== current[k] && JSON.stringify(next[k]) !== JSON.stringify(current[k])) (out as Record<string, unknown>)[k] = next[k];
+  return out;
+}
 export function replaceState(next: AppState) { if (isDesignPreview()) return; state = next; persistSoon(); subs.forEach((f) => f()); }
 export function subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; }
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }

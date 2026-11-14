@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { getState, setState } from "./store";
+import { changedOnly, getState, setState } from "./store";
 import type { Tables } from "@/integrations/supabase/types";
 import { toE164 } from './phone';
 import { taskDetails } from './task-details';
@@ -9,7 +9,7 @@ export type AdminEmployee = Tables<'admin_employees'>;
 export type TaskDelivery = Tables<'task_deliveries'>;
 export async function loadWork() {
   const uid = getState().cloudUser;
-  if (!uid) { setState(() => ({ team: [], tasks: [], employees: [], taskDeliveries: [] })); return; }
+  if (!uid) { setState((s) => changedOnly({ team: [], tasks: [], employees: [], taskDeliveries: [] }, s)); return; }
   const members = await supabase.from("office_members").select("*").order("created_at");
   if (members.error) throw new Error("تعذّر تحميل الفريق والمهام");
   const tasks: WorkTask[] = [];
@@ -21,7 +21,7 @@ export async function loadWork() {
   }
   const [employees, deliveries] = await Promise.all([supabase.from('admin_employees').select('*').order('created_at'), supabase.from('task_deliveries').select('*').order('created_at', { ascending: false }).limit(500)]);
   if (employees.error || deliveries.error) throw new Error('تعذّر تحميل الموظفين والإرسال');
-  if (getState().cloudUser === uid) setState(() => ({ team: members.data, tasks, employees: employees.data ?? [], taskDeliveries: deliveries.data ?? [] }));
+  if (getState().cloudUser === uid) setState((s) => changedOnly({ team: members.data, tasks, employees: employees.data ?? [], taskDeliveries: deliveries.data ?? [] }, s));
 }
 export async function saveEmployee(input: { id?: string; name: string; phone: string; job_title: string; active: boolean }) {
   const phone = toE164(input.phone);
