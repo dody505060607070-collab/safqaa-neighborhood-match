@@ -31,7 +31,8 @@ async function onSignedIn(id: string, email: string | undefined, authPhone?: str
     const raw = stateResult.data?.data as Partial<AppState> | undefined;
     const saved = raw ? (({ requests: _r, offers: _o, threads: _t, ...rest }) => rest)(raw) : null;
     const local = getState();
-    const intent = local.cloudUser && local.cloudUser !== id ? null : local.role;
+    const explicit = local.roleIntent === 'office' || local.roleIntent === 'client';
+    const intent = explicit ? local.roleIntent : local.cloudUser && local.cloudUser !== id ? null : local.role;
     if (local.cloudUser !== id) clearAccountState();
     const base = getState();
     const confirmed = authPhone ? toE164('+' + authPhone.replace(/^\+/, '')) : null;
@@ -42,7 +43,7 @@ async function onSignedIn(id: string, email: string | undefined, authPhone?: str
       phone: confirmed ? (confirmed.startsWith('+966') ? confirmed.slice(4) : confirmed) : saved?.phone ?? null,
       team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
       verified: true, cloudUser: id, afterAuth: local.afterAuth,
-      role: accountRole(isAdmin, saved?.role, Boolean(profile), intent),
+      role: accountRole(isAdmin, saved?.role, Boolean(profile), intent, explicit), roleIntent: null,
     });
   } finally { applying = false; }
   startMarket(id);

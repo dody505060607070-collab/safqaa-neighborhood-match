@@ -11,3 +11,6 @@ it('return destination cannot be an external URL or auth loop', () => { expect(a
 it('real office record restores office account even on a new device', () => { expect(accountRole(false, undefined, true, 'client')).toBe('office'); });
 it('client editable admin role never grants administration', () => { expect(accountRole(false, 'admin', false, 'admin')).toBe('client'); });
 it('a customer converted to an office by the admin opens as an office', () => { expect(accountRole(false, 'client', true)).toBe('office'); });
+it('choosing office before sign-in opens an office account even if it was saved as a customer before', () => { expect(accountRole(false, 'client', false, 'office', true)).toBe('office'); });
+it('choosing customer before sign-in opens a customer account even if office was chosen before', () => { expect(accountRole(false, 'office', false, 'client', true)).toBe('client'); });
+it('an explicit customer choice never hides a real office record', () => { expect(accountRole(false, 'client', true, 'client', true)).toBe('office'); });

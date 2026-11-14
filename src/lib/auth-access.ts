@@ -8,8 +8,11 @@ export function accountDestination(role: string | null, status: string, afterAut
   return status === 'approved' ? '/office/home' : status === 'none' ? '/partner' : '/office/verification';
 }
 
-export function accountRole(staff: boolean, savedRole: string | null | undefined, hasOffice: boolean, intendedRole?: string | null): 'admin' | 'office' | 'client' {
+export function accountRole(staff: boolean, savedRole: string | null | undefined, hasOffice: boolean, intendedRole?: string | null, explicitChoice = false): 'admin' | 'office' | 'client' {
   if (staff) return 'admin';
-  if (hasOffice || savedRole === 'office') return 'office';
+  if (hasOffice) return 'office';
+  // A choice made on the account-type screen right before signing in beats an older saved choice.
+  if (explicitChoice && (intendedRole === 'office' || intendedRole === 'client')) return intendedRole;
+  if (savedRole === 'office') return 'office';
   return savedRole === 'client' ? 'client' : intendedRole === 'office' ? 'office' : 'client';
 }
