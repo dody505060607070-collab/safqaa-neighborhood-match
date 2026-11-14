@@ -65,4 +65,3 @@ use the editor.
 - Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
 - Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
 - Performance: store skips unchanged data and batches saves; hidden tabs pause refreshes; big location data loads only where needed (see src/lib/AGENTS.md).
-- Admin user directory and client-to-office conversion go through staff-only RPCs (admin_users_list, admin_make_office) via store wrappers; a converted account becomes an office because office_profiles outranks the saved client role.
