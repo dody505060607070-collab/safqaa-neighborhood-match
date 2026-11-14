@@ -7,7 +7,7 @@ import type { PropType } from "@/lib/matching";
 import { DemoTag, IconTile, Pill } from "./ui";
 import apt from "@/assets/apartment.jpg";
 
-export const typeIcon = (t: PropType) => ({ apartment: Building2, villa: Home, floor: Building, land: LandPlot, office: Building, shop: Store })[t];
+export const typeIcon = (t: PropType) => ({ apartment: Building2, villa: Home, floor: Building, land: LandPlot, office: Building, shop: Store } as Record<string, typeof Building2>)[t] ?? Building2;
 export const statusPill = (s: Req["status"]) =>
   s === "active" ? <Pill tone="success">نشط</Pill> : s === "closed" ? <Pill>مغلق</Pill> : s === "expired" ? <Pill tone="danger">منتهي</Pill> : <Pill tone="gold">مسودة</Pill>;
 

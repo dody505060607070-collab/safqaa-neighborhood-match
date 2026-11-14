@@ -3,10 +3,13 @@ import { SEED_OFFERS, SEED_PROPERTIES, SEED_REQUESTS, SEED_THREADS, type Offer, 
 import type { OfficeStatus, Entitlement } from "./matching";
 import type { TeamMember, WorkTask, AdminEmployee, TaskDelivery } from "./work";
 import type { AdminOffice } from './admin-data';
+import type { CatalogOption } from './catalog-rules';
+import { isDesignPreview } from './design-preview';
 
 export type Role = "client" | "office" | "admin";
 export interface Draft { submissionId?: string; category?: "سكني" | "تجاري"; title?: string; attachments?: string[]; purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
 export interface AppState {
+  catalogOptions: CatalogOption[];
   role: Role | null; phone: string | null; verified: boolean; name: string; email: string;
   requests: Req[]; offers: Offer[]; threads: Thread[]; properties: Property[];
   favorites: string[]; phoneShares: Record<string, string | null>; // officeId -> consent ISO or null (stopped)
@@ -23,6 +26,7 @@ export interface AppState {
 }
 const emptyDraft: Draft = { districts: [], features: [] };
 const initial: AppState = {
+  catalogOptions: [],
   role: null, phone: null, verified: false, name: "عبدالعزيز", email: "",
   requests: SEED_REQUESTS, offers: SEED_OFFERS, threads: SEED_THREADS, properties: SEED_PROPERTIES,
   favorites: [], phoneShares: {}, draft: emptyDraft, afterAuth: null,
@@ -39,16 +43,25 @@ const subs = new Set<() => void>();
 function load() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
+  if (isDesignPreview()) {
+    authChecked = true;
+    const officeView = location.pathname.startsWith('/office/') || new URLSearchParams(location.search).get('previewRole') === 'office';
+    state = { ...initial, name: 'حساب توضيحي · بيانات تجريبية', role: officeView ? 'office' : 'client', verified: true, cloudUser: null,
+      office: { ...initial.office, name: 'مكتب صفقة · بيانات تجريبية', status: 'approved', entitlement: 'trial_active', coverage: [{ city: 'بريدة', districts: 'all' }], types: ['apartment','villa'], purposes: ['rent','buy'] },
+      draft: { purpose: 'rent', type: 'apartment', region: 'القصيم', city: 'بريدة', districts: ['الريان'], min: 25000, max: 35000, rooms: 3, baths: 2, features: ['مصعد'], submissionId: 'SF-1024' } };
+    subs.forEach(f => f()); return;
+  }
   try { const raw = localStorage.getItem(KEY); state = raw ? { ...initial, ...JSON.parse(raw) } : { ...state }; } catch { state = { ...state }; }
   subs.forEach((f) => f());
 }
 export function setState(fn: (s: AppState) => Partial<AppState>) {
+  if (isDesignPreview()) return;
   state = { ...state, ...fn(state) };
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }
   subs.forEach((f) => f());
 }
 export const getState = () => state;
-export function replaceState(next: AppState) { state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
+export function replaceState(next: AppState) { if (isDesignPreview()) return; state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
 export function subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; }
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {
@@ -91,3 +104,6 @@ export const saveOfficeProfile = (office: AppState["office"]) => import("./marke
 export const loadOfficeDetail = (id: string) => import("./admin-data").then(m => m.loadOfficeDetail(id));
 export const updateOfficeStatus = (id: string, status: string, note: string) => import("./admin-data").then(m => m.updateOfficeStatus(id, status, note));
 export const loadPublicOffice = (id: string) => import("./admin-data").then(m => m.loadPublicOffice(id));
+
+export const refreshCatalog = () => import("./catalog").then(m => m.loadCatalog());
+export const saveRequestOption = (input: CatalogOption) => import("./catalog").then(m => m.saveCatalogOption(input));

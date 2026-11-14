@@ -497,6 +497,39 @@ export type Database = {
         }
         Relationships: []
       }
+      request_catalog_options: {
+        Row: {
+          active: boolean
+          id: string
+          kind: string
+          label_ar: string
+          label_en: string
+          label_ur: string
+          parent: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          id: string
+          kind: string
+          label_ar: string
+          label_en?: string
+          label_ur?: string
+          parent?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          kind?: string
+          label_ar?: string
+          label_en?: string
+          label_ur?: string
+          parent?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           created_at: string

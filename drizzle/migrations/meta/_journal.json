@@ -134,6 +134,27 @@
       "when": 1794583392699,
       "tag": "0018_phone_login_existing_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1794619374379,
+      "tag": "0019_request_catalog_options",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1794619849300,
+      "tag": "0020_restrict_private_lookup_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1794620168947,
+      "tag": "0021_preserve_trigger_distribution_authority",
+      "breakpoints": true
     }
   ]
 }

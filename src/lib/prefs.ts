@@ -1,7 +1,11 @@
-import { useSyncExternalStore, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, cloneElement, useSyncExternalStore, type ReactNode, type ReactElement } from "react";
 import SCREENS_EN from "./i18n-en.json";
+import SCREENS_UR from './i18n-ur.json';
+import LOCATION_EN from './location-labels-en.json';
+import { isDesignPreview } from './design-preview';
 
-export type Lang = "ar" | "en";
+export type Lang = "ar" | "en" | "ur";
+export const langDirection = (lang: Lang) => lang === 'en' ? 'ltr' : 'rtl';
 export type Theme = "light" | "dark";
 export interface UiPrefs { lang: Lang; theme: Theme }
 const KEY = "safqa-ui-v1";
@@ -13,18 +17,18 @@ const subs = new Set<() => void>();
 function apply() {
   if (typeof document === "undefined") return;
   const h = document.documentElement;
-  h.lang = prefs.lang; h.dir = prefs.lang === "ar" ? "rtl" : "ltr";
+  h.lang = prefs.lang; h.dir = langDirection(prefs.lang);
   h.classList.toggle("dark", prefs.theme === "dark");
 }
 /** Call from an effect on the client only. */
 export function loadUiPrefs() {
   if (loaded) return; loaded = true;
-  try { const raw = localStorage.getItem(KEY); if (raw) prefs = { ...DEFAULTS, ...JSON.parse(raw) }; } catch { /* ignore */ }
+  try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); prefs = { lang: ['ar','en','ur'].includes(p.lang) ? p.lang : 'ar', theme: p.theme === 'dark' ? 'dark' : 'light' }; } } catch { /* ignore */ }
   apply(); subs.forEach((f) => f());
 }
 export function setUiPrefs(p: Partial<UiPrefs>) {
   prefs = { ...prefs, ...p };
-  try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* ignore */ }
+  try { if (!isDesignPreview()) localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* ignore */ }
   apply(); subs.forEach((f) => f());
 }
 export function useUiPrefs(): UiPrefs {
@@ -36,6 +40,8 @@ const EN: Record<string, string> = {
   'سجل إرسال واتساب': 'WhatsApp send history', 'إرسال المهمة مجددًا': 'Resend task', 'توقف الإرسال بعد المحاولات؛ أعد الإرسال يدويًا': 'Retries exhausted; resend manually', 'تمت معالجة طلب الإرسال؛ راجع السجل': 'Send request processed; check history', 'إعادة الإرسال قد تكرر رسالة وصلت بالفعل. هل تريد المتابعة؟': 'Resending may duplicate a received message. Continue?',
   'الموظفون': 'Employees', 'الموظفون والمهام': 'Employees & tasks', 'مهام مفتوحة': 'Open tasks', 'مهام مكتملة': 'Completed tasks', 'مهمة جديدة': 'New task', 'تعديل المهمة': 'Edit task', 'إضافة موظف': 'Add employee', 'تعديل الموظف': 'Edit employee', 'اسم الموظف': 'Employee name', 'المسمى الوظيفي (اختياري)': 'Job title (optional)', 'تفاصيل المهمة': 'Task details', 'مهمة عاجلة': 'Urgent task', 'روابط (اختياري)': 'Links (optional)', 'صورة أو ملف (اختياري)': 'Image or file (optional)', 'حفظ المهمة': 'Save task', 'حفظ الموظف': 'Save employee', 'بحث المهام': 'Search tasks', 'غير محدد': 'Unassigned', 'عاجلة': 'Urgent', 'قيد العمل': 'In progress', 'مفتوحة': 'Open', 'مكتملة': 'Completed', 'لا توجد مهام': 'No tasks', 'لا يوجد موظفون': 'No employees', 'نشط': 'Active', 'غير نشط': 'Inactive', 'تلقائية': 'Automatic', 'بانتظار إرسال واتساب': 'WhatsApp send pending', 'قبله خادم واتساب · الوصول غير مؤكد': 'Accepted by WhatsApp server · delivery unconfirmed', 'المهام': 'Tasks', 'المسؤول': 'Assignee', 'موعد المهمة': 'Due date', 'إزالة المرفقات': 'Remove attachments', 'إغلاق': 'Close',
   ...(SCREENS_EN as Record<string, string>),
+  ...(LOCATION_EN as Record<string, string>),
+  'شقة': 'Apartment', 'فيلا': 'Villa', 'دور': 'Floor', 'أرض': 'Land', 'مكتب': 'Office', 'محل': 'Shop', 'الغرض من الطلب': 'Request purpose', 'نوع العقار': 'Property type', 'أنواع العقار': 'Property types', 'المنطقة': 'Region', 'ابحث عن مدينة أو قرية': 'Search city or village', 'بحث المدن': 'Search cities', 'خريطة توضيحية': 'Illustrative map', 'بيانات تجريبية': 'Demo data', 'خيارات الطلبات': 'Request options', 'معاينة الشكل': 'Page preview', 'حفظ': 'Save', 'حذف': 'Delete', 'الاسم بالعربية': 'Arabic name', 'الاسم بالإنجليزية': 'English name', 'الاسم بالأردو': 'Urdu name', 'بحث الخيارات': 'Search options', 'الضرورية فقط': 'Necessary only', 'قبول التحليلات': 'Accept analytics', 'ملفات الارتباط': 'Cookies',
   "الرئيسية": "Home", "طلباتي": "My requests", "الرسائل": "Messages", "حسابي": "Account", "الطلبات": "Requests", "عروضي": "My offers", "عقاراتي": "Properties",
   "الإشعارات": "Notifications", "عرض كل الإشعارات": "View all notifications", "لا توجد إشعارات": "No notifications", "رسالة جديدة": "New message",
   "تعديل البيانات": "Edit profile", "الخصوصية والإشعارات": "Privacy & notifications", "لوحة المكتب": "Office dashboard", "سجّل مكتبك العقاري": "Register your office",
@@ -46,10 +52,31 @@ const EN: Record<string, string> = {
 };
 export function useT() {
   const { lang } = useUiPrefs();
-  return (s: string) => (lang === "en" ? EN[s] ?? s : s);
+  return (s: string) => translate(s, lang);
+}
+export function translate(s: string, lang: Lang): string {
+  if (lang === 'ar') return s;
+  if (typeof window !== 'undefined') {
+    try { const raw = localStorage.getItem('safqa-state-v1'); const option = raw ? JSON.parse(raw).catalogOptions?.find((o: { label_ar: string }) => o.label_ar === s) : null; const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom; } catch { /* missing catalog cache */ }
+  }
+  const dictionary: Record<string, string> = lang === 'ur' ? SCREENS_UR : EN;
+  const exact = dictionary[s]; if (exact) return exact;
+  const trimmed = s.trim(); const translation = dictionary[trimmed];
+  if (translation) return s.replace(trimmed, translation);
+  return s;
+}
+export function translateNode(node: ReactNode, lang: Lang): ReactNode {
+  if (typeof node === 'string') return translate(node, lang);
+  if (Array.isArray(node)) return Children.map(node, n => translateNode(n, lang));
+  if (isValidElement(node) && (typeof node.type === 'string' || node.type === Fragment)) {
+    const element = node as ReactElement<{ children?: ReactNode; placeholder?: string; title?: string; 'aria-label'?: string }>;
+    const props = element.props;
+    return cloneElement(element, { ...props, children: translateNode(props.children, lang), ...(props.placeholder ? { placeholder: translate(props.placeholder, lang) } : {}), ...(props.title ? { title: translate(props.title, lang) } : {}), ...(props['aria-label'] ? { 'aria-label': translate(props['aria-label'], lang) } : {}) });
+  }
+  return node;
 }
 /** Translate a node only when it is a plain string. */
 export function useTn() {
-  const t = useT();
-  return (n: ReactNode) => (typeof n === "string" ? t(n) : n);
+  const { lang } = useUiPrefs();
+  return (n: ReactNode) => translateNode(n, lang);
 }

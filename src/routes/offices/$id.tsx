@@ -21,7 +21,7 @@ function OfficePage() {
   return (
     <MobileFrame>
       <TopBar />
-      <img src={villa} alt="" width={1024} height={768} className="anim-ken mx-6 mb-4 h-44 w-[calc(100%-3rem)] rounded-[18px] object-cover" />
+      <img src={villa} alt="صورة عقار توضيحية، وليست صورة مقر المكتب" width={1024} height={768} className="anim-ken mx-6 mb-4 h-44 w-[calc(100%-3rem)] rounded-[18px] object-cover" />
       <Body>
         <div className="flex flex-col items-center gap-2 text-center"><Initials name={o.name} size={88} /><h1 className="flex items-center gap-1 text-2xl font-bold">{o.name}{o.verified && <BadgeCheck className="size-5 text-gold" aria-label="معتمد" />}</h1>
           <p className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-4" />{o.city}</p>{demo && <DemoTag />}</div>

@@ -2,13 +2,15 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Btn, Card, Chip, Footer, MobileFrame, Steps, TopBar } from "@/components/safqa/ui";
-import { REGIONS, TYPES } from "@/lib/data";
+import { useCatalog } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { saveOfficeProfile, setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/office/setup/coverage")({ head: () => seo("نطاق الخدمة", "المدن والأحياء وأنواع العقار التي تخدمها."), component: () => <RequireAuth role="office"><Coverage /></RequireAuth> });
-const CITIES = Object.values(REGIONS).flatMap((c) => Object.entries(c));
 function Coverage() {
+  const { regions: REGIONS, types: TYPES } = useCatalog();
+  const CITIES = [...new Map(Object.values(REGIONS).flatMap(c => Object.entries(c))).entries()];
+  const [cityQuery, setCityQuery] = useState('');
   const { office, cloudUser } = useApp();
   const nav = useNavigate();
   const [cov, setCov] = useState(office.coverage);
@@ -43,7 +45,8 @@ function Coverage() {
       <TopBar title="نطاق الخدمة" />{!editing && <Steps step={3} total={3} />}
       <Body className="pt-4">
         <h3 className="font-semibold">المدن</h3>
-        <div className="flex flex-wrap gap-2">{CITIES.map(([c]) => <Chip key={c} active={cov.some((x) => x.city === c)} onClick={() => toggleCity(c)}>{c}</Chip>)}</div>
+        <input value={cityQuery} onChange={e => setCityQuery(e.target.value)} placeholder="ابحث عن مدينة أو قرية" aria-label="بحث المدن" className="h-12 w-full rounded-xl border bg-card px-4" />
+        <div className="flex max-h-64 flex-wrap gap-2 overflow-y-auto">{CITIES.filter(([c]) => c.includes(cityQuery)).map(([c]) => <Chip key={c} active={cov.some((x) => x.city === c)} onClick={() => toggleCity(c)}>{c}</Chip>)}</div>
         {cov.map((c) => { const all = CITIES.find(([n]) => n === c.city)?.[1] ?? []; return (
           <Card key={c.city} className="space-y-2"><p className="font-semibold">أحياء {c.city}</p>
             <div className="flex flex-wrap gap-2">

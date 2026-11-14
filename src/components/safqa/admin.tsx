@@ -5,7 +5,8 @@ import { RequireAuth } from "./guards";
 import { Logo, Btn } from "./ui";
 import { Attachments } from './attachments';
 import { asMatchOffice } from "./office";
-import { useT } from "@/lib/prefs";
+import { useT, useTn } from "@/lib/prefs";
+import { LanguagePicker } from './language-picker';
 import { cn } from "@/lib/utils";
 import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { officeCanReceive } from "@/lib/matching";
@@ -25,6 +26,7 @@ const NAV = [
   ["/admin/operations", Wallet, "الاشتراكات والبلاغات", "حالة الاشتراكات والبلاغات الواردة."],
   ["/admin/billing", CreditCard, "الباقات والاشتراكات", "إعداد بسيط للباقات والاشتراكات."],
   ["/admin/preview", LayoutGrid, "معاينة الشكل", "شاهد الشاشات كما يراها المستخدم."],
+  ["/admin/catalog", Building2, "خيارات الطلبات", "أنواع العقار والمدن والأحياء."],
   ["/admin/support", LifeBuoy, "الشكاوى والدعم", "شكاوى المستخدمين وتذاكرهم، والرد عليها."],
   ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
   ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
@@ -37,6 +39,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const path = useRouterState({ select: (s) => s.location.pathname });
   const motionRef = useScrollReveal(path);
   const t = useT();
+  const tn = useTn();
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
@@ -72,7 +75,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن طلب، مكتب، أو صفحة..." aria-label="بحث" className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
               {hits.length > 0 && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-[14px] border bg-card p-1 shadow-lg">{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-[10px] px-3 py-2 text-sm hover:bg-muted">{l}</Link></li>)}</ul>}
             </form>
-            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">الإدارة</span>
+            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
             <div className="ms-auto flex items-center gap-3">{actions}
               <Link to="/admin/insights" aria-label="التنبيهات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
               <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{initials(app.name)}</Link>
@@ -81,10 +84,10 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
           <nav className="flex gap-1 overflow-x-auto px-4 pt-3 md:hidden">{NAV.map(([to, , l]) => <Link key={to} to={to as never} className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm", isActive(to) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{l}</Link>)}</nav>
           <div key={path} className="safqa-page flex flex-1 flex-col px-4 pb-6 md:px-9">
             <div className="mb-8 mt-8 flex items-start gap-4">
-              <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{title}</h1>{subtitle && <p className="mt-3 text-sm text-muted-foreground">{subtitle}</p>}</div>
+              <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{t(title)}</h1>{subtitle && <p className="mt-3 text-sm text-muted-foreground">{t(subtitle)}</p>}</div>
               <DataBadge />
             </div>
-            <main className="flex-1 space-y-5">{children}</main>
+            <main className="flex-1 space-y-5">{tn(children)}</main>
             <footer className="mt-8 flex items-center justify-between gap-4 border-t border-gold/20 pt-5"><Logo size="sm" variant="signature" /><p className="text-xs text-muted-foreground">صفقة / {title}</p></footer>
           </div>
         </div>

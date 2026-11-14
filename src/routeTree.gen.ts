@@ -25,6 +25,7 @@ import { Route as AccountEditRouteImport } from './routes/account/edit'
 import { Route as AccountPrivacyRouteImport } from './routes/account/privacy'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBillingRouteImport } from './routes/admin/billing'
+import { Route as AdminCatalogRouteImport } from './routes/admin/catalog'
 import { Route as AdminContractsRouteImport } from './routes/admin/contracts'
 import { Route as AdminInsightsRouteImport } from './routes/admin/insights'
 import { Route as AdminOfficeAccountsRouteImport } from './routes/admin/office-accounts'
@@ -152,6 +153,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminBillingRoute = AdminBillingRouteImport.update({
   id: '/admin/billing',
   path: '/admin/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCatalogRoute = AdminCatalogRouteImport.update({
+  id: '/admin/catalog',
+  path: '/admin/catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminContractsRoute = AdminContractsRouteImport.update({
@@ -410,6 +416,7 @@ export interface FileRoutesByFullPath {
   '/account/edit': typeof AccountEditRoute
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
+  '/admin/catalog': typeof AdminCatalogRoute
   '/admin/contracts': typeof AdminContractsRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
@@ -476,6 +483,7 @@ export interface FileRoutesByTo {
   '/account/edit': typeof AccountEditRoute
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
+  '/admin/catalog': typeof AdminCatalogRoute
   '/admin/contracts': typeof AdminContractsRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
@@ -543,6 +551,7 @@ export interface FileRoutesById {
   '/account/edit': typeof AccountEditRoute
   '/account/privacy': typeof AccountPrivacyRoute
   '/admin/billing': typeof AdminBillingRoute
+  '/admin/catalog': typeof AdminCatalogRoute
   '/admin/contracts': typeof AdminContractsRoute
   '/admin/insights': typeof AdminInsightsRoute
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
@@ -611,6 +620,7 @@ export interface FileRouteTypes {
     | '/account/edit'
     | '/account/privacy'
     | '/admin/billing'
+    | '/admin/catalog'
     | '/admin/contracts'
     | '/admin/insights'
     | '/admin/office-accounts'
@@ -677,6 +687,7 @@ export interface FileRouteTypes {
     | '/account/edit'
     | '/account/privacy'
     | '/admin/billing'
+    | '/admin/catalog'
     | '/admin/contracts'
     | '/admin/insights'
     | '/admin/office-accounts'
@@ -743,6 +754,7 @@ export interface FileRouteTypes {
     | '/account/edit'
     | '/account/privacy'
     | '/admin/billing'
+    | '/admin/catalog'
     | '/admin/contracts'
     | '/admin/insights'
     | '/admin/office-accounts'
@@ -810,6 +822,7 @@ export interface RootRouteChildren {
   AccountEditRoute: typeof AccountEditRoute
   AccountPrivacyRoute: typeof AccountPrivacyRoute
   AdminBillingRoute: typeof AdminBillingRoute
+  AdminCatalogRoute: typeof AdminCatalogRoute
   AdminContractsRoute: typeof AdminContractsRoute
   AdminInsightsRoute: typeof AdminInsightsRoute
   AdminOfficeAccountsRoute: typeof AdminOfficeAccountsRoute
@@ -974,6 +987,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/billing'
       fullPath: '/admin/billing'
       preLoaderRoute: typeof AdminBillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/catalog': {
+      id: '/admin/catalog'
+      path: '/admin/catalog'
+      fullPath: '/admin/catalog'
+      preLoaderRoute: typeof AdminCatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/contracts': {
@@ -1330,6 +1350,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountEditRoute: AccountEditRoute,
   AccountPrivacyRoute: AccountPrivacyRoute,
   AdminBillingRoute: AdminBillingRoute,
+  AdminCatalogRoute: AdminCatalogRoute,
   AdminContractsRoute: AdminContractsRoute,
   AdminInsightsRoute: AdminInsightsRoute,
   AdminOfficeAccountsRoute: AdminOfficeAccountsRoute,

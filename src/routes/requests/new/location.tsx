@@ -3,12 +3,14 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { Chip, Sheet, Btn } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
-import { REGIONS } from "@/lib/data";
+import { useCatalog } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/requests/new/location")({ head: () => seo("الموقع", "اختر المنطقة ثم المدينة ثم الأحياء."), component: Step });
 function Step() {
+  const { regions: REGIONS } = useCatalog();
+  const [cityQuery, setCityQuery] = useState('');
   const { draft } = useApp();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -23,7 +25,8 @@ function Step() {
       <h3 className="font-semibold">المنطقة</h3>
       <div className="flex flex-wrap gap-2">{Object.keys(REGIONS).map((r) => <Chip key={r} active={draft.region === r} onClick={() => up({ region: r, city: undefined, districts: [] } as never)}>{r}</Chip>)}</div>
       {cities.length > 0 && <><h3 className="font-semibold">المدينة</h3>
-        <div className="flex flex-wrap gap-2">{cities.map((c) => <Chip key={c} active={draft.city === c} onClick={() => up({ city: c, districts: [] })}>{c}</Chip>)}</div></>}
+        <input value={cityQuery} onChange={e => setCityQuery(e.target.value)} placeholder="ابحث عن مدينة أو قرية" aria-label="بحث المدن" className="h-12 w-full rounded-xl border bg-card px-4" />
+        <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">{cities.filter(c => c.includes(cityQuery)).map((c) => <Chip key={c} active={draft.city === c} onClick={() => up({ city: c, districts: [], allDistricts: false })}>{c}</Chip>)}</div></>}
       {draft.city && <>
         <h3 className="font-semibold">الأحياء</h3>
         <button onClick={() => setOpen(true)} className="flex h-12 w-full items-center gap-2 rounded-[12px] border bg-card px-4 text-muted-foreground"><Search className="size-5" />ابحث واختر الأحياء</button>
