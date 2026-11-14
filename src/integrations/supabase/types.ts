@@ -1029,6 +1029,10 @@ export type Database = {
       admin_match_reasons: { Args: { _req: string }; Returns: Json }
       admin_metrics: { Args: never; Returns: Json }
       admin_office_detail: { Args: { _office: string }; Returns: Json }
+      admin_period_metrics: {
+        Args: { _from: string; _to: string }
+        Returns: Json
+      }
       admin_request_matches: {
         Args: never
         Returns: {
