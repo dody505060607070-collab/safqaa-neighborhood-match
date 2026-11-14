@@ -55,7 +55,7 @@ function Verify() {
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead title="أدخل رمز واتساب" sub="أرسلنا رمزًا من 6 أرقام إلى واتساب على رقمك" />
+      <PageHead language={false} title="أدخل رمز واتساب" sub="أرسلنا رمزًا من 6 أرقام إلى واتساب على رقمك" />
       <p className="-mt-3 text-center"><span className="ltr font-semibold">{phoneDisplay(app.phone)}</span></p>
       <Body className="pt-6">
         <div className="flex justify-center gap-2" dir="ltr">

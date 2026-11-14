@@ -34,7 +34,7 @@ function Complete() {
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead title="أكمل بياناتك" sub="خطوة واحدة: اسمك ورقم جوالك" />
+      <PageHead language={false} title="أكمل بياناتك" sub="خطوة واحدة: اسمك ورقم جوالك" />
       <Body>
         <Field label="الاسم" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">

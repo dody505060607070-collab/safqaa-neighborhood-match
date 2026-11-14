@@ -127,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -145,7 +145,7 @@ function RootComponent() {
   useEffect(() => {
     if (isDesignPreview()) {
       const p = new URLSearchParams(location.search); const language = p.get('previewLang');
-      setUiPrefs({ lang: language === 'en' || language === 'ur' ? language : 'ar', theme: p.get('previewTheme') === 'dark' ? 'dark' : 'light' });
+      setUiPrefs({ lang: language === 'en' || language === 'ur' ? language : 'ar', theme: p.get('previewTheme') === 'light' ? 'light' : 'dark' });
       return;
     }
     startCloudSync(); loadUiPrefs(); startCatalog();

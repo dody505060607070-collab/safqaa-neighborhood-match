@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Inbox, MapPinned, MessageCircle } from "lucide-react";
-import { Body, Btn, Card, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
+import { BackButton, Body, Btn, Card, Footer, MobileFrame, PageHead } from "@/components/safqa/ui";
+import { LanguagePicker } from "@/components/safqa/language-picker";
 import villa from "@/assets/villa.webp";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
@@ -17,10 +18,10 @@ function Partner() {
   };
   return (
     <MobileFrame>
-      <div className="relative h-56 overflow-hidden"><img src={villa} alt="" width={1024} height={768} className="anim-ken h-full w-full object-cover" /><div className="absolute start-2 top-2 rounded-full bg-card/80"><TopBar /></div></div>
-      <div className="-mt-6 rounded-t-[28px] bg-background pt-4"><PageHead title="انضم كشريك" sub="طلبات عقارية من منطقتك" /></div>
+      <div className="relative h-56 overflow-hidden"><img src={villa} alt="" width={1024} height={768} className="anim-ken h-full w-full object-cover" /><div className="absolute inset-x-3 top-3 flex items-center justify-between"><span className="rounded-full bg-card/85 backdrop-blur"><BackButton /></span><LanguagePicker /></div></div>
+      <div className="-mt-6 rounded-t-[28px] bg-background pt-4"><PageHead language={false} title="انضم كشريك" sub="طلبات عقارية من منطقتك" /></div>
       <Body>
-        {[[Inbox, "طلبات مطابقة لنطاقك", "تصلك الطلبات في المدن والأحياء وأنواع العقار التي تخدمها فقط"], [MapPinned, "حدد نطاق خدمتك", "اختر المدن والأحياء أو كل أحياء المدينة"], [MessageCircle, "تواصل مباشر", "محادثة مع العميل حول طلبه، ورقمه يظهر بموافقته"], [BadgeCheck, "شارة مكتب معتمد", "بعد التحقق من السجل التجاري ورخصة فال"]].map(([I, t, d], i) => {
+        {[[Inbox, "طلبات مطابقة لنطاقك", "تصلك الطلبات في المدن والأحياء وأنواع العقار التي تخدمها فقط"], [MapPinned, "حدد مدينتك", "اختر المنطقة والمدينة التي تخدمها فقط"], [MessageCircle, "تنبيه فوري على واتساب", "يصلك كل طلب جديد في مدينتك على واتساب وداخل التطبيق"], [MessageCircle, "تواصل مباشر", "تواصل مع العميل حول طلبه، ورقمه يظهر بموافقته"], [BadgeCheck, "شارة مكتب معتمد", "بعد التحقق من رخصة فال"]].map(([I, t, d], i) => {
           const Icon = I as typeof Inbox;
           return <Card key={i} className="flex gap-3"><Icon className="size-7 shrink-0 text-gold" strokeWidth={1.4} /><div><p className="font-bold">{t as string}</p><p className="text-sm text-muted-foreground">{d as string}</p></div></Card>;
         })}

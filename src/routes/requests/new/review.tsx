@@ -45,7 +45,7 @@ function Review() {
   return (
     <MobileFrame>
       <TopBar backTo="/requests/new/details" />
-      <PageHead title="راجع طلبك" sub="تأكد من تفاصيل طلبك قبل الإرسال" />
+      <PageHead language={false} title="راجع طلبك" sub="تأكد من تفاصيل طلبك قبل الإرسال" />
       <Body className="pt-3">
         <Card><div className="flex justify-between"><h3 className="font-bold">نوع الطلب</h3><Edit to="/requests/new/type" /></div>
           <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} /></Card>
