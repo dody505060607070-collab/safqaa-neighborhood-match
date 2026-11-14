@@ -4,11 +4,14 @@ import { useState } from "react";
 import { Body, Empty, MobileFrame, Section, TopBar } from "@/components/safqa/ui";
 import { FAQ } from "@/lib/data";
 import { seo } from "@/lib/seo";
+import { useT } from '@/lib/prefs';
+import { searchText } from '@/lib/admin-rules';
 
 export const Route = createFileRoute("/help/faq")({ head: () => seo("الأسئلة الشائعة", "إجابات عن أكثر الأسئلة شيوعًا.", "/help/faq"), component: Faq });
 function Faq() {
+  const t=useT();
   const [q, setQ] = useState("");
-  const secs = FAQ.map((s) => ({ ...s, items: s.items.filter(([a, b]) => (a + b).includes(q)) })).filter((s) => s.items.length);
+  const secs = FAQ.map((s) => ({ ...s, items: s.items.filter(([a, b]) => searchText([a,b,t(a),t(b)],q)) })).filter((s) => s.items.length);
   return (
     <MobileFrame>
       <TopBar title="الأسئلة الشائعة" />

@@ -24,7 +24,7 @@ export async function saveRecord(kind: RecordKind, subject_id: string, data: Rec
 }
 export async function removeRecord(id: string) { const r = await supabase.from('admin_records').delete().eq('id', id); if (r.error) throw new Error('تعذّر إزالة السجل'); }
 export async function changeSubscription(id: string, action: string, end: string, reason: string) {
-  const r = await supabase.rpc('subscription_change', { _id: id, _action: action, _ends_at: end || null as unknown as string, _reason: reason });
+  const r = await supabase.rpc('subscription_change', { _id: id, _action: action, _ends_at: end || new Date().toISOString(), _reason: reason });
   if (r.error) throw new Error('أدخل سببًا وتاريخ تمديد لاحقًا وتأكد من صلاحيتك');
 }
 export async function activateSubscription(office_user_id: string, office_name: string, plan_id: string, ends_at: string) {
