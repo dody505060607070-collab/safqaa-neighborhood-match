@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { ChevronDown, MapPin, Search } from "lucide-react";
 import { useState } from "react";
 import { Chip, Sheet, Btn } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
@@ -16,6 +16,8 @@ function Step() {
   const [cityQuery, setCityQuery] = useState('');
   const { draft } = useApp();
   const [open, setOpen] = useState(false);
+  // The region list stays folded behind a single "choose region" button until tapped.
+  const [regionsOpen, setRegionsOpen] = useState(false);
   const [q, setQ] = useState("");
   const [err, setErr] = useState("");
   const up = (p: Partial<typeof draft>) => setState((s) => ({ draft: { ...s.draft, ...p } }));
@@ -25,8 +27,15 @@ function Step() {
   return (
     <WizardShell step={2} title="الموقع" sub="حدد موقع العقار المطلوب بدقة للحصول على عروض أكثر ملاءمة" back="/requests/new/type" next="/requests/new/specs"
       onNext={() => { if (!draft.city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } return true; }}>
-      <h3 className="font-semibold">المنطقة</h3>
-      <div className="flex flex-wrap gap-2">{Object.keys(REGIONS).map((r) => <Chip key={r} active={draft.region === r} onClick={() => up({ region: r, city: undefined, districts: [] } as never)}>{r}</Chip>)}</div>
+      <button type="button" aria-expanded={regionsOpen} aria-controls="region-list" onClick={() => setRegionsOpen((v) => !v)}
+        className={`press flex min-h-14 w-full items-center gap-3 rounded-[16px] border bg-card px-4 text-start transition-colors ${regionsOpen || draft.region ? "border-gold" : "hover:border-gold/50"}`}>
+        <MapPin className="size-5 shrink-0 text-gold" />
+        <span className="min-w-0 flex-1"><span className="block font-semibold">{draft.region ? t(draft.region) : t("اختيار المنطقة")}</span>{draft.region && <span className="block text-xs text-muted-foreground">{t("اضغط لتغيير المنطقة")}</span>}</span>
+        <ChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform duration-300 ${regionsOpen ? "rotate-180" : ""}`} />
+      </button>
+      <div id="region-list" className="safqa-collapse" data-open={regionsOpen}>
+        <div><div className="flex flex-wrap gap-2 pb-1 pt-1">{Object.keys(REGIONS).map((r) => <Chip key={r} active={draft.region === r} onClick={() => { up({ region: r, city: undefined, districts: [] } as never); setRegionsOpen(false); }}>{r}</Chip>)}</div></div>
+      </div>
       {cities.length > 0 && <><h3 className="font-semibold">المدينة</h3>
         <input value={cityQuery} onChange={e => setCityQuery(e.target.value)} placeholder="ابحث عن مدينة أو قرية" aria-label="بحث المدن" className="h-12 w-full rounded-xl border bg-card px-4" />
         <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">{cities.filter(c => c.includes(cityQuery) || t(c).toLocaleLowerCase().includes(cityQuery.toLocaleLowerCase())).map((c) => <Chip key={c} active={draft.city === c} onClick={() => up({ city: c, districts: [], allDistricts: false })}>{c}</Chip>)}</div></>}
