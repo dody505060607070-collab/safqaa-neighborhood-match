@@ -59,8 +59,8 @@ export function PageHead({ title, sub, language = true }: { title: string; sub?:
   const t = useT();
   return (
     <div className="px-6 pb-4 pt-2 text-center">
-      {language && <div className="flex justify-end"><LanguagePicker /></div>}
-      <div className="anim-fade-up flex justify-center"><Logo size="md" /></div>
+      {language && <div className="safqa-pagehead-lang flex justify-end"><LanguagePicker /></div>}
+      <div className="safqa-pagehead-logo anim-fade-up flex justify-center"><Logo size="md" /></div>
       <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={t(title)} text={t(title)} delay={120} /></h1>
       {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{t(sub)}</p>}
     </div>
@@ -127,14 +127,14 @@ export function Chip({ active, onClick, children, icon: Icon }: { active?: boole
     </button>
   );
 }
-export function Choice({ active, onClick, title, desc, icon: Icon }: { active: boolean; onClick: () => void; title: string; desc?: string; icon: LucideIcon }) {
+export function Choice({ active, onClick, title, desc, icon: Icon, art }: { active: boolean; onClick: () => void; title: string; desc?: string; icon?: LucideIcon; art?: ReactNode }) {
   const t = useT();
   return (
     <button type="button" role="radio" aria-checked={active} onClick={onClick}
       className={cn("flex w-full items-center gap-3 rounded-[18px] border bg-card p-4 text-start transition", active && "border-gold bg-gold-soft/60 ring-1 ring-gold")}>
       <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", active ? "border-primary" : "border-muted-foreground/40")}>{active && <span className="size-3 rounded-full bg-primary" />}</span>
       <span className="flex-1"><span className="block font-semibold">{t(title)}</span>{desc && <span className="mt-0.5 block text-sm text-muted-foreground">{t(desc)}</span>}</span>
-      <Icon className="size-8 text-foreground/80" strokeWidth={1.4} />
+      {art ?? (Icon && <Icon className="size-8 text-foreground/80" strokeWidth={1.4} />)}
     </button>
   );
 }
