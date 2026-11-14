@@ -5,6 +5,7 @@ import type { TeamMember, WorkTask, AdminEmployee, TaskDelivery } from "./work";
 import type { AdminOffice } from './admin-data';
 import type { CatalogOption } from './catalog-rules';
 import { isDesignPreview } from './design-preview';
+import { registerCatalogLabels } from './prefs';
 
 export type Role = "client" | "office" | "admin";
 export interface Draft { submissionId?: string; category?: "سكني" | "تجاري"; title?: string; attachments?: string[]; purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
@@ -40,6 +41,23 @@ let hydrated = false;
 let authChecked = false;
 export function markAuthChecked() { if (authChecked) return; authChecked = true; state = { ...state }; subs.forEach((f) => f()); }
 const subs = new Set<() => void>();
+registerCatalogLabels(() => state.catalogOptions);
+// Saving the whole state on every keystroke blocks typing; batch writes and flush when the page is hidden.
+let persistTimer: ReturnType<typeof setTimeout> | undefined;
+export function flushState() {
+  if (persistTimer) { clearTimeout(persistTimer); persistTimer = undefined; }
+  if (typeof window === "undefined" || isDesignPreview()) return;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }
+}
+function persistSoon() {
+  if (typeof window === "undefined") return;
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(flushState, 250);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", flushState);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushState(); });
+}
 function load() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
@@ -57,11 +75,11 @@ function load() {
 export function setState(fn: (s: AppState) => Partial<AppState>) {
   if (isDesignPreview()) return;
   state = { ...state, ...fn(state) };
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }
+  persistSoon();
   subs.forEach((f) => f());
 }
 export const getState = () => state;
-export function replaceState(next: AppState) { if (isDesignPreview()) return; state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
+export function replaceState(next: AppState) { if (isDesignPreview()) return; state = next; persistSoon(); subs.forEach((f) => f()); }
 export function subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; }
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {
