@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Btn, Field, Pill, Segmented } from "./ui";
 import { useApp, addWorkTask, changeWorkTask, refreshWork } from "@/lib/store";
 import { useT } from "@/lib/prefs";
+import { visibleInterval } from "@/lib/visibility";
 export function Tasks({ admin = false }: { admin?: boolean }) {
   const app = useApp(); const t = useT();
   const [title, setTitle] = useState(""); const [due, setDue] = useState(""); const [assignee, setAssignee] = useState("");

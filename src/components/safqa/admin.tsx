@@ -8,6 +8,7 @@ import { asMatchOffice } from "./office";
 import { useT, useTn } from "@/lib/prefs";
 import { LanguagePicker } from './language-picker';
 import { cn } from "@/lib/utils";
+import { visibleInterval } from "@/lib/visibility";
 import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { officeCanReceive } from "@/lib/matching";
 import { initials, range } from "@/lib/format";

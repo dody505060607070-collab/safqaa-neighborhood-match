@@ -7,6 +7,7 @@ import { Stat } from './admin';
 import { useApp, refreshWork, saveAdminEmployee, saveDetailedTask, changeWorkTask, uploadPrivateAttachment, resendWorkTask } from '@/lib/store';
 import type { DetailedTask, WorkTask } from '@/lib/work';
 import { useT } from '@/lib/prefs';
+import { visibleInterval } from '@/lib/visibility';
 import { leastLoadedEmployee } from '@/lib/admin-rules';
 const emptyTask: DetailedTask = { title: '', description: '', priority: 'normal', employee_id: null, due_at: null, links: [], attachment_paths: [], status: 'open' };
 const input = 'h-11 w-full rounded-lg border bg-card px-3 text-sm';

@@ -5,6 +5,7 @@ import { AdminShell, Stat } from "@/components/safqa/admin";
 import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
 import { watchPresence } from "@/lib/track";
+import { visibleInterval } from '@/lib/visibility';
 import operationsStill from '@/assets/operations-still.jpg';
 import { Btn } from '@/components/safqa/ui';
 import { useT, useUiPrefs, localeFor } from '@/lib/prefs';
@@ -33,9 +34,9 @@ function Insights() {
   useEffect(() => {
     let alive = true;
     const load = async () => { const { data, error } = await supabase.rpc("admin_metrics"); if (!alive) return; if (error) setErr("تعذّر تحميل الأرقام. تأكد أنك مسجّل كمدير."); else setM(data as unknown as M); };
-    void load(); const stop = visibleInterval(load, 60000);
+    void load(); const stopRefresh = visibleInterval(load, 60000);
     const stop = watchPresence((l) => alive && setLive(l));
-    return () => { alive = false; clearInterval(t); stop(); };
+    return () => { alive = false; stopRefresh(); stop(); };
   }, []);
   if (err) return <AdminShell title="مركز المتابعة"><p className="rounded-[14px] bg-destructive-soft p-4 text-destructive">{err}</p></AdminShell>;
   if (!m) return <AdminShell title="مركز المتابعة"><div className="grid gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div></AdminShell>;
