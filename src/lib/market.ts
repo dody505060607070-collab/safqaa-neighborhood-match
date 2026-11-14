@@ -3,7 +3,7 @@
 // read/write surface for screens; this module mirrors it both ways.
 import { supabase } from "@/integrations/supabase/client";
 import { OFFICES, registerOffices, type Msg, type Offer, type Req, type Thread } from "./data";
-import { getState, setState, subscribe, type AppState } from "./store";
+import { changedOnly, getState, setState, subscribe, type AppState } from "./store";
 import { officeHistoryAccess, trialEnd } from "./matching";
 import { pageHidden } from "./visibility";
 
@@ -115,7 +115,7 @@ async function pull() {
       ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: op.data.approved_at ? trialEnd(op.data.approved_at) : null, entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
       : s.office;
     const revoked = op.data && !officeHistoryAccess(op.data.status as Parameters<typeof officeHistoryAccess>[0]);
-    return { requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office };
+    return changedOnly({ requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office }, s);
   });
 }
 

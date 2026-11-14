@@ -11,6 +11,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let applying = false;
 let started = false;
 let restoring: Promise<void> = Promise.resolve();
+let lastPushed = "";
 
 const SYNC_KEYS: (keyof AppState)[] = ["role", "name", "email", "phone", "properties", "favorites", "phoneShares", "draft", "office", "prefs", "tickets", "reports"];
 const pick = (s: AppState) => Object.fromEntries(SYNC_KEYS.map((k) => [k, s[k]]));
@@ -54,8 +55,11 @@ export async function restoreSignedInAccount(user: { id: string; email?: string;
 export async function savePersonalState() { await push(); }
 async function push() {
   if (!userId) return;
-  const { error } = await supabase.from("user_state").upsert({ user_id: userId, data: pick(getState()) as never, updated_at: new Date().toISOString() });
+  const data = pick(getState()); const json = `${userId}:${JSON.stringify(data)}`;
+  if (json === lastPushed) return; // nothing new to save
+  const { error } = await supabase.from("user_state").upsert({ user_id: userId, data: data as never, updated_at: new Date().toISOString() });
   if (error) throw new Error("تعذّر حفظ بيانات الحساب");
+  lastPushed = json;
 }
 export function startCloudSync() {
   if (started || typeof window === "undefined") return;
