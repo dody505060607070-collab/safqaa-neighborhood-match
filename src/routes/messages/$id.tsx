@@ -43,7 +43,7 @@ function Chat() {
           return (
             <div key={i} className={`flex ${m.from === "me" ? "justify-start" : "justify-end"}`}>
               <div className={`max-w-[80%] rounded-[18px] p-3 text-sm ${m.from === "me" ? "rounded-ss-md bg-gold-soft" : "rounded-se-md border bg-card"}`}>
-                {offer ? <Link to="/offers/$id" params={{ id: offer.id }} className="flex gap-2"><img src={apt} alt="" className="h-14 w-16 rounded-[10px] object-cover" /><div><div className="text-xs">عرض مناسب لطلبك</div><div className="font-bold text-primary">{price(offer.price, offer.period)}</div><div className="text-xs">{offer.area}م² • {offer.rooms} غرف</div></div></Link> : <p className="whitespace-pre-wrap break-words">{m.text}</p>}
+                {offer ? <Link to="/offers/$id" params={{ id: offer.id }} className="flex gap-2"><img src={apt} alt="" loading="lazy" decoding="async" width={1024} height={768} className="h-14 w-16 rounded-[10px] object-cover" /><div><div className="text-xs">عرض مناسب لطلبك</div><div className="font-bold text-primary">{price(offer.price, offer.period)}</div><div className="text-xs">{offer.area}م² • {offer.rooms} غرف</div></div></Link> : <p className="whitespace-pre-wrap break-words">{m.text}</p>}
                 <Attachments paths={m.attachments} /><div className="mt-1 text-[10px] text-muted-foreground">{m.at}</div>
               </div>
             </div>
