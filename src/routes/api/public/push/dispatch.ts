@@ -40,6 +40,8 @@ export const Route = createFileRoute("/api/public/push/dispatch")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { dispatchTaskDeliveries } = await import("@/lib/task-delivery.server");
         await dispatchTaskDeliveries(supabaseAdmin);
+        const { dispatchMorningReports } = await import('@/lib/morning-report.server');
+        await dispatchMorningReports(supabaseAdmin);
         const wa = await sendWhatsappNotifications(supabaseAdmin);
         if (!lovableKey || !fcmKey) return Response.json({ push: "not configured", wa });
         const since = new Date(Date.now() - 24 * 3600e3).toISOString();

@@ -41,6 +41,39 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_records: {
+        Row: {
+          created_at: string
+          created_by: string
+          data: Json
+          id: string
+          kind: string
+          subject_id: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string
+          data?: Json
+          id?: string
+          kind: string
+          subject_id?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          data?: Json
+          id?: string
+          kind?: string
+          subject_id?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: []
+      }
       app_events: {
         Row: {
           created_at: string
@@ -94,11 +127,14 @@ export type Database = {
       }
       contract_requests: {
         Row: {
+          attachment_paths: string[]
           city: string
           company: string
           contact_name: string
           created_at: string
           email: string | null
+          employee_id: string | null
+          follow_up_at: string | null
           id: string
           notes: string | null
           phone: string
@@ -106,11 +142,14 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          attachment_paths?: string[]
           city: string
           company: string
           contact_name: string
           created_at?: string
           email?: string | null
+          employee_id?: string | null
+          follow_up_at?: string | null
           id?: string
           notes?: string | null
           phone: string
@@ -118,18 +157,29 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          attachment_paths?: string[]
           city?: string
           company?: string
           contact_name?: string
           created_at?: string
           email?: string | null
+          employee_id?: string | null
+          follow_up_at?: string | null
           id?: string
           notes?: string | null
           phone?: string
           status?: string
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "contract_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "admin_employees"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       market_messages: {
         Row: {
@@ -216,6 +266,47 @@ export type Database = {
           },
         ]
       }
+      market_reports: {
+        Row: {
+          created_at: string
+          decision_reason: string
+          id: string
+          offer_id: string
+          reason: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          decision_reason?: string
+          id?: string
+          offer_id: string
+          reason: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          decision_reason?: string
+          id?: string
+          offer_id?: string
+          reason?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_reports_offer_id_fkey"
+            columns: ["offer_id"]
+            isOneToOne: false
+            referencedRelation: "market_offers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       market_requests: {
         Row: {
           city: string
@@ -254,6 +345,50 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      morning_deliveries: {
+        Row: {
+          accepted_at: string | null
+          config_id: string
+          created_at: string
+          day: string
+          error: string | null
+          id: string
+          payload: string
+          phone: string
+          state: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          config_id: string
+          created_at?: string
+          day: string
+          error?: string | null
+          id?: string
+          payload: string
+          phone: string
+          state?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          config_id?: string
+          created_at?: string
+          day?: string
+          error?: string | null
+          id?: string
+          payload?: string
+          phone?: string
+          state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "morning_deliveries_config_id_fkey"
+            columns: ["config_id"]
+            isOneToOne: false
+            referencedRelation: "admin_records"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       notifications: {
         Row: {
@@ -532,10 +667,12 @@ export type Database = {
       }
       subscriptions: {
         Row: {
+          change_reason: string
           created_at: string
           created_by: string | null
           ends_at: string
           id: string
+          lifecycle: string
           office_name: string
           office_user_id: string
           plan_id: string | null
@@ -543,10 +680,12 @@ export type Database = {
           starts_at: string
         }
         Insert: {
+          change_reason?: string
           created_at?: string
           created_by?: string | null
           ends_at: string
           id?: string
+          lifecycle?: string
           office_name: string
           office_user_id: string
           plan_id?: string | null
@@ -554,10 +693,12 @@ export type Database = {
           starts_at?: string
         }
         Update: {
+          change_reason?: string
           created_at?: string
           created_by?: string | null
           ends_at?: string
           id?: string
+          lifecycle?: string
           office_name?: string
           office_user_id?: string
           plan_id?: string | null
@@ -578,43 +719,63 @@ export type Database = {
         Row: {
           body: string
           category: string
+          closure_version: number
           created_at: string
+          employee_id: string | null
           id: string
           name: string
+          priority: string
           ref: string
           reply: string | null
           status: string
           subject: string
+          target_at: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
           body: string
           category: string
+          closure_version?: number
           created_at?: string
+          employee_id?: string | null
           id?: string
           name?: string
+          priority?: string
           ref?: string
           reply?: string | null
           status?: string
           subject: string
+          target_at?: string | null
           updated_at?: string
           user_id?: string
         }
         Update: {
           body?: string
           category?: string
+          closure_version?: number
           created_at?: string
+          employee_id?: string | null
           id?: string
           name?: string
+          priority?: string
           ref?: string
           reply?: string | null
           status?: string
           subject?: string
+          target_at?: string | null
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "support_tickets_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "admin_employees"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       task_deliveries: {
         Row: {
@@ -659,6 +820,73 @@ export type Database = {
             columns: ["task_id"]
             isOneToOne: false
             referencedRelation: "work_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ticket_ratings: {
+        Row: {
+          closure_version: number
+          created_at: string
+          id: string
+          score: number
+          ticket_id: string
+          user_id: string
+        }
+        Insert: {
+          closure_version: number
+          created_at?: string
+          id?: string
+          score: number
+          ticket_id: string
+          user_id?: string
+        }
+        Update: {
+          closure_version?: number
+          created_at?: string
+          id?: string
+          score?: number
+          ticket_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_ratings_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ticket_replies: {
+        Row: {
+          actor: string
+          body: string
+          created_at: string
+          id: string
+          ticket_id: string
+        }
+        Insert: {
+          actor?: string
+          body: string
+          created_at?: string
+          id?: string
+          ticket_id: string
+        }
+        Update: {
+          actor?: string
+          body?: string
+          created_at?: string
+          id?: string
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_replies_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
             referencedColumns: ["id"]
           },
         ]
@@ -798,8 +1026,13 @@ export type Database = {
     }
     Functions: {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
+      admin_match_reasons: { Args: { _req: string }; Returns: Json }
       admin_metrics: { Args: never; Returns: Json }
       admin_office_detail: { Args: { _office: string }; Returns: Json }
+      admin_period_metrics: {
+        Args: { _from: string; _to: string }
+        Returns: Json
+      }
       admin_request_matches: {
         Args: never
         Returns: {
@@ -904,6 +1137,24 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }[]
+      }
+      subscription_change: {
+        Args: {
+          _action: string
+          _ends_at: string
+          _id: string
+          _reason: string
+        }
+        Returns: undefined
+      }
+      subscription_is_active: {
+        Args: {
+          _ends: string
+          _lifecycle: string
+          _now: string
+          _starts: string
+        }
+        Returns: boolean
       }
     }
     Enums: {

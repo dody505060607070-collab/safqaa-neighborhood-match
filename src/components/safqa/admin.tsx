@@ -15,6 +15,7 @@ import { useApp, refreshWork, refreshAdminData } from "@/lib/store";
 import { useScrollReveal } from "./motion";
 import architecture from '@/assets/office-architecture.jpg';
 import workday from '@/assets/property-workday.jpg';
+import { MatchReasons } from './match-reasons';
 
 /** Order, icons and subtitles follow the Bento design pack. */
 const NAV = [
@@ -32,14 +33,16 @@ const NAV = [
   ["/admin/support", LifeBuoy, "الشكاوى والدعم", "شكاوى المستخدمين وتذاكرهم، والرد عليها."],
   ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
   ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
+  ["/admin/workspace", ListTodo, "ساحة المتابعة", ""],
+  ["/admin/quality", ShieldCheck, "الجودة والتواصل", ""],
 ] as const;
 void ListTodo; void Eye;
 const NAV_GROUPS = [
-  { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights'] },
+  { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights', '/admin/workspace'] },
   { label: 'المكاتب والطلبات', paths: ['/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
   { label: 'التعاقد والاشتراكات', paths: ['/admin/contracts', '/admin/billing', '/admin/operations'] },
   { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp'] },
-  { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff'] },
+  { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff', '/admin/quality'] },
 ];
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
@@ -53,9 +56,11 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const [q, setQ] = useState("");
   const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
   const hits = q.trim() ? NAV.filter(([, , l]) => t(l).toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()) || l.includes(q.trim())) : [];
+  const officeHits=q.trim()?app.adminOffices.filter(o=>[o.name,o.city,o.phone].some(v=>v.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()))).slice(0,8):[];
   const go = () => {
     const s = q.trim(); if (!s) return;
     if (/^sf-?\d+/i.test(s)) void nav({ to: "/admin/requests", search: { q: s.toUpperCase() } as never });
+    else if (officeHits[0]) void nav({to:'/admin/offices/$id',params:{id:officeHits[0].user_id}});
     else if (hits[0]) void nav({ to: hits[0][0] as never });
     else void nav({ to: "/admin/requests", search: { q: s } as never });
     setQ("");
@@ -82,7 +87,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
             <form onSubmit={(e) => { e.preventDefault(); go(); }} className="relative w-full max-w-[600px]">
               <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ابحث عن طلب، مكتب، أو صفحة...')} aria-label={t('بحث')} className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
-              {hits.length > 0 && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-[14px] border bg-card p-1 shadow-lg">{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-[10px] px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
+              {(hits.length > 0 || officeHits.length>0) && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-lg border bg-card p-1 shadow-lg">{officeHits.map(o=><li key={o.user_id}><Link to="/admin/offices/$id" params={{id:o.user_id}} onClick={()=>setQ('')} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{o.name} · {o.city}</Link></li>)}{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
             </form>
             <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
             <div className="ms-auto flex max-w-full flex-wrap items-center gap-3">{tn(actions)}
@@ -201,7 +206,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
         <div className="flex items-start justify-between"><h2 id="req-drawer-title" className="text-2xl font-bold">تفاصيل الطلب</h2><Btn variant="ghost" autoFocus onClick={onClose} aria-label="إغلاق" className="size-9 p-0"><X className="size-5" /></Btn></div>
         {r && <>
           <div className="mt-8 flex items-center justify-between"><span className="ltr text-lg font-bold text-primary">{r.id}</span><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></div>
-          <dl className="mt-6 flex-1 overflow-y-auto">{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl>
+          <div className="mt-6 flex-1 overflow-y-auto"><dl>{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl><MatchReasons id={r.id} demo={!!r.demo}/></div>
           <div className="mt-6 rounded-[18px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
           <Link to="/admin/requests" search={{ q: r.id } as never} onClick={onClose} className="mt-6 grid h-11 place-items-center rounded-full bg-primary font-bold text-primary-foreground">عرض الطلب</Link>
         </>}

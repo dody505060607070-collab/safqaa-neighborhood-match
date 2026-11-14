@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export type Ticket = { id: string; ref: string; user_id: string; name: string; category: string; subject: string; body: string; status: "open" | "in_progress" | "closed"; reply: string | null; created_at: string; updated_at: string };
+export type Ticket = { id: string; ref: string; user_id: string; name: string; category: string; subject: string; body: string; status: "open" | "in_progress" | "closed"; reply: string | null; employee_id: string | null; priority: string; target_at: string | null; closure_version: number; created_at: string; updated_at: string };
 export const TICKET_CATEGORIES = ["شكوى", "استفسار عام", "مشكلة تقنية", "الحساب", "المكتب والاشتراك"] as const;
 export const TICKET_STATUS: Record<Ticket["status"], string> = { open: "مفتوحة", in_progress: "قيد المعالجة", closed: "مغلقة" };
 
@@ -16,7 +16,11 @@ export async function createTicket(t: { category: string; subject: string; body:
   const { error } = await supabase.from("support_tickets").insert({ ...t, user_id: u.user.id });
   if (error) throw new Error("تعذّر إرسال التذكرة");
 }
-export async function updateTicket(id: string, patch: { status?: Ticket["status"]; reply?: string | null }) {
-  const { error } = await supabase.from("support_tickets").update(patch).eq("id", id);
+export async function updateTicket(id: string, patch: { status?: Ticket["status"]; reply?: string | null; employee_id?: string | null; priority?: string; target_at?: string | null }) {
+  const { reply, ...changes } = patch;
+  if (reply?.trim()) { const r=await supabase.from('ticket_replies').insert({ticket_id:id,body:reply.trim()}); if(r.error) throw new Error('تعذّر حفظ الرد'); }
+  const { error } = await supabase.from("support_tickets").update(changes).eq("id", id);
   if (error) throw new Error("تعذّر التحديث");
 }
+export async function ticketConversation(id:string) { const r=await supabase.from('ticket_replies').select('*').eq('ticket_id',id).order('created_at');if(r.error)throw new Error('تعذّر تحميل الردود');return r.data; }
+export async function rateTicket(ticket_id:string,closure_version:number,score:number) { const r=await supabase.from('ticket_ratings').insert({ticket_id,closure_version,score});if(r.error)throw new Error('التقييم متاح لصاحب التذكرة بعد الإغلاق مرة واحدة'); }

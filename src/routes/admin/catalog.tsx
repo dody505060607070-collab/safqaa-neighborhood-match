@@ -7,6 +7,7 @@ import { DEFAULT_OPTIONS, REGIONS } from '@/lib/data';
 import { mergeOptions, type CatalogOption } from '@/lib/catalog-rules';
 import { refreshCatalog, saveRequestOption, useApp } from '@/lib/store';
 import { seo } from '@/lib/seo';
+import { searchText } from '@/lib/admin-rules';
 export const Route = createFileRoute('/admin/catalog')({ head: () => seo('خيارات الطلبات', 'إدارة أنواع العقار والمميزات والمدن والأحياء.'), component: Catalog });
 const blank = (kind: CatalogOption['kind']): CatalogOption => ({ id: '', kind, label_ar: '', label_en: '', label_ur: '', parent: '', active: true });
 function Catalog() {
@@ -17,7 +18,7 @@ function Catalog() {
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   useEffect(() => { void refreshCatalog().catch(e => setError(e.message)); }, []);
   const defaults = kind === 'city' ? Object.keys(REGIONS[parent] ?? {}).map(label_ar => ({ ...blank(kind), id: `city:${parent}:${label_ar}`, label_ar, parent })) : kind === 'district' ? [...new Set(Object.values(REGIONS).flatMap(cs => cs[parent] ?? []))].map(label_ar => ({ ...blank(kind), id: `district:${parent}:${label_ar}`, label_ar, parent })) : DEFAULT_OPTIONS;
-  const rows = mergeOptions(defaults, app.catalogOptions ?? [], kind, true).filter(x => (!['city','district'].includes(kind) || x.parent === parent) && x.label_ar.includes(q));
+  const rows = mergeOptions(defaults, app.catalogOptions ?? [], kind, true).filter(x => (!['city','district'].includes(kind) || x.parent === parent) && searchText([x.label_ar,x.label_en,x.label_ur], q));
   const save = async (row: CatalogOption) => {
     setBusy(true); setError('');
     try { await saveRequestOption(row); setEdit(null); } catch(e) { setError(e instanceof Error ? e.message : 'تعذّر الحفظ'); } finally { setBusy(false); }

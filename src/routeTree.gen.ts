@@ -31,11 +31,13 @@ import { Route as AdminInsightsRouteImport } from './routes/admin/insights'
 import { Route as AdminOfficeAccountsRouteImport } from './routes/admin/office-accounts'
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminPreviewRouteImport } from './routes/admin/preview'
+import { Route as AdminQualityRouteImport } from './routes/admin/quality'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminStaffRouteImport } from './routes/admin/staff'
 import { Route as AdminSupportRouteImport } from './routes/admin/support'
 import { Route as AdminTasksRouteImport } from './routes/admin/tasks'
 import { Route as AdminWhatsappRouteImport } from './routes/admin/whatsapp'
+import { Route as AdminWorkspaceRouteImport } from './routes/admin/workspace'
 import { Route as AuthAccountRouteImport } from './routes/auth/account'
 import { Route as AuthCompleteRouteImport } from './routes/auth/complete'
 import { Route as AuthPhoneRouteImport } from './routes/auth/phone'
@@ -185,6 +187,11 @@ const AdminPreviewRoute = AdminPreviewRouteImport.update({
   path: '/admin/preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminQualityRoute = AdminQualityRouteImport.update({
+  id: '/admin/quality',
+  path: '/admin/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
   id: '/admin/requests',
   path: '/admin/requests',
@@ -208,6 +215,11 @@ const AdminTasksRoute = AdminTasksRouteImport.update({
 const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
   id: '/admin/whatsapp',
   path: '/admin/whatsapp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminWorkspaceRoute = AdminWorkspaceRouteImport.update({
+  id: '/admin/workspace',
+  path: '/admin/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthAccountRoute = AuthAccountRouteImport.update({
@@ -422,11 +434,13 @@ export interface FileRoutesByFullPath {
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
+  '/admin/quality': typeof AdminQualityRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/admin/workspace': typeof AdminWorkspaceRoute
   '/auth/account': typeof AuthAccountRoute
   '/auth/complete': typeof AuthCompleteRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -489,11 +503,13 @@ export interface FileRoutesByTo {
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
+  '/admin/quality': typeof AdminQualityRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/admin/workspace': typeof AdminWorkspaceRoute
   '/auth/account': typeof AuthAccountRoute
   '/auth/complete': typeof AuthCompleteRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -557,11 +573,13 @@ export interface FileRoutesById {
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
+  '/admin/quality': typeof AdminQualityRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/admin/workspace': typeof AdminWorkspaceRoute
   '/auth/account': typeof AuthAccountRoute
   '/auth/complete': typeof AuthCompleteRoute
   '/auth/phone': typeof AuthPhoneRoute
@@ -626,11 +644,13 @@ export interface FileRouteTypes {
     | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/preview'
+    | '/admin/quality'
     | '/admin/requests'
     | '/admin/staff'
     | '/admin/support'
     | '/admin/tasks'
     | '/admin/whatsapp'
+    | '/admin/workspace'
     | '/auth/account'
     | '/auth/complete'
     | '/auth/phone'
@@ -693,11 +713,13 @@ export interface FileRouteTypes {
     | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/preview'
+    | '/admin/quality'
     | '/admin/requests'
     | '/admin/staff'
     | '/admin/support'
     | '/admin/tasks'
     | '/admin/whatsapp'
+    | '/admin/workspace'
     | '/auth/account'
     | '/auth/complete'
     | '/auth/phone'
@@ -760,11 +782,13 @@ export interface FileRouteTypes {
     | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/preview'
+    | '/admin/quality'
     | '/admin/requests'
     | '/admin/staff'
     | '/admin/support'
     | '/admin/tasks'
     | '/admin/whatsapp'
+    | '/admin/workspace'
     | '/auth/account'
     | '/auth/complete'
     | '/auth/phone'
@@ -828,11 +852,13 @@ export interface RootRouteChildren {
   AdminOfficeAccountsRoute: typeof AdminOfficeAccountsRoute
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminPreviewRoute: typeof AdminPreviewRoute
+  AdminQualityRoute: typeof AdminQualityRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminStaffRoute: typeof AdminStaffRoute
   AdminSupportRoute: typeof AdminSupportRoute
   AdminTasksRoute: typeof AdminTasksRoute
   AdminWhatsappRoute: typeof AdminWhatsappRoute
+  AdminWorkspaceRoute: typeof AdminWorkspaceRoute
   AuthAccountRoute: typeof AuthAccountRoute
   AuthCompleteRoute: typeof AuthCompleteRoute
   AuthPhoneRoute: typeof AuthPhoneRoute
@@ -1031,6 +1057,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/quality': {
+      id: '/admin/quality'
+      path: '/admin/quality'
+      fullPath: '/admin/quality'
+      preLoaderRoute: typeof AdminQualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/requests': {
       id: '/admin/requests'
       path: '/admin/requests'
@@ -1064,6 +1097,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/whatsapp'
       fullPath: '/admin/whatsapp'
       preLoaderRoute: typeof AdminWhatsappRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/workspace': {
+      id: '/admin/workspace'
+      path: '/admin/workspace'
+      fullPath: '/admin/workspace'
+      preLoaderRoute: typeof AdminWorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/account': {
@@ -1356,11 +1396,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminOfficeAccountsRoute: AdminOfficeAccountsRoute,
   AdminOperationsRoute: AdminOperationsRoute,
   AdminPreviewRoute: AdminPreviewRoute,
+  AdminQualityRoute: AdminQualityRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminStaffRoute: AdminStaffRoute,
   AdminSupportRoute: AdminSupportRoute,
   AdminTasksRoute: AdminTasksRoute,
   AdminWhatsappRoute: AdminWhatsappRoute,
+  AdminWorkspaceRoute: AdminWorkspaceRoute,
   AuthAccountRoute: AuthAccountRoute,
   AuthCompleteRoute: AuthCompleteRoute,
   AuthPhoneRoute: AuthPhoneRoute,

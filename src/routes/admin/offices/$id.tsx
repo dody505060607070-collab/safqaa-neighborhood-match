@@ -13,6 +13,7 @@ import { toE164 } from '@/lib/phone';
 import { seo } from '@/lib/seo';
 import { useT } from '@/lib/prefs';
 import { typeLabel } from '@/lib/data';
+import { OfficeHistory } from '@/components/safqa/office-history';
 
 export const Route = createFileRoute('/admin/offices/$id')({ head: () => seo('ملف المكتب العقاري', 'بيانات المكتب ونشاطه واشتراكه ومراجعة اعتماده.'), component: Review });
 const states: Record<string, string> = { approved: 'معتمد', pending: 'قيد المراجعة', needs_info: 'بحاجة لاستكمال', rejected: 'مرفوض', suspended: 'موقوف' };
@@ -52,5 +53,6 @@ function Review() {
     <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('عقارات المكتب')}</h2>{d.properties.length ? <div className="grid gap-3 sm:grid-cols-2">{d.properties.map(p => <Card key={p.id}><h3 className="font-semibold">{p.title}</h3><Row label={t('المدينة')} value={p.city} /><Row label={t('السعر')} value={p.price} /><Pill>{t(p.available ? 'متاح' : 'غير متاح')}</Pill></Card>)}</div> : <p className="text-sm text-muted-foreground">{t('لا توجد عقارات مسجلة')}</p>}</section>
     <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('مستندات المكتب')}</h2><Attachments paths={Object.values(o.docs as Record<string, string>).filter(path => path.includes('/'))} /></section>
     <section className="space-y-3 border-t pt-5"><h2 className="text-lg font-bold">{t('مراجعة المكتب')}</h2>{o.admin_note && <p className="text-sm">{o.admin_note}</p>}<TextArea label={t('ملاحظة القرار')} value={note} onChange={e => setNote(e.target.value)} /><div className="grid gap-2 sm:grid-cols-4"><Btn disabled={busy} onClick={() => void act('approved')}>{t('اعتماد')}</Btn><Btn disabled={busy} variant="outline" onClick={() => void act('needs_info')}>{t('طلب استكمال')}</Btn><Btn disabled={busy} variant="danger" onClick={() => void act('rejected')}>{t('رفض')}</Btn><Btn disabled={busy} variant="ghost" onClick={() => void act('suspended')}>{t('إيقاف')}</Btn></div></section>
+    <OfficeHistory id={id}/>
   </AdminShell>;
 }

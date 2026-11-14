@@ -1,20 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { AdminShell } from "@/components/safqa/admin";
-import { Card, Segmented, Pill } from "@/components/safqa/ui";
-import { dateAr } from "@/lib/format";
-import { seo } from "@/lib/seo";
-import { useApp } from "@/lib/store";
-
-export const Route = createFileRoute("/admin/operations")({ head: () => seo("الاشتراكات والبلاغات", "إدارة الاشتراكات والبلاغات."), component: Ops });
-function Ops() {
-  const app = useApp();
-  const [tab, setTab] = useState<"subs" | "reports">("subs");
-  return (
-    <AdminShell title="الاشتراكات والبلاغات">
-      <div className="max-w-sm"><Segmented value={tab} onChange={setTab} options={[{ id: "subs", label: "الاشتراكات" }, { id: "reports", label: "البلاغات" }]} /></div>
-      {tab === "subs" ? <Card>{app.office.status === "approved" ? <div className="flex items-center justify-between"><div><p className="font-bold">{app.office.name}</p>{app.office.trialEndsAt && <p className="text-sm text-muted-foreground">نهاية التجربة: {dateAr(app.office.trialEndsAt)}</p>}</div><Pill tone={app.office.entitlement === "expired" ? "danger" : "success"}>{app.office.entitlement}</Pill></div> : <p className="text-sm text-muted-foreground">لا توجد اشتراكات فعّالة. الدفع غير مفعّل بعد.</p>}</Card>
-        : <Card>{app.reports.length === 0 ? <p className="text-sm text-muted-foreground">لا توجد بلاغات.</p> : app.reports.map((r) => <div key={r.id} className="flex justify-between border-b py-2 text-sm last:border-0"><span><span className="ltr">{r.id}</span> — {r.reason} (عرض <span className="ltr">{r.offerId}</span>)</span><span className="text-muted-foreground">{dateAr(r.at)}</span></div>)}</Card>}
-    </AdminShell>
-  );
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { AdminShell, Stat } from '@/components/safqa/admin';
+import { Btn, Field, Segmented } from '@/components/safqa/ui';
+import { useApp, loadAdminOperations, decideReport } from '@/lib/store';
+import { subscriptionIsActive, searchText } from '@/lib/admin-rules';
+import { dateAr } from '@/lib/format';
+import { seo } from '@/lib/seo';
+export const Route=createFileRoute('/admin/operations')({head:()=>seo('الاشتراكات والبلاغات','الاشتراكات الفعلية والتجديدات والبلاغات وقرارات مراجعتها.'),component:Operations});
+function Operations(){
+ const app=useApp();const ops=useQuery({queryKey:['admin-operations'],queryFn:loadAdminOperations,enabled:!!app.cloudUser});
+ const [tab,setTab]=useState('subs');const [q,setQ]=useState('');const [month,setMonth]=useState(new Date().toISOString().slice(0,7));const [reasons,setReasons]=useState<Record<string,string>>({});
+ const subs=ops.data?.subscriptions??[];const reports=ops.data?.reports??[];
+ return <AdminShell title="الاشتراكات والبلاغات"><div className="grid gap-3 sm:grid-cols-3"><Stat label="اشتراكات فعالة" value={subs.filter(s=>subscriptionIsActive(s,Date.now())).length}/><Stat label="تجديدات الشهر" value={subs.filter(s=>s.ends_at.startsWith(month)).length}/><Stat label="بلاغات جديدة" value={reports.filter(r=>r.status==='new').length}/></div><Segmented value={tab} onChange={setTab} options={[{id:'subs',label:'كل الاشتراكات'},{id:'renewals',label:'تجديدات الشهر'},{id:'plans',label:'أداء الباقات'},{id:'reports',label:'البلاغات'}]}/><div className="flex flex-wrap gap-3"><Field label="بحث" value={q} onChange={e=>setQ(e.target.value)}/>{tab==='renewals'&&<input aria-label="شهر التجديد" type="month" className="h-11 rounded-lg border bg-card px-3" value={month} onChange={e=>setMonth(e.target.value)}/>}</div>{ops.isError&&<p role="alert" className="text-destructive">تعذّر تحميل العمليات</p>}
+ {['subs','renewals'].includes(tab)&&<div className="divide-y">{subs.filter(s=>searchText([s.office_name,s.lifecycle],q)&&(tab!=='renewals'||s.ends_at.startsWith(month))).map(s=><article key={s.id} className="flex flex-wrap items-center gap-4 py-4"><Link to="/admin/offices/$id" params={{id:s.office_user_id}} className="font-bold text-primary underline">{s.office_name}</Link><span>{dateAr(s.starts_at)} — {dateAr(s.ends_at)}</span><span className={subscriptionIsActive(s,Date.now())?'text-primary':'text-destructive'}>{s.lifecycle==='active'?(subscriptionIsActive(s,Date.now())?'فعال':'منتهي'):s.lifecycle==='suspended'?'معلق':'ملغي'}</span><Link className="ms-auto text-primary" to="/admin/billing">إدارة الاشتراك</Link></article>)}</div>}
+ {tab==='plans'&&<div className="divide-y">{(ops.data?.plans??[]).map(p=>{const rows=subs.filter(s=>s.plan_id===p.id);return <article className="grid grid-cols-3 gap-4 py-4" key={p.id}><b>{p.name}</b><span>{rows.length} اشتراكات فعلية</span><span>{rows.filter(s=>subscriptionIsActive(s,Date.now())).length} فعالة</span></article>;})}</div>}
+ {tab==='reports'&&<div className="divide-y">{reports.filter(r=>searchText([r.id,r.reason,r.status],q)).map(r=><article key={r.id} className="space-y-3 py-5"><div className="flex flex-wrap gap-3"><b>{r.reason}</b><span className="text-muted-foreground">{dateAr(r.created_at)}</span><Link className="text-primary underline" to="/offers/$id" params={{id:r.offer_id}}>فتح العرض المبلغ عنه</Link></div><Field label="سبب القرار" value={reasons[r.id]??r.decision_reason} onChange={e=>setReasons({...reasons,[r.id]:e.target.value})}/><div className="flex flex-wrap gap-2">{[['new','جديد'],['reviewing','قيد المراجعة'],['resolved','تم الحل'],['rejected','مرفوض']].map(([status,label])=><Btn key={status} className="h-10 w-auto" variant={r.status===status?'primary':'outline'} onClick={async()=>{const reason=reasons[r.id]??r.decision_reason;if(['resolved','rejected'].includes(status??'')&&!reason.trim()){toast.error('أضف سبب القرار');return;}try{await decideReport(r.id,status??'new',reason);await ops.refetch();}catch(e){toast.error(e instanceof Error?e.message:'تعذّر');}}}>{label}</Btn>)}</div></article>)}</div>}
+ </AdminShell>;
 }
