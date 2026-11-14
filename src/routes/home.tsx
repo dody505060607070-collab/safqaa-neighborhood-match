@@ -28,7 +28,7 @@ function HomePage() {
           <img src={villa} alt="" width={1024} height={768} className="anim-ken absolute inset-y-0 start-auto end-0 h-full w-[42%] object-cover opacity-90 [mask-image:linear-gradient(to_left,black,transparent)]" />
           <div className="relative z-10 w-[60%] min-w-0 space-y-4 p-5">
             <h2 className="text-xl font-bold leading-snug sm:text-2xl"><Words key={t("رجوع")} text={t("وش العقار\nاللي تبحث عنه؟")} delay={150} step={110} /></h2>
-            <Link to="/requests/new/type" className="press anim-fade-up [animation-delay:500ms] inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[14px] bg-primary px-4 text-sm font-semibold sm:px-5 sm:text-base text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
+            <Link to="/requests/new/type" data-flow="primary" data-arrow="" className="flow-btn press anim-fade-up [animation-delay:500ms] inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[14px] bg-primary px-4 text-sm font-semibold sm:px-5 sm:text-base text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
           </div>
         </div>
         <div data-reveal className="space-y-2">

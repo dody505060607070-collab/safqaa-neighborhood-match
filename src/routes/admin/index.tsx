@@ -80,7 +80,7 @@ function Overview() {
           <BentoLines className="absolute inset-x-0 bottom-0 h-32 w-full text-primary-foreground/40" />
           <div className="relative"><p className="text-2xl font-bold">واتساب</p><span className="mt-4 inline-block rounded-full bg-primary-foreground/15 px-8 py-1 text-xs">غير متحقق</span>
             <p className="mt-4 text-xs opacity-90">راجع اتصال الحساب قبل تفعيل الرسائل</p>
-            <Link to="/admin/whatsapp" className="mt-6 grid h-10 place-items-center rounded-full border border-primary-foreground/70 text-sm hover:bg-primary-foreground/10">إدارة الاتصال ←</Link></div>
+            <Link to="/admin/whatsapp" data-flow="outline" className="flow-btn mt-6 grid h-10 place-items-center rounded-full border border-primary-foreground/70 text-sm hover:bg-primary-foreground/10">إدارة الاتصال ←</Link></div>
         </Card>
       </div>
       <RequestDrawer req={open} onClose={() => setOpen(null)} />

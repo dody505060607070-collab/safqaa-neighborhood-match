@@ -63,7 +63,7 @@
   --accent-foreground: oklch(0.42 0.08 80);
   --gold: oklch(0.78 0.08 80);              /* logo gold #D7B784 */
   --gold-soft: oklch(0.95 0.03 85);
-  --ink: oklch(0.1 0 0);                    /* logo black */
+  --ink: oklch(0 0 0);                      /* logo black */
   --ink-foreground: oklch(0.97 0.006 95);
   --destructive: oklch(0.52 0.19 28);       /* #B42318 */
   --destructive-soft: oklch(0.97 0.02 30);  /* #FFF0EE */
@@ -168,7 +168,7 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
   --muted: oklch(.95 .004 95); --secondary: var(--muted); --muted-foreground: oklch(.49 .008 140);
   --accent: oklch(.95 .03 85); --accent-foreground: oklch(.42 .08 80); --gold-soft: var(--accent);
   --success: oklch(.45 .09 158); --success-soft: oklch(.95 .025 150); --border: oklch(.9 .008 100); --input: var(--border);
-  --bento-deep: oklch(.27 .009 85); --bento-green: var(--success);
+  --bento-deep: oklch(0 0 0); --bento-green: var(--success);
   --glass: color-mix(in oklab, var(--card) 72%, transparent);
   --glass-shadow: 0 8px 28px color-mix(in oklab, var(--foreground) 6%, transparent);
   background-image: linear-gradient(125deg, var(--background), color-mix(in oklab, var(--gold-soft) 22%, var(--background)), var(--background));
@@ -311,15 +311,49 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 
 /* Night theme: a quiet hand-drawn line pattern instead of flat black. */
 :root {
-  --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none' stroke='%23D7B784' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-opacity='.075' stroke-width='1'%3E%3Cpath d='M0 150C107 90 213 90 320 150C427 210 533 210 640 150'/%3E%3Cpath d='M0 172C107 112 213 112 320 172C427 232 533 232 640 172'/%3E%3Cpath d='M0 194C107 134 213 134 320 194C427 254 533 254 640 194'/%3E%3Cpath d='M0 470C107 530 213 530 320 470C427 410 533 410 640 470'/%3E%3Cpath d='M0 492C107 552 213 552 320 492C427 432 533 432 640 492'/%3E%3C/g%3E%3Cg stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M430 330l40-34 40 34v46h-80z'/%3E%3Cpath d='M458 376v-22h24v22'/%3E%3Cpath d='M120 330h0M96 340l24-20 24 20M100 337v26h40v-26'/%3E%3Cpath d='M300 300v40M290 320h20'/%3E%3C/g%3E%3C/svg%3E");
+  --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none' stroke='%23D7B784' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-opacity='.11' stroke-width='1'%3E%3Cpath d='M0 150C107 90 213 90 320 150C427 210 533 210 640 150'/%3E%3Cpath d='M0 172C107 112 213 112 320 172C427 232 533 232 640 172'/%3E%3Cpath d='M0 194C107 134 213 134 320 194C427 254 533 254 640 194'/%3E%3Cpath d='M0 470C107 530 213 530 320 470C427 410 533 410 640 470'/%3E%3Cpath d='M0 492C107 552 213 552 320 492C427 432 533 432 640 492'/%3E%3C/g%3E%3Cg stroke-opacity='.13' stroke-width='1.1'%3E%3Cpath d='M430 330l40-34 40 34v46h-80z'/%3E%3Cpath d='M458 376v-22h24v22'/%3E%3Cpath d='M120 330h0M96 340l24-20 24 20M100 337v26h40v-26'/%3E%3Cpath d='M300 300v40M290 320h20'/%3E%3C/g%3E%3C/svg%3E");
 }
 .dark body, .dark .safqa-app, .dark .safqa-app > div {
-  background-image: var(--line-art), radial-gradient(120% 70% at 50% -10%, color-mix(in oklab, var(--gold) 9%, transparent), transparent 60%);
-  background-size: 640px 640px, 100% 100%;
-  background-attachment: fixed, fixed;
+  background-color: oklch(0 0 0);
+  background-image: var(--line-art);
+  background-size: 640px 640px;
+  background-attachment: fixed;
 }
 /* Dashboard: pure logo black with only the thin gold line pattern, no tinted glow. */
 .dark .admin-bento { background-color: oklch(0 0 0); background-image: var(--line-art); background-size: 640px 640px; background-attachment: fixed; }
-@media (max-width: 767px) { .dark .safqa-app, .dark .safqa-app > div { background-size: 420px 420px, 100% 100%; } }
+@media (max-width: 767px) { .dark .safqa-app, .dark .safqa-app > div { background-size: 420px 420px; } }
 /* Same quiet line pattern on the other full-black surfaces (opening screen, dark cards). */
 .dark .bg-ink, .safqa-opening { background-image: var(--line-art); background-size: 420px 420px; }
+
+/* ===== Flow buttons (every Btn / LinkBtn): a circle fills on hover, corners tighten, arrow flows through ===== */
+.flow-btn { position: relative; overflow: hidden; isolation: isolate; transition: border-radius 600ms cubic-bezier(.23,1,.32,1), color 600ms cubic-bezier(.23,1,.32,1), border-color 600ms ease, transform 200ms ease, filter 200ms ease; }
+.flow-btn .flow-label { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-width: 0; transition: translate 800ms ease-out; }
+.flow-btn[data-flow]::before { content: ""; position: absolute; z-index: -1; inset-inline-start: 50%; top: 50%; width: 1rem; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: 0; background: var(--flow-fill); transition: width 800ms cubic-bezier(.19,1,.22,1), opacity 800ms cubic-bezier(.19,1,.22,1); pointer-events: none; }
+[dir="rtl"] .flow-btn[data-flow]::before { translate: 50% -50%; }
+.flow-btn[data-arrow]::after { content: ""; position: absolute; z-index: 2; inset-inline-end: 1rem; top: 50%; width: 1rem; height: 1rem; translate: 0 -50%; background: currentColor; opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: inset-inline-end 800ms cubic-bezier(.34,1.56,.64,1), opacity 400ms ease; pointer-events: none; }
+[dir="rtl"] .flow-btn[data-arrow]::after { scale: -1 1; }
+.flow-btn[data-flow="primary"] { --flow-fill: var(--ink); --flow-fg: var(--gold); }
+.flow-btn[data-flow="outline"] { --flow-fill: var(--primary); --flow-fg: var(--primary-foreground); }
+.flow-btn[data-flow="soft"] { --flow-fill: var(--primary); --flow-fg: var(--primary-foreground); }
+@media (hover: hover) {
+  .flow-btn[data-flow]:not(:disabled):hover { border-radius: 12px; color: var(--flow-fg); filter: none; }
+  .flow-btn[data-flow="primary"]:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .flow-btn[data-flow]:not(:disabled):hover::before { width: max(240%, 22rem); opacity: 1; }
+  .flow-btn[data-arrow]:not(:disabled):hover::after { opacity: 1; inset-inline-end: 1.1rem; }
+  .flow-btn[data-arrow]:not(:disabled):hover .flow-label { translate: -.6rem 0; }
+  [dir="rtl"] .flow-btn[data-arrow]:not(:disabled):hover .flow-label { translate: .6rem 0; }
+}
+.flow-btn:active:not(:disabled) { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .flow-btn, .flow-btn::before, .flow-btn::after, .flow-btn .flow-label { transition: none; } }
+
+/* ===== Night theme: no brown anywhere — every dark surface is the logo black, separated by thin gold lines ===== */
+.dark {
+  --card: oklch(0 0 0); --popover: oklch(0 0 0); --secondary: oklch(0 0 0); --muted: oklch(0 0 0); --accent: oklch(0 0 0);
+  --gold-soft: oklch(0 0 0); --ink: oklch(0 0 0); --success-soft: oklch(0 0 0); --destructive-soft: oklch(0 0 0);
+  --border: color-mix(in oklab, var(--gold) 28%, black); --input: var(--border); --primary-foreground: oklch(0 0 0);
+}
+.dark :is(.bg-card, .bg-accent, .bg-muted, .bg-secondary, .bg-popover) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 30%, transparent); }
+.dark .flow-btn[data-flow="primary"] { --flow-fill: oklch(0 0 0); }

@@ -85,8 +85,10 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
       aria-label={p['aria-label'] && translate(p['aria-label'], lang)}
       title={p.title && translate(p.title, lang)}
       disabled={p.disabled || loading}
+      data-flow={variant === "primary" || variant === "outline" || variant === "soft" ? variant : undefined}
+      data-arrow={(variant === "primary" || variant === "outline") && !/\bp-0\b|\bsize-/.test(className ?? "") ? "" : undefined}
       className={cn(
-        "press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition disabled:opacity-50",
+        "flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition disabled:opacity-50",
         variant === "primary" && "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
         variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
         variant === "ghost" && "text-primary hover:bg-accent",
@@ -96,7 +98,7 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
       )}
     >
       {loading && <Loader2 className="size-5 animate-spin" />}
-      {Array.isArray(children) ? children.map((c, i) => <span key={i} className="contents">{tn(c)}</span>) : tn(children)}
+      <span className="flow-label">{Array.isArray(children) ? children.map((c, i) => <span key={i} className="contents">{tn(c)}</span>) : tn(children)}</span>
     </button>
   );
 }
@@ -104,11 +106,11 @@ export function LinkBtn({ to, params, variant = "primary", children, className }
   const tn = useTn();
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link to={to as any} params={params as any} className={cn("press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
+    <Link to={to as any} params={params as any} data-flow={variant === "ghost" ? undefined : variant} data-arrow={variant === "primary" || variant === "outline" ? "" : undefined} className={cn("flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
       variant === "primary" && "bg-primary text-primary-foreground hover:brightness-110",
       variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
       variant === "ghost" && "text-primary hover:bg-accent",
-      variant === "soft" && "bg-accent text-accent-foreground", className)}>{Array.isArray(children) ? children.map((c, i) => <span key={i} className="contents">{tn(c)}</span>) : tn(children)}</Link>
+      variant === "soft" && "bg-accent text-accent-foreground", className)}><span className="flow-label">{Array.isArray(children) ? children.map((c, i) => <span key={i} className="contents">{tn(c)}</span>) : tn(children)}</span></Link>
   );
 }
 
