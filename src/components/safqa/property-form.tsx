@@ -3,12 +3,13 @@ import { ImagePlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Body, Btn, Chip, Field, Footer, TextArea, Toggle } from "./ui";
-import { FEATURES, REGIONS, TYPES, type Property } from "@/lib/data";
+import { useCatalog, type Property } from "@/lib/data";
 import { setState } from "@/lib/store";
 
-const CITIES = Object.values(REGIONS).flatMap((c) => Object.keys(c));
 /** Shared add/edit property form. */
 export function PropertyForm({ initial, returnTo }: { initial?: Property; returnTo: string }) {
+  const { features: FEATURES, regions: REGIONS, types: TYPES } = useCatalog();
+  const CITIES = [...new Set(Object.values(REGIONS).flatMap(c => Object.keys(c)))];
   const nav = useNavigate();
   const [p, setP] = useState<Property>(initial ?? { id: `p-${Date.now()}`, title: "", type: "apartment", purpose: "rent", city: "بريدة", district: "", price: 0, period: "yearly", area: 0, rooms: 3, baths: 2, features: [], description: "", available: true, adLicense: "" });
   const [photos, setPhotos] = useState<string[]>([]);

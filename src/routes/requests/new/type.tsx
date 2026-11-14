@@ -4,18 +4,19 @@ import { Choice } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
 import { typeIcon } from "@/components/safqa/cards";
 import { Building, Home as HomeIcon, KeyRound, ShoppingCart } from "lucide-react";
-import { TYPES } from "@/lib/data";
+import { useCatalog } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/requests/new/type")({ head: () => seo("الغرض ونوع العقار", "حدد إيجار أو شراء ونوع العقار."), component: Step });
 function Step() {
+  const { types: TYPES } = useCatalog();
   const { draft } = useApp();
   const [err, setErr] = useState("");
   const up = (p: Partial<typeof draft>) => setState((s) => ({ draft: { ...s.draft, ...p } }));
   return (
     <WizardShell step={1} title="طلب عقار جديد" sub="أخبرنا بتفاصيل طلبك لنوصلك بالعرض المناسب" back="/home" next="/requests/new/location"
-      onNext={() => { if (!draft.purpose || !draft.type) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; } return true; }}>
+      onNext={() => { if (!draft.purpose || !TYPES.some(t => t.id === draft.type)) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; } return true; }}>
       <h3 className="font-semibold">الغرض من الطلب</h3>
       <div role="radiogroup" aria-label="الغرض" className="grid grid-cols-2 gap-3">
         <Choice active={draft.purpose === "rent"} onClick={() => up({ purpose: "rent", period: undefined } as never)} icon={KeyRound} title="إيجار" />

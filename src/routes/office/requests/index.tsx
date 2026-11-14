@@ -4,7 +4,7 @@ import { useState } from "react";
 import { OfficeGate, visibleRequests } from "@/components/safqa/office";
 import { RequestCard } from "@/components/safqa/cards";
 import { Body, BottomNav, Chip, Empty, MobileFrame, PageHead, Segmented } from "@/components/safqa/ui";
-import { TYPES } from "@/lib/data";
+import { useCatalog } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 import { paginate } from "@/lib/pagination";
@@ -12,6 +12,7 @@ import { Pagination } from "@/components/safqa/pagination";
 
 export const Route = createFileRoute("/office/requests/")({ head: () => seo("الطلبات المتاحة", "طلبات العملاء المطابقة لنطاق خدمتك."), component: () => <OfficeGate><OfficeRequests /></OfficeGate> });
 function OfficeRequests() {
+  const { types: TYPES } = useCatalog();
   const app = useApp();
   const [type, setType] = useState<string>("");
   const [saved, setSaved] = useState(false);

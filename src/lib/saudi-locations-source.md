@@ -1,0 +1,3 @@
+# Geographic data provenance
+
+Bundled Arabic/English names are reduced from the public National Address data collected in https://github.com/homaily/Saudi-Arabia-Regions-Cities-and-Districts (GPL-2.0), retrieved 2026-11-14. Source contains 13 regions, 4,581 city/settlement records and 3,732 district records. The legacy string-key marketplace groups identical names within a region (4,365 distinct region/city pairs); it does not represent boundaries or official live completeness. GIS boundaries are omitted. Existing stored مكة and الشرقية names are preserved. Source data may be outdated; administrator overrides support corrections. No claim of official address verification is made.

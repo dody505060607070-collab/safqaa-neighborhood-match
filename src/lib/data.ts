@@ -1,20 +1,39 @@
 import type { Period } from "./format";
 import type { PropType, Purpose } from "./matching";
+import SAUDI_LOCATIONS from './saudi-locations.json';
+import { useApp, getState } from './store';
+import { mergeOptions, type CatalogOption } from './catalog-rules';
 
 // بيانات تجريبية — demo data, separated from production.
-export const REGIONS: Record<string, Record<string, string[]>> = {
-  القصيم: { بريدة: ["الريان", "سلطانة", "الإسكان", "الصفراء", "النهضة", "الأفق"], عنيزة: ["الملك فهد", "الريان", "السلام"] },
-  الرياض: { الرياض: ["الملقا", "النرجس", "الياسمين", "حطين", "العليا", "الصحافة"] },
-  مكة: { جدة: ["الشاطئ", "الروضة", "الحمراء", "السلامة"], مكة: ["العزيزية", "الشوقية"] },
-  الشرقية: { الدمام: ["الشاطئ", "الفيصلية"], الخبر: ["العقربية", "الراكة"] },
-};
+export const REGIONS: Record<string, Record<string, string[]>> = SAUDI_LOCATIONS;
 export const TYPES: { id: PropType; label: string }[] = [
   { id: "apartment", label: "شقة" }, { id: "villa", label: "فيلا" }, { id: "floor", label: "دور" },
   { id: "land", label: "أرض" }, { id: "office", label: "مكتب" }, { id: "shop", label: "محل" },
 ];
-export const typeLabel = (t: PropType) => TYPES.find((x) => x.id === t)?.label ?? t;
+export const typeLabel = (t: PropType) => getState().catalogOptions?.find(x => x.kind === 'type' && x.id === t)?.label_ar ?? TYPES.find((x) => x.id === t)?.label ?? t;
 export const purposeLabel = (p: Purpose) => (p === "rent" ? "للإيجار" : "للشراء");
 export const FEATURES = ["مصعد", "موقف", "مطبخ راكب", "مكيفات", "مدخل خاص", "حوش", "مسبح", "غرفة خادمة"];
+export const DEFAULT_OPTIONS: CatalogOption[] = [
+  ...TYPES.map(x => ({ id: x.id, kind: 'type' as const, label_ar: x.label, label_en: '', label_ur: '', parent: '', active: true })),
+  ...FEATURES.map(x => ({ id: x, kind: 'feature' as const, label_ar: x, label_en: '', label_ur: '', parent: '', active: true })),
+];
+export function useCatalog() {
+  const { catalogOptions = [] } = useApp();
+  const regions = Object.fromEntries(Object.entries(REGIONS).map(([r, cs]) => [r, Object.fromEntries(Object.entries(cs).map(([c, ds]) => [c, [...ds]]))])) as typeof REGIONS;
+  for (const o of catalogOptions) {
+    if (o.kind === 'city') {
+      regions[o.parent] ??= {};
+      if (o.active) regions[o.parent][o.label_ar] ??= []; else delete regions[o.parent][o.label_ar];
+    }
+    if (o.kind === 'district') {
+      const region = Object.values(regions).find(cs => o.parent in cs);
+      const ds = region?.[o.parent];
+      if (ds && o.active && !ds.includes(o.label_ar)) ds.push(o.label_ar);
+      if (region && ds && !o.active) region[o.parent] = ds.filter(d => d !== o.label_ar);
+    }
+  }
+  return { regions, types: mergeOptions(DEFAULT_OPTIONS, catalogOptions, 'type').map(x => ({ id: x.id, label: x.label_ar })), features: mergeOptions(DEFAULT_OPTIONS, catalogOptions, 'feature').map(x => x.label_ar) };
+}
 
 export interface Req {
   id: string; purpose: Purpose; type: PropType; region: string; city: string; districts: string[];

@@ -2,13 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CloudUpload, X } from "lucide-react";
 import { Btn, Chip, Field, TextArea } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
-import { FEATURES } from "@/lib/data";
+import { useCatalog } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { useRef, useState } from "react";
 import { setState, uploadPrivateAttachment, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/requests/new/details")({ head: () => seo("تفاصيل إضافية", "المميزات المفضلة وموعد الانتقال."), component: Step });
 function Step() {
+  const { features: FEATURES } = useCatalog();
   const { draft, cloudUser } = useApp();
   const picker = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false); const [error, setError] = useState("");
