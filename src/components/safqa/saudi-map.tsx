@@ -54,7 +54,6 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
       const has = lat !== null && lng !== null;
       const m = new gm.Map(box.current, { center: has ? { lat, lng } : { lat: 0, lng: 0 }, zoom: has ? 15 : 5, clickableIcons: false, streetViewControl: false, mapTypeControl: false, fullscreenControl: false, gestureHandling: 'greedy' });
       map.current = m;
-      if (!has) new gm.Geocoder ? fitSaudi(m) : undefined;
       const mk = new gm.Marker({ map: m, draggable: true, visible: has, ...(has ? { position: { lat, lng } } : {}) });
       marker.current = mk;
       const set = (p: any) => { const la = p.lat(), ln = p.lng(); mk.setPosition({ lat: la, lng: ln }); mk.setVisible(true); change.current(Number(la.toFixed(6)), Number(ln.toFixed(6))); };
@@ -73,9 +72,11 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
 
   // Jump to the chosen city (only when no pin is set yet).
   useEffect(() => {
-    if (!ok || !focus || lat !== null) return;
+    if (!ok || lat !== null) return;
     let alive = true;
-    geocodePlace({ data: { query: focus } }).then((r) => { if (alive && r.location && map.current) { map.current.panTo(r.location); map.current.setZoom(12); } }).catch(() => undefined);
+    Promise.all([geocodePlace({ data: { query: focus || 'المملكة العربية السعودية' } }), loadGoogleMaps(lang)])
+      .then(([r]) => { if (alive && r.location && map.current) { map.current.panTo(r.location); map.current.setZoom(focus ? 12 : 5); } })
+      .catch(() => undefined);
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ok, focus]);
@@ -102,9 +103,4 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
       {note && <p className="text-xs text-destructive">{note}</p>}
     </div>
   );
-}
-function fitSaudi(m: any) {
-  const gm = (window as any).google.maps;
-  new gm.Geocoder();
-  void m;
 }
