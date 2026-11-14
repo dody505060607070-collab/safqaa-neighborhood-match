@@ -57,8 +57,7 @@ export function useT() {
 export function translate(s: string, lang: Lang): string {
   if (lang === 'ar') return s;
   if (typeof window !== 'undefined') {
-    const raw = localStorage.getItem('safqa-state-v1');
-    try { const option = raw ? JSON.parse(raw).catalogOptions?.find((o: { label_ar: string }) => o.label_ar === s) : null; const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom; } catch { /* missing catalog cache */ }
+    try { const raw = localStorage.getItem('safqa-state-v1'); const option = raw ? JSON.parse(raw).catalogOptions?.find((o: { label_ar: string }) => o.label_ar === s) : null; const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom; } catch { /* missing catalog cache */ }
   }
   const dictionary: Record<string, string> = lang === 'ur' ? SCREENS_UR : EN;
   const exact = dictionary[s]; if (exact) return exact;
