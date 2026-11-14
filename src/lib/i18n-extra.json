@@ -1350,5 +1350,61 @@
   "دورات مياه": {
     "en": "bathrooms",
     "ur": "غسل خانے"
+  },
+  "من الطلبات وصلها عرض": {
+    "en": "of requests received an offer",
+    "ur": "درخواستوں کو پیشکش موصول ہوئی"
+  },
+  "مكتب معتمد نشط": {
+    "en": "active approved offices",
+    "ur": "فعال منظور شدہ دفاتر"
+  },
+  "طلب نشط بدون أي عرض منذ أكثر من 24 ساعة": {
+    "en": "active requests without offers for over 24 hours",
+    "ur": "۲۴ گھنٹے سے زیادہ پیشکش کے بغیر فعال درخواستیں"
+  },
+  "اشتراك منتهي لم يُجدَّد": {
+    "en": "expired subscriptions not renewed",
+    "ur": "تجدید کے بغیر ختم شدہ رکنیتیں"
+  },
+  "فقط": {
+    "en": "Only",
+    "ur": "صرف"
+  },
+  "أكثر صفحة يخرج منها الناس:": {
+    "en": "Most frequent exit page:",
+    "ur": "سب سے زیادہ خروج والا صفحہ:"
+  },
+  "طلب تعاقد جديد": {
+    "en": "new contract requests",
+    "ur": "معاہدے کی نئی درخواستیں"
+  },
+  "اشتراك ينتهي خلال 7 أيام": {
+    "en": "subscriptions ending within 7 days",
+    "ur": "۷ دن میں ختم ہونے والی رکنیتیں"
+  },
+  "طلب بلا عروض مع المكاتب": {
+    "en": "requests without offers to follow up with offices",
+    "ur": "دفاتر کے ساتھ پیروی کے لیے پیشکشوں کے بغیر درخواستیں"
+  },
+  "جلسة نشطة آخر 15 دقيقة": {
+    "en": "active sessions in the last 15 minutes",
+    "ur": "گزشتہ ۱۵ منٹ میں فعال سیشن"
+  },
+  "المكتب": {
+    "en": "Office",
+    "ur": "دفتر"
+  },
+  "تقديم عرض": {
+    "en": "Submit offer",
+    "ur": "پیشکش جمع کرائیں"
+  },
+  "إضافة عقار": {
+    "en": "Add property",
+    "ur": "جائیداد شامل کریں"
+  },
+  "التعاقد مع صفقة": {
+    "en": "Contract with SAFQA",
+    "ur": "صفقة کے ساتھ معاہدہ"
   }
 }
