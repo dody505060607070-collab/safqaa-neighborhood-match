@@ -667,40 +667,55 @@ export type Database = {
       }
       subscriptions: {
         Row: {
+          amount_sar: number | null
           change_reason: string
+          contract_id: string | null
           created_at: string
           created_by: string | null
           ends_at: string
+          expiry_notified_at: string | null
+          free_days: number
           id: string
           lifecycle: string
           office_name: string
           office_user_id: string
+          paid_days: number
           plan_id: string | null
           source: string
           starts_at: string
         }
         Insert: {
+          amount_sar?: number | null
           change_reason?: string
+          contract_id?: string | null
           created_at?: string
           created_by?: string | null
           ends_at: string
+          expiry_notified_at?: string | null
+          free_days?: number
           id?: string
           lifecycle?: string
           office_name: string
           office_user_id: string
+          paid_days?: number
           plan_id?: string | null
           source?: string
           starts_at?: string
         }
         Update: {
+          amount_sar?: number | null
           change_reason?: string
+          contract_id?: string | null
           created_at?: string
           created_by?: string | null
           ends_at?: string
+          expiry_notified_at?: string | null
+          free_days?: number
           id?: string
           lifecycle?: string
           office_name?: string
           office_user_id?: string
+          paid_days?: number
           plan_id?: string | null
           source?: string
           starts_at?: string
@@ -1111,6 +1126,7 @@ export type Database = {
         Args: { _body: string; _kind: string; _link: string; _title: string }
         Returns: undefined
       }
+      notify_subscription_expiries: { Args: never; Returns: number }
       office_can_receive: {
         Args: { _office: string; _req: string }
         Returns: boolean
@@ -1164,6 +1180,18 @@ export type Database = {
           _reason: string
         }
         Returns: undefined
+      }
+      subscription_from_contract: {
+        Args: {
+          _amount: number
+          _contract: string
+          _free: number
+          _office: string
+          _paid: number
+          _plan: string
+          _starts: string
+        }
+        Returns: string
       }
       subscription_is_active: {
         Args: {

@@ -42,6 +42,8 @@ export const Route = createFileRoute("/api/public/push/dispatch")({
         await dispatchTaskDeliveries(supabaseAdmin);
         const { dispatchMorningReports } = await import('@/lib/morning-report.server');
         await dispatchMorningReports(supabaseAdmin);
+        // Alert admins once when an office's subscription ends without renewal.
+        await supabaseAdmin.rpc("notify_subscription_expiries").then(() => {}, () => {});
         const wa = await sendWhatsappNotifications(supabaseAdmin);
         if (!lovableKey || !fcmKey) return Response.json({ push: "not configured", wa });
         const since = new Date(Date.now() - 24 * 3600e3).toISOString();

@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Building2, CreditCard, FileText, LayoutGrid, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck, Users, Settings } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
 import { Logo, Btn } from "./ui";
@@ -18,38 +18,19 @@ import architecture from '@/assets/office-architecture.webp';
 import workday from '@/assets/property-workday.webp';
 import { MatchReasons } from './match-reasons';
 
-/** Order, icons and subtitles follow the Bento design pack. */
-const NAV = [
-  ["/admin", LayoutGrid, "نظرة عامة", "كل ما تحتاجه لإدارة صفقة، في مكان واحد."],
-  ["/admin/insights", Activity, "مركز المتابعة", "افهم ما يحدث، ثم اختر خطوتك التالية."],
-  ["/admin/clients", Users, "الباحثون عن عقار", "العملاء الذين دخلوا يبحثون عن عقار."],
-  ["/admin/requests", FileText, "طلبات العقار", "كل طلب، والمكاتب المناسبة له."],
-  ["/admin/office-signups", Building2, "المكاتب العقارية", "كل مكتب سجّل أو طلب التسجيل."],
-  ["/admin/offices/mine", SquareCheck, "مراجعة المكاتب", "راجع بيانات المكتب واتخذ القرار بثقة."],
-  ["/admin/office-accounts", Building2, "حالة حسابات المكاتب", "اعتماد المكاتب وإيقافها."],
-  ["/admin/billing", CreditCard, "الباقات والاشتراكات", "حدد مدة كل مكتب: تجربة مجانية أو اشتراك."],
-  ["/admin/contracts", Handshake, "طلبات التعاقد", "طلبات المكاتب الراغبة في التعاقد."],
-  ["/admin/operations", Wallet, "الاشتراكات والبلاغات", "حالة الاشتراكات والبلاغات الواردة."],
-  ["/admin/tasks", SquareCheck, "الموظفون والمهام", ""],
-  ["/admin/workspace", ListTodo, "ساحة المتابعة", ""],
-  ["/admin/support", LifeBuoy, "الشكاوى والدعم", "شكاوى المستخدمين وتذاكرهم، والرد عليها."],
-  ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
-  ["/admin/quality", ShieldCheck, "الجودة والتواصل", ""],
-  ["/admin/users", Users, "كل الحسابات", "كل من سجّل في صفقة، الأحدث أولًا."],
-  ["/admin/catalog", Building2, "خيارات الطلبات", "أنواع العقار والمدن والأحياء."],
-  ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
-  ["/admin/preview", LayoutGrid, "معاينة الشكل", "شاهد الشاشات كما يراها المستخدم."],
+/**
+ * Few sections, each holding related pages as tabs, so the dashboard stays simple:
+ * the sidebar lists sections and each page shows its sibling tabs under the title.
+ */
+const SECTIONS = [
+  { label: "نظرة عامة", icon: LayoutGrid, tabs: [["/admin", "نظرة عامة"], ["/admin/insights", "مركز المتابعة"]] },
+  { label: "العملاء والطلبات", icon: Users, tabs: [["/admin/clients", "الباحثون عن عقار"], ["/admin/requests", "طلبات العقار"]] },
+  { label: "المكاتب العقارية", icon: Building2, tabs: [["/admin/office-signups", "المكاتب المسجلة"], ["/admin/offices/mine", "مراجعة المكاتب"], ["/admin/office-accounts", "حالة الحسابات"]] },
+  { label: "الاشتراكات والبلاغات", icon: CreditCard, tabs: [["/admin/contracts", "طلبات الاشتراك"], ["/admin/billing", "الاشتراكات"], ["/admin/operations", "البلاغات"]] },
+  { label: "التواصل والدعم", icon: LifeBuoy, tabs: [["/admin/support", "الشكاوى والدعم"], ["/admin/whatsapp", "واتساب"], ["/admin/quality", "الجودة والتواصل"]] },
+  { label: "الإعدادات", icon: Settings, tabs: [["/admin/users", "كل الحسابات"], ["/admin/catalog", "خيارات الطلبات"], ["/admin/staff", "الصلاحيات والأدوار"], ["/admin/preview", "معاينة الشكل"]] },
 ] as const;
-void ListTodo; void Eye;
-/** Seekers and offices live in separate groups so the dashboard stays easy to scan. */
-const NAV_GROUPS = [
-  { label: 'الرئيسية', paths: ['/admin', '/admin/insights'] },
-  { label: 'العملاء', paths: ['/admin/clients', '/admin/requests'] },
-  { label: 'المكاتب العقارية', paths: ['/admin/office-signups', '/admin/offices/mine', '/admin/office-accounts', '/admin/billing', '/admin/contracts', '/admin/operations'] },
-  { label: 'الفريق والمهام', paths: ['/admin/tasks', '/admin/workspace'] },
-  { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp', '/admin/quality'] },
-  { label: 'إعدادات المنصة', paths: ['/admin/users', '/admin/catalog', '/admin/staff', '/admin/preview'] },
-];
+const NAV = SECTIONS.flatMap((sec) => sec.tabs.map(([to, l]) => [to, sec.icon, l] as const));
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const app = useApp();
@@ -61,6 +42,8 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
+  const section = SECTIONS.find((sec) => sec.tabs.some(([to]) => isActive(to))) ?? SECTIONS[0];
+  const sectionActive = (sec: (typeof SECTIONS)[number]) => sec === section;
   const hits = q.trim() ? NAV.filter(([, , l]) => t(l).toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()) || l.includes(q.trim())) : [];
   const officeHits=q.trim()?app.adminOffices.filter(o=>[o.name,o.city,o.phone].some(v=>v.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()))).slice(0,8):[];
   const go = () => {
@@ -77,8 +60,8 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
         <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col bg-card px-3 pb-5 pt-6 md:flex">
           <Link to="/admin" aria-label="صفقة — لوحة التحكم" className="flex justify-center py-1"><Logo size="lg" animate /></Link>
           <p className="mb-3 mt-3 border-y border-gold/25 px-3 py-2 text-center text-xs text-muted-foreground">{t('إدارة المنصة')}</p>
-          <nav aria-label={t('التنقل الرئيسي')} className="min-h-0 flex-1 overflow-y-auto pb-4">{NAV_GROUPS.map(group => <section key={group.label} className="admin-nav-group"><h2 className="mb-1 px-3 text-[11px] font-bold text-primary">{t(group.label)}</h2>{NAV.filter(([to]) => group.paths.includes(to)).map(([to, I, l]) => { const a = isActive(to); return (
-            <Link key={to} to={to as never} aria-current={a ? "page" : undefined} className={cn("relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} /><span className="min-w-0">{t(l)}</span></Link>); })}</section>)}</nav>
+          <nav aria-label={t('التنقل الرئيسي')} className="min-h-0 flex-1 space-y-1 overflow-y-auto pb-4">{SECTIONS.map((sec) => { const a = sectionActive(sec); const I = sec.icon; return (
+            <Link key={sec.label} to={sec.tabs[0][0] as never} aria-current={a ? "page" : undefined} className={cn("relative flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} /><span className="min-w-0">{t(sec.label)}</span></Link>); })}</nav>
           <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
             <BentoLines className="absolute inset-x-0 bottom-0 h-20 w-full opacity-50" />
             <LayoutGrid className="relative ms-auto size-5 opacity-80" strokeWidth={1.5} />
@@ -97,16 +80,17 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
             </form>
             <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
             <div className="ms-auto flex max-w-full flex-wrap items-center gap-3">{tn(actions)}
-              <Link to="/admin/insights" aria-label="التنبيهات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
+              <Link to="/admin/billing" aria-label="تنبيهات الاشتراكات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
               <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{initials(app.name)}</Link>
             </div>
           </header>
-          <nav aria-label={t('التنقل الرئيسي')} className="flex gap-4 overflow-x-auto px-4 pt-3 md:hidden">{NAV_GROUPS.map(group => <section key={group.label} className="shrink-0"><h2 className="mb-2 text-[11px] font-bold text-primary">{t(group.label)}</h2><div className="flex gap-1">{NAV.filter(([to]) => group.paths.includes(to)).map(([to, , l]) => <Link key={to} to={to as never} aria-current={isActive(to) ? 'page' : undefined} className={cn("whitespace-nowrap rounded-lg px-3 py-1.5 text-sm", isActive(to) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{t(l)}</Link>)}</div></section>)}</nav>
+          <nav aria-label={t('التنقل الرئيسي')} className="flex gap-1 overflow-x-auto px-4 pt-3 md:hidden">{SECTIONS.map((sec) => <Link key={sec.label} to={sec.tabs[0][0] as never} aria-current={sectionActive(sec) ? 'page' : undefined} className={cn("whitespace-nowrap rounded-lg px-3 py-1.5 text-sm", sectionActive(sec) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{t(sec.label)}</Link>)}</nav>
           <div key={path} className="safqa-page flex flex-1 flex-col px-4 pb-6 md:px-9">
             <div className="mb-8 mt-8 flex items-start gap-4">
               <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{t(title)}</h1>{subtitle && <p className="mt-3 text-sm text-muted-foreground">{t(subtitle)}</p>}</div>
               <DataBadge />
             </div>
+            {section.tabs.length > 1 && <nav aria-label={t(section.label)} className="-mt-3 mb-6 flex gap-1 overflow-x-auto border-b border-gold/25">{section.tabs.map(([to, l]) => <Link key={to} to={to as never} aria-current={isActive(to) ? "page" : undefined} className={cn("-mb-px whitespace-nowrap border-b-2 px-4 py-2.5 text-sm transition-colors", isActive(to) ? "border-primary font-bold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>{t(l)}</Link>)}</nav>}
             <main className="flex-1 space-y-5">{tn(children)}</main>
             <footer className="mt-8 flex items-center justify-between gap-4 border-t border-gold/20 pt-5"><Logo size="sm" variant="signature" /><p className="text-xs text-muted-foreground">{t('صفقة')} / {t(title)}</p></footer>
           </div>

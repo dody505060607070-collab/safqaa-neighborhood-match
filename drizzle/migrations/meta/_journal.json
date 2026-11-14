@@ -225,6 +225,13 @@
       "when": 1794680666077,
       "tag": "0031_admin_users_by_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1794682002366,
+      "tag": "0032_contract_subscription_details_and_expiry_alerts",
+      "breakpoints": true
     }
   ]
 }

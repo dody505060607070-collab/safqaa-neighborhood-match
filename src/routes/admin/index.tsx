@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Users, Building2, CalendarDays, Check, LineChart, MessageCircle } from "lucide-react";
-import { AdminShell, BentoLines, Card, Initials, Pill, RequestDrawer, Stat, offersLabel } from "@/components/safqa/admin";
-import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
+import { ArrowLeft, Users, Building2, BellRing, Check, LineChart, MessageCircle } from "lucide-react";
+import { AdminShell, BentoLines, Card, Initials, RequestDrawer, Stat } from "@/components/safqa/admin";
+import { purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { num } from "@/lib/format";
 import { seo } from "@/lib/seo";
-import { loadAdminUsers, useApp } from "@/lib/store";
+import { loadAdminUsers, loadAdminOperations, useApp } from "@/lib/store";
+import { subscriptionIsActive } from "@/lib/admin-rules";
 import { dateAr } from "@/lib/format";
 
 export const Route = createFileRoute("/admin/")({ head: () => seo("لوحة الإدارة", "نظرة عامة على المنصة."), component: Overview });
@@ -21,32 +22,40 @@ function Overview() {
   const inRange = (iso: string) => iso.slice(0, 10) >= from && iso.slice(0, 10) <= to;
   const reqs = app.requests.filter((r) => inRange(r.createdAt));
   const approvedOffices = app.adminOffices.filter(o => o.status === 'approved');
-  const offers = (id: string) => app.offers.filter((o) => o.requestId === id).length;
   const pending = app.adminOffices.filter(o => o.status === 'pending').length;
-  const openTasks = app.tasks.filter((t) => t.status !== "done");
+  const ops = useQuery({ queryKey: ["admin-operations"], queryFn: loadAdminOperations, enabled: !!app.cloudUser && app.role === "admin" });
+  const now = Date.now();
+  const subs = ops.data?.subscriptions ?? [];
+  const newContracts = (ops.data?.contracts ?? []).filter((c) => c.status === "new");
+  const renewed = (office: string) => subs.some((x) => x.office_user_id === office && x.lifecycle === "active" && Date.parse(x.ends_at) > now);
+  const alerts = [
+    ...newContracts.slice(0, 3).map((c) => ({ id: c.id, text: `طلب اشتراك جديد: ${c.company}`, to: "/admin/contracts" })),
+    ...subs.filter((s) => s.lifecycle === "active" && Date.parse(s.ends_at) <= now && !renewed(s.office_user_id)).slice(0, 3).map((s) => ({ id: s.id, text: `لم يجدد: ${s.office_name}`, to: "/admin/billing" })),
+    ...subs.filter((s) => subscriptionIsActive(s, now) && Date.parse(s.ends_at) - now < 7 * 864e5).slice(0, 3).map((s) => ({ id: s.id, text: `ينتهي قريبًا: ${s.office_name}`, to: "/admin/billing" })),
+  ];
   const cities = Object.entries(reqs.reduce<Record<string, number>>((a, r) => ({ ...a, [r.city]: (a[r.city] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
   const maxCity = Math.max(1, ...cities.map((c) => c[1]));
   const dates = <div className="flex items-center gap-1 text-xs"><input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="h-9 rounded-full bg-card px-3" aria-label="من" />–<input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="h-9 rounded-full bg-card px-3" aria-label="إلى" /></div>;
   return (
     <AdminShell title="نظرة عامة" actions={dates}>
-      {reqs.some(r => r.demo) && <p className="text-xs text-muted-foreground">الطلبات والعروض المعروضة تتضمن بيانات تجريبية</p>}
+      {reqs.some(r => r.demo) && <p className="text-xs text-muted-foreground">الطلبات المعروضة تتضمن بيانات تجريبية</p>}
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <Stat featured to="/admin/requests" label="الطلبات" value={reqs.length} sub="في الفترة المحددة" />
-        <Stat to="/admin/requests" label="العروض" value={app.offers.filter((o) => reqs.some((r) => r.id === o.requestId)).length} sub="على الطلبات الحالية" />
+        <Stat to="/admin/billing" label="اشتراكات فعالة" value={subs.filter((x) => subscriptionIsActive(x, now)).length} sub={newContracts.length ? `${newContracts.length} طلب اشتراك جديد` : "لا توجد طلبات اشتراك جديدة"} />
         <Stat to="/admin/office-accounts" label="المكاتب" value={approvedOffices.length} sub="مكاتب معتمدة فعلية" />
         <Stat to="/admin/offices/mine" label="قيد المراجعة" value={pending} sub={pending ? "مكتب ينتظر الاعتماد" : "لا توجد طلبات جديدة"} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1fr_1.6fr]">
         <Card className="xl:order-2" title="أحدث الطلبات" action={<Link to="/admin/requests" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">عرض الكل <ArrowLeft className="size-3 ltr:rotate-180" /></Link>}>
-          <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="bg-muted text-xs text-muted-foreground">{["رقم الطلب", "نوع العقار", "المدينة", "الميزانية المطلوبة", "العروض"].map((h, i) => <th key={h} className={`p-3 text-start font-normal ${i === 0 ? "rounded-s-[12px]" : ""} ${i === 4 ? "rounded-e-[12px]" : ""}`}>{h}</th>)}</tr></thead>
+          <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="bg-muted text-xs text-muted-foreground">{["رقم الطلب", "نوع العقار", "المدينة", "الميزانية المطلوبة"].map((h, i) => <th key={h} className={`p-3 text-start font-normal ${i === 0 ? "rounded-s-[12px]" : ""} ${i === 3 ? "rounded-e-[12px]" : ""}`}>{h}</th>)}</tr></thead>
             <tbody>{reqs.filter((r) => r.status === "active").slice(0, 4).map((r) => <tr key={r.id} tabIndex={0} onClick={() => setOpen(r)} onKeyDown={(e) => e.key === "Enter" && setOpen(r)} className="cursor-pointer border-b last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-primary">
-              <td className="ltr p-4 text-start text-primary">{r.id}</td><td className="p-4 font-bold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-4">{r.city}</td><td className="ltr p-4 text-end">{num(r.min)} – {num(r.max)}</td><td className="p-4"><Pill>{offersLabel(offers(r.id))}</Pill></td></tr>)}</tbody></table>
+              <td className="ltr p-4 text-start text-primary">{r.id}</td><td className="p-4 font-bold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-4">{r.city}</td><td className="ltr p-4 text-end">{num(r.min)} – {num(r.max)}</td></tr>)}</tbody></table>
             {reqs.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات في هذه الفترة</p>}</div>
         </Card>
-        <Card className="xl:order-1" title="متابعة اليوم" icon={<CalendarDays />} visual="workday">
-          {openTasks.length ? <ul className="space-y-2 text-sm">{openTasks.slice(0, 4).map((t) => <li key={t.id} className="rounded-[12px] bg-muted px-3 py-2">{t.title}</li>)}<li><Link to="/admin/tasks" className="text-xs text-primary">كل المهام</Link></li></ul>
-            : <div className="py-6 text-center"><span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary"><Check className="size-5" /></span><p className="mt-5 text-xl font-bold">كل شيء تحت المتابعة</p><p className="mt-3 text-sm text-muted-foreground">لا توجد مهام مضافة حاليًا</p></div>}
+        <Card className="xl:order-1" title="تنبيهات الاشتراكات" icon={<BellRing />} visual="workday">
+          {alerts.length ? <ul className="space-y-2 text-sm">{alerts.map((x) => <li key={x.id + x.text}><Link to={x.to as never} className="block rounded-[12px] border px-3 py-2 hover:border-primary" data-user-content>{x.text}</Link></li>)}</ul>
+            : <div className="py-6 text-center"><span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary"><Check className="size-5" /></span><p className="mt-5 text-xl font-bold">كل شيء تحت المتابعة</p><p className="mt-3 text-sm text-muted-foreground">لا توجد طلبات اشتراك جديدة أو تجديدات متأخرة</p></div>}
         </Card>
       </div>
 
