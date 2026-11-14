@@ -64,5 +64,4 @@ use the editor.
 - Per-office admin detail and safe public office profiles use scoped RPCs through store wrappers; measured activity labels distinguish views, sessions, conversations and offers rather than implying completed transactions.
 - Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
 - Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
-- Keep the app light: store writes are batched and skip unchanged data (`changedOnly`), background refreshes pause while hidden (`src/lib/visibility.ts`), Arabic skips the translation walk, and large location lists load only on screens that need them (`src/lib/regions.ts`, lazy English place names), so routine syncing never re-renders or freezes every screen.
-- App images ship as WebP in `src/assets` (logos lossless) to keep page weight low without visible quality change.
+- Performance: store skips unchanged data and batches saves; hidden tabs pause refreshes; big location data loads only where needed (see src/lib/AGENTS.md).
