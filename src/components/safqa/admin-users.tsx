@@ -15,7 +15,7 @@ const CITIES = ["الرياض", "جدة", "مكة المكرمة", "المدين
 const isNew = (iso: string) => Date.now() - new Date(iso).getTime() < 864e5;
 const field = "h-11 w-full rounded-[12px] border bg-card px-3 text-sm";
 
-function kind(u: AdminUser) {
+function kindLabel(u: AdminUser) {
   if (u.roles?.some((r) => r === "admin" || r === "super_admin")) return "فريق الإدارة";
   if (u.office_status) return OFFICE_ST[u.office_status] ?? "مكتب";
   return u.saved_role === "office" ? "يريد التسجيل كمكتب" : "عميل";
@@ -57,7 +57,7 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 font-bold"><span data-user-content>{u.name || "بدون اسم"}</span>{isNew(u.created_at) && <Pill>جديد</Pill>}</p>
                   <p className="mt-1 text-xs text-muted-foreground"><span dir="ltr" data-no-translate>{u.phone ? `+${u.phone}` : u.email ?? "—"}</span> • سجّل {dateAr(u.created_at)}{u.last_sign_in_at ? ` • آخر دخول ${dateAr(u.last_sign_in_at)}` : ""}</p>
-                  <p className="mt-1 text-xs">{kind(u)} • {u.requests} طلب</p>
+                  <p className="mt-1 text-xs">{kindLabel(u)} • {u.requests} طلب</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {u.requests > 0 && <Link to="/admin/requests" search={{}} className="grid h-10 place-items-center rounded-full border px-4 text-xs">الطلبات</Link>}
