@@ -148,6 +148,13 @@
       "when": 1794619849300,
       "tag": "0020_restrict_private_lookup_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1794620168947,
+      "tag": "0021_preserve_trigger_distribution_authority",
+      "breakpoints": true
     }
   ]
 }
