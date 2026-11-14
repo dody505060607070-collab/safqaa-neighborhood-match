@@ -12,7 +12,7 @@ function Partner() {
   const start = () => {
     if (!app.ready) return;
     if (app.role === 'admin') { nav({ to: '/admin' }); return; }
-    if (!app.verified) { setState(() => ({ role: "office", afterAuth: "/office/setup/profile" })); nav({ to: "/auth/phone" }); return; }
+    if (!app.verified) { setState(() => ({ role: "office", roleIntent: "office", afterAuth: "/office/setup/profile" })); nav({ to: "/auth/phone" }); return; }
     setState(() => ({ role: "office" })); nav({ to: app.office.status === "approved" ? "/office/home" : app.office.status === "none" ? "/office/setup/profile" : "/office/verification" });
   };
   return (

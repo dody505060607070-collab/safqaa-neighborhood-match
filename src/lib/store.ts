@@ -15,6 +15,8 @@ export interface AppState {
   requests: Req[]; offers: Offer[]; threads: Thread[]; properties: Property[];
   favorites: string[]; phoneShares: Record<string, string | null>; // officeId -> consent ISO or null (stopped)
   draft: Draft; afterAuth: string | null;
+  /** Account type picked on this device just before signing in; applied once by cloud restore. */
+  roleIntent?: "client" | "office" | null;
   office: { manager?: string; email?: string; about?: string; address?: string; latitude?: number | null; longitude?: number | null; name: string; cr: string; fal: string; city: string; phone: string; status: OfficeStatus | "none"; entitlement: Entitlement; trialEndsAt: string | null; coverage: { city: string; districts: string[] | "all" }[]; types: string[]; purposes: string[]; docs: Record<string, string> };
   prefs: { push: boolean; email: boolean; whatsapp: boolean; marketing: boolean };
   tickets: { id: string; subject: string; body: string; status: "open" | "closed"; at: string }[];
