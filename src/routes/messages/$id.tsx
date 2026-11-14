@@ -72,7 +72,7 @@ function Chat() {
           <Btn variant="danger" onClick={() => { setState((s) => ({ phoneShares: { ...s.phoneShares, [t.officeId]: null } })); setShare(false); toast("تم إيقاف المشاركة"); }}>إيقاف المشاركة</Btn></> : <>
           <p className="mb-2 text-sm">سيظهر رقمك <span className="ltr font-bold">{phoneDisplay(app.phone)}</span> لـ <b>{o.name}</b> فقط.</p>
           <p className="mb-4 text-sm text-muted-foreground">يُرسل رقمك في هذه المحادثة ليتواصل معك المكتب مباشرة عبر الاتصال أو واتساب.</p>
-          <Btn disabled={!toE164(app.phone)} onClick={() => { setState((s) => ({ phoneShares: { ...s.phoneShares, [t.officeId]: new Date().toISOString() } })); send(`رقم جوالي للتواصل: ${toE164(app.phone)}`); setShare(false); toast.success("أُرسل رقمك إلى المكتب في المحادثة"); }}>أوافق على مشاركة رقمي</Btn></>}
+          <Btn disabled={!toE164(app.phone ?? "")} onClick={() => { setState((s) => ({ phoneShares: { ...s.phoneShares, [t.officeId]: new Date().toISOString() } })); send(`رقم جوالي للتواصل: ${toE164(app.phone ?? "")}`); setShare(false); toast.success("أُرسل رقمك إلى المكتب في المحادثة"); }}>أوافق على مشاركة رقمي</Btn></>}
       </Sheet>
     </MobileFrame>
   );

@@ -14,8 +14,8 @@ export const geocodePlace = createServerFn({ method: 'POST' })
   })
   .handler(async ({ data }) => {
     if (cache.has(data.query)) return { location: cache.get(data.query) ?? null };
-    const LOVABLE_API_KEY = process.env.LOVABLE_API_KEY;
-    const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY;
+    const LOVABLE_API_KEY = process.env['LOVABLE_API_KEY'];
+    const GOOGLE_MAPS_API_KEY = process.env['GOOGLE_MAPS_API_KEY'];
     if (!LOVABLE_API_KEY || !GOOGLE_MAPS_API_KEY) throw new Error('الخريطة غير مفعّلة بعد');
     const res = await fetch(`${GATEWAY_URL}/maps/api/geocode/json?address=${encodeURIComponent(data.query)}&components=country:SA&language=ar`, {
       headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, 'X-Connection-Api-Key': GOOGLE_MAPS_API_KEY },
