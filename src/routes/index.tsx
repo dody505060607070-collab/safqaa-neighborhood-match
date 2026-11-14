@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () => {
     const page = seo("عقارك يبدأ بطلب", "صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية.", "/");
     // The opening is built from the logo, so fetch it as early as possible.
-    return { ...page, links: [...page.links, { rel: "preload", as: "image", href: openingLogo, type: "image/webp", fetchPriority: "high" }] };
+    return { ...page, links: [...(page.links ?? []), { rel: "preload", as: "image", href: openingLogo, type: "image/webp", fetchPriority: "high" }] };
   },
   component: Splash,
 });
