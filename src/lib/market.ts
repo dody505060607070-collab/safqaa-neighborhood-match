@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { OFFICES, registerOffices, type Msg, type Offer, type Req, type Thread } from "./data";
 import { getState, setState, subscribe, type AppState } from "./store";
 import { officeHistoryAccess, trialEnd } from "./matching";
+import { pageHidden } from "./visibility";
 
 let uid: string | null = null;
 let unsub: (() => void) | null = null;
@@ -171,7 +172,7 @@ export function startMarket(id: string) {
   if (uid === id) return;
   stopMarket();
   uid = id;
-  refreshTimer = setInterval(schedulePull, 30000);
+  refreshTimer = setInterval(() => { if (!pageHidden()) schedulePull(); }, 30000);
   void enqueue(async () => { await pull(); await push(); await pull(); });
   unsub = subscribe(() => { if (applying || !uid) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => void enqueue(push), 400); });
   channel = supabase.channel(`market-${id}-${Math.random().toString(36).slice(2)}`)

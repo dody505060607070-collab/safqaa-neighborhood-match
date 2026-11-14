@@ -33,7 +33,7 @@ function Insights() {
   useEffect(() => {
     let alive = true;
     const load = async () => { const { data, error } = await supabase.rpc("admin_metrics"); if (!alive) return; if (error) setErr("تعذّر تحميل الأرقام. تأكد أنك مسجّل كمدير."); else setM(data as unknown as M); };
-    void load(); const t = setInterval(load, 60000);
+    void load(); const stop = visibleInterval(load, 60000);
     const stop = watchPresence((l) => alive && setLive(l));
     return () => { alive = false; clearInterval(t); stop(); };
   }, []);

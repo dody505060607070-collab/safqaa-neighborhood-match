@@ -47,7 +47,7 @@ const NAV_GROUPS = [
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const app = useApp();
-  useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); const timer = setInterval(load, 30000); return () => clearInterval(timer); }, [app.cloudUser, app.role]);
+  useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); return visibleInterval(load, 30000); }, [app.cloudUser, app.role]);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const motionRef = useScrollReveal(path);
   const t = useT();
