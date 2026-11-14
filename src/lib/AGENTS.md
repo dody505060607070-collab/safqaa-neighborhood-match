@@ -9,3 +9,4 @@
 - An account-type choice made right before sign-in (roleIntent) is applied once by cloud restore and beats an older saved role; a real office_profiles row still wins.
 - Maps: Embed for place display, Maps JS for office pins, geocoding only via signed-in `geocodePlace`; skipped on `-devserver-` hosts so preview keys never reach Google.
 - Offices contact requesters via request chats (client may reply once the office wrote, per message RLS); empty office types/purposes mean "all" in both `office_can_receive()` and `matching.ts`.
+- Admin account lists go through `admin_users_by_kind` (staff-only) so seekers, offices and staff appear on separate dashboard pages without client-side filtering of a paged list.
