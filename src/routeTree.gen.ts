@@ -31,6 +31,7 @@ import { Route as AdminInsightsRouteImport } from './routes/admin/insights'
 import { Route as AdminOfficeAccountsRouteImport } from './routes/admin/office-accounts'
 import { Route as AdminOperationsRouteImport } from './routes/admin/operations'
 import { Route as AdminPreviewRouteImport } from './routes/admin/preview'
+import { Route as AdminQualityRouteImport } from './routes/admin/quality'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminStaffRouteImport } from './routes/admin/staff'
 import { Route as AdminSupportRouteImport } from './routes/admin/support'
@@ -184,6 +185,11 @@ const AdminOperationsRoute = AdminOperationsRouteImport.update({
 const AdminPreviewRoute = AdminPreviewRouteImport.update({
   id: '/admin/preview',
   path: '/admin/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminQualityRoute = AdminQualityRouteImport.update({
+  id: '/admin/quality',
+  path: '/admin/quality',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
@@ -428,6 +434,7 @@ export interface FileRoutesByFullPath {
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
+  '/admin/quality': typeof AdminQualityRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
@@ -496,6 +503,7 @@ export interface FileRoutesByTo {
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
+  '/admin/quality': typeof AdminQualityRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
@@ -565,6 +573,7 @@ export interface FileRoutesById {
   '/admin/office-accounts': typeof AdminOfficeAccountsRoute
   '/admin/operations': typeof AdminOperationsRoute
   '/admin/preview': typeof AdminPreviewRoute
+  '/admin/quality': typeof AdminQualityRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
@@ -635,6 +644,7 @@ export interface FileRouteTypes {
     | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/preview'
+    | '/admin/quality'
     | '/admin/requests'
     | '/admin/staff'
     | '/admin/support'
@@ -703,6 +713,7 @@ export interface FileRouteTypes {
     | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/preview'
+    | '/admin/quality'
     | '/admin/requests'
     | '/admin/staff'
     | '/admin/support'
@@ -771,6 +782,7 @@ export interface FileRouteTypes {
     | '/admin/office-accounts'
     | '/admin/operations'
     | '/admin/preview'
+    | '/admin/quality'
     | '/admin/requests'
     | '/admin/staff'
     | '/admin/support'
@@ -840,6 +852,7 @@ export interface RootRouteChildren {
   AdminOfficeAccountsRoute: typeof AdminOfficeAccountsRoute
   AdminOperationsRoute: typeof AdminOperationsRoute
   AdminPreviewRoute: typeof AdminPreviewRoute
+  AdminQualityRoute: typeof AdminQualityRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminStaffRoute: typeof AdminStaffRoute
   AdminSupportRoute: typeof AdminSupportRoute
@@ -1042,6 +1055,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/preview'
       fullPath: '/admin/preview'
       preLoaderRoute: typeof AdminPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/quality': {
+      id: '/admin/quality'
+      path: '/admin/quality'
+      fullPath: '/admin/quality'
+      preLoaderRoute: typeof AdminQualityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/requests': {
@@ -1376,6 +1396,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminOfficeAccountsRoute: AdminOfficeAccountsRoute,
   AdminOperationsRoute: AdminOperationsRoute,
   AdminPreviewRoute: AdminPreviewRoute,
+  AdminQualityRoute: AdminQualityRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminStaffRoute: AdminStaffRoute,
   AdminSupportRoute: AdminSupportRoute,
