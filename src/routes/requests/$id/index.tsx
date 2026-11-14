@@ -61,7 +61,7 @@ function Detail() {
         )}
         {r.status !== "active" && <p className="rounded-[12px] bg-muted p-3 text-center text-sm text-muted-foreground">هذا الطلب مغلق ولا يستقبل عروضًا جديدة.</p>}
       </Body>
-      {offers.length >= 2 && <Footer><Link to="/requests/$id/compare" params={{ id }} className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-primary font-semibold text-primary-foreground"><Scale className="size-5" />قارن العروض</Link></Footer>}
+      {offers.length >= 2 && <Footer><Link to="/requests/$id/compare" params={{ id }} data-flow="primary" data-arrow="" className="flow-btn inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-primary font-semibold text-primary-foreground"><Scale className="size-5" />قارن العروض</Link></Footer>}
       <Sheet open={closeOpen} onClose={() => setCloseOpen(false)} title="هل وجدت العقار المناسب؟">
         <p className="mb-3 text-sm text-muted-foreground">بعد الإغلاق لن يستقبل الطلب عروضًا جديدة، وتبقى محادثاتك السابقة متاحة.</p>
         <div className="mb-4 flex flex-wrap gap-2">{REASONS.map((x) => <Chip key={x} active={reason === x} onClick={() => setReason(x)}>{x}</Chip>)}</div>

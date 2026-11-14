@@ -63,7 +63,7 @@ function Chat() {
           <input ref={picker} type="file" className="hidden" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={async (e) => { const file = e.target.files?.[0]; e.target.value = ""; if (!file) return; setUploading(true); try { const path = await uploadPrivateAttachment(file); setState((s) => ({ threads: s.threads.map((x) => x.id === id ? { ...x, messages: [...x.messages, { from: "me", text: "", at: now(), attachments: [path] }] } : x) })); } catch(e) { toast.error(e instanceof Error ? e.message : "تعذّر رفع الملف"); } finally { setUploading(false); } }} />
           <Btn type="button" variant="ghost" aria-label="إرفاق ملف" title="إرفاق ملف" loading={uploading} disabled={!app.cloudUser || !t.requestId.startsWith("SF-") || ["aldiyar", "almaskan", "alofoq"].includes(t.officeId)} onClick={() => picker.current?.click()} className="size-12 w-12 shrink-0 px-0"><Paperclip className="size-5" /></Btn>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="اكتب رسالتك..." aria-label="الرسالة" className="h-12 flex-1 rounded-full border bg-background px-4 outline-none focus:border-gold" />
-          <button type="submit" aria-label="إرسال" disabled={!text.trim()} className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-40"><Send className="size-5 -scale-x-100" /></button>
+          <button type="submit" aria-label="إرسال" disabled={!text.trim()} data-flow="primary" className="flow-btn grid size-12 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-40"><Send className="size-5 -scale-x-100" /></button>
         </form>
       </div>
       <Sheet open={share} onClose={() => setShare(false)} title={shared ? "إيقاف مشاركة الرقم" : "مشاركة رقم الجوال"}>
@@ -86,7 +86,7 @@ function MessageText({ text }: { text: string }) {
     <>
       <p className="whitespace-pre-wrap break-words">{text}</p>
       {phone && <span className="mt-2 flex flex-wrap gap-2">
-        <a href={`tel:${phone}`} className="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground"><Phone className="size-3.5" />اتصال</a>
+        <a href={`tel:${phone}`} data-flow="primary" className="flow-btn inline-flex h-9 items-center gap-1 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground"><Phone className="size-3.5" />اتصال</a>
         <a href={`https://wa.me/${phone.slice(1)}`} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1 rounded-full border border-gold px-3 text-xs font-semibold"><MessageCircle className="size-3.5" />واتساب</a>
       </span>}
     </>
