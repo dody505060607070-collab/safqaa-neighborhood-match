@@ -7,7 +7,6 @@ import { BellLink, Body, BottomNav, Card, Empty, LinkBtn, Logo, MobileFrame, Pil
 import { LanguagePicker } from '@/components/safqa/language-picker';
 import { isDesignPreview } from '@/lib/design-preview';
 import { useT } from '@/lib/prefs';
-import { dateAr } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
 
