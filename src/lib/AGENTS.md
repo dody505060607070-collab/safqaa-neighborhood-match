@@ -7,3 +7,5 @@
 - App images ship as WebP (logos lossless) for lighter pages with no visible quality change.
 - Admin user list and client-to-office conversion use staff-only RPCs via store wrappers; an office_profiles row outranks a saved client role.
 - An account-type choice made right before sign-in (roleIntent) is applied once by cloud restore and beats an older saved role; a real office_profiles row still wins.
+- Maps: Embed for place display, Maps JS for office pins, geocoding only via signed-in `geocodePlace`; skipped on `-devserver-` hosts so preview keys never reach Google.
+- Offices contact requesters via request chats (client may reply once the office wrote, per message RLS); empty office types/purposes mean "all" in both `office_can_receive()` and `matching.ts`.

@@ -6,8 +6,8 @@ import { Body, Btn, Card, Footer, MobileFrame, Steps, TopBar } from "@/component
 import { seo } from "@/lib/seo";
 import { setState, uploadPrivateAttachment, useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/office/setup/documents")({ head: () => seo("مستندات التحقق", "ارفع السجل التجاري ورخصة فال."), component: () => <RequireAuth role="office"><Docs /></RequireAuth> });
-const DOCS = [["cr", "السجل التجاري"], ["fal", "رخصة فال"], ["id", "هوية المفوّض"]] as const;
+export const Route = createFileRoute("/office/setup/documents")({ head: () => seo("مستندات التحقق", "ارفع رخصة فال وهوية المفوّض."), component: () => <RequireAuth role="office"><Docs /></RequireAuth> });
+const DOCS = [["fal", "رخصة فال"], ["id", "هوية المفوّض"]] as const;
 function Uploader({ k, label }: { k: string; label: string }) {
   const { office } = useApp();
   const ref = useRef<HTMLInputElement>(null);

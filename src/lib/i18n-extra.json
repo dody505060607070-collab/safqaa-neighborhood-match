@@ -1786,5 +1786,197 @@
   "السابق": {
     "en": "Previous",
     "ur": "پچھلا"
+  },
+  "كيف تعمل صفقة؟": {
+    "en": "How Safqa works",
+    "ur": "صفقہ کیسے کام کرتا ہے؟"
+  },
+  "قدّم طلبك": {
+    "en": "Submit your request",
+    "ur": "اپنی درخواست دیں"
+  },
+  "حدد المدينة والحي والميزانية في دقيقة": {
+    "en": "Pick the city, district and budget in a minute",
+    "ur": "ایک منٹ میں شہر، محلہ اور بجٹ منتخب کریں"
+  },
+  "يصل لمكاتب مدينتك": {
+    "en": "It reaches offices in your city",
+    "ur": "آپ کے شہر کے دفاتر تک پہنچتی ہے"
+  },
+  "تنبيه فوري للمكاتب المعتمدة على واتساب وداخل التطبيق": {
+    "en": "Approved offices are alerted instantly on WhatsApp and in the app",
+    "ur": "منظور شدہ دفاتر کو واٹس ایپ اور ایپ میں فوراً اطلاع"
+  },
+  "يتواصلون معك مباشرة": {
+    "en": "They contact you directly",
+    "ur": "وہ آپ سے براہ راست رابطہ کرتے ہیں"
+  },
+  "اختر الأنسب، ورقمك لا يظهر إلا بموافقتك": {
+    "en": "Choose the best fit; your number shows only with your consent",
+    "ur": "بہترین انتخاب کریں؛ آپ کا نمبر صرف آپ کی اجازت سے دکھتا ہے"
+  },
+  "خريطة الموقع": {
+    "en": "Location map",
+    "ur": "مقام کا نقشہ"
+  },
+  "المملكة العربية السعودية": {
+    "en": "Saudi Arabia",
+    "ur": "سعودی عرب"
+  },
+  "الخريطة تظهر في النسخة المنشورة من الموقع": {
+    "en": "The map appears on the published site",
+    "ur": "نقشہ شائع شدہ سائٹ پر دکھائی دیتا ہے"
+  },
+  "الخريطة غير متاحة هنا؛ أدخل خط العرض والطول يدويًا": {
+    "en": "Map unavailable here; enter latitude and longitude manually",
+    "ur": "نقشہ یہاں دستیاب نہیں؛ عرض بلد اور طول بلد خود درج کریں"
+  },
+  "خريطة اختيار موقع المكتب": {
+    "en": "Office location picker map",
+    "ur": "دفتر کا مقام منتخب کرنے کا نقشہ"
+  },
+  "موقعي الحالي": {
+    "en": "My location",
+    "ur": "میرا مقام"
+  },
+  "جارٍ التحديد...": {
+    "en": "Locating...",
+    "ur": "تلاش جاری..."
+  },
+  "اضغط على مكان مكتبك في الخريطة أو اسحب الدبوس لضبطه.": {
+    "en": "Tap your office on the map or drag the pin to adjust it.",
+    "ur": "نقشے پر اپنے دفتر کی جگہ دبائیں یا پن کھینچ کر درست کریں۔"
+  },
+  "المتصفح لا يدعم تحديد الموقع": {
+    "en": "This browser can't detect location",
+    "ur": "یہ براؤزر مقام معلوم نہیں کر سکتا"
+  },
+  "لم نتمكن من تحديد موقعك؛ اضغط على الخريطة بدلًا من ذلك": {
+    "en": "We couldn't find your location; tap the map instead",
+    "ur": "آپ کا مقام نہیں مل سکا؛ اس کے بجائے نقشے پر دبائیں"
+  },
+  "موقع المكتب على الخريطة": {
+    "en": "Office location on the map",
+    "ur": "نقشے پر دفتر کا مقام"
+  },
+  "خط العرض": {
+    "en": "Latitude",
+    "ur": "عرض بلد"
+  },
+  "خط الطول": {
+    "en": "Longitude",
+    "ur": "طول بلد"
+  },
+  "حدد موقع المكتب على الخريطة أو أدخل خط العرض والطول": {
+    "en": "Set the office on the map or enter latitude and longitude",
+    "ur": "نقشے پر دفتر منتخب کریں یا عرض و طول بلد درج کریں"
+  },
+  "اختر المنطقة": {
+    "en": "Choose the region",
+    "ur": "علاقہ منتخب کریں"
+  },
+  "اختر المدينة": {
+    "en": "Choose the city",
+    "ur": "شہر منتخب کریں"
+  },
+  "نبذة عن المكتب (اختياري)": {
+    "en": "About the office (optional)",
+    "ur": "دفتر کا تعارف (اختیاری)"
+  },
+  "تصلك عليه الطلبات الجديدة في مدينتك": {
+    "en": "New requests in your city arrive on this number",
+    "ur": "آپ کے شہر کی نئی درخواستیں اس نمبر پر آتی ہیں"
+  },
+  "تصلك كل الطلبات العقارية الجديدة في المدن التي تختارها، داخل التطبيق وعلى واتساب، وتتواصل مع صاحب الطلب مباشرة.": {
+    "en": "You receive every new property request in the cities you choose, in the app and on WhatsApp, and contact the requester directly.",
+    "ur": "آپ کو منتخب شہروں کی ہر نئی درخواست ایپ اور واٹس ایپ پر ملتی ہے، اور آپ درخواست دہندہ سے براہ راست رابطہ کرتے ہیں۔"
+  },
+  "المدن التي تخدمها": {
+    "en": "Cities you serve",
+    "ur": "آپ کے خدمت والے شہر"
+  },
+  "المدن المختارة": {
+    "en": "Selected cities",
+    "ur": "منتخب شہر"
+  },
+  "اختر مدينة واحدة على الأقل": {
+    "en": "Choose at least one city",
+    "ur": "کم از کم ایک شہر منتخب کریں"
+  },
+  "تواصل مع صاحب الطلب": {
+    "en": "Contact the requester",
+    "ur": "درخواست دہندہ سے رابطہ کریں"
+  },
+  "متابعة المحادثة مع صاحب الطلب": {
+    "en": "Continue the chat with the requester",
+    "ur": "درخواست دہندہ سے گفتگو جاری رکھیں"
+  },
+  "صاحب الطلب": {
+    "en": "Requester",
+    "ur": "درخواست دہندہ"
+  },
+  "صاحب الطلب:": {
+    "en": "Requester:",
+    "ur": "درخواست دہندہ:"
+  },
+  "عميل صفقة": {
+    "en": "Safqa client",
+    "ur": "صفقہ صارف"
+  },
+  "راسل صاحب الطلب مباشرة؛ يظهر رقمه لك عندما يشاركه في المحادثة": {
+    "en": "Message the requester directly; their number appears when they share it in the chat",
+    "ur": "درخواست دہندہ کو براہ راست پیغام بھیجیں؛ نمبر تب دکھے گا جب وہ گفتگو میں شیئر کریں"
+  },
+  "محادثات مع العملاء": {
+    "en": "Client chats",
+    "ur": "صارفین سے گفتگو"
+  },
+  "رسائل جديدة": {
+    "en": "New messages",
+    "ur": "نئے پیغامات"
+  },
+  "مدن الخدمة": {
+    "en": "Service cities",
+    "ur": "خدمت کے شہر"
+  },
+  "تصلك الطلبات الجديدة في مدنك هنا وعلى واتساب. افتح الطلب واضغط «تواصل مع صاحب الطلب».": {
+    "en": "New requests in your cities arrive here and on WhatsApp. Open a request and tap “Contact the requester”.",
+    "ur": "آپ کے شہروں کی نئی درخواستیں یہاں اور واٹس ایپ پر آتی ہیں۔ درخواست کھولیں اور «درخواست دہندہ سے رابطہ کریں» دبائیں۔"
+  },
+  "اتصال": {
+    "en": "Call",
+    "ur": "کال"
+  },
+  "كل الأنواع": {
+    "en": "All types",
+    "ur": "تمام اقسام"
+  },
+  "حدد مدينتك": {
+    "en": "Choose your city",
+    "ur": "اپنا شہر منتخب کریں"
+  },
+  "اختر المنطقة والمدينة التي تخدمها فقط": {
+    "en": "Pick only the region and city you serve",
+    "ur": "صرف وہ علاقہ اور شہر منتخب کریں جہاں آپ خدمت دیتے ہیں"
+  },
+  "تنبيه فوري على واتساب": {
+    "en": "Instant WhatsApp alerts",
+    "ur": "واٹس ایپ پر فوری اطلاع"
+  },
+  "يصلك كل طلب جديد في مدينتك على واتساب وداخل التطبيق": {
+    "en": "Every new request in your city reaches you on WhatsApp and in the app",
+    "ur": "آپ کے شہر کی ہر نئی درخواست واٹس ایپ اور ایپ میں ملتی ہے"
+  },
+  "بعد التحقق من رخصة فال": {
+    "en": "After verifying your FAL license",
+    "ur": "فال لائسنس کی تصدیق کے بعد"
+  },
+  "رسائل جديدة من عميل": {
+    "en": "New client message",
+    "ur": "صارف کا نیا پیغام"
+  },
+  "كل الطلبات الجديدة في المدن التي تخدمها، بكل أنواع العقار": {
+    "en": "Every new request in the cities you serve, for all property types",
+    "ur": "آپ کے شہروں کی ہر نئی درخواست، ہر قسم کی جائیداد کے لیے"
   }
 }

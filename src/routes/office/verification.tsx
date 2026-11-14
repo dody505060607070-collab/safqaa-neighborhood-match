@@ -33,7 +33,7 @@ function Verification() {
           <Icon className={`mx-auto size-14 ${tone === "success" ? "text-success" : tone === "danger" ? "text-destructive" : "text-gold"}`} strokeWidth={1.3} />
           <h2 className="text-xl font-bold">{t}</h2><p className="text-sm text-muted-foreground">{d}</p>
         </Card>
-        <Card><Row label="المكتب" value={office.name || "—"} /><Row label="السجل التجاري" value={<span className="ltr">{office.cr || "—"}</span>} /><Row label="رخصة فال" value={<span className="ltr">{office.fal || "—"}</span>} />
+        <Card><Row label="المكتب" value={office.name || "—"} /><Row label="المدينة" value={office.city || "—"} /><Row label="رخصة فال" value={<span className="ltr">{office.fal || "—"}</span>} />
           <Row label="المدن" value={office.coverage.map((c) => c.city).join("، ") || "—"} />
           {office.trialEndsAt && <Row label="نهاية التجربة" value={dateAr(office.trialEndsAt)} />}</Card>
         {office.status === "pending" && !cloudUser && <div className="rounded-[12px] border border-dashed border-gold p-3 text-xs text-accent-foreground">
