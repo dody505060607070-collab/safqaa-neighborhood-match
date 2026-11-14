@@ -13,6 +13,8 @@ import { officeCanReceive } from "@/lib/matching";
 import { initials, range } from "@/lib/format";
 import { useApp, refreshWork, refreshAdminData } from "@/lib/store";
 import { useScrollReveal } from "./motion";
+import architecture from '@/assets/office-architecture.jpg';
+import workday from '@/assets/property-workday.jpg';
 
 /** Order, icons and subtitles follow the Bento design pack. */
 const NAV = [
@@ -32,6 +34,13 @@ const NAV = [
   ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
 ] as const;
 void ListTodo; void Eye;
+const NAV_GROUPS = [
+  { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights'] },
+  { label: 'المكاتب والطلبات', paths: ['/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
+  { label: 'التعاقد والاشتراكات', paths: ['/admin/contracts', '/admin/billing', '/admin/operations'] },
+  { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp'] },
+  { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff'] },
+];
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const app = useApp();
@@ -43,7 +52,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const isActive = (to: string) => (to === "/admin" ? path === to || path === "/admin/" : path.startsWith(to.replace("/mine", "")));
-  const hits = q.trim() ? NAV.filter(([, , l]) => l.includes(q.trim())) : [];
+  const hits = q.trim() ? NAV.filter(([, , l]) => t(l).toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()) || l.includes(q.trim())) : [];
   const go = () => {
     const s = q.trim(); if (!s) return;
     if (/^sf-?\d+/i.test(s)) void nav({ to: "/admin/requests", search: { q: s.toUpperCase() } as never });
@@ -56,14 +65,14 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
       <div ref={motionRef} className="admin-bento flex min-h-dvh overflow-x-clip bg-background text-foreground">
         <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col bg-card px-3 pb-5 pt-6 md:flex">
           <Link to="/admin" aria-label="صفقة — لوحة التحكم" className="flex justify-center py-1"><Logo size="lg" animate /></Link>
-          <p className="mb-5 mt-3 border-y border-gold/25 px-3 py-2 text-center text-xs text-muted-foreground">إدارة المنصة</p>
-          <nav className="space-y-1 overflow-y-auto">{NAV.map(([to, I, l]) => { const a = isActive(to); return (
-            <Link key={to} to={to as never} aria-current={a ? "page" : undefined} className={cn("relative flex h-11 items-center gap-3 rounded-[12px] px-3 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} />{l}</Link>); })}</nav>
+          <p className="mb-3 mt-3 border-y border-gold/25 px-3 py-2 text-center text-xs text-muted-foreground">{t('إدارة المنصة')}</p>
+          <nav aria-label={t('التنقل الرئيسي')} className="min-h-0 flex-1 overflow-y-auto pb-4">{NAV_GROUPS.map(group => <section key={group.label} className="admin-nav-group"><h2 className="mb-1 px-3 text-[11px] font-bold text-primary">{t(group.label)}</h2>{NAV.filter(([to]) => group.paths.includes(to)).map(([to, I, l]) => { const a = isActive(to); return (
+            <Link key={to} to={to as never} aria-current={a ? "page" : undefined} className={cn("relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} /><span className="min-w-0">{t(l)}</span></Link>); })}</section>)}</nav>
           <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
             <BentoLines className="absolute inset-x-0 bottom-0 h-20 w-full opacity-50" />
             <LayoutGrid className="relative ms-auto size-5 opacity-80" strokeWidth={1.5} />
-            <Link to="/admin/preview" className="relative mt-2 block font-bold">معاينة التصميم</Link>
-            <p className="relative mt-1 text-[11px] opacity-80">بيانات توضيحية فقط</p>
+            <Link to="/admin/preview" className="relative mt-2 block font-bold">{t('معاينة التصميم')}</Link>
+            <p className="relative mt-1 text-[11px] opacity-80">{t('بيانات توضيحية فقط')}</p>
             <Link to="/account" className="relative mt-1 flex items-center gap-1 text-[11px] opacity-90 hover:underline">{t("العودة للتطبيق")} <ArrowRight className="size-3 rotate-180 ltr:rotate-0" /></Link>
           </div>
         </aside>
@@ -72,23 +81,23 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
             <Link to="/admin" aria-label="صفقة — لوحة التحكم" className="md:hidden"><Logo size="sm" variant="signature" /></Link>
             <form onSubmit={(e) => { e.preventDefault(); go(); }} className="relative w-full max-w-[600px]">
               <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن طلب، مكتب، أو صفحة..." aria-label="بحث" className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
-              {hits.length > 0 && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-[14px] border bg-card p-1 shadow-lg">{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-[10px] px-3 py-2 text-sm hover:bg-muted">{l}</Link></li>)}</ul>}
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ابحث عن طلب، مكتب، أو صفحة...')} aria-label={t('بحث')} className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
+              {hits.length > 0 && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-[14px] border bg-card p-1 shadow-lg">{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-[10px] px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
             </form>
             <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
-            <div className="ms-auto flex items-center gap-3">{actions}
+            <div className="ms-auto flex max-w-full flex-wrap items-center gap-3">{tn(actions)}
               <Link to="/admin/insights" aria-label="التنبيهات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
               <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{initials(app.name)}</Link>
             </div>
           </header>
-          <nav className="flex gap-1 overflow-x-auto px-4 pt-3 md:hidden">{NAV.map(([to, , l]) => <Link key={to} to={to as never} className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm", isActive(to) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{l}</Link>)}</nav>
+          <nav aria-label={t('التنقل الرئيسي')} className="flex gap-4 overflow-x-auto px-4 pt-3 md:hidden">{NAV_GROUPS.map(group => <section key={group.label} className="shrink-0"><h2 className="mb-2 text-[11px] font-bold text-primary">{t(group.label)}</h2><div className="flex gap-1">{NAV.filter(([to]) => group.paths.includes(to)).map(([to, , l]) => <Link key={to} to={to as never} aria-current={isActive(to) ? 'page' : undefined} className={cn("whitespace-nowrap rounded-lg px-3 py-1.5 text-sm", isActive(to) ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground")}>{t(l)}</Link>)}</div></section>)}</nav>
           <div key={path} className="safqa-page flex flex-1 flex-col px-4 pb-6 md:px-9">
             <div className="mb-8 mt-8 flex items-start gap-4">
               <div className="min-w-0 flex-1"><h1 className="text-[28px] font-bold leading-tight md:text-[30px]">{t(title)}</h1>{subtitle && <p className="mt-3 text-sm text-muted-foreground">{t(subtitle)}</p>}</div>
               <DataBadge />
             </div>
             <main className="flex-1 space-y-5">{tn(children)}</main>
-            <footer className="mt-8 flex items-center justify-between gap-4 border-t border-gold/20 pt-5"><Logo size="sm" variant="signature" /><p className="text-xs text-muted-foreground">صفقة / {title}</p></footer>
+            <footer className="mt-8 flex items-center justify-between gap-4 border-t border-gold/20 pt-5"><Logo size="sm" variant="signature" /><p className="text-xs text-muted-foreground">{t('صفقة')} / {t(title)}</p></footer>
           </div>
         </div>
       </div>
@@ -97,7 +106,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
 }
 
 /** Hand-drawn style geometric lines used on the deep green cards. */
-function DataBadge() { const app = useApp(); return <span className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-xs text-accent-foreground">{app.cloudUser ? 'متصل' : 'بيانات تجريبية'}</span>; }
+function DataBadge() { const app = useApp(); const t = useT(); return <span className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-xs text-accent-foreground">{t(app.cloudUser ? 'متصل' : 'بيانات تجريبية')}</span>; }
 export function BentoLines({ className }: { className?: string }) {
   return <svg viewBox="0 0 200 80" preserveAspectRatio="none" className={cn("pointer-events-none", className)} aria-hidden fill="none" stroke="currentColor" strokeWidth=".6">{[0, 6, 12, 18, 24, 30].map((o) => <path key={o} d={`M-10 ${70 - o} C 50 ${40 - o}, 120 ${90 - o}, 210 ${30 - o}`} />)}</svg>;
 }
@@ -120,30 +129,36 @@ export function CountUp({ value }: { value: number }) {
   return <>{n.toLocaleString("en-US")}</>;
 }
 
-export function Card({ title, icon, action, children, className, deep }: { title?: ReactNode; icon?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; deep?: boolean }) {
+export function Card({ title, icon, action, children, className, deep, visual }: { title?: ReactNode; icon?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; deep?: boolean; visual?: 'architecture' | 'workday' }) {
+  const tn = useTn();
   return (
-    <section className={cn("relative overflow-hidden rounded-[22px] p-6", deep ? "bg-[var(--bento-deep)] text-primary-foreground" : "bg-card", className)}>
-      {(title || icon || action) && <div className="mb-4 flex items-start gap-3"><h2 className="min-w-0 flex-1 text-lg font-bold">{title}</h2>{action}{icon && <span className={cn("[&_svg]:size-[18px]", deep ? "opacity-90" : "text-muted-foreground")}>{icon}</span>}</div>}
-      {children}
+    <section className={cn("admin-panel relative overflow-hidden rounded-lg border p-6", deep ? "bg-bento-deep text-primary-foreground" : "bg-card", className)}>
+      {visual && <img src={visual === 'architecture' ? architecture : workday} alt="" loading="lazy" width={1536} height={1024} className="mb-5 aspect-[3/1] w-full rounded-lg object-cover" />}
+      {(title || icon || action) && <div className="relative mb-4 flex items-start gap-3"><h2 className="min-w-0 flex-1 text-lg font-bold">{tn(title)}</h2>{tn(action)}{icon && <span className={cn("[&_svg]:size-[18px]", deep ? "opacity-90" : "text-primary")}>{icon}</span>}</div>}
+      <div className="relative">{tn(children)}</div>
     </section>
   );
 }
 
 export function Stat({ label, value, sub, featured, to }: { label: string; value: ReactNode; sub?: string; featured?: boolean; to?: string }) {
+  const t = useT();
+  const I = /مكاتب|المكاتب/.test(label) ? Building2 : /عروض|العروض/.test(label) ? Handshake : /مراجعة/.test(label) ? ShieldCheck : FileText;
   const body = (
     <>
       {featured && <Hatch className="absolute bottom-0 start-0 h-20 w-28 text-primary-foreground/40" />}
-      <div className="relative flex items-start justify-between"><p className={cn("text-[15px]", featured ? "" : "text-foreground")}>{label}</p>{to && <span className={cn("grid size-6 place-items-center rounded-full border", featured ? "border-primary-foreground/70" : "border-foreground/70")}><ChevronLeft className="size-3.5 ltr:rotate-180" /></span>}</div>
+      <div className="relative mb-4 flex items-center justify-between"><span className={cn('grid size-10 place-items-center rounded-lg', featured ? 'bg-primary-foreground/15' : 'bg-accent text-primary')}><I className="size-5" strokeWidth={1.5} /></span>{to && <ChevronLeft className="size-4 ltr:rotate-180" />}</div>
+      <div className="relative flex items-start justify-between"><p className="text-[15px]">{t(label)}</p></div>
       <p className="relative mt-2 text-[34px] font-bold leading-none">{typeof value === "number" ? <CountUp value={value} /> : value}</p>
-      {sub && <p className={cn("relative mt-4 text-[11px]", featured ? "opacity-85" : "text-muted-foreground")}>{sub}</p>}
+      {sub && <p className={cn("relative mt-4 text-[11px]", featured ? "opacity-85" : "text-muted-foreground")}>{t(sub)}</p>}
     </>
   );
-  const cls = cn("admin-stat relative block overflow-hidden p-5", featured ? "bg-bento-deep text-primary-foreground" : "bg-card");
+  const cls = cn("admin-stat relative block overflow-hidden p-5", featured ? "bg-bento-deep text-primary-foreground" : "bg-card admin-stat-tinted");
   return to ? <Link to={to as never} data-interactive className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 export function Pill({ children, muted }: { children: ReactNode; muted?: boolean }) {
-  return <span className={cn("inline-block rounded-full px-5 py-1 text-xs", muted ? "bg-muted text-muted-foreground" : "bg-accent text-accent-foreground")}>{children}</span>;
+  const tn = useTn();
+  return <span className={cn("inline-block rounded-full px-5 py-1 text-xs", muted ? "bg-muted text-muted-foreground" : "bg-accent text-accent-foreground")}>{tn(children)}</span>;
 }
 
 const DEMO_COVER = { aldiyar: "بريدة", almaskan: "بريدة", alofoq: "بريدة" } as Record<string, string>;

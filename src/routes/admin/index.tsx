@@ -41,14 +41,14 @@ function Overview() {
               <td className="ltr p-4 text-start text-primary">{r.id}</td><td className="p-4 font-bold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-4">{r.city}</td><td className="ltr p-4 text-end">{num(r.min)} – {num(r.max)}</td><td className="p-4"><Pill>{offersLabel(offers(r.id))}</Pill></td></tr>)}</tbody></table>
             {reqs.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات في هذه الفترة</p>}</div>
         </Card>
-        <Card className="xl:order-1" title="متابعة اليوم" icon={<CalendarDays />}>
+        <Card className="xl:order-1" title="متابعة اليوم" icon={<CalendarDays />} visual="workday">
           {openTasks.length ? <ul className="space-y-2 text-sm">{openTasks.slice(0, 4).map((t) => <li key={t.id} className="rounded-[12px] bg-muted px-3 py-2">{t.title}</li>)}<li><Link to="/admin/tasks" className="text-xs text-primary">كل المهام</Link></li></ul>
             : <div className="py-6 text-center"><span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary"><Check className="size-5" /></span><p className="mt-5 text-xl font-bold">كل شيء تحت المتابعة</p><p className="mt-3 text-sm text-muted-foreground">لا توجد مهام مضافة حاليًا</p></div>}
         </Card>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <Card className="lg:order-3" title="المكاتب المسجلة" icon={<Building2 />}>
+        <Card className="lg:order-3" title="المكاتب المسجلة" icon={<Building2 />} visual="architecture">
           <ul className="divide-y">{app.adminOffices.slice(0, 4).map((o, i) => <li key={o.user_id} className="flex items-center gap-3 py-3"><Initials name={o.name.replace("مكتب ", "")} tone={i} /><div><p className="text-sm">{o.name}</p><p className="mt-1 text-[11px] text-muted-foreground">{o.status === 'approved' ? 'معتمد' : 'قيد المتابعة'} • {o.city}</p></div></li>)}</ul>
           {!app.adminOffices.length && <p className="py-6 text-sm text-muted-foreground">لا توجد مكاتب مسجلة</p>}
         </Card>
