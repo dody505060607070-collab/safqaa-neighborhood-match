@@ -1,7 +1,6 @@
 import { Children, Fragment, isValidElement, cloneElement, useSyncExternalStore, type ReactNode, type ReactElement } from "react";
 import SCREENS_EN from "./i18n-en.json";
 import SCREENS_UR from './i18n-ur.json';
-import LOCATION_EN from './location-labels-en.json';
 import EXTRA from './i18n-extra.json';
 import { isDesignPreview } from './design-preview';
 
@@ -15,7 +14,28 @@ let prefs: UiPrefs = DEFAULTS;
 let loaded = false;
 const subs = new Set<() => void>();
 
+// English place names are large, so they load only when English is chosen.
+let LOCATION_EN: Record<string, string> = {};
+let locationsRequested = false;
+function ensureLanguageData(lang: Lang) {
+  if (lang !== 'en' || locationsRequested || typeof window === 'undefined') return;
+  locationsRequested = true;
+  void import('./location-labels-en.json').then((m) => { LOCATION_EN = m.default as Record<string, string>; prefs = { ...prefs }; subs.forEach((f) => f()); }).catch(() => { locationsRequested = false; });
+}
+// Custom option labels come from the in-memory app state (registered by the store).
+type CatalogLabel = { label_ar: string; label_en?: string; label_ur?: string };
+let catalogSource: () => readonly CatalogLabel[] | undefined = () => undefined;
+let catalogRef: readonly CatalogLabel[] | undefined;
+let catalogMap = new Map<string, CatalogLabel>();
+export function registerCatalogLabels(source: () => readonly CatalogLabel[] | undefined) { catalogSource = source; }
+function catalogLabel(s: string) {
+  const list = catalogSource();
+  if (list !== catalogRef) { catalogRef = list; catalogMap = new Map((list ?? []).map((o) => [o.label_ar, o])); }
+  return catalogMap.get(s);
+}
+
 function apply() {
+  ensureLanguageData(prefs.lang);
   if (typeof document === "undefined") return;
   const h = document.documentElement;
   h.lang = prefs.lang; h.dir = langDirection(prefs.lang);
@@ -44,7 +64,6 @@ const EN: Record<string, string> = {
   'سجل إرسال واتساب': 'WhatsApp send history', 'إرسال المهمة مجددًا': 'Resend task', 'توقف الإرسال بعد المحاولات؛ أعد الإرسال يدويًا': 'Retries exhausted; resend manually', 'تمت معالجة طلب الإرسال؛ راجع السجل': 'Send request processed; check history', 'إعادة الإرسال قد تكرر رسالة وصلت بالفعل. هل تريد المتابعة؟': 'Resending may duplicate a received message. Continue?',
   'الموظفون': 'Employees', 'الموظفون والمهام': 'Employees & tasks', 'مهام مفتوحة': 'Open tasks', 'مهام مكتملة': 'Completed tasks', 'مهمة جديدة': 'New task', 'تعديل المهمة': 'Edit task', 'إضافة موظف': 'Add employee', 'تعديل الموظف': 'Edit employee', 'اسم الموظف': 'Employee name', 'المسمى الوظيفي (اختياري)': 'Job title (optional)', 'تفاصيل المهمة': 'Task details', 'مهمة عاجلة': 'Urgent task', 'روابط (اختياري)': 'Links (optional)', 'صورة أو ملف (اختياري)': 'Image or file (optional)', 'حفظ المهمة': 'Save task', 'حفظ الموظف': 'Save employee', 'بحث المهام': 'Search tasks', 'غير محدد': 'Unassigned', 'عاجلة': 'Urgent', 'قيد العمل': 'In progress', 'مفتوحة': 'Open', 'مكتملة': 'Completed', 'لا توجد مهام': 'No tasks', 'لا يوجد موظفون': 'No employees', 'نشط': 'Active', 'غير نشط': 'Inactive', 'تلقائية': 'Automatic', 'بانتظار إرسال واتساب': 'WhatsApp send pending', 'قبله خادم واتساب · الوصول غير مؤكد': 'Accepted by WhatsApp server · delivery unconfirmed', 'المهام': 'Tasks', 'المسؤول': 'Assignee', 'موعد المهمة': 'Due date', 'إزالة المرفقات': 'Remove attachments', 'إغلاق': 'Close',
   ...(SCREENS_EN as Record<string, string>),
-  ...(LOCATION_EN as Record<string, string>),
   'شقة': 'Apartment', 'فيلا': 'Villa', 'دور': 'Floor', 'أرض': 'Land', 'مكتب': 'Office', 'محل': 'Shop', 'الغرض من الطلب': 'Request purpose', 'نوع العقار': 'Property type', 'أنواع العقار': 'Property types', 'المنطقة': 'Region', 'ابحث عن مدينة أو قرية': 'Search city or village', 'بحث المدن': 'Search cities', 'خريطة توضيحية': 'Illustrative map', 'بيانات تجريبية': 'Demo data', 'خيارات الطلبات': 'Request options', 'معاينة الشكل': 'Page preview', 'حفظ': 'Save', 'حذف': 'Delete', 'الاسم بالعربية': 'Arabic name', 'الاسم بالإنجليزية': 'English name', 'الاسم بالأردو': 'Urdu name', 'بحث الخيارات': 'Search options', 'الضرورية فقط': 'Necessary only', 'قبول التحليلات': 'Accept analytics', 'ملفات الارتباط': 'Cookies',
   "الرئيسية": "Home", "طلباتي": "My requests", "الرسائل": "Messages", "حسابي": "Account", "الطلبات": "Requests", "عروضي": "My offers", "عقاراتي": "Properties",
   "الإشعارات": "Notifications", "عرض كل الإشعارات": "View all notifications", "لا توجد إشعارات": "No notifications", "رسالة جديدة": "New message",
@@ -60,19 +79,20 @@ export function useT() {
 }
 export function translate(s: string, lang: Lang): string {
   if (lang === 'ar') return s;
-  if (typeof window !== 'undefined') {
-    try { const raw = localStorage.getItem('safqa-state-v1'); const option = raw ? JSON.parse(raw).catalogOptions?.find((o: { label_ar: string }) => o.label_ar === s) : null; const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom; } catch { /* missing catalog cache */ }
-  }
+  const option = catalogLabel(s); const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom;
   const dictionary: Record<string, string> = lang === 'ur' ? SCREENS_UR : EN;
+  const places = lang === 'en' ? LOCATION_EN : undefined;
   const additional = EXTRA as Record<string, { en: string; ur: string }>;
-  const exact = additional[s]?.[lang] ?? dictionary[s]; if (exact) return exact;
-  const trimmed = s.trim(); const translation = additional[trimmed]?.[lang] ?? dictionary[trimmed];
+  const exact = additional[s]?.[lang] ?? places?.[s] ?? dictionary[s]; if (exact) return exact;
+  const trimmed = s.trim(); const translation = additional[trimmed]?.[lang] ?? places?.[trimmed] ?? dictionary[trimmed];
   if (translation) return s.replace(trimmed, translation);
   const count = trimmed.match(/^([+\d,.]+)\s+(عروض|عرض|طلب|طلبات|اليوم)$/);
   if (count) return `${count[1]} ${translate(count[2] === 'عرض' ? 'عروض' : count[2] === 'طلب' ? 'طلبات' : count[2] ?? '', lang)}`;
   return s;
 }
 export function translateNode(node: ReactNode, lang: Lang): ReactNode {
+  // Arabic is the source language: skip walking and copying the whole page.
+  if (lang === 'ar') return node;
   if (typeof node === 'string') return translate(node, lang);
   if (Array.isArray(node)) return Children.map(node, n => translateNode(n, lang));
   if (isValidElement(node)) {
