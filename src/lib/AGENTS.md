@@ -6,3 +6,4 @@
 - Background refreshes use `changedOnly` and `visibleInterval`; location lists stay in `regions.ts` and English place names load lazily, so syncing never re-renders every screen.
 - App images ship as WebP (logos lossless) for lighter pages with no visible quality change.
 - Admin user list and client-to-office conversion use staff-only RPCs via store wrappers; an office_profiles row outranks a saved client role.
+- An account-type choice made right before sign-in (roleIntent) is applied once by cloud restore and beats an older saved role; a real office_profiles row still wins.
