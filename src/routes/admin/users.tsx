@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Search, Users } from "lucide-react";
@@ -81,7 +82,7 @@ function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onClose: ()
     catch (e) { toast.error(e instanceof Error ? e.message : "تعذّر تحويل الحساب"); }
     finally { setBusy(false); }
   };
-  return (
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label="تحويل إلى مكتب" className="fixed inset-0 z-50 grid place-items-center bg-foreground/50 p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="w-full max-w-md space-y-3 rounded-lg border bg-background p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <p className="text-lg font-bold">تحويل «<span data-user-content>{user.name || "بدون اسم"}</span>» إلى مكتب عقاري</p>
@@ -93,6 +94,7 @@ function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onClose: ()
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} className="size-4 accent-primary" />اعتماد المكتب الآن (تبدأ الفترة التجريبية 14 يومًا)</label>
         <div className="grid grid-cols-2 gap-2 pt-2"><Btn loading={busy} disabled={busy || name.trim().length < 2 || city.trim().length < 2} onClick={() => void submit()}>تحويل</Btn><Btn variant="outline" onClick={onClose}>إلغاء</Btn></div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
