@@ -36,6 +36,7 @@ import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminStaffRouteImport } from './routes/admin/staff'
 import { Route as AdminSupportRouteImport } from './routes/admin/support'
 import { Route as AdminTasksRouteImport } from './routes/admin/tasks'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdminWhatsappRouteImport } from './routes/admin/whatsapp'
 import { Route as AdminWorkspaceRouteImport } from './routes/admin/workspace'
 import { Route as AuthAccountRouteImport } from './routes/auth/account'
@@ -210,6 +211,11 @@ const AdminSupportRoute = AdminSupportRouteImport.update({
 const AdminTasksRoute = AdminTasksRouteImport.update({
   id: '/admin/tasks',
   path: '/admin/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
@@ -439,6 +445,7 @@ export interface FileRoutesByFullPath {
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/admin/users': typeof AdminUsersRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/admin/workspace': typeof AdminWorkspaceRoute
   '/auth/account': typeof AuthAccountRoute
@@ -508,6 +515,7 @@ export interface FileRoutesByTo {
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/admin/users': typeof AdminUsersRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/admin/workspace': typeof AdminWorkspaceRoute
   '/auth/account': typeof AuthAccountRoute
@@ -578,6 +586,7 @@ export interface FileRoutesById {
   '/admin/staff': typeof AdminStaffRoute
   '/admin/support': typeof AdminSupportRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/admin/users': typeof AdminUsersRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/admin/workspace': typeof AdminWorkspaceRoute
   '/auth/account': typeof AuthAccountRoute
@@ -649,6 +658,7 @@ export interface FileRouteTypes {
     | '/admin/staff'
     | '/admin/support'
     | '/admin/tasks'
+    | '/admin/users'
     | '/admin/whatsapp'
     | '/admin/workspace'
     | '/auth/account'
@@ -718,6 +728,7 @@ export interface FileRouteTypes {
     | '/admin/staff'
     | '/admin/support'
     | '/admin/tasks'
+    | '/admin/users'
     | '/admin/whatsapp'
     | '/admin/workspace'
     | '/auth/account'
@@ -787,6 +798,7 @@ export interface FileRouteTypes {
     | '/admin/staff'
     | '/admin/support'
     | '/admin/tasks'
+    | '/admin/users'
     | '/admin/whatsapp'
     | '/admin/workspace'
     | '/auth/account'
@@ -857,6 +869,7 @@ export interface RootRouteChildren {
   AdminStaffRoute: typeof AdminStaffRoute
   AdminSupportRoute: typeof AdminSupportRoute
   AdminTasksRoute: typeof AdminTasksRoute
+  AdminUsersRoute: typeof AdminUsersRoute
   AdminWhatsappRoute: typeof AdminWhatsappRoute
   AdminWorkspaceRoute: typeof AdminWorkspaceRoute
   AuthAccountRoute: typeof AuthAccountRoute
@@ -1090,6 +1103,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/tasks'
       fullPath: '/admin/tasks'
       preLoaderRoute: typeof AdminTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/whatsapp': {
@@ -1401,6 +1421,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminStaffRoute: AdminStaffRoute,
   AdminSupportRoute: AdminSupportRoute,
   AdminTasksRoute: AdminTasksRoute,
+  AdminUsersRoute: AdminUsersRoute,
   AdminWhatsappRoute: AdminWhatsappRoute,
   AdminWorkspaceRoute: AdminWorkspaceRoute,
   AuthAccountRoute: AuthAccountRoute,
