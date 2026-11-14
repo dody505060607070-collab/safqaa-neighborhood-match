@@ -61,7 +61,7 @@ export function setState(fn: (s: AppState) => Partial<AppState>) {
   subs.forEach((f) => f());
 }
 export const getState = () => state;
-export function replaceState(next: AppState) { state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
+export function replaceState(next: AppState) { if (isDesignPreview()) return; state = next; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ } subs.forEach((f) => f()); }
 export function subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; }
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {

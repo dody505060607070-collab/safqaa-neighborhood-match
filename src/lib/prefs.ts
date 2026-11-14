@@ -2,6 +2,7 @@ import { isValidElement, cloneElement, useSyncExternalStore, type ReactNode, typ
 import SCREENS_EN from "./i18n-en.json";
 import SCREENS_UR from './i18n-ur.json';
 import LOCATION_EN from './location-labels-en.json';
+import { isDesignPreview } from './design-preview';
 
 export type Lang = "ar" | "en" | "ur";
 export const langDirection = (lang: Lang) => lang === 'en' ? 'ltr' : 'rtl';
@@ -27,7 +28,7 @@ export function loadUiPrefs() {
 }
 export function setUiPrefs(p: Partial<UiPrefs>) {
   prefs = { ...prefs, ...p };
-  try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* ignore */ }
+  try { if (!isDesignPreview()) localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* ignore */ }
   apply(); subs.forEach((f) => f());
 }
 export function useUiPrefs(): UiPrefs {

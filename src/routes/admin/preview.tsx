@@ -24,7 +24,7 @@ function Preview() {
       <div className="grid gap-6 lg:grid-cols-[230px_1fr]">
         <nav aria-label="صفحات المعاينة" className="flex max-h-80 flex-wrap gap-1 overflow-y-auto lg:max-h-[760px] lg:flex-col">{screens.map(([path, name]) => <a href="#preview-screen" key={path} aria-current={selected === path ? 'page' : undefined} onClick={e => { e.preventDefault(); setSelected(path ?? '/home'); }} className={`rounded-lg px-3 py-2 text-sm ${selected === path ? 'bg-accent font-bold text-accent-foreground' : 'text-muted-foreground hover:bg-muted'}`}>{name}</a>)}</nav>
         <figure id="preview-screen" className="min-w-0 space-y-3"><figcaption className="font-bold">{label}</figcaption><div className="overflow-x-auto pb-4">
-          {app.ready && app.role === 'admin' && <iframe key={url} title={label} src={url} sandbox="allow-scripts" tabIndex={-1} style={{ width: w, height: 760 }} className="pointer-events-none rounded-[28px] border-8 border-ink bg-background shadow-xl" />}
+          {app.ready && app.role === 'admin' && <iframe key={url} title={label} src={url} sandbox="allow-scripts allow-same-origin" tabIndex={-1} style={{ width: w, height: 760 }} className="pointer-events-none rounded-[28px] border-8 border-ink bg-background shadow-xl" />}
         </div></figure>
       </div>
     </AdminShell>
