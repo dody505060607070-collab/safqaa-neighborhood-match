@@ -34,6 +34,7 @@ const NAV = [
   ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
   ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
   ["/admin/workspace", ListTodo, "ساحة المتابعة", ""],
+  ["/admin/quality", ShieldCheck, "الجودة والتواصل", ""],
 ] as const;
 void ListTodo; void Eye;
 const NAV_GROUPS = [
@@ -41,7 +42,7 @@ const NAV_GROUPS = [
   { label: 'المكاتب والطلبات', paths: ['/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
   { label: 'التعاقد والاشتراكات', paths: ['/admin/contracts', '/admin/billing', '/admin/operations'] },
   { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp'] },
-  { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff'] },
+  { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff', '/admin/quality'] },
 ];
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {

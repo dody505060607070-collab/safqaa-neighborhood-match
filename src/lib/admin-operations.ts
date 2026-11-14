@@ -4,16 +4,17 @@ import type { Json } from '@/integrations/supabase/types';
 export type AdminRecord = Tables<'admin_records'>;
 export type RecordKind = 'filter' | 'branch' | 'document' | 'request_followup' | 'support_template' | 'morning_report' | 'recovery_check';
 export async function loadOperations() {
-  const [records, subscriptions, contracts, audit, reports, plans] = await Promise.all([
+  const [records, subscriptions, contracts, audit, reports, plans, deliveries] = await Promise.all([
     supabase.from('admin_records').select('*').order('updated_at', { ascending: false }),
     supabase.from('subscriptions').select('*').order('ends_at'),
     supabase.from('contract_requests').select('*').order('created_at', { ascending: false }),
     supabase.from('audit_log').select('*').order('at', { ascending: false }).limit(500),
     supabase.from('market_reports').select('*').order('created_at', { ascending: false }),
     supabase.from('plans').select('*').order('created_at'),
+    supabase.from('morning_deliveries').select('*').order('created_at',{ascending:false}).limit(100),
   ]);
-  for (const r of [records, subscriptions, contracts, audit, reports, plans]) if (r.error) throw new Error('تعذّر تحميل عمليات الإدارة');
-  return { records: records.data ?? [], subscriptions: subscriptions.data ?? [], contracts: contracts.data ?? [], audit: audit.data ?? [], reports: reports.data ?? [], plans: plans.data ?? [] };
+  for (const r of [records, subscriptions, contracts, audit, reports, plans, deliveries]) if (r.error) throw new Error('تعذّر تحميل عمليات الإدارة');
+  return { records: records.data ?? [], subscriptions: subscriptions.data ?? [], contracts: contracts.data ?? [], audit: audit.data ?? [], reports: reports.data ?? [], plans: plans.data ?? [], morning: deliveries.data??[] };
 }
 export async function saveRecord(kind: RecordKind, subject_id: string, data: Record<string, Json | undefined>, id?: string) {
   const row = { kind, subject_id, data: data as Json };
