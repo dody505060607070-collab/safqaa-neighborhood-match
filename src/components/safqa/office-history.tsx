@@ -1,0 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
+import { loadAdminOperations } from '@/lib/store';
+import { dateAr } from '@/lib/format';
+export function OfficeHistory({id}:{id:string}){const q=useQuery({queryKey:['admin-operations'],queryFn:loadAdminOperations});const rows=(q.data?.audit??[]).filter(r=>r.action.startsWith('office_profiles:')&&JSON.stringify(r.detail).includes(id));return <section className="space-y-3 border-t pt-5"><h2 className="font-bold">سجل الاعتماد والنطاق</h2>{rows.map(r=><details key={r.id} className="border-b py-3"><summary className="cursor-pointer text-sm">{dateAr(r.at)} · {r.action}</summary><pre dir="ltr" className="mt-3 overflow-auto text-xs">{JSON.stringify(r.detail,null,2)}</pre></details>)}{!rows.length&&<p className="text-sm text-muted-foreground">لا توجد تغييرات مسجلة منذ تفعيل السجل</p>}</section>;}
