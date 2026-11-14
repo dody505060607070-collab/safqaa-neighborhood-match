@@ -10,3 +10,4 @@
 - Maps: Embed for place display, Maps JS for office pins, geocoding only via signed-in `geocodePlace`; skipped on `-devserver-` hosts so preview keys never reach Google.
 - Offices contact requesters via request chats (client may reply once the office wrote, per message RLS); empty office types/purposes mean "all" in both `office_can_receive()` and `matching.ts`.
 - Admin account lists go through `admin_users_by_kind` (staff-only) so seekers, offices and staff appear on separate dashboard pages without client-side filtering of a paged list.
+- Subscriptions from contract requests are created only by the staff-only `subscription_from_contract` RPC (free + paid days, amount; `grantPlan` mirrors it with tests); unrenewed expiries alert admins via `notify_subscription_expiries`, run by the per-minute dispatch cron.
