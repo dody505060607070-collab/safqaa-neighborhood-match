@@ -39,3 +39,16 @@ export async function loadPublicOffice(id: string): Promise<PublicOffice | null>
   if (error) throw new Error('تعذّر تحميل المكتب');
   return data as unknown as PublicOffice | null;
 }
+
+export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; created_at: string; last_sign_in_at: string | null }
+export async function loadAdminUsers(q: string, offset: number) {
+  const { data, error } = await supabase.rpc('admin_users_list', { _q: q, _limit: 50, _offset: offset });
+  if (error) throw new Error('تعذّر تحميل المستخدمين');
+  return data as unknown as { total: number; today: number; rows: AdminUser[] };
+}
+const MAKE_ERR: Record<string, string> = { 'staff account': 'هذا حساب إداري ولا يمكن تحويله إلى مكتب', 'already office': 'هذا الحساب مكتب بالفعل', 'invalid name': 'اكتب اسم المكتب (حرفان على الأقل)', 'invalid city': 'اختر مدينة المكتب', 'invalid phone': 'رقم واتساب غير صالح', 'user not found': 'الحساب غير موجود' };
+export async function makeOffice(user: string, name: string, city: string, phone: string, approve: boolean) {
+  const { error } = await supabase.rpc('admin_make_office', { _user: user, _name: name, _city: city, _phone: phone, _approve: approve });
+  if (error) throw new Error(Object.entries(MAKE_ERR).find(([k]) => error.message.includes(k))?.[1] ?? 'تعذّر تحويل الحساب');
+  await loadAdminData();
+}
