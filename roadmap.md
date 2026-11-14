@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Log 2026-11-14 03:20: Saudi locations, durable admin request options, complete page preview, Arabic/English/Urdu, launch SEO/privacy/consent review and security fixes.
+- [ ] Real Riyadh contact address and legal approval need owner-provided details; never invent an address or claim absolute security.
 - [x] Logs 19:15: MotionSites connected and catalog consulted (full prompts blocked by account's exhausted free allowance); logo-gold identity with restrained green, enlarged original-logo full/mark/signature variants and shared motion applied; authenticated admin/account desktop/mobile and reduced-motion checks pass, no runtime errors.
 - [x] Log 17:16: role-specific sign-in restore, existing-phone identity reuse, durable office contact/profile save, private office documents and real per-office metrics; owner navigation, signed-out guard and directory-to-detail flow verified on desktop/mobile, 52 tests pass; temporary office removed.
 - [ ] End-to-end client/office phone-code sign-in and city-matched recipient delivery require a connected WhatsApp number; never report an accepted send as delivered.
