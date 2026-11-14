@@ -218,6 +218,13 @@
       "when": 1794679498013,
       "tag": "0030_offices_receive_requests_and_contact_clients",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1794680666077,
+      "tag": "0031_admin_users_by_kind",
+      "breakpoints": true
     }
   ]
 }

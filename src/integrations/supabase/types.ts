@@ -1050,6 +1050,10 @@ export type Database = {
           request_id: string
         }[]
       }
+      admin_users_by_kind: {
+        Args: { _kind?: string; _limit?: number; _offset?: number; _q?: string }
+        Returns: Json
+      }
       admin_users_list: {
         Args: { _limit?: number; _offset?: number; _q?: string }
         Returns: Json
