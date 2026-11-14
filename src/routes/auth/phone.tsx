@@ -18,7 +18,7 @@ function Phone() {
   const [agree, setAgree] = useState(false);
   const [err, setErr] = useState<string>();
   const [loading, setLoading] = useState(false);
-  const [off, setOff] = useState(false);
+  const [off, setOff] = useState<false | "not_configured" | "disconnected">(false);
   const nav = useNavigate();
   useEffect(() => { if (app.ready && app.verified && app.cloudUser) void nav({ to: accountDestination(app.role, app.office.status, app.afterAuth), replace: true }); }, [app.ready, app.verified, app.cloudUser, app.role, app.office.status, app.afterAuth, nav]);
   const submit = () => {
@@ -32,7 +32,7 @@ function Phone() {
     sendPhoneCode({ data: { phone: e164 } }).then((r) => {
       if (r.status === "sent") { setState(() => ({ name: name.trim(), phone: digits, verified: false })); nav({ to: "/auth/verify" }); return; }
       if (r.status === "wait") return setErr(`انتظر ${r.waitSec} ثانية قبل طلب رمز جديد`);
-      setOff(true);
+      setOff(r.status);
     }).catch((e) => setErr(e instanceof Error ? e.message : "تعذّر إرسال الرمز")).finally(() => setLoading(false));
   };
   const demo = () => {
@@ -59,7 +59,7 @@ function Phone() {
           <span>أوافق على <Link to="/legal" className="font-semibold text-primary underline">الشروط والأحكام</Link> و<Link to="/legal" className="font-semibold text-primary underline">سياسة الخصوصية</Link></span>
         </label>
         {off && <div role="status" className="space-y-3 rounded-[12px] border border-dashed border-gold bg-gold-soft/50 p-3 text-sm">
-          <p>إرسال الرمز عبر واتساب غير مفعّل بعد. يمكنك المتابعة كتجربة (بدون صلاحيات الإدارة).</p>
+          <p>{off === "disconnected" ? "رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول لاحقًا، أو تابع كتجربة (بدون صلاحيات الإدارة)." : "إرسال الرمز عبر واتساب غير مفعّل بعد. يمكنك المتابعة كتجربة (بدون صلاحيات الإدارة)."}</p>
           <Btn variant="ghost" onClick={demo}>متابعة تجريبية</Btn>
         </div>}
         {err && <p role="alert" className="rounded-[12px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}

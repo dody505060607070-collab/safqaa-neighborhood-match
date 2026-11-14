@@ -49,7 +49,7 @@ function Verify() {
     try {
       const r = await sendPhoneCode({ data: { phone: getState().phone ?? "" } });
       if (r.status === "sent") { setLeft(60); setCode(["", "", "", "", "", ""]); setErr(undefined); toast("أُرسل رمز جديد على واتساب"); }
-      else setErr(r.status === "wait" ? `انتظر ${r.waitSec} ثانية` : "إرسال الرمز عبر واتساب غير مفعّل");
+      else setErr(r.status === "wait" ? `انتظر ${r.waitSec} ثانية` : r.status === "disconnected" ? "رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا" : "إرسال الرمز عبر واتساب غير مفعّل");
     } catch (e) { setErr(e instanceof Error ? e.message : "تعذّر الإرسال"); }
   };
   return (
