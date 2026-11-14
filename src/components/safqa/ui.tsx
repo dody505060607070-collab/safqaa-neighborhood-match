@@ -14,8 +14,11 @@ import { LanguagePicker } from './language-picker';
 
 /** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
 export function Logo({ size = "md", animate, boxed, variant = "full" }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature" }) {
+  // The night theme uses the original logo exactly, on its own black background.
+  const { theme } = useUiPrefs();
+  const original = boxed || theme === "dark";
   return <span className={cn("safqa-logo shrink-0", `safqa-logo-${size}`, `safqa-logo-${variant}`, boxed && "safqa-logo-boxed", animate && "anim-logo-build logo-shine")}>
-    <img src={boxed ? logoSrc : logoClear} alt="صفقة SAFQA" width={545} height={545} className="safqa-logo-image" />
+    <img src={original ? logoSrc : logoClear} alt="صفقة SAFQA" width={545} height={545} className="safqa-logo-image" />
     {variant === "signature" && <span aria-hidden className="safqa-signature-name">صفقة<span>SAFQA</span></span>}
   </span>;
 }
@@ -52,11 +55,11 @@ export function TopBar({ title, back = true, backTo, actions }: { title?: string
     </header>
   );
 }
-export function PageHead({ title, sub }: { title: string; sub?: string }) {
+export function PageHead({ title, sub, language = true }: { title: string; sub?: string; language?: boolean }) {
   const t = useT();
   return (
     <div className="px-6 pb-4 pt-2 text-center">
-      <div className="flex justify-end"><LanguagePicker /></div>
+      {language && <div className="flex justify-end"><LanguagePicker /></div>}
       <div className="anim-fade-up flex justify-center"><Logo size="md" /></div>
       <h1 className="mt-3 text-[28px] font-bold leading-tight"><Words key={t(title)} text={t(title)} delay={120} /></h1>
       {sub && <p className="mt-1 text-sm text-muted-foreground anim-fade-up [animation-delay:350ms]">{t(sub)}</p>}
