@@ -22,8 +22,9 @@ export function useCatalog() {
   const regions = Object.fromEntries(Object.entries(REGIONS).map(([r, cs]) => [r, Object.fromEntries(Object.entries(cs).map(([c, ds]) => [c, [...ds]]))])) as typeof REGIONS;
   for (const o of catalogOptions) {
     if (o.kind === 'city') {
-      regions[o.parent] ??= {};
-      if (o.active) regions[o.parent][o.label_ar] ??= []; else delete regions[o.parent][o.label_ar];
+      const cities = regions[o.parent] ?? {};
+      regions[o.parent] = cities;
+      if (o.active) cities[o.label_ar] ??= []; else delete cities[o.label_ar];
     }
     if (o.kind === 'district') {
       const region = Object.values(regions).find(cs => o.parent in cs);

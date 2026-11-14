@@ -33,7 +33,7 @@ function Account() {
         <div className="space-y-3 rounded-[18px] border bg-card p-4">
           <p className="font-bold">{t("الإعدادات")}</p>
           <p className="text-sm text-muted-foreground">{t("اللغة")}</p>
-          <Segmented value={ui.lang} onChange={(v) => setUiPrefs({ lang: v })} options={[{ id: "ar", label: "العربية" }, { id: "en", label: "English" }]} />
+          <Segmented value={ui.lang} onChange={(v) => setUiPrefs({ lang: v })} options={[{ id: "ar", label: "العربية" }, { id: "en", label: "English" }, { id: "ur", label: "اردو" }]} />
           <p className="text-sm text-muted-foreground">{t("المظهر")}</p>
           <Segmented value={ui.theme} onChange={(v) => setUiPrefs({ theme: v })} options={[{ id: "light", label: t("نهاري") }, { id: "dark", label: t("ليلي") }]} />
         </div>
