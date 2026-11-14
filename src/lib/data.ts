@@ -1,11 +1,10 @@
 import type { Period } from "./format";
 import type { PropType, Purpose } from "./matching";
-import SAUDI_LOCATIONS from './saudi-locations.json';
 import { useApp, getState } from './store';
 import { mergeOptions, type CatalogOption } from './catalog-rules';
 
 // بيانات تجريبية — demo data, separated from production.
-export const REGIONS: Record<string, Record<string, string[]>> = SAUDI_LOCATIONS;
+// Saudi locations live in ./regions (loaded only by location screens).
 export const TYPES: { id: PropType; label: string }[] = [
   { id: "apartment", label: "شقة" }, { id: "villa", label: "فيلا" }, { id: "floor", label: "دور" },
   { id: "land", label: "أرض" }, { id: "office", label: "مكتب" }, { id: "shop", label: "محل" },
@@ -17,23 +16,15 @@ export const DEFAULT_OPTIONS: CatalogOption[] = [
   ...TYPES.map(x => ({ id: x.id, kind: 'type' as const, label_ar: x.label, label_en: '', label_ur: '', parent: '', active: true })),
   ...FEATURES.map(x => ({ id: x, kind: 'feature' as const, label_ar: x, label_en: '', label_ur: '', parent: '', active: true })),
 ];
+let catalogKey: CatalogOption[] | undefined;
+let catalogValue = { types: TYPES.map(x => ({ id: x.id, label: x.label })), features: FEATURES };
 export function useCatalog() {
   const { catalogOptions = [] } = useApp();
-  const regions = Object.fromEntries(Object.entries(REGIONS).map(([r, cs]) => [r, Object.fromEntries(Object.entries(cs).map(([c, ds]) => [c, [...ds]]))])) as typeof REGIONS;
-  for (const o of catalogOptions) {
-    if (o.kind === 'city') {
-      const cities = regions[o.parent] ?? {};
-      regions[o.parent] = cities;
-      if (o.active) cities[o.label_ar] ??= []; else delete cities[o.label_ar];
-    }
-    if (o.kind === 'district') {
-      const region = Object.values(regions).find(cs => o.parent in cs);
-      const ds = region?.[o.parent];
-      if (ds && o.active && !ds.includes(o.label_ar)) ds.push(o.label_ar);
-      if (region && ds && !o.active) region[o.parent] = ds.filter(d => d !== o.label_ar);
-    }
+  if (catalogOptions !== catalogKey) {
+    catalogKey = catalogOptions;
+    catalogValue = { types: mergeOptions(DEFAULT_OPTIONS, catalogOptions, 'type').map(x => ({ id: x.id, label: x.label_ar })), features: mergeOptions(DEFAULT_OPTIONS, catalogOptions, 'feature').map(x => x.label_ar) };
   }
-  return { regions, types: mergeOptions(DEFAULT_OPTIONS, catalogOptions, 'type').map(x => ({ id: x.id, label: x.label_ar })), features: mergeOptions(DEFAULT_OPTIONS, catalogOptions, 'feature').map(x => x.label_ar) };
+  return catalogValue;
 }
 
 export interface Req {
