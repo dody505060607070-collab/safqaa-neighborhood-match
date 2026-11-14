@@ -82,8 +82,8 @@ function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onClose: ()
     finally { setBusy(false); }
   };
   return (
-    <div role="dialog" aria-modal="true" aria-label="تحويل إلى مكتب" className="fixed inset-0 z-50 grid place-items-center bg-foreground/40 p-4" onClick={onClose}>
-      <div className="w-full max-w-md space-y-3 rounded-lg border bg-card p-6" onClick={(e) => e.stopPropagation()}>
+    <div role="dialog" aria-modal="true" aria-label="تحويل إلى مكتب" className="fixed inset-0 z-50 grid place-items-center bg-foreground/50 p-4 backdrop-blur-sm" onClick={onClose}>
+      <div className="w-full max-w-md space-y-3 rounded-lg border bg-background p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <p className="text-lg font-bold">تحويل «<span data-user-content>{user.name || "بدون اسم"}</span>» إلى مكتب عقاري</p>
         <p className="text-xs text-muted-foreground">سيدخل صاحب الحساب بنفس رقمه ويجد لوحة المكتب، وتبقى طلباته السابقة محفوظة. يبدأ المكتب بتغطية كل أحياء المدينة وكل أنواع العقار، ويستطيع تعديلها لاحقًا.</p>
         <label className="block text-sm">اسم المكتب<input value={name} onChange={(e) => setName(e.target.value)} className={`${field} mt-1`} /></label>
