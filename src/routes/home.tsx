@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
-import { HowItWorks } from "@/components/safqa/how-it-works";
 import { BellLink, Body, BottomNav, Empty, LinkBtn, Logo, MobileFrame, Section } from "@/components/safqa/ui";
 import { RequestCard } from "@/components/safqa/cards";
 import villa from "@/assets/villa.webp";
@@ -32,7 +31,6 @@ function HomePage() {
             <Link to="/requests/new/type" className="press anim-fade-up [animation-delay:500ms] inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[14px] bg-primary px-4 text-sm font-semibold sm:px-5 sm:text-base text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
           </div>
         </div>
-        <HowItWorks />
         <div data-reveal className="space-y-2">
           <p className="flex items-center gap-2 text-sm font-semibold"><span className="size-2 animate-pulse rounded-full bg-success" />أحدث الطلبات على صفقة <span className="text-xs font-normal text-muted-foreground">(بيانات تجريبية)</span></p>
           <Marquee>{app.requests.filter((r) => r.status === "active").map((r) => (
