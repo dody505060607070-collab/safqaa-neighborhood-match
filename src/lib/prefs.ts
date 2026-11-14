@@ -8,8 +8,11 @@ export type Lang = "ar" | "en" | "ur";
 export const langDirection = (lang: Lang) => lang === 'en' ? 'ltr' : 'rtl';
 export type Theme = "light" | "dark";
 export interface UiPrefs { lang: Lang; theme: Theme }
-const KEY = "safqa-ui-v1";
-const DEFAULTS: UiPrefs = { lang: "ar", theme: "light" };
+// v2: the night theme became the default for everyone, so older saved "light" values are ignored once.
+const KEY = "safqa-ui-v2";
+const LEGACY_KEY = "safqa-ui-v1";
+export const DEFAULT_THEME: Theme = "dark";
+const DEFAULTS: UiPrefs = { lang: "ar", theme: DEFAULT_THEME };
 let prefs: UiPrefs = DEFAULTS;
 let loaded = false;
 const subs = new Set<() => void>();
@@ -44,7 +47,11 @@ function apply() {
 /** Call from an effect on the client only. */
 export function loadUiPrefs() {
   if (loaded) return; loaded = true;
-  try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); prefs = { lang: ['ar','en','ur'].includes(p.lang) ? p.lang : 'ar', theme: p.theme === 'dark' ? 'dark' : 'light' }; } } catch { /* ignore */ }
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const p = JSON.parse(raw); prefs = { lang: ['ar','en','ur'].includes(p.lang) ? p.lang : 'ar', theme: p.theme === 'light' ? 'light' : 'dark' }; }
+    else { const old = localStorage.getItem(LEGACY_KEY); const p = old ? JSON.parse(old) : {}; prefs = { lang: ['ar','en','ur'].includes(p.lang) ? p.lang : 'ar', theme: DEFAULT_THEME }; }
+  } catch { /* ignore */ }
   apply(); subs.forEach((f) => f());
 }
 export function setUiPrefs(p: Partial<UiPrefs>) {
