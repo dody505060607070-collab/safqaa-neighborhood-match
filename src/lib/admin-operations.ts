@@ -27,8 +27,9 @@ export async function changeSubscription(id: string, action: string, end: string
   const r = await supabase.rpc('subscription_change', { _id: id, _action: action, _ends_at: end || new Date().toISOString(), _reason: reason });
   if (r.error) throw new Error('أدخل سببًا وتاريخ تمديد لاحقًا وتأكد من صلاحيتك');
 }
-export async function activateSubscription(office_user_id: string, office_name: string, plan_id: string, ends_at: string) {
-  const r = await supabase.from('subscriptions').insert({ office_user_id, office_name, plan_id: plan_id || null, ends_at: new Date(ends_at).toISOString(), source: 'contract' }).select().single();
+export async function activateSubscription(office_user_id: string, office_name: string, plan_id: string, ends_at: string, opts: { starts_at?: string; source?: 'trial' | 'contract' } = {}) {
+  const starts = opts.starts_at ? new Date(`${opts.starts_at}T00:00:00`).toISOString() : new Date().toISOString();
+  const r = await supabase.from('subscriptions').insert({ office_user_id, office_name, plan_id: plan_id || null, starts_at: starts, ends_at: new Date(`${ends_at.slice(0, 10)}T23:59:59`).toISOString(), source: opts.source ?? 'contract' }).select().single();
   if (r.error) throw new Error('تعذّر تفعيل الاشتراك'); return r.data;
 }
 export async function updateContract(id: string, patch: { employee_id?: string | null; follow_up_at?: string | null; status?: string; attachment_paths?: string[] }) {

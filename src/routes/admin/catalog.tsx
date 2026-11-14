@@ -9,7 +9,7 @@ import { mergeOptions, type CatalogOption } from '@/lib/catalog-rules';
 import { refreshCatalog, saveRequestOption, useApp } from '@/lib/store';
 import { seo } from '@/lib/seo';
 import { searchText } from '@/lib/admin-rules';
-export const Route = createFileRoute('/admin/catalog')({ head: () => seo('خيارات الطلبات', 'إدارة أنواع العقار والمميزات والمدن والأحياء.'), component: Catalog });
+export const Route = createFileRoute('/admin/catalog')({ head: () => seo('خيارات الطلبات', 'إدارة أنواع العقار والمدن والأحياء.'), component: Catalog });
 const blank = (kind: CatalogOption['kind']): CatalogOption => ({ id: '', kind, label_ar: '', label_en: '', label_ur: '', parent: '', active: true });
 function Catalog() {
   const app = useApp();
@@ -25,7 +25,7 @@ function Catalog() {
     try { await saveRequestOption(row); setEdit(null); } catch(e) { setError(e instanceof Error ? e.message : 'تعذّر الحفظ'); } finally { setBusy(false); }
   };
   return <AdminShell title="خيارات الطلبات" actions={<Btn className="w-auto" onClick={() => setEdit({ ...blank(kind), parent: ['city','district'].includes(kind) ? parent : '', id: `${kind}_${crypto.randomUUID()}` })}><Plus className="size-4" />إضافة</Btn>}>
-    <Segmented value={kind} onChange={v => { setKind(v); setEdit(null); setQ(''); setParent(v === 'district' ? 'الرياض' : 'الرياض'); }} options={[{ id: 'type', label: 'أنواع العقار' }, { id: 'feature', label: 'المميزات' }, { id: 'city', label: 'المدن' }, { id: 'district', label: 'الأحياء' }]} />
+    <Segmented value={kind} onChange={v => { setKind(v); setEdit(null); setQ(''); setParent(v === 'district' ? 'الرياض' : 'الرياض'); }} options={[{ id: 'type', label: 'أنواع العقار' }, { id: 'city', label: 'المدن' }, { id: 'district', label: 'الأحياء' }]} />
     <div className="flex flex-wrap gap-3">
       {kind === 'city' && <label>المنطقة<select aria-label="المنطقة" className="ms-3 h-11 rounded-lg border bg-card px-3" value={parent} onChange={e => setParent(e.target.value)}>{Object.keys(REGIONS).map(r => <option key={r}>{r}</option>)}</select></label>}
       {kind === 'district' && <Field label="المدينة" value={parent} onChange={e => setParent(e.target.value)} />}

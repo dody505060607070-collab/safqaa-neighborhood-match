@@ -40,11 +40,14 @@ export async function loadPublicOffice(id: string): Promise<PublicOffice | null>
   return data as unknown as PublicOffice | null;
 }
 
-export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; created_at: string; last_sign_in_at: string | null }
-export async function loadAdminUsers(q: string, offset: number) {
-  const { data, error } = await supabase.rpc('admin_users_list', { _q: q, _limit: 50, _offset: offset });
+export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
+export type AdminUserKind = 'client' | 'office' | 'staff';
+export interface AdminUsersPage { total: number; today: number; counts?: Record<AdminUserKind, number>; rows: AdminUser[] }
+/** Staff-only list; `kind` separates property seekers, offices and the admin team. */
+export async function loadAdminUsers(q: string, offset: number, kind: AdminUserKind | '' = '') {
+  const { data, error } = await supabase.rpc('admin_users_by_kind', { _kind: kind, _q: q, _limit: 50, _offset: offset });
   if (error) throw new Error('تعذّر تحميل المستخدمين');
-  return data as unknown as { total: number; today: number; rows: AdminUser[] };
+  return data as unknown as AdminUsersPage;
 }
 const MAKE_ERR: Record<string, string> = { 'staff account': 'هذا حساب إداري ولا يمكن تحويله إلى مكتب', 'already office': 'هذا الحساب مكتب بالفعل', 'invalid name': 'اكتب اسم المكتب (حرفان على الأقل)', 'invalid city': 'اختر مدينة المكتب', 'invalid phone': 'رقم واتساب غير صالح', 'user not found': 'الحساب غير موجود' };
 export async function makeOffice(user: string, name: string, city: string, phone: string, approve: boolean) {

@@ -1,24 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Field, Toggle } from "@/components/safqa/ui";
+import { Field } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
 import { periodLabel } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/requests/new/specs")({ head: () => seo("الميزانية والمواصفات", "حدد نطاق السعر والمساحة والغرف."), component: Step });
-function Counter({ label, value, onChange }: { label: string; value: number; onChange: (n: number) => void }) {
-  return (
-    <div className="flex items-center justify-between rounded-[12px] border bg-card px-4 py-2">
-      <span className="font-medium">{label}</span>
-      <div className="flex items-center gap-3">
-        <button aria-label={`زيادة ${label}`} onClick={() => onChange(Math.min(10, value + 1))} className="grid size-11 place-items-center rounded-full border text-xl">+</button>
-        <span className="w-6 text-center font-bold">{value}</span>
-        <button aria-label={`إنقاص ${label}`} onClick={() => onChange(Math.max(0, value - 1))} className="grid size-11 place-items-center rounded-full border text-xl">−</button>
-      </div>
-    </div>
-  );
-}
+export const Route = createFileRoute("/requests/new/specs")({ head: () => seo("الميزانية والمواصفات", "حدد نطاق السعر والمساحة."), component: Step });
 function Step() {
   const { draft } = useApp();
   const [errs, setErrs] = useState<Record<string, string>>({});
@@ -26,7 +14,7 @@ function Step() {
   const n = (v: string) => (v === "" ? undefined : Number(v.replace(/\D/g, "")));
   const period = draft.purpose === "rent" ? "yearly" : "once";
   return (
-    <WizardShell step={3} title="الميزانية والمواصفات" sub="حدد ميزانيتك وأهم المواصفات المطلوبة" back="/requests/new/location" next="/requests/new/details"
+    <WizardShell step={3} title="الميزانية والمواصفات" sub="حدد ميزانيتك والمساحة المطلوبة" back="/requests/new/location" next="/requests/new/review" nextLabel="مراجعة الطلب"
       onNext={() => {
         const e: Record<string, string> = {};
         if (!draft.min) e["min"] = "أدخل الحد الأدنى"; if (!draft.max) e["max"] = "أدخل الحد الأعلى";
@@ -44,9 +32,6 @@ function Step() {
         <Field label="من" inputMode="numeric" value={draft.areaMin ?? ""} onChange={(e) => up({ areaMin: n(e.target.value) } as never)} placeholder="120" />
         <Field label="إلى" inputMode="numeric" value={draft.areaMax ?? ""} error={errs["areaMax"]} onChange={(e) => up({ areaMax: n(e.target.value) } as never)} placeholder="180" />
       </div>
-      <Counter label="غرف النوم" value={draft.rooms ?? 3} onChange={(v) => up({ rooms: v })} />
-      <Counter label="دورات المياه" value={draft.baths ?? 2} onChange={(v) => up({ baths: v })} />
-      <Toggle checked={(draft.family ?? "عائلي") === "عائلي"} onChange={(v) => up({ family: v ? "عائلي" : "عزاب" })} label="مناسب للعائلات" />
     </WizardShell>
   );
 }
