@@ -64,6 +64,7 @@ export function useUiPrefs(): UiPrefs {
 }
 
 export function currentLang(): Lang { return prefs.lang; }
+export function currentTheme(): Theme { return prefs.theme; }
 export function localeFor(lang: Lang): string { return lang === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : lang === 'ur' ? 'ur-PK-u-nu-latn-ca-gregory' : 'en-GB'; }
 
 const EN: Record<string, string> = {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { langDirection, translateNode } from './prefs';
+import { currentLang, currentTheme, langDirection, loadUiPrefs, translateNode } from './prefs';
 it('uses right-to-left for Arabic and Urdu, left-to-right for English', () => {
   expect(langDirection('ar')).toBe('rtl'); expect(langDirection('ur')).toBe('rtl'); expect(langDirection('en')).toBe('ltr');
 });
@@ -14,4 +14,12 @@ it('preserves user-authored content across language changes', () => {
 it('translates nested UI strings rather than only plain button text', () => {
   const result = translateNode(<span><b>الرئيسية</b></span>, 'en');
   expect((result as React.ReactElement<{ children: React.ReactElement<{ children: string }> }>).props.children.props.children).toBe('Home');
+});
+it('opens in the night theme for everyone, even if an older version saved the day theme', () => {
+  localStorage.clear();
+  localStorage.setItem('safqa-ui-v1', JSON.stringify({ lang: 'en', theme: 'light' }));
+  loadUiPrefs();
+  expect(currentTheme()).toBe('dark');
+  expect(currentLang()).toBe('en');
+  expect(document.documentElement.classList.contains('dark')).toBe(true);
 });
