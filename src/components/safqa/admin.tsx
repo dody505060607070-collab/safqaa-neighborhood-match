@@ -14,8 +14,8 @@ import { officeCanReceive } from "@/lib/matching";
 import { initials, range } from "@/lib/format";
 import { useApp, refreshWork, refreshAdminData } from "@/lib/store";
 import { useScrollReveal } from "./motion";
-import architecture from '@/assets/office-architecture.jpg';
-import workday from '@/assets/property-workday.jpg';
+import architecture from '@/assets/office-architecture.webp';
+import workday from '@/assets/property-workday.webp';
 import { MatchReasons } from './match-reasons';
 
 /** Order, icons and subtitles follow the Bento design pack. */

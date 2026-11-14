@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BadgeCheck, ChevronLeft, ClipboardList, Handshake, Inbox, Plus } from "lucide-react";
 import { BellLink, Body, BottomNav, DemoTag, Empty, Initials, LinkBtn, Logo, MobileFrame, Section } from "@/components/safqa/ui";
 import { RequestCard } from "@/components/safqa/cards";
-import villa from "@/assets/villa.jpg";
+import villa from "@/assets/villa.webp";
 import { OFFICES } from "@/lib/data";
 import { Marquee, Words } from "@/components/safqa/motion";
 import { purposeLabel, typeLabel } from "@/lib/data";

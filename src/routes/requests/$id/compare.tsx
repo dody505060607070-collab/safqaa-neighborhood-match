@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Btn, Chip, MobileFrame, Sheet, TopBar } from "@/components/safqa/ui";
-import apt from "@/assets/apartment.jpg";
+import apt from "@/assets/apartment.webp";
 import { officeById } from "@/lib/data";
 import { num, periodLabel } from "@/lib/format";
 import { seo } from "@/lib/seo";

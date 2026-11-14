@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Inbox, MapPinned, MessageCircle } from "lucide-react";
 import { Body, Btn, Card, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
-import villa from "@/assets/villa.jpg";
+import villa from "@/assets/villa.webp";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 

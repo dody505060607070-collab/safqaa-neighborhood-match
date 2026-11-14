@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, MapPin } from "lucide-react";
 import { Body, Card, DemoTag, Empty, Initials, LinkBtn, MobileFrame, Row, TopBar } from "@/components/safqa/ui";
 import { OFFICES } from "@/lib/data";
-import villa from "@/assets/villa.jpg";
+import villa from "@/assets/villa.webp";
 import { Link } from "@tanstack/react-router";
 import { Flag } from "lucide-react";
 import { seo } from "@/lib/seo";

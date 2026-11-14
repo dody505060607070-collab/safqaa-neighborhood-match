@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/safqa/guards";
 import { BackButton, Btn, Empty, Initials, LinkBtn, MobileFrame, Sheet } from "@/components/safqa/ui";
-import apt from "@/assets/apartment.jpg";
+import apt from "@/assets/apartment.webp";
 import { officeById } from "@/lib/data";
 import { price } from "@/lib/format";
 import { seo } from "@/lib/seo";

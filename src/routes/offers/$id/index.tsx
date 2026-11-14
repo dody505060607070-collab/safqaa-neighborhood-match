@@ -3,8 +3,8 @@ import { BadgeCheck, Bath, BedDouble, ChevronLeft, Flag, Heart, MapPin, MessageC
 import { useState } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Card, DemoTag, Empty, Footer, Initials, LinkBtn, MobileFrame, Section, TopBar } from "@/components/safqa/ui";
-import apt from "@/assets/apartment.jpg";
-import villa from "@/assets/villa.jpg";
+import apt from "@/assets/apartment.webp";
+import villa from "@/assets/villa.webp";
 import { officeById } from "@/lib/data";
 import { price } from "@/lib/format";
 import { seo } from "@/lib/seo";

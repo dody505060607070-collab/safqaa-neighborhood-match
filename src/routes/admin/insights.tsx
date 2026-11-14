@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
 import { watchPresence } from "@/lib/track";
 import { visibleInterval } from '@/lib/visibility';
-import operationsStill from '@/assets/operations-still.jpg';
+import operationsStill from '@/assets/operations-still.webp';
 import { Btn } from '@/components/safqa/ui';
 import { useT, useUiPrefs, localeFor } from '@/lib/prefs';
 import { PeriodComparison } from '@/components/safqa/period-comparison';

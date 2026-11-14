@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Settings2, FileText, Handshake, MessageCircle, Building2 } from "lucide-react";
-import architecture from '@/assets/office-architecture.jpg';
+import architecture from '@/assets/office-architecture.webp';
 import { OfficeGate, visibleRequests } from "@/components/safqa/office";
 import { RequestCard } from "@/components/safqa/cards";
 import { BellLink, Body, BottomNav, Card, Empty, LinkBtn, Logo, MobileFrame, Pill, Section, DemoTag } from "@/components/safqa/ui";
