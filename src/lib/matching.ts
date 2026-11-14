@@ -1,7 +1,7 @@
 // Request distribution rules. Must run on the server once a backend is connected;
 // kept as a pure function so the same logic can move there unchanged.
 export type Purpose = "rent" | "buy";
-export type PropType = "apartment" | "villa" | "land" | "floor" | "office" | "shop";
+export type PropType = string;
 export type OfficeStatus = "pending" | "needs_info" | "rejected" | "approved" | "suspended";
 export type Entitlement = "trial_active" | "active" | "expired" | "cancel_scheduled";
 

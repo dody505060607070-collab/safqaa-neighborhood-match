@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://build-log-fix-fairy.lovable.app/sitemap.xml
+Disallow: /admin
+Disallow: /account
+Disallow: /office/
+Disallow: /requests/
+Disallow: /messages
+Disallow: /auth/
+
+Sitemap: https://safqaa.lovable.app/sitemap.xml
