@@ -1,15 +1,17 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Btn, Card, Chip, Footer, MobileFrame, Steps, TopBar } from "@/components/safqa/ui";
 import { useCatalog } from "@/lib/data";
+import { useRegions } from "@/lib/regions";
 import { seo } from "@/lib/seo";
 import { saveOfficeProfile, setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/office/setup/coverage")({ head: () => seo("نطاق الخدمة", "المدن والأحياء وأنواع العقار التي تخدمها."), component: () => <RequireAuth role="office"><Coverage /></RequireAuth> });
 function Coverage() {
-  const { regions: REGIONS, types: TYPES } = useCatalog();
-  const CITIES = [...new Map(Object.values(REGIONS).flatMap(c => Object.entries(c))).entries()];
+  const { types: TYPES } = useCatalog();
+  const REGIONS = useRegions();
+  const CITIES = useMemo(() => [...new Map(Object.values(REGIONS).flatMap(c => Object.entries(c))).entries()], [REGIONS]);
   const [cityQuery, setCityQuery] = useState('');
   const { office, cloudUser } = useApp();
   const nav = useNavigate();
