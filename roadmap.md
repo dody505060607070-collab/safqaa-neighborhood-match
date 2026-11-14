@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Logs 2026-11-14 03:38/03:39: group admin navigation, enrich admin/office cards with branded imagery, complete missing translations, recheck security/errors, and provide 30–40 clearly optional admin improvements.
 - [x] Log 2026-11-14 03:20: 13 regions / 4,365 distinct city-settlement names and district source imported; admin choices saved/read back and deactivated with real owner session; office/client preview selectors and read-only fixtures, Urdu locale/RTL and shared translation wiring, canonical/sitemap correction and opt-in analytics; 59 tests pass, dependency scan clear, four private lookup exposures fixed.
 - [ ] Full page-by-page English/Urdu translation completion and every preview-state verification remain unfinished; missing dictionary strings must be translated and reviewed, not claimed complete.
 - [ ] Real Riyadh contact address and legal approval need owner-provided details; never invent an address or claim absolute security.
