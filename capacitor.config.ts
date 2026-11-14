@@ -7,8 +7,8 @@ const config: CapacitorConfig = {
   webDir: "public",
   server: { url: "https://build-log-fix-fairy.lovable.app", cleartext: false },
   plugins: {
-    SplashScreen: { launchShowDuration: 1200, backgroundColor: "#0B0B0B", showSpinner: false },
-    StatusBar: { style: "DARK", backgroundColor: "#0B0B0B" },
+    SplashScreen: { launchShowDuration: 300, backgroundColor: "#000000", showSpinner: false },
+    StatusBar: { style: "DARK", backgroundColor: "#000000" },
   },
 };
 export default config;
