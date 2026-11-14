@@ -865,6 +865,7 @@ export type Database = {
         Returns: boolean
       }
       office_entitlement: { Args: { _uid: string }; Returns: string }
+      office_history_access: { Args: { _office: string }; Returns: boolean }
       office_names: {
         Args: { _ids: string[] }
         Returns: {
