@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Building2, CalendarDays, Check, LineChart, MessageCircle } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, Users, Building2, CalendarDays, Check, LineChart, MessageCircle } from "lucide-react";
 import { AdminShell, BentoLines, Card, Initials, Pill, RequestDrawer, Stat, offersLabel } from "@/components/safqa/admin";
 import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { num } from "@/lib/format";
 import { seo } from "@/lib/seo";
-import { useApp } from "@/lib/store";
+import { loadAdminUsers, useApp } from "@/lib/store";
+import { dateAr } from "@/lib/format";
 
 export const Route = createFileRoute("/admin/")({ head: () => seo("لوحة الإدارة", "نظرة عامة على المنصة."), component: Overview });
 
@@ -15,6 +17,7 @@ function Overview() {
   const [from, setFrom] = useState(new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10));
   const [to, setTo] = useState(today);
   const [open, setOpen] = useState<Req | null>(null);
+  const users = useQuery({ queryKey: ["admin-users", "", 0], queryFn: () => loadAdminUsers("", 0), enabled: !!app.cloudUser && app.role === "admin", refetchInterval: 30000 });
   const inRange = (iso: string) => iso.slice(0, 10) >= from && iso.slice(0, 10) <= to;
   const reqs = app.requests.filter((r) => inRange(r.createdAt));
   const approvedOffices = app.adminOffices.filter(o => o.status === 'approved');
@@ -46,6 +49,11 @@ function Overview() {
             : <div className="py-6 text-center"><span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary"><Check className="size-5" /></span><p className="mt-5 text-xl font-bold">كل شيء تحت المتابعة</p><p className="mt-3 text-sm text-muted-foreground">لا توجد مهام مضافة حاليًا</p></div>}
         </Card>
       </div>
+
+      <Card title={`أحدث المستخدمين${users.data ? ` (${users.data.today} جديد اليوم)` : ""}`} icon={<Users />} action={<Link to="/admin/users" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">عرض الكل <ArrowLeft className="size-3 ltr:rotate-180" /></Link>}>
+        {users.data?.rows.length ? <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{users.data.rows.slice(0, 4).map((u, i) => <li key={u.id}><Link to="/admin/users" className="flex items-center gap-3 rounded-[12px] bg-muted px-3 py-3"><Initials name={u.name || "؟"} tone={i} /><div className="min-w-0"><p className="truncate text-sm font-bold" data-user-content>{u.name || "بدون اسم"}</p><p className="mt-1 text-[11px] text-muted-foreground"><span dir="ltr" data-no-translate>{u.phone ? `+${u.phone}` : "—"}</span> • {dateAr(u.created_at)}</p></div></Link></li>)}</ul>
+          : <p className="py-4 text-sm text-muted-foreground">{users.isLoading ? "جارٍ التحميل…" : "لا يوجد مستخدمون بعد"}</p>}
+      </Card>
 
       <div className="grid gap-5 lg:grid-cols-3">
         <Card className="lg:order-3" title="المكاتب المسجلة" icon={<Building2 />} visual="architecture">

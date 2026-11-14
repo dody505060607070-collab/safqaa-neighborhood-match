@@ -204,6 +204,13 @@
       "when": 1794667725581,
       "tag": "0028_restore_catalog_option_access",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1794678034686,
+      "tag": "0029_admin_users_and_office_conversion",
+      "breakpoints": true
     }
   ]
 }

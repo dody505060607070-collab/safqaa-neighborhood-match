@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck } from "lucide-react";
+import { ArrowRight, ListTodo, Activity, Eye, MessageCircle, Building2, CreditCard, FileText, LayoutGrid, Wallet, SquareCheck, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
 import { Logo, Btn } from "./ui";
@@ -24,6 +24,7 @@ const NAV = [
   ["/admin/tasks", SquareCheck, "الموظفون والمهام", ""],
   ["/admin/insights", Activity, "مركز المتابعة", "افهم ما يحدث، ثم اختر خطوتك التالية."],
   ["/admin/offices/mine", SquareCheck, "مراجعة المكاتب", "راجع بيانات المكتب واتخذ القرار بثقة."],
+  ["/admin/users", Users, "المستخدمون", "كل من سجّل في صفقة، الأحدث أولًا."],
   ["/admin/office-accounts", Building2, "حسابات المكاتب", "المكاتب المسجلة وحالة كل حساب."],
   ["/admin/requests", FileText, "الطلبات والتوزيع", "كل طلب، والمكاتب المناسبة له."],
   ["/admin/contracts", Handshake, "طلبات التعاقد", "طلبات المكاتب الراغبة في التعاقد."],
@@ -40,7 +41,7 @@ const NAV = [
 void ListTodo; void Eye;
 const NAV_GROUPS = [
   { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights', '/admin/workspace'] },
-  { label: 'المكاتب والطلبات', paths: ['/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
+  { label: 'المكاتب والطلبات', paths: ['/admin/users', '/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
   { label: 'التعاقد والاشتراكات', paths: ['/admin/contracts', '/admin/billing', '/admin/operations'] },
   { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp'] },
   { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff', '/admin/quality'] },

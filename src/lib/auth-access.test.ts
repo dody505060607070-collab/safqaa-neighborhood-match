@@ -10,3 +10,4 @@ it('customer cannot return to an office or admin destination', () => { expect(ac
 it('return destination cannot be an external URL or auth loop', () => { expect(accountDestination('client', 'none', '//example.com')).toBe('/home'); expect(accountDestination('client', 'none', '/auth/verify')).toBe('/home'); });
 it('real office record restores office account even on a new device', () => { expect(accountRole(false, undefined, true, 'client')).toBe('office'); });
 it('client editable admin role never grants administration', () => { expect(accountRole(false, 'admin', false, 'admin')).toBe('client'); });
+it('a customer converted to an office by the admin opens as an office', () => { expect(accountRole(false, 'client', true)).toBe('office'); });

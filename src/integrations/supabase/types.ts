@@ -1026,6 +1026,16 @@ export type Database = {
     }
     Functions: {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
+      admin_make_office: {
+        Args: {
+          _approve: boolean
+          _city: string
+          _name: string
+          _phone: string
+          _user: string
+        }
+        Returns: undefined
+      }
       admin_match_reasons: { Args: { _req: string }; Returns: Json }
       admin_metrics: { Args: never; Returns: Json }
       admin_office_detail: { Args: { _office: string }; Returns: Json }
@@ -1039,6 +1049,10 @@ export type Database = {
           office_id: string
           request_id: string
         }[]
+      }
+      admin_users_list: {
+        Args: { _limit?: number; _offset?: number; _q?: string }
+        Returns: Json
       }
       claim_task_deliveries: {
         Args: { _task?: string }

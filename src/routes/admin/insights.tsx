@@ -62,7 +62,7 @@ function Insights() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat featured label="المتواجدون الآن" value={<span className="flex items-center gap-2"><span className="size-3 animate-pulse rounded-full bg-success" />{live.length}</span>} sub={`${m.active_15m} ${t('جلسة نشطة آخر 15 دقيقة')}`} />
-        <Stat label="إجمالي المستخدمين" value={m.users_total} sub={`+${m.users_today} اليوم`} />
+        <Stat to="/admin/users" label="إجمالي المستخدمين" value={m.users_total} sub={`+${m.users_today} اليوم`} />
         <Stat label="طلبات هذا الأسبوع" value={m.requests_week} sub={`${m.offers_week} عرض`} />
         <Stat label="طلبات وصلها عرض" value={`${m.requests_with_offer_pct}%`} />
       </div>
