@@ -9,7 +9,7 @@ async function sendWhatsappNotifications(db: any) {
   const c = await loadWaCfg(db);
   if (!c) return { status: "not_configured" };
   const since = new Date(Date.now() - 24 * 3600e3).toISOString();
-  const { data: items } = await db.from("notifications").select("id, user_id, title, body").is("whatsapp_sent_at", null).gte("created_at", since).order("created_at").limit(30);
+  const { data: items } = await db.from("notifications").select("id, user_id, title, body, link").is("whatsapp_sent_at", null).gte("created_at", since).order("created_at").limit(30);
   let sent = 0, skipped = 0;
   const origin = "https://safqaa.lovable.app";
   for (const n of items ?? []) {
@@ -20,7 +20,7 @@ async function sendWhatsappNotifications(db: any) {
     if (account.error || office.error) continue;
     const phone = notificationRecipient(office.data?.phone, account.data?.user?.phone);
     try {
-      if (phone) { await waSendText(c, phone.replace(/\D/g, ""), `*${n.title}*\n${n.body ?? ""}\n\n${origin}`); sent++; } else skipped++;
+      if (phone) { await waSendText(c, phone.replace(/\D/g, ""), `*${n.title}*\n${n.body ?? ""}\n\n${origin}${typeof n.link === "string" && n.link.startsWith("/") ? n.link : ""}`); sent++; } else skipped++;
       await db.from("notifications").update({ whatsapp_sent_at: new Date().toISOString() }).eq("id", n.id);
     } catch { /* leave pending; retried next minute */ }
   }
