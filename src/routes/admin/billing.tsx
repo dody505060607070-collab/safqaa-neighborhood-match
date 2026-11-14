@@ -1,3 +1,4 @@
+import { useT } from '@/lib/prefs';
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/admin/billing")({ head: () => seo("الب
 const input = "h-11 rounded-[12px] border bg-card px-3";
 async function audit(action: string, detail: object) { const { data: u } = await supabase.auth.getUser(); if (u.user) await supabase.from("audit_log").insert({ actor: u.user.id, action, detail: detail as never }); }
 function Billing() {
+  const t = useT();
   const qc = useQueryClient();
   const plans = useQuery({ queryKey: ["plans-admin"], queryFn: async () => (await supabase.from("plans").select("*").order("created_at")).data ?? [] });
   const subs = useQuery({ queryKey: ["subs"], queryFn: async () => (await supabase.from("subscriptions").select("*").order("ends_at", { ascending: false })).data ?? [] });
@@ -21,21 +23,21 @@ function Billing() {
   const [p, setP] = useState({ name: "", period: "monthly", price: "" });
   const [s, setS] = useState({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" });
   const addPlan = async () => {
-    if (p.name.trim().length < 2) { toast.error("أدخل اسم الباقة"); return; }
+    if (p.name.trim().length < 2) { toast.error(t('أدخل اسم الباقة')); return; }
     const price = p.price ? Number(p.price) : null;
-    if (price != null && !(price > 0)) { toast.error("السعر يجب أن يكون رقمًا موجبًا"); return; }
+    if (price != null && !(price > 0)) { toast.error(t('السعر يجب أن يكون رقمًا موجبًا')); return; }
     const row = { name: p.name, period: p.period, price_sar: price };
     const { error } = editId ? await supabase.from("plans").update(row).eq("id", editId) : await supabase.from("plans").insert(row);
-    if (error) { toast.error("إدارة الباقات متاحة للمالكين فقط"); return; }
+    if (error) { toast.error(t('إدارة الباقات متاحة للمالكين فقط')); return; }
     await audit(editId ? "plan_edit" : "plan_create", p); setEditId(null); setP({ name: "", period: "monthly", price: "" }); void qc.invalidateQueries({ queryKey: ["plans-admin"] });
   };
-  const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) { toast.error("للمالكين فقط"); return; } await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
+  const toggle = async (id: string, active: boolean) => { const { error } = await supabase.from("plans").update({ active }).eq("id", id); if (error) { toast.error(t('للمالكين فقط')); return; } await audit("plan_toggle", { id, active }); void qc.invalidateQueries({ queryKey: ["plans-admin"] }); };
   const activate = async () => {
-    if (!/^[0-9a-f-]{36}$/i.test(s.office_user_id) || s.office_name.trim().length < 2 || !s.ends_at) { toast.error("أكمل بيانات الاشتراك (معرّف حساب المكتب، الاسم، تاريخ الانتهاء)"); return; }
+    if (!/^[0-9a-f-]{36}$/i.test(s.office_user_id) || s.office_name.trim().length < 2 || !s.ends_at) { toast.error(t('أكمل بيانات الاشتراك (معرّف حساب المكتب، الاسم، تاريخ الانتهاء)')); return; }
     const { data: u } = await supabase.auth.getUser();
     const { error } = await supabase.from("subscriptions").insert({ office_user_id: s.office_user_id, office_name: s.office_name, plan_id: s.plan_id || null, ends_at: new Date(s.ends_at).toISOString(), source: "contract", created_by: u.user?.id ?? null });
-    if (error) { toast.error("تعذّر التفعيل"); return; }
-    await audit("subscription_activate", s); toast.success("تم تفعيل الاشتراك"); setS({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" }); void qc.invalidateQueries({ queryKey: ["subs"] });
+    if (error) { toast.error(t('تعذّر التفعيل')); return; }
+    await audit("subscription_activate", s); toast.success(t('تم تفعيل الاشتراك')); setS({ office_user_id: "", office_name: "", plan_id: "", ends_at: "" }); void qc.invalidateQueries({ queryKey: ["subs"] });
   };
   const now = Date.now();
   return (
