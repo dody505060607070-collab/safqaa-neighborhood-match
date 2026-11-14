@@ -1414,5 +1414,305 @@
   "يُحفظ طلبك كمسودة تلقائيًا": {
     "en": "Your request is saved as a draft automatically",
     "ur": "آپ کی درخواست خودکار طور پر مسودے کے طور پر محفوظ ہوتی ہے"
+  },
+  "ساحة المتابعة": {
+    "en": "Follow-up workspace",
+    "ur": "پیروی کا مرکز"
+  },
+  "الجودة والتواصل": {
+    "en": "Quality & communication",
+    "ur": "معیار اور رابطہ"
+  },
+  "طلبات بلا عروض": {
+    "en": "Requests without offers",
+    "ur": "پیشکش کے بغیر درخواستیں"
+  },
+  "الفروع": {
+    "en": "Branches",
+    "ur": "شاخیں"
+  },
+  "صلاحية المستندات": {
+    "en": "Document validity",
+    "ur": "دستاویزات کی میعاد"
+  },
+  "البحث المحفوظ": {
+    "en": "Saved searches",
+    "ur": "محفوظ تلاشیں"
+  },
+  "سجل الإجراءات": {
+    "en": "Action history",
+    "ur": "کارروائیوں کا ریکارڈ"
+  },
+  "عبء الفريق": {
+    "en": "Team workload",
+    "ur": "ٹیم کا کام"
+  },
+  "مراجعة الترجمة": {
+    "en": "Translation review",
+    "ur": "ترجمے کا جائزہ"
+  },
+  "ردود جاهزة": {
+    "en": "Saved replies",
+    "ur": "تیار جوابات"
+  },
+  "التقرير الصباحي": {
+    "en": "Morning report",
+    "ur": "صبح کی رپورٹ"
+  },
+  "حالة الإرسال": {
+    "en": "Send status",
+    "ur": "ارسال کی حالت"
+  },
+  "التعافي": {
+    "en": "Recovery",
+    "ur": "بحالی"
+  },
+  "مقارنة فترتين": {
+    "en": "Compare two periods",
+    "ur": "دو مدتوں کا موازنہ"
+  },
+  "اقتراح الأقل عبئًا": {
+    "en": "Suggest least loaded",
+    "ur": "کم مصروف ملازم تجویز کریں"
+  },
+  "أسباب توزيع الطلب": {
+    "en": "Request distribution reasons",
+    "ur": "درخواست کی تقسیم کی وجوہات"
+  },
+  "الطلب غير نشط": {
+    "en": "Request is inactive",
+    "ur": "درخواست فعال نہیں"
+  },
+  "المكتب غير معتمد": {
+    "en": "Office is not approved",
+    "ur": "دفتر منظور شدہ نہیں"
+  },
+  "الاستحقاق منتهي أو معلق": {
+    "en": "Entitlement expired or suspended",
+    "ur": "استحقاق ختم یا معطل"
+  },
+  "نوع العقار خارج النطاق": {
+    "en": "Property type outside coverage",
+    "ur": "جائیداد کی قسم دائرے سے باہر"
+  },
+  "الغرض خارج النطاق": {
+    "en": "Purpose outside coverage",
+    "ur": "مقصد دائرے سے باہر"
+  },
+  "المدينة أو الحي خارج النطاق": {
+    "en": "City or district outside coverage",
+    "ur": "شہر یا علاقہ دائرے سے باہر"
+  },
+  "مطابق لقاعدة الاستقبال": {
+    "en": "Eligible under reception rule",
+    "ur": "وصولی کے اصول کے مطابق"
+  },
+  "كل الاشتراكات": {
+    "en": "All subscriptions",
+    "ur": "تمام رکنیتیں"
+  },
+  "تجديدات الشهر": {
+    "en": "Monthly renewals",
+    "ur": "ماہانہ تجدید"
+  },
+  "أداء الباقات": {
+    "en": "Plan performance",
+    "ur": "پیکجوں کی کارکردگی"
+  },
+  "مسؤول التذكرة": {
+    "en": "Ticket assignee",
+    "ur": "ٹکٹ کا ذمہ دار"
+  },
+  "أولوية التذكرة": {
+    "en": "Ticket priority",
+    "ur": "ٹکٹ کی ترجیح"
+  },
+  "الموعد المستهدف": {
+    "en": "Target date",
+    "ur": "ہدف کی تاریخ"
+  },
+  "عادية": {
+    "en": "Normal",
+    "ur": "عام"
+  },
+  "مرتفعة": {
+    "en": "High",
+    "ur": "زیادہ"
+  },
+  "غير مسند": {
+    "en": "Unassigned",
+    "ur": "غیر تفویض شدہ"
+  },
+  "بحث المرجع أو الموضوع أو المستخدم": {
+    "en": "Search reference, subject or user",
+    "ur": "حوالہ، موضوع یا صارف تلاش کریں"
+  },
+  "بحث التعاقد": {
+    "en": "Search contracts",
+    "ur": "معاہدے تلاش کریں"
+  },
+  "المتابعة التالية": {
+    "en": "Next follow-up",
+    "ur": "اگلی پیروی"
+  },
+  "نسخة عقد خاصة": {
+    "en": "Private contract copy",
+    "ur": "نجی معاہدے کی نقل"
+  },
+  "تقييم رضاك": {
+    "en": "Your satisfaction rating",
+    "ur": "آپ کے اطمینان کی درجہ بندی"
+  },
+  "الشروط والأحكام": {
+    "en": "Terms and conditions",
+    "ur": "شرائط و ضوابط"
+  },
+  "سياسة الخصوصية": {
+    "en": "Privacy policy",
+    "ur": "رازداری کی پالیسی"
+  },
+  "مسودة — الإصدار 0.1 • بانتظار الاعتماد القانوني قبل الإطلاق.": {
+    "en": "Draft — version 0.1 • Awaiting legal approval before launch.",
+    "ur": "مسودہ — نسخہ 0.1 • اجرا سے پہلے قانونی منظوری درکار ہے۔"
+  },
+  "1. الخدمة:": {
+    "en": "1. Service:",
+    "ur": "1. خدمت:"
+  },
+  " صفقة منصة وساطة تقنية لنقل طلبات العقار إلى مكاتب معتمدة، ولا تكون طرفًا في أي عقد بيع أو إيجار.": {
+    "en": " SAFQA is a technology intermediary forwarding property requests to approved offices, and is not a party to any sale or rental contract.",
+    "ur": " صفقة ایک تکنیکی واسطہ ہے جو جائیداد کی درخواستیں منظور شدہ دفاتر کو پہنچاتا ہے اور کسی فروخت یا کرائے کے معاہدے کا فریق نہیں ہے۔"
+  },
+  "2. المكاتب:": {
+    "en": "2. Offices:",
+    "ur": "2. دفاتر:"
+  },
+  " يلتزم المكتب بصحة بياناته وتراخيصه ودقة عروضه.": {
+    "en": " Offices are responsible for accurate information, valid licences and accurate offers.",
+    "ur": " دفتر اپنی معلومات، لائسنس اور پیشکشوں کی درستگی کا ذمہ دار ہے۔"
+  },
+  "3. الاستخدام:": {
+    "en": "3. Use:",
+    "ur": "3. استعمال:"
+  },
+  " يُمنع نشر معلومات مضللة أو إساءة استخدام المحادثات.": {
+    "en": " Misleading information and misuse of conversations are prohibited.",
+    "ur": " گمراہ کن معلومات شائع کرنا اور گفتگو کا غلط استعمال ممنوع ہے۔"
+  },
+  "4. التعاقد:": {
+    "en": "4. Contracting:",
+    "ur": "4. معاہدہ:"
+  },
+  " المكاتب فقط تدفع الاشتراك وفق الباقة المتفق عليها. الدفع داخل التطبيق غير مفعّل، والعميل يستخدم الخدمة مجانًا.": {
+    "en": " Only offices pay subscriptions under the agreed plan. In-app payment is not active; customers use the service free of charge.",
+    "ur": " صرف دفاتر متفقہ پیکج کے مطابق رکنیت ادا کرتے ہیں۔ ایپ میں ادائیگی فعال نہیں؛ صارف خدمت مفت استعمال کرتا ہے۔"
+  },
+  "5. التواصل:": {
+    "en": "5. Contact:",
+    "ur": "5. رابطہ:"
+  },
+  " يمكن إرسال شكوى أو استفسار من صفحة الدعم. اختيار عرض لا يمثل إتمام معاملة أو ضمانًا للعقار.": {
+    "en": " Complaints and enquiries can be submitted through Support. Choosing an offer does not complete a transaction or guarantee a property.",
+    "ur": " شکایت یا سوال معاونت کے صفحے سے بھیجا جا سکتا ہے۔ پیشکش منتخب کرنا لین دین کی تکمیل یا جائیداد کی ضمانت نہیں۔"
+  },
+  "البيانات التي نجمعها:": {
+    "en": "Data we collect:",
+    "ur": "جمع کی جانے والی معلومات:"
+  },
+  " رقم الجوال، تفاصيل الطلب، المحادثات.": {
+    "en": " Phone number, request details and conversations.",
+    "ur": " فون نمبر، درخواست کی تفصیلات اور گفتگو۔"
+  },
+  "المشاركة:": {
+    "en": "Sharing:",
+    "ur": "اشتراک:"
+  },
+  " لا يظهر رقمك لأي مكتب إلا بموافقة صريحة لكل مكتب، وتُسجّل الموافقة مع وقتها.": {
+    "en": " Your number is only shown to an office with your explicit consent for that office; consent and its time are recorded.",
+    "ur": " آپ کا نمبر ہر دفتر کے لیے واضح رضامندی کے بغیر ظاہر نہیں ہوتا؛ رضامندی اور اس کا وقت محفوظ کیا جاتا ہے۔"
+  },
+  "حقوقك:": {
+    "en": "Your rights:",
+    "ur": "آپ کے حقوق:"
+  },
+  " يمكنك إيقاف المشاركة أو حذف حسابك من إعدادات الخصوصية.": {
+    "en": " You can stop sharing or delete your account in Privacy settings.",
+    "ur": " آپ رازداری کی ترتیبات میں اشتراک روک سکتے ہیں یا اپنا اکاؤنٹ حذف کر سکتے ہیں۔"
+  },
+  "الملفات:": {
+    "en": "Files:",
+    "ur": "فائلیں:"
+  },
+  " المرفقات خاصة؛ الوصول إليها يخضع لصلاحيات الطلب أو المحادثة وروابط مؤقتة.": {
+    "en": " Attachments are private; access follows request or conversation permissions using temporary links.",
+    "ur": " منسلک فائلیں نجی ہیں؛ رسائی درخواست یا گفتگو کی اجازت اور عارضی روابط کے مطابق ہے۔"
+  },
+  "تحليلات الاستخدام:": {
+    "en": "Usage analytics:",
+    "ur": "استعمال کے تجزیات:"
+  },
+  " نرصد زيارات الصفحات والنشاط لتحسين الخدمة فقط عند الموافقة على التحليلات الاختيارية. يمكنك سحب الموافقة أدناه.": {
+    "en": " Page visits and activity are measured to improve the service only with optional analytics consent. You can withdraw consent below.",
+    "ur": " خدمت بہتر بنانے کے لیے صفحات کی زیارات اور سرگرمی صرف اختیاری تجزیات کی رضامندی پر ناپی جاتی ہے۔ آپ نیچے رضامندی واپس لے سکتے ہیں۔"
+  },
+  "التخزين الضروري:": {
+    "en": "Necessary storage:",
+    "ur": "ضروری ذخیرہ:"
+  },
+  " يُستخدم لحفظ تسجيل الدخول واللغة والمظهر والمسودات.": {
+    "en": " Used to retain sign-in, language, theme and drafts.",
+    "ur": " لاگ ان، زبان، ظاہری انداز اور مسودے محفوظ کرنے کے لیے استعمال ہوتا ہے۔"
+  },
+  "إيقاف التحليلات الاختيارية": {
+    "en": "Disable optional analytics",
+    "ur": "اختیاری تجزیات بند کریں"
+  },
+  "للباحثين": {
+    "en": "For property seekers",
+    "ur": "جائیداد تلاش کرنے والوں کے لیے"
+  },
+  "للمكاتب": {
+    "en": "For offices",
+    "ur": "دفاتر کے لیے"
+  },
+  "كيف أطلب عقارًا؟": {
+    "en": "How do I request a property?",
+    "ur": "جائیداد کی درخواست کیسے کروں؟"
+  },
+  "اضغط «طلب عقار جديد» وحدد الغرض والنوع والموقع والميزانية، ثم راجع الطلب وأرسله بعد التحقق من جوالك.": {
+    "en": "Select “New property request”, set purpose, type, location and budget, then review and send after verifying your phone.",
+    "ur": "نئی جائیداد کی درخواست منتخب کریں، مقصد، قسم، مقام اور بجٹ طے کریں، پھر فون کی تصدیق کے بعد جائزہ لے کر بھیجیں۔"
+  },
+  "هل يظهر رقمي للمكاتب؟": {
+    "en": "Can offices see my number?",
+    "ur": "کیا دفاتر میرا نمبر دیکھ سکتے ہیں؟"
+  },
+  "لا. رقمك لا يظهر لأي مكتب إلا إذا وافقت صراحة على مشاركته مع مكتب محدد داخل المحادثة.": {
+    "en": "No. Your number is only shared with a specific office if you explicitly agree within the conversation.",
+    "ur": "نہیں۔ آپ کا نمبر صرف گفتگو میں مخصوص دفتر کے ساتھ اشتراک کی واضح رضامندی پر ظاہر ہوتا ہے۔"
+  },
+  "هل اختيار العرض يعني إتمام الصفقة؟": {
+    "en": "Does selecting an offer complete the transaction?",
+    "ur": "کیا پیشکش منتخب کرنے سے سودا مکمل ہوتا ہے؟"
+  },
+  "لا، اختيار العرض يعني متابعة التواصل مع المكتب فقط. صفقة لا تتم عبرها عمليات بيع أو تحصيل عربون.": {
+    "en": "No. Selecting an offer only continues communication with the office. SAFQA does not process sales or collect deposits.",
+    "ur": "نہیں، پیشکش منتخب کرنے کا مطلب دفتر سے رابطہ جاری رکھنا ہے۔ صفقة فروخت یا بیعانہ وصول نہیں کرتا۔"
+  },
+  "متى تبدأ الفترة التجريبية؟": {
+    "en": "When does the trial start?",
+    "ur": "آزمائشی مدت کب شروع ہوتی ہے؟"
+  },
+  "تبدأ تجربة 14 يومًا بعد اعتماد المكتب، مرة واحدة لكل منشأة.": {
+    "en": "The 14-day trial starts after office approval, once per establishment.",
+    "ur": "دفتر کی منظوری کے بعد 14 دن کی آزمائش شروع ہوتی ہے، ہر ادارے کے لیے ایک بار۔"
+  },
+  "كيف تصلني الطلبات؟": {
+    "en": "How do I receive requests?",
+    "ur": "مجھے درخواستیں کیسے ملتی ہیں؟"
+  },
+  "تصلك الطلبات المطابقة لمدن وأحياء وأنواع العقار التي حددتها في نطاق الخدمة.": {
+    "en": "You receive requests matching the cities, districts and property types in your service coverage.",
+    "ur": "آپ کو اپنے خدمات کے دائرے میں درج شہروں، علاقوں اور جائیداد کی اقسام سے مطابقت رکھنے والی درخواستیں ملتی ہیں۔"
   }
 }
