@@ -21,30 +21,34 @@ import { MatchReasons } from './match-reasons';
 /** Order, icons and subtitles follow the Bento design pack. */
 const NAV = [
   ["/admin", LayoutGrid, "نظرة عامة", "كل ما تحتاجه لإدارة صفقة، في مكان واحد."],
-  ["/admin/tasks", SquareCheck, "الموظفون والمهام", ""],
   ["/admin/insights", Activity, "مركز المتابعة", "افهم ما يحدث، ثم اختر خطوتك التالية."],
+  ["/admin/clients", Users, "الباحثون عن عقار", "العملاء الذين دخلوا يبحثون عن عقار."],
+  ["/admin/requests", FileText, "طلبات العقار", "كل طلب، والمكاتب المناسبة له."],
+  ["/admin/office-signups", Building2, "المكاتب العقارية", "كل مكتب سجّل أو طلب التسجيل."],
   ["/admin/offices/mine", SquareCheck, "مراجعة المكاتب", "راجع بيانات المكتب واتخذ القرار بثقة."],
-  ["/admin/users", Users, "المستخدمون", "كل من سجّل في صفقة، الأحدث أولًا."],
-  ["/admin/office-accounts", Building2, "حسابات المكاتب", "المكاتب المسجلة وحالة كل حساب."],
-  ["/admin/requests", FileText, "الطلبات والتوزيع", "كل طلب، والمكاتب المناسبة له."],
+  ["/admin/office-accounts", Building2, "حالة حسابات المكاتب", "اعتماد المكاتب وإيقافها."],
+  ["/admin/billing", CreditCard, "الباقات والاشتراكات", "حدد مدة كل مكتب: تجربة مجانية أو اشتراك."],
   ["/admin/contracts", Handshake, "طلبات التعاقد", "طلبات المكاتب الراغبة في التعاقد."],
   ["/admin/operations", Wallet, "الاشتراكات والبلاغات", "حالة الاشتراكات والبلاغات الواردة."],
-  ["/admin/billing", CreditCard, "الباقات والاشتراكات", "إعداد بسيط للباقات والاشتراكات."],
-  ["/admin/preview", LayoutGrid, "معاينة الشكل", "شاهد الشاشات كما يراها المستخدم."],
-  ["/admin/catalog", Building2, "خيارات الطلبات", "أنواع العقار والمدن والأحياء."],
+  ["/admin/tasks", SquareCheck, "الموظفون والمهام", ""],
+  ["/admin/workspace", ListTodo, "ساحة المتابعة", ""],
   ["/admin/support", LifeBuoy, "الشكاوى والدعم", "شكاوى المستخدمين وتذاكرهم، والرد عليها."],
   ["/admin/whatsapp", MessageCircle, "واتساب", "اتصال واضح، وتنبيهات تحت سيطرتك."],
-  ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
-  ["/admin/workspace", ListTodo, "ساحة المتابعة", ""],
   ["/admin/quality", ShieldCheck, "الجودة والتواصل", ""],
+  ["/admin/users", Users, "كل الحسابات", "كل من سجّل في صفقة، الأحدث أولًا."],
+  ["/admin/catalog", Building2, "خيارات الطلبات", "أنواع العقار والمدن والأحياء."],
+  ["/admin/staff", ShieldCheck, "الصلاحيات والأدوار", "أرقام المالكين والمديرين وصلاحياتهم."],
+  ["/admin/preview", LayoutGrid, "معاينة الشكل", "شاهد الشاشات كما يراها المستخدم."],
 ] as const;
 void ListTodo; void Eye;
+/** Seekers and offices live in separate groups so the dashboard stays easy to scan. */
 const NAV_GROUPS = [
-  { label: 'المتابعة اليومية', paths: ['/admin', '/admin/tasks', '/admin/insights', '/admin/workspace'] },
-  { label: 'المكاتب والطلبات', paths: ['/admin/users', '/admin/offices/mine', '/admin/office-accounts', '/admin/requests'] },
-  { label: 'التعاقد والاشتراكات', paths: ['/admin/contracts', '/admin/billing', '/admin/operations'] },
-  { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp'] },
-  { label: 'إعدادات المنصة', paths: ['/admin/catalog', '/admin/preview', '/admin/staff', '/admin/quality'] },
+  { label: 'الرئيسية', paths: ['/admin', '/admin/insights'] },
+  { label: 'العملاء', paths: ['/admin/clients', '/admin/requests'] },
+  { label: 'المكاتب العقارية', paths: ['/admin/office-signups', '/admin/offices/mine', '/admin/office-accounts', '/admin/billing', '/admin/contracts', '/admin/operations'] },
+  { label: 'الفريق والمهام', paths: ['/admin/tasks', '/admin/workspace'] },
+  { label: 'التواصل والدعم', paths: ['/admin/support', '/admin/whatsapp', '/admin/quality'] },
+  { label: 'إعدادات المنصة', paths: ['/admin/users', '/admin/catalog', '/admin/staff', '/admin/preview'] },
 ];
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
@@ -200,7 +204,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
   const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
   const matched = r ? match(r) : [];
   const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
-  if (r) rows.push(['عنوان الطلب', <span data-user-content key="title">{r.title || '—'}</span>], ['التصنيف', r.category || '—'], ['المنطقة', r.region], ['المساحة', `${r.areaMin} – ${r.areaMax} م²`], ['الغرف / دورات المياه', `${r.rooms} / ${r.baths}`], ['السكن', r.family || '—'], ['المميزات', r.features.join('، ') || '—'], ['الموعد المطلوب', r.when || '—'], ['التفاصيل', <p data-user-content key="notes" className="whitespace-pre-wrap break-words">{r.notes || '—'}</p>], ['تاريخ الطلب', new Date(r.createdAt).toLocaleString()], ['المرفقات', <Attachments key="files" paths={r.attachments} />]);
+  if (r) rows.push(['التصنيف', r.category || '—'], ['المنطقة', r.region], ['المساحة', r.areaMin || r.areaMax ? `${r.areaMin} – ${r.areaMax} م²` : '—'], ['تاريخ الطلب', new Date(r.createdAt).toLocaleString()], ['المرفقات', <Attachments key="files" paths={r.attachments} />]);
   return tn(
     <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-labelledby="req-drawer-title"
       className={cn("admin-bento m-0 h-dvh max-h-none w-full max-w-[430px] bg-transparent p-0 backdrop:bg-foreground/0 backdrop:transition-colors backdrop:duration-200", open && "backdrop:bg-foreground/30")} style={{ marginInlineStart: "auto" }}>
