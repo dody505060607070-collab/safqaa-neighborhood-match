@@ -158,7 +158,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-center" dir={lang === 'en' ? 'ltr' : 'rtl'} richColors />
-      {!isDesignPreview() && <CookieConsent />}
+      {!isDesignPreview() && pathname !== '/' && <CookieConsent />}
     </QueryClientProvider>
   );
 }

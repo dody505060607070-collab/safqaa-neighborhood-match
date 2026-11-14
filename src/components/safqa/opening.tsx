@@ -1,0 +1,32 @@
+import { useId } from 'react';
+import logo from '@/assets/safqa-logo-clear.png';
+
+/** Separate SVG layers reuse original pixels, including the metallic texture. */
+export function Opening({ mode, leaving }: { mode: 'first' | 'short' | 'reduced'; leaving: boolean }) {
+  const id = useId().replace(/:/g, '');
+  return <main className={`safqa-opening safqa-opening-${mode}${leaving ? ' safqa-opening-leaving' : ''}`} aria-label="صفقة SAFQA" dir="rtl">
+    <svg className="opening-architecture" viewBox="0 0 852 1846" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path className="opening-plan" pathLength="1" d="M45 673 427 388 592 499V440H651V539L733 595V1680M152 1170V587M152 686H60M427 183V388M733 595H806M427 1060V1660" />
+      <circle cx="427" cy="388" r="3" /><circle cx="733" cy="595" r="3" />
+    </svg>
+    <div className="opening-composition">
+      <svg className="opening-logo" viewBox="0 0 545 545" role="img" aria-label="شعار صفقة الأصلي">
+        <defs>
+          <clipPath id={`${id}-left`}><path d="M160 145 215 168 250 160 264 160 241 185 220 214 236 231 279 219 301 245 364 297 328 321 159 318Z" /></clipPath>
+          <clipPath id={`${id}-right`}><path d="M242 187 265 157 291 145 327 153 358 165 380 145 380 251 354 264 300 217 279 217 250 229 218 215Z" /></clipPath>
+          <clipPath id={`${id}-ar`}><rect x="0" y="330" width="545" height="126" /></clipPath>
+          <clipPath id={`${id}-en`}><rect x="0" y="456" width="545" height="89" /></clipPath>
+          <mask id={`${id}-house`}><path className="opening-house-draw" pathLength="1" d="M144 168 273 16 400 169V307H353M194 307H143V167M185 124V161M350 74V158M353 43V114" /></mask>
+        </defs>
+        <g className="opening-hand opening-hand-left"><image href={logo} width="545" height="545" clipPath={`url(#${id}-left)`} /></g>
+        <g className="opening-hand opening-hand-right"><image href={logo} width="545" height="545" clipPath={`url(#${id}-right)`} /></g>
+        <image href={logo} width="545" height="545" mask={`url(#${id}-house)`} />
+        {/* The original completes the symbol exactly after the independent assembly. */}
+        <image className="opening-symbol-final" href={logo} width="545" height="545" style={{ clipPath: 'inset(0 0 40% 0)' }} />
+        <image className="opening-name-ar" href={logo} width="545" height="545" clipPath={`url(#${id}-ar)`} />
+        <image className="opening-name-en" href={logo} width="545" height="545" clipPath={`url(#${id}-en)`} />
+      </svg>
+      <p className="opening-tagline" aria-label="عقارك يبدأ بطلب"><span>عقارك</span>{' '}<span>يبدأ</span>{' '}<span>بطلب</span></p>
+    </div>
+  </main>;
+}
