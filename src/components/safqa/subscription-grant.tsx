@@ -12,7 +12,7 @@ const FREE = [0, 7, 14, 30];
 const PAID = [0, 30, 90, 180, 365];
 
 /** Owner enters free days, paid days and amount paid; saving puts the office into subscriptions. */
-export function SubscriptionGrant({ contractId, officeId, plans, onDone }: { contractId?: string; officeId?: string; plans?: { id: string; name: string }[]; onDone?: () => void }) {
+export function SubscriptionGrant({ contractId, officeId, plans, onDone }: { contractId?: string | undefined; officeId?: string | undefined; plans?: { id: string; name: string }[] | undefined; onDone?: (() => void) | undefined }) {
   const app = useApp();
   const qc = useQueryClient();
   const today = new Date().toISOString().slice(0, 10);
