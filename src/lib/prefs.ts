@@ -1,4 +1,4 @@
-import { isValidElement, cloneElement, useSyncExternalStore, type ReactNode, type ReactElement } from "react";
+import { Children, isValidElement, cloneElement, useSyncExternalStore, type ReactNode, type ReactElement } from "react";
 import SCREENS_EN from "./i18n-en.json";
 import SCREENS_UR from './i18n-ur.json';
 import LOCATION_EN from './location-labels-en.json';
@@ -64,7 +64,7 @@ export function translate(s: string, lang: Lang): string {
 }
 export function translateNode(node: ReactNode, lang: Lang): ReactNode {
   if (typeof node === 'string') return translate(node, lang);
-  if (Array.isArray(node)) return node.map(n => translateNode(n, lang));
+  if (Array.isArray(node)) return Children.map(node, n => translateNode(n, lang));
   if (isValidElement(node) && typeof node.type === 'string') {
     const element = node as ReactElement<{ children?: ReactNode; placeholder?: string; title?: string; 'aria-label'?: string }>;
     const props = element.props;

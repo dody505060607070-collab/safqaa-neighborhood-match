@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useT } from '@/lib/prefs';
 
 /** Text that appears word by word. */
 export function Words({ text, delay = 0, step = 70, className }: { text: string; delay?: number; step?: number; className?: string }) {
+  text = useT()(text);
   const lines = text.split("\n");
   let i = 0;
   return (
