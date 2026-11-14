@@ -33,7 +33,7 @@ function Step() {
         <span className="min-w-0 flex-1"><span className="block font-semibold">{draft.region ? t(draft.region) : t("اختيار المنطقة")}</span>{draft.region && <span className="block text-xs text-muted-foreground">{t("اضغط لتغيير المنطقة")}</span>}</span>
         <ChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform duration-300 ${regionsOpen ? "rotate-180" : ""}`} />
       </button>
-      <div id="region-list" className="safqa-collapse" data-open={regionsOpen}>
+      <div id="region-list" className="safqa-collapse" data-open={regionsOpen} inert={!regionsOpen}>
         <div><div className="flex flex-wrap gap-2 pb-1 pt-1">{Object.keys(REGIONS).map((r) => <Chip key={r} active={draft.region === r} onClick={() => { up({ region: r, city: undefined, districts: [] } as never); setRegionsOpen(false); }}>{r}</Chip>)}</div></div>
       </div>
       {cities.length > 0 && <><h3 className="font-semibold">المدينة</h3>
