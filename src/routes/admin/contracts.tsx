@@ -1,30 +1,13 @@
-import { useT } from '@/lib/prefs';
-import { createFileRoute } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { AdminShell } from "@/components/safqa/admin";
-import { supabase } from "@/integrations/supabase/client";
-import { seo } from "@/lib/seo";
-
-export const Route = createFileRoute("/admin/contracts")({ head: () => seo("طلبات التعاقد", "متابعة طلبات التعاقد من المكاتب."), component: Contracts });
-const ST: Record<string, string> = { new: "جديد", contacted: "تم التواصل", contracted: "تم التعاقد", rejected: "مرفوض" };
-function Contracts() {
-  const t = useT();
-  const qc = useQueryClient();
-  const { data = [] } = useQuery({ queryKey: ["contracts"], queryFn: async () => (await supabase.from("contract_requests").select("*").order("created_at", { ascending: false })).data ?? [] });
-  const setStatus = async (id: string, status: string) => {
-    const { error } = await supabase.from("contract_requests").update({ status }).eq("id", id);
-    if (error) { toast.error(t('تعذّر التحديث')); return; }
-    const { data: u } = await supabase.auth.getUser();
-    if (u.user) await supabase.from("audit_log").insert({ actor: u.user.id, action: "contract_status", detail: { id, status } });
-    void qc.invalidateQueries({ queryKey: ["contracts"] });
-  };
-  return (
-    <AdminShell title="طلبات التعاقد">
-      {!data.length ? <p className="text-muted-foreground">لا توجد طلبات تعاقد بعد.</p> :
-      <div className="overflow-x-auto rounded-[22px] bg-card"><table className="w-full text-sm"><thead className="bg-muted"><tr>{["المكتب", "المسؤول", "الجوال", "المدينة", "ملاحظات", "الحالة"].map((h) => <th key={h} className="p-3 text-start">{h}</th>)}</tr></thead>
-        <tbody>{data.map((c) => <tr key={c.id} className="border-t align-top"><td className="p-3 font-semibold">{c.company}</td><td className="p-3">{c.contact_name}<div className="ltr text-xs text-muted-foreground">{c.email}</div></td><td className="ltr p-3"><a href={`tel:${c.phone}`}>{c.phone}</a></td><td className="p-3">{c.city}</td><td className="p-3 text-muted-foreground">{c.notes}</td>
-          <td className="p-3"><select aria-label="الحالة" value={c.status} onChange={(e) => void setStatus(c.id, e.target.value)} className="h-10 rounded-[10px] border bg-card px-2">{Object.entries(ST).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td></tr>)}</tbody></table></div>}
-    </AdminShell>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { AdminShell, Stat } from '@/components/safqa/admin';
+import { Field } from '@/components/safqa/ui';
+import { Attachments } from '@/components/safqa/attachments';
+import { useApp, loadAdminOperations, updateContract, uploadPrivateAttachment } from '@/lib/store';
+import { searchText } from '@/lib/admin-rules';
+import { seo } from '@/lib/seo';
+export const Route=createFileRoute('/admin/contracts')({head:()=>seo('طلبات التعاقد','إسناد التعاقد ومواعيد المتابعة والعقود الخاصة.'),component:Contracts});
+const field='h-11 rounded-lg border bg-card px-3';
+function Contracts(){const app=useApp();const ops=useQuery({queryKey:['admin-operations'],queryFn:loadAdminOperations,enabled:!!app.cloudUser});const [q,setQ]=useState('');const [busy,setBusy]=useState(false);const rows=(ops.data?.contracts??[]).filter(c=>searchText([c.company,c.contact_name,c.city,c.phone],q));const save=async(id:string,patch:Parameters<typeof updateContract>[1])=>{setBusy(true);try{await updateContract(id,patch);await ops.refetch();toast.success('حُفظ التعاقد');}catch(e){toast.error(e instanceof Error?e.message:'تعذّر');}finally{setBusy(false);}};return <AdminShell title="طلبات التعاقد"><div className="grid gap-3 sm:grid-cols-3"><Stat label="طلبات تعاقد" value={rows.length}/><Stat label="متابعات متأخرة" value={rows.filter(c=>c.follow_up_at&&Date.parse(c.follow_up_at)<Date.now()&&c.status!=='contracted').length}/><Stat label="عقود مرفقة" value={rows.filter(c=>c.attachment_paths.length).length}/></div><Field label="بحث التعاقد" value={q} onChange={e=>setQ(e.target.value)}/>{ops.isError&&<p className="text-destructive">تعذّر تحميل التعاقدات</p>}<div className="divide-y">{rows.map(c=><article key={c.id} className="space-y-4 py-5"><div className="flex flex-wrap items-center gap-4"><h2 className="text-lg font-bold" data-user-content>{c.company}</h2><span data-user-content>{c.contact_name} · {c.city}</span><a href={`tel:${c.phone}`} dir="ltr" className="text-primary">{c.phone}</a></div><p data-user-content className="text-sm text-muted-foreground">{c.notes}</p><div className="flex flex-wrap gap-3"><select disabled={busy} aria-label={`حالة ${c.company}`} className={field} value={c.status} onChange={e=>void save(c.id,{status:e.target.value})}>{[['new','جديد'],['contacted','تم التواصل'],['contracted','تم التعاقد'],['rejected','مرفوض']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><select disabled={busy} aria-label={`مسؤول ${c.company}`} className={field} value={c.employee_id??''} onChange={e=>void save(c.id,{employee_id:e.target.value||null})}><option value="">غير مسند</option>{app.employees.filter(e=>e.active).map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select><label className="text-sm">المتابعة التالية<input disabled={busy} aria-label={`متابعة ${c.company}`} className={field+' ms-2'} type="datetime-local" defaultValue={c.follow_up_at?.slice(0,16)??''} onBlur={e=>{const next=e.target.value?new Date(e.target.value).toISOString():null;if(next!==c.follow_up_at)void save(c.id,{follow_up_at:next});}}/></label><label className="text-sm">نسخة عقد خاصة<input disabled={busy} aria-label={`عقد ${c.company}`} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const path=await uploadPrivateAttachment(f);await save(c.id,{attachment_paths:[...c.attachment_paths,path]});}catch(e){toast.error(e instanceof Error?e.message:'تعذّر');}}}/></label></div><Attachments paths={c.attachment_paths}/></article>)}</div></AdminShell>;}
