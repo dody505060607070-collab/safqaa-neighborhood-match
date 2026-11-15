@@ -2,7 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Building2, CreditCard, FileText, LayoutGrid, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck, Users, Settings } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
-import { Logo, Btn } from "./ui";
+import { Logo, Btn, ThemeSwitch } from "./ui";
 import { Attachments } from './attachments';
 import { asMatchOffice } from "./office";
 import { useT, useTn } from "@/lib/prefs";
@@ -78,7 +78,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ابحث عن طلب، مكتب، أو صفحة...')} aria-label={t('بحث')} className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
               {(hits.length > 0 || officeHits.length>0) && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-lg border bg-card p-1 shadow-lg">{officeHits.map(o=><li key={o.user_id}><Link to="/admin/offices/$id" params={{id:o.user_id}} onClick={()=>setQ('')} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{o.name} · {o.city}</Link></li>)}{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
             </form>
-            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
+            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><ThemeSwitch /><LanguagePicker />
             <div className="ms-auto flex max-w-full flex-wrap items-center gap-3">{tn(actions)}
               <Link to="/admin/billing" aria-label="تنبيهات الاشتراكات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
               <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{initials(app.name)}</Link>

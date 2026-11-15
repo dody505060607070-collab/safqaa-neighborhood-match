@@ -1,5 +1,5 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Bell, Check, FileText, Home, LifeBuoy, MessageCircle, User, X, Loader2, Inbox, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bell, Check, FileText, Home, LifeBuoy, MessageCircle, Moon, Sun, User, X, Loader2, Inbox, type LucideIcon } from "lucide-react";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { toSaudiE164 } from "@/lib/phone";
 import { cn } from "@/lib/utils";
@@ -8,7 +8,7 @@ import { initials } from "@/lib/format";
 import logoSrc from "@/assets/safqa-logo.webp";
 import logoClear from "@/assets/safqa-logo-clear.webp";
 import { useState, useRef } from "react";
-import { useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
+import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 import { LanguagePicker } from './language-picker';
 
@@ -317,6 +317,22 @@ export function BellLink() {
           <Link to="/notifications" onClick={() => setOpen(false)} className="block p-3 text-center text-sm font-semibold text-primary hover:bg-muted">{t("عرض كل الإشعارات")}</Link>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Night / day switch (device setting, applies everywhere). */
+export function ThemeSwitch() {
+  const { theme } = useUiPrefs();
+  const t = useT();
+  return (
+    <div role="radiogroup" aria-label={t("المظهر")} className="flex shrink-0 items-center rounded-full border border-gold/30 bg-card p-1">
+      {([["dark", Moon, "ليلي"], ["light", Sun, "نهاري"]] as const).map(([id, Icon, label]) => (
+        <button key={id} type="button" role="radio" aria-checked={theme === id} aria-label={t(label)} title={t(label)} onClick={() => setUiPrefs({ theme: id })}
+          className={cn("flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors", theme === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
+          <Icon className="size-4" /><span className="hidden sm:inline">{t(label)}</span>
+        </button>
+      ))}
     </div>
   );
 }
