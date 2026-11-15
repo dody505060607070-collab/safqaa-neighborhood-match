@@ -293,11 +293,21 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 @media (prefers-reduced-motion: reduce) { .safqa-opening * { animation-delay: 0ms !important; animation: none !important; opacity: 1; transform: none; translate: none; stroke-dashoffset: 0; } .opening-hand,.opening-house-draw { display: none; } }
 
 /* Hand-drawn request icons: strokes draw in, then re-draw in gold when chosen. */
-.drawn-icon path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawn-stroke 900ms cubic-bezier(.65,0,.35,1) forwards; }
-.drawn-icon-active { filter: drop-shadow(0 0 6px color-mix(in oklab, var(--gold) 45%, transparent)); animation: drawn-pop 500ms ease-out; }
+.drawn-icon { display: block; width: 100%; height: 100%; overflow: visible; }
+.drawn-icon .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawn-stroke 1000ms cubic-bezier(.65,0,.35,1) forwards; }
+.drawn-icon .fl { opacity: 0; animation: drawn-glow 700ms ease-out forwards; }
+.premium-icon { --pi-ring: color-mix(in oklab, var(--gold) 30%, transparent); position: relative; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; flex-shrink: 0; padding: .85rem; border-radius: 9999px; border: 1px solid var(--pi-ring);
+  background: radial-gradient(circle at 32% 24%, color-mix(in oklab, var(--gold) 20%, transparent), transparent 62%), linear-gradient(160deg, color-mix(in oklab, var(--card) 85%, var(--gold) 6%), var(--card));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--gold) 28%, transparent), 0 10px 24px -14px color-mix(in oklab, var(--gold) 45%, transparent); transition: border-color 300ms, box-shadow 300ms, transform 300ms; }
+.premium-icon::after { content: ""; position: absolute; inset: 4px; border-radius: inherit; border: 1px solid color-mix(in oklab, var(--gold) 12%, transparent); pointer-events: none; }
+.premium-icon .fl { fill-opacity: .55; }
+.premium-icon-active { --pi-ring: var(--gold); transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--gold) 45%, transparent), 0 0 0 4px color-mix(in oklab, var(--gold) 12%, transparent), 0 14px 30px -12px color-mix(in oklab, var(--gold) 70%, transparent); animation: drawn-pop 500ms ease-out; }
+.premium-icon-active .fl { fill-opacity: 1; }
+.premium-tile-active { background: linear-gradient(180deg, color-mix(in oklab, var(--gold) 10%, var(--card)), var(--card)); box-shadow: 0 0 0 1px var(--gold); }
 @keyframes drawn-stroke { to { stroke-dashoffset: 0; } }
-@keyframes drawn-pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .drawn-icon path { animation: none; stroke-dashoffset: 0; } .drawn-icon-active { animation: none; } }
+@keyframes drawn-glow { to { opacity: 1; } }
+@keyframes drawn-pop { 0% { transform: scale(.92); } 60% { transform: translateY(-2px) scale(1.05); } 100% { transform: translateY(-2px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .drawn-icon .ln { animation: none; stroke-dashoffset: 0; } .drawn-icon .fl { animation: none; opacity: 1; } .premium-icon-active { animation: none; } }
 
 /* Pages with a top bar already show the logo and language picker once. */
 .safqa-app:has(.safqa-topbar) .safqa-pagehead-lang { display: none; }
