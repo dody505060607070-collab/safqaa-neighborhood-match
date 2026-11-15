@@ -96,7 +96,8 @@ function templateList(): Templates {
   if (templates) return templates;
   const keys = new Set<string>();
   for (const k of [...Object.keys(EXTRA), ...Object.keys(AUTO)]) if (/\{\d\}/.test(k) && AR.test(k.replace(/\{\d\}/g, ''))) keys.add(k);
-  templates = [...keys].map((key) => ({ key, re: new RegExp('^' + key.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\d)\\?\}/g, '(?<s$1>.+?)') + '$') }));
+  templates = [];
+  for (const key of keys) { try { templates.push({ key, re: new RegExp('^' + key.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, '(?<s$1>.+?)') + '$') }); } catch { /* repeated slot */ } }
   return templates;
 }
 function lookup(s: string, lang: 'en' | 'ur'): string | undefined {
