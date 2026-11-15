@@ -41,7 +41,7 @@ use the editor.
 - SMS demo role selection is restricted by `demoRole` to client/office; it cannot grant admin authority because only verified cloud roles authorize administration.
 
 - Owner (super_admin) role is granted only by a DB trigger when a confirmed auth phone matches `owner_phones`; never from client code. Packages, subscriptions and contract requests live in their own tables managed from /admin.
-- Language (ar/en) and light/dark theme live in `src/lib/prefs.ts` (device-local, applied to <html>); translate UI strings through its `useT()` dictionary so new screens can be translated incrementally.
+- Language (ar/en/ur) and theme live in `src/lib/prefs.ts`; `src/lib/dom-translate.ts` translates every rendered Arabic text/label after hydration (skip with data-user-content / data-no-translate), using the dictionaries plus generated `i18n-auto.json` ({0} slots for values), so new Arabic strings must be added there to stay translated.
 - The native apps are a Capacitor shell (`capacitor.config.ts`) loading the published URL, so web publishes update the apps without store resubmission.
 - Notifications are rows written only by DB triggers (`notify`/`notify_admins`, not client-callable); screens read them via `src/lib/notifications.ts` with realtime.
 - Admin analytics come from `app_events` (logged by `src/lib/track.ts`) and the admin-only `admin_metrics()` RPC; live presence uses the shared `safqa-presence` channel.
@@ -65,3 +65,4 @@ use the editor.
 - Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
 - Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
 - Performance: store skips unchanged data and batches saves; hidden tabs pause refreshes; big location data loads only where needed (see src/lib/AGENTS.md).
+- The office portal is only requests / account / help center; sign-up is one form that submits for review, staff reach offices in-app via the staff-only `staff_contact_user` RPC (a help-center ticket) and set access through subscriptions, whose latest end date is the office's shown period.
