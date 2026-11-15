@@ -94,7 +94,7 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
     }, () => { setLocating(false); setNote(t('لم نتمكن من تحديد موقعك؛ الصق رابط الموقع من خرائط Google بدلًا من ذلك')); }, { enableHighAccuracy: true, timeout: 10000 });
   };
 
-  const useLink = async (raw: string) => {
+  const applyLink = async (raw: string) => {
     const text = raw.trim();
     if (!text) return;
     setLinkMsg(null);
@@ -124,9 +124,9 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
       <div className="flex gap-2">
         <div className="relative flex-1">
           <Link2 className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-gold" />
-          <input value={link} onChange={(e) => setLink(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData('text'); if (v) { e.preventDefault(); setLink(v); void useLink(v); } }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void useLink(link); } }} dir="ltr" inputMode="url" placeholder="https://maps.app.goo.gl/…" aria-label={t('رابط موقع المكتب من خرائط Google')} className="h-12 w-full rounded-xl border bg-card ps-9 pe-3 text-sm" />
+          <input value={link} onChange={(e) => setLink(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData('text'); if (v) { e.preventDefault(); setLink(v); void applyLink(v); } }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void applyLink(link); } }} dir="ltr" inputMode="url" placeholder="https://maps.app.goo.gl/…" aria-label={t('رابط موقع المكتب من خرائط Google')} className="h-12 w-full rounded-xl border bg-card ps-9 pe-3 text-sm" />
         </div>
-        <button type="button" onClick={() => void useLink(link)} disabled={linkBusy || !link.trim()} className="press h-12 shrink-0 rounded-xl border border-gold/50 px-4 text-sm font-semibold disabled:opacity-50">{linkBusy ? t('جارٍ القراءة...') : t('تحديد من الرابط')}</button>
+        <button type="button" onClick={() => void applyLink(link)} disabled={linkBusy || !link.trim()} className="press h-12 shrink-0 rounded-xl border border-gold/50 px-4 text-sm font-semibold disabled:opacity-50">{linkBusy ? t('جارٍ القراءة...') : t('تحديد من الرابط')}</button>
       </div>
       {linkMsg && <p role="status" className={cn('text-xs', linkMsg.ok ? 'text-success' : 'text-destructive')}>{linkMsg.text}</p>}
       {note && <p className="text-xs text-destructive">{note}</p>}
