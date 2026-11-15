@@ -3614,5 +3614,113 @@
 "منصة صفقة لطلبات العقارات في السعودية. قدّم طلبك بمواصفاتك، فيصل فورًا للمكاتب المعتمدة في مدينتك لتتواصل معك مباشرة.": {
 "en": "Safqa platform for real estate requests in Saudi Arabia. Submit your request with your specifications, and it will instantly reach certified offices in your city to contact you directly.",
 "ur": "سعودی عرب میں پراپرٹی کی درخواستوں کے لیے صفقہ پلیٹ فارم۔ اپنی مطلوبہ خصوصیات کے ساتھ درخواست دیں، اور یہ فوری طور پر آپ کے شہر کے تصدیق شدہ دفاتر تک پہنچ جائے گی تاکہ وہ آپ سے براہ راست رابطہ کریں۔"
+},
+"أكمل بيانات المكتب لمراجعتها واعتمادها.": {
+"en": "Complete your office details for review and approval.",
+"ur": "جائزے اور منظوری کے لیے دفتر کی تفصیلات مکمل کریں۔"
+},
+"العميل حدّث حالة عرضك": {
+"en": "The client updated your offer status",
+"ur": "کلائنٹ نے آپ کی پیشکش کی حیثیت اپ ڈیٹ کر دی ہے"
+},
+"تحديث حالة مكتبك": {
+"en": "Office status update",
+"ur": "آپ کے دفتر کی حیثیت کی اپ ڈیٹ"
+},
+"تم تحديث الحالة": {
+"en": "Status updated",
+"ur": "حیثیت اپ ڈیٹ کر دی گئی"
+},
+"تم تحويل حسابك إلى مكتب عقاري": {
+"en": "Your account has been converted to a real estate office",
+"ur": "آپ کا اکاؤنٹ رئیل اسٹیٹ آفس میں تبدیل کر دیا گیا ہے"
+},
+"تم تفعيل اشتراكك في صفقة": {
+"en": "Your Safqa subscription has been activated",
+"ur": "صفقہ میں آپ کا سبسکرپشن فعال کر دیا گیا ہے"
+},
+"حُوّل من حساب عميل بواسطة الإدارة": {
+"en": "Converted from a client account by admin",
+"ur": "انتظامیہ کی جانب سے کلائنٹ اکاؤنٹ سے تبدیل کیا گیا"
+},
+"رد جديد على تذكرة": {
+"en": "New reply on ticket",
+"ur": "ٹکٹ پر نیا جواب"
+},
+"رسالة جديدة من عميل": {
+"en": "New message from a client",
+"ur": "کلائنٹ کی طرف سے نیا پیغام"
+},
+"رسالة جديدة من مكتب": {
+"en": "New message from an office",
+"ur": "دفتر کی طرف سے نیا پیغام"
+},
+"شكوى/تذكرة جديدة": {
+"en": "New complaint/ticket",
+"ur": "نئی شکایت/ٹکٹ"
+},
+"طلب تعاقد جديد": {
+"en": "New contract request",
+"ur": "معاہدے کی نئی درخواست"
+},
+"طلب جديد في نطاقك": {
+"en": "New request in your area",
+"ur": "آپ کے علاقے میں نئی درخواست"
+},
+"مكتب جديد ينتظر الاعتماد": {
+"en": "New office awaiting approval",
+"ur": "نیا دفتر منظوری کا منتظر ہے"
+},
+"مكتب لم يجدد اشتراكه": {
+"en": "An office has not renewed its subscription",
+"ur": "ایک دفتر نے اپنا سبسکرپشن رینیو نہیں کیا"
+},
+"مكتب ينتظر الاعتماد": {
+"en": "Office awaiting approval",
+"ur": "دفتر منظوری کا منتظر ہے"
+},
+"مكتبك معتمد الآن. أكمل نطاق الخدمة وبيانات المكتب.": {
+"en": "Your office is now approved. Complete your service coverage and office details.",
+"ur": "آپ کا دفتر اب منظور ہو چکا ہے۔ سروس کا دائرہ کار اور دفتر کی تفصیلات مکمل کریں۔"
+},
+"وصلك عرض من مكتب عقاري": {
+"en": "You received an offer from a real estate office",
+"ur": "آپ کو رئیل اسٹیٹ آفس سے ایک پیشکش موصول ہوئی ہے"
+},
+"تحديث على تذكرتك {0}": {
+"en": "Update on your ticket {0}",
+"ur": "آپ کے ٹکٹ {0} پر اپ ڈیٹ"
+},
+"الحالة الآن: {0}": {
+"en": "Current status: {0}",
+"ur": "موجودہ حیثیت: {0}"
+},
+"عرض جديد على طلبك {0}": {
+"en": "New offer on your request {0}",
+"ur": "آپ کی درخواست {0} پر نئی پیشکش"
+},
+"تحديث على عرض لطلبك {0}": {
+"en": "Update on an offer for your request {0}",
+"ur": "آپ کی درخواست {0} کی پیشکش پر اپ ڈیٹ"
+},
+"حالة العرض: {0}": {
+"en": "Offer status: {0}",
+"ur": "پیشکش کی حیثیت: {0}"
+},
+"متابعة التعاقد: {0}": {
+"en": "Contract follow-up: {0}",
+"ur": "معاہدے کی پیروی: {0}"
+},
+"مراجعة المكتب: {0}": {
+"en": "Office review: {0}",
+"ur": "دفتر کا جائزہ: {0}"
+},
+"{0} • انتهت مدته ولم يُجدَّد": {
+"en": "{0} • Expired and not renewed",
+"ur": "{0} • میعاد ختم ہو گئی اور تجدید نہیں کی گئی"
+},
+"{0} يوم (منها {1} مجانية)": {
+"en": "{0} days ({1} free)",
+"ur": "{0} دن (بشمول {1} مفت)"
 }
 }
