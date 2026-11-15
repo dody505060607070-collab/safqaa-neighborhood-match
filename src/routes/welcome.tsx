@@ -10,8 +10,8 @@ function Welcome() {
     <MobileFrame>
       <div className="relative h-[46dvh] overflow-hidden rounded-b-[32px]">
         <img src={villaNight} alt="" width={1280} height={960} fetchPriority="high" className="anim-ken h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-        <div className="absolute inset-x-0 bottom-4 grid place-items-center"><Logo size="lg" variant="signature" animate /></div>
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background from-10% via-background/70 via-45% to-transparent" />
+        <div className="absolute inset-x-0 bottom-2 grid place-items-center mix-blend-lighten"><Logo size="lg" variant="signature" animate /></div>
       </div>
       <div className="flex flex-1 flex-col px-6 pt-8">
         <h1 className="text-[28px] font-bold leading-snug"><Words text={"اطلب عقارك..\nوالمكاتب تتواصل معك"} delay={200} step={120} /></h1>
