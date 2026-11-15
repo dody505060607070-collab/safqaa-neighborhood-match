@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { currentLang, currentTheme, langDirection, loadUiPrefs, translateNode } from './prefs';
+import { currentLang, currentTheme, langDirection, loadUiPrefs, translate, translateNode } from './prefs';
 it('uses right-to-left for Arabic and Urdu, left-to-right for English', () => {
   expect(langDirection('ar')).toBe('rtl'); expect(langDirection('ur')).toBe('rtl'); expect(langDirection('en')).toBe('ltr');
 });
@@ -23,3 +23,13 @@ it('opens in the night theme for everyone, even if an older version saved the da
   expect(currentLang()).toBe('en');
   expect(document.documentElement.classList.contains('dark')).toBe(true);
 });
+
+it('translates sentences with numbers through {0} templates', () => {
+  expect(translate('تحديث على تذكرتك TK-1', 'en')).toBe('Update on your ticket TK-1');
+  expect(translate('30 يوم (منها 14 مجانية)', 'en')).toBe('30 days (14 free)');
+});
+it('translates joined labels piece by piece', () => {
+  expect(translate('الرئيسية · طلباتي', 'en')).toBe('Home · My requests');
+});
+it('leaves Arabic untouched for Arabic', () => { expect(translate('تعاقد معنا', 'ar')).toBe('تعاقد معنا'); });
+it('has Urdu for the office sign-up button', () => { expect(translate('تعاقد معنا', 'ur')).not.toBe('تعاقد معنا'); });
