@@ -24,7 +24,7 @@ let locationsRequested = false;
 function ensureLanguageData(lang: Lang) {
   if (lang !== 'en' || locationsRequested || typeof window === 'undefined') return;
   locationsRequested = true;
-  void import('./location-labels-en.json').then((m) => { LOCATION_EN = m.default as Record<string, string>; prefs = { ...prefs }; subs.forEach((f) => f()); }).catch(() => { locationsRequested = false; });
+  void import('./location-labels-en.json').then((m) => { LOCATION_EN = m.default as Record<string, string>; cache.en.clear(); prefs = { ...prefs }; subs.forEach((f) => f()); }).catch(() => { locationsRequested = false; });
 }
 // Custom option labels come from the in-memory app state (registered by the store).
 type CatalogLabel = { label_ar: string; label_en?: string; label_ur?: string };
@@ -130,6 +130,7 @@ function translateText(s: string, lang: 'en' | 'ur', depth: number): string {
 }
 export function translate(s: string, lang: Lang): string {
   if (lang === 'ar' || !s || !AR.test(s)) return s;
+  if (catalogSource() !== catalogRef) { catalogLabel(''); clearTranslationCache(); }
   const c = cache[lang]; const known = c.get(s); if (known !== undefined) return known;
   const out = translateText(s, lang, 0);
   if (c.size > 5000) c.clear();
