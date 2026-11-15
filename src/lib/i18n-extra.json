@@ -2046,5 +2046,57 @@
   "طلبات جديدة": {
     "en": "New requests",
     "ur": "نئی درخواستیں"
+  },
+  "تم تحديد موقع المكتب من الرابط": {
+    "en": "Office location set from the link",
+    "ur": "لنک سے دفتر کا مقام طے ہو گیا"
+  },
+  "الصق رابطًا من خرائط Google": {
+    "en": "Paste a Google Maps link",
+    "ur": "گوگل میپس کا لنک چسپاں کریں"
+  },
+  "لم نجد موقعًا في هذا الرابط؛ افتح موقع المكتب في خرائط Google واضغط «مشاركة» ثم انسخ الرابط": {
+    "en": "No location found in this link; open the office in Google Maps, tap Share and copy the link",
+    "ur": "اس لنک میں مقام نہیں ملا؛ گوگل میپس میں دفتر کھولیں، شیئر دبائیں اور لنک کاپی کریں"
+  },
+  "تعذّر قراءة الرابط": {
+    "en": "Couldn't read the link",
+    "ur": "لنک پڑھا نہیں جا سکا"
+  },
+  "خريطة موقع المكتب": {
+    "en": "Office location map",
+    "ur": "دفتر کے مقام کا نقشہ"
+  },
+  "اضغط على مكان مكتبك في الخريطة أو اسحب الدبوس لضبطه، أو الصق رابط الموقع.": {
+    "en": "Tap your office on the map or drag the pin, or paste a location link.",
+    "ur": "نقشے پر اپنے دفتر کو دبائیں یا پن کھینچیں، یا مقام کا لنک چسپاں کریں۔"
+  },
+  "استخدم «موقعي الحالي» وأنت في المكتب، أو الصق رابط موقع المكتب من خرائط Google.": {
+    "en": "Use “My location” while at the office, or paste the office's Google Maps link.",
+    "ur": "دفتر میں ہوتے ہوئے «میرا مقام» استعمال کریں، یا گوگل میپس کا لنک چسپاں کریں۔"
+  },
+  "رابط موقع المكتب من خرائط Google": {
+    "en": "Office Google Maps link",
+    "ur": "دفتر کا گوگل میپس لنک"
+  },
+  "جارٍ القراءة...": {
+    "en": "Reading...",
+    "ur": "پڑھا جا رہا ہے..."
+  },
+  "تحديد من الرابط": {
+    "en": "Use link",
+    "ur": "لنک سے طے کریں"
+  },
+  "افتح الموقع في خرائط Google للتأكد": {
+    "en": "Open in Google Maps to check",
+    "ur": "تصدیق کے لیے گوگل میپس میں کھولیں"
+  },
+  "لم نتمكن من تحديد موقعك؛ الصق رابط الموقع من خرائط Google بدلًا من ذلك": {
+    "en": "Couldn't get your location; paste a Google Maps link instead",
+    "ur": "آپ کا مقام نہیں ملا؛ اس کے بجائے گوگل میپس کا لنک چسپاں کریں"
+  },
+  "حدد موقع المكتب: «موقعي الحالي» أو الصق رابط خرائط Google أو أدخل خط العرض والطول": {
+    "en": "Set the office location: My location, a Google Maps link, or latitude/longitude",
+    "ur": "دفتر کا مقام طے کریں: میرا مقام، گوگل میپس لنک، یا عرض و طول"
   }
 }
