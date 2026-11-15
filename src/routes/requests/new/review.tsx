@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Body, Btn, Card, Footer, MobileFrame, PageHead, Row, TopBar } from "@/components/safqa/ui";
 import { purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { range } from "@/lib/format";
+import { conditionApplies, conditionLabel } from "@/lib/condition";
 import { seo } from "@/lib/seo";
 import { getState, resetDraft, setState, submitRequest, useApp } from "@/lib/store";
 
@@ -48,7 +49,8 @@ function Review() {
       <PageHead language={false} title="راجع طلبك" sub="تأكد من تفاصيل طلبك قبل الإرسال" />
       <Body className="pt-3">
         <Card><div className="flex justify-between"><h3 className="font-bold">نوع الطلب</h3><Edit to="/requests/new/type" /></div>
-          <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)}${conditionApplies(d.type) && d.condition ? ` ${t(conditionLabel(d.condition))}` : ""} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} /></Card>
+          <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} />
+          {conditionApplies(d.type) && d.condition && <Row label="حالة العقار" value={conditionLabel(d.condition)} />}</Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">الموقع</h3><Edit to="/requests/new/location" /></div>
           <Row label="المدينة" value={[d.region, d.city].filter(Boolean).join(" • ") || "—"} />
           <Row label="الأحياء" value={d.allDistricts ? "كل الأحياء" : d.districts.join("، ") || "—"} /></Card>

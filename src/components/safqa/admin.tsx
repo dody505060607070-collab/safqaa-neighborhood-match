@@ -9,6 +9,7 @@ import { useT, useTn } from "@/lib/prefs";
 import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
 import { cn } from "@/lib/utils";
+import { conditionLabel } from "@/lib/condition";
 import { visibleInterval } from "@/lib/visibility";
 import { OFFICES, purposeLabel, typeLabel, type Req } from "@/lib/data";
 import { officeCanReceive } from "@/lib/matching";

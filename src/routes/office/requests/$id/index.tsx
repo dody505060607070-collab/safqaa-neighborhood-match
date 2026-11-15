@@ -7,6 +7,7 @@ import { purposeLabel, typeLabel } from "@/lib/data";
 import { dateAr, range } from "@/lib/format";
 import { Attachments } from "@/components/safqa/attachments";
 import { seo } from "@/lib/seo";
+import { conditionLabel } from "@/lib/condition";
 import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/office/requests/$id/")({ head: ({ params }) => seo(`طلب ${params.id}`, "تفاصيل طلب العميل."), component: () => <OfficeGate><Detail /></OfficeGate> });

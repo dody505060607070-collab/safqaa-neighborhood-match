@@ -9,6 +9,7 @@ import { purposeLabel, typeLabel } from "@/lib/data";
 import { range } from "@/lib/format";
 import { Attachments } from "@/components/safqa/attachments";
 import { seo } from "@/lib/seo";
+import { conditionLabel } from "@/lib/condition";
 import { setState, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/requests/$id/")({ head: ({ params }) => seo(`الطلب ${params.id}`, "تفاصيل الطلب والعروض الواردة."), component: () => <RequireAuth><Detail /></RequireAuth> });
