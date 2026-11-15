@@ -33,7 +33,7 @@ function OfficeAccounts() {
           <Row label="واتساب المكتب" value={<span dir="ltr">{o.phone || "—"}</span>} />
           <Row label="رقم الحساب" value={<span className="ltr text-xs">{o.user_id}</span>} />
           {o.approved_at && <Row label="تاريخ الاعتماد" value={dateAr(o.approved_at)} />}
-          <input aria-label="ملاحظة القرار" placeholder="ملاحظة القرار (مطلوبة لغير الاعتماد)" value={notes[o.user_id] ?? ""} onChange={(e) => setNotes({ ...notes, [o.user_id]: e.target.value })} className="h-11 w-full rounded-[12px] border bg-card px-3 text-sm" />
+          <input aria-label="ملاحظة القرار" placeholder="ملاحظة القرار (مطلوبة لغير الاعتماد)" value={notes[o.user_id] ?? ""} onChange={(e) => setNotes({ ...notes, [o.user_id]: e.target.value })} className="h-11 w-full rounded-[22px] border bg-card px-3 text-sm" />
           <div className="grid gap-2 sm:grid-cols-4"><Btn onClick={() => void act(o.user_id, "approved")}>اعتماد</Btn><Btn variant="outline" onClick={() => void act(o.user_id, "needs_info")}>طلب استكمال</Btn><Btn variant="danger" onClick={() => void act(o.user_id, "rejected")}>رفض</Btn><Btn variant="ghost" onClick={() => void act(o.user_id, "suspended")}>إيقاف</Btn></div>
         </Card>
       ))}

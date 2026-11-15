@@ -33,7 +33,7 @@ export function PropertyForm({ initial, returnTo }: { initial?: Property; return
   return (
     <>
       <Body>
-        <label className="flex h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-[18px] border border-dashed bg-card text-sm text-muted-foreground">
+        <label className="flex h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-[26px] border border-dashed bg-card text-sm text-muted-foreground">
           <ImagePlus className="size-7 text-gold" />{photos.length ? `${photos.length} صور مختارة` : "أضف صور العقار"}
           <input type="file" accept="image/*" multiple className="hidden" onChange={(ev) => setPhotos(Array.from(ev.target.files ?? []).map((f) => f.name))} />
         </label>
@@ -41,12 +41,12 @@ export function PropertyForm({ initial, returnTo }: { initial?: Property; return
         <div className="flex flex-wrap gap-2">{TYPES.map((t) => <Chip key={t.id} active={p.type === t.id} onClick={() => up({ type: t.id })}>{t.label}</Chip>)}</div>
         <div className="flex gap-2"><Chip active={p.purpose === "rent"} onClick={() => up({ purpose: "rent", period: "yearly" })}>إيجار</Chip><Chip active={p.purpose === "buy"} onClick={() => up({ purpose: "buy", period: "once" })}>بيع</Chip></div>
         <div className="grid grid-cols-2 gap-3">
-          <label className="block space-y-1.5"><span className="text-sm font-medium">المدينة</span><select value={p.city} onChange={(ev) => up({ city: ev.target.value })} className="h-12 w-full rounded-[12px] border bg-card px-3">{CITIES.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label className="block space-y-1.5"><span className="text-sm font-medium">المدينة</span><select value={p.city} onChange={(ev) => up({ city: ev.target.value })} className="h-12 w-full rounded-[22px] border bg-card px-3">{CITIES.map((c) => <option key={c}>{c}</option>)}</select></label>
           <Field label="الحي" value={p.district} error={e["district"]} onChange={(ev) => up({ district: ev.target.value })} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Field label="السعر (ريال)" inputMode="numeric" value={p.price || ""} error={e["price"]} onChange={(ev) => up({ price: n(ev.target.value) })} />
-          {p.purpose === "rent" ? <label className="block space-y-1.5"><span className="text-sm font-medium">الدورية</span><select value={p.period} onChange={(ev) => up({ period: ev.target.value as Property["period"] })} className="h-12 w-full rounded-[12px] border bg-card px-3"><option value="yearly">سنويًا</option><option value="monthly">شهريًا</option></select></label> : <div />}
+          {p.purpose === "rent" ? <label className="block space-y-1.5"><span className="text-sm font-medium">الدورية</span><select value={p.period} onChange={(ev) => up({ period: ev.target.value as Property["period"] })} className="h-12 w-full rounded-[22px] border bg-card px-3"><option value="yearly">سنويًا</option><option value="monthly">شهريًا</option></select></label> : <div />}
         </div>
         <div className="grid grid-cols-3 gap-3">
           <Field label="المساحة م²" inputMode="numeric" value={p.area || ""} error={e["area"]} onChange={(ev) => up({ area: n(ev.target.value) })} />

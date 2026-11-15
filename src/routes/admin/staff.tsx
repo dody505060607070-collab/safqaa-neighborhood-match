@@ -35,11 +35,11 @@ function Staff() {
     <AdminShell title="الصلاحيات والأدوار" subtitle="أضف أرقام المالكين والمديرين. تُمنح الصلاحية فقط بعد أن يدخل صاحب الرقم برمز واتساب.">
       <Card title="إضافة رقم">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="flex h-11 items-center gap-2 rounded-[12px] border bg-background px-3" dir="ltr">
+          <div className="flex h-11 items-center gap-2 rounded-[22px] border bg-background px-3" dir="ltr">
             <select aria-label="رمز الدولة" value={cc} onChange={(e) => setCc(e.target.value)} className="bg-transparent text-sm font-semibold outline-none">{COUNTRIES.map((c) => <option key={c.cc} value={c.cc}>{c.label}</option>)}</select>
             <input aria-label="رقم الجوال" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="5X XXX XXXX" className="w-40 bg-transparent text-sm outline-none" />
           </div>
-          <select aria-label="الدور" value={role} onChange={(e) => setRole(e.target.value as never)} className="h-11 rounded-[12px] border bg-background px-3 text-sm">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+          <select aria-label="الدور" value={role} onChange={(e) => setRole(e.target.value as never)} className="h-11 rounded-[22px] border bg-background px-3 text-sm">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
           <Btn disabled={busy} onClick={() => void add()} className="h-11 w-auto text-sm">{t('إضافة')}</Btn>
         </div>
       </Card>
@@ -48,7 +48,7 @@ function Staff() {
           <tbody>{data.map((r) => <tr key={r.phone} className="border-t">
             <td className="ltr p-2 font-semibold">+{r.phone}</td>
             <td className="p-2">{r.name || (r.user_id ? "—" : <span className="text-muted-foreground">لم يدخل بعد</span>)}</td>
-            <td className="p-2"><select aria-label="تغيير الدور" value={r.role} disabled={busy} onChange={(e) => void run(() => supabase.rpc("staff_phone_set", { _phone: r.phone, _role: e.target.value as never }), "تم تغيير الدور")} className="h-9 rounded-[10px] border bg-background px-2">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
+            <td className="p-2"><select aria-label="تغيير الدور" value={r.role} disabled={busy} onChange={(e) => void run(() => supabase.rpc("staff_phone_set", { _phone: r.phone, _role: e.target.value as never }), "تم تغيير الدور")} className="h-9 rounded-[28px] border bg-background px-2">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
             <td className="p-2 text-muted-foreground">{r.last_sign_in_at ? dateAr(r.last_sign_in_at) : "—"}</td>
             <td className="p-2"><Btn variant="ghost" disabled={busy} onClick={() => { if (confirm(`${t('حذف الصلاحيات؟')} +${r.phone}`)) void run(() => supabase.rpc('staff_phone_remove', { _phone: r.phone }), 'تم الحذف وسُحبت الصلاحيات'); }} className="h-10 w-auto text-sm text-destructive">{t('حذف')}</Btn></td>
           </tr>)}</tbody></table></div>}

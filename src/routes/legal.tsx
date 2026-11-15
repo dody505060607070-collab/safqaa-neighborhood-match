@@ -12,7 +12,7 @@ function Legal() {
       <TopBar title="الشروط والخصوصية" />
       <Body>
         <Segmented value={tab} onChange={setTab} options={[{ id: "terms", label: "الشروط والأحكام" }, { id: "privacy", label: "سياسة الخصوصية" }]} />
-        <p className="rounded-[12px] border border-dashed border-gold p-3 text-xs text-accent-foreground">مسودة — الإصدار 0.1 • بانتظار الاعتماد القانوني قبل الإطلاق.</p>
+        <p className="rounded-[22px] border border-dashed border-gold p-3 text-xs text-accent-foreground">مسودة — الإصدار 0.1 • بانتظار الاعتماد القانوني قبل الإطلاق.</p>
         {tab === "terms" ? <Card className="space-y-3 text-sm leading-relaxed">
           <p><b>1. الخدمة:</b> صفقة منصة وساطة تقنية لنقل طلبات العقار إلى مكاتب معتمدة، ولا تكون طرفًا في أي عقد بيع أو إيجار.</p>
           <p><b>2. المكاتب:</b> يلتزم المكتب بصحة بياناته وتراخيصه ودقة عروضه.</p>

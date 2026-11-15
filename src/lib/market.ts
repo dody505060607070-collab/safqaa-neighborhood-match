@@ -77,7 +77,15 @@ async function pull() {
     registerOffices((names ?? []).map((n) => ({ id: n.user_id, name: n.name || "مكتب عقاري", city: n.city, verified: !!n.approved, since: "", about: "" })));
   }
   let ent: string | null = null;
-  if (op.data) { const { data } = await supabase.rpc("office_entitlement", { _uid: me }); ent = (data as string | null) ?? null; }
+  let subEnd: string | null = null;
+  if (op.data) {
+    const [{ data }, sub] = await Promise.all([
+      supabase.rpc("office_entitlement", { _uid: me }),
+      // The owner-set period (trial or paid) decides when access ends.
+      supabase.from("subscriptions").select("ends_at").eq("office_user_id", me).eq("lifecycle", "active").order("ends_at", { ascending: false }).limit(1).maybeSingle(),
+    ]);
+    ent = (data as string | null) ?? null; subEnd = sub.data?.ends_at ?? null;
+  }
 
   const cloudReqs: Req[] = (rq.data ?? []).map((r) => ({ ...(r.data as unknown as Req), id: r.id, status: r.status as Req["status"], ownerId: r.client_id, demo: false }));
   const cloudOffers: Offer[] = (of.data ?? []).map((o) => ({ ...(o.data as unknown as Offer), id: o.id, requestId: o.request_id, officeId: o.office_id === me ? "me" : o.office_id, status: o.status as Offer["status"], ...(o.client_id ? { clientId: o.client_id } : {}), demo: false }));
@@ -112,7 +120,7 @@ async function pull() {
     }
     for (const [key, g] of groups) if (!used.has(key)) threads.unshift({ id: `c-${g.requestId}-${g.officeId}`, requestId: g.requestId, officeId: g.officeId, unread: g.msgs.filter((m) => m.from === "them").length, messages: g.msgs });
     const office = op.data
-      ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: op.data.approved_at ? trialEnd(op.data.approved_at) : null, entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
+      ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: subEnd ?? (op.data.approved_at ? trialEnd(op.data.approved_at) : null), entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
       : s.office;
     const revoked = op.data && !officeHistoryAccess(op.data.status as Parameters<typeof officeHistoryAccess>[0]);
     return changedOnly({ requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office, ...(op.data && s.role === 'client' ? { role: 'office' as const } : {}) }, s);

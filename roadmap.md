@@ -1,4 +1,10 @@
 # Roadmap
+## Log 2026-11-15 04:04
+- [x] Whole-page English/Urdu translation (every rendered text incl. dashboard; 931 new dictionary entries incl. system notifications). Public pages checked in EN/UR; signed-in dashboard pages not opened (no admin session); AI-made translations need native review.
+- [x] Dashboard night/day switch in the header
+- [x] Office journey: intro + «تعاقد معنا» → one form → thank-you; admin office page: in-app message, WhatsApp, approve, set duration (not tested with a real account)
+- [x] Office portal only: الطلبات، حسابي (office data, end date, areas)، مركز المساعدة
+- [x] Seeker screens pure black, house photos/patterns removed, rounded corners everywhere
 - [x] Log 2026-11-14 20:35: removed «كيف تعمل صفقة», office tasks/team/subscription pages (old links go to office home), added subtle gold line-art behind dark screens. Build OK, 86 tests pass.
 - [x] Log 2026-11-14 20:21: dashboard split (seekers / offices pages + regrouped menu), single logo & language on desktop/mobile, removed nearby-offices section, owner-set trial/subscription durations, removed rooms/baths and extra-details step (also from dashboard), folding region chooser, hand-drawn animated request icons. 86 tests pass; signed-in dashboard screens not opened (no session).
 - [ ] Log 2026-11-14 04:03: approved 35-item plan remains in progress, NOT complete. Added durable staff-only records, audit triggers, report/response/rating tables, subscription lifecycle RPC and reason validation, morning queue and Riyadh scheduling, period metrics RPC; workspace/quality pages, real operations/contracts, office selector, global office search, saved request filters, request reasons/office links, office history, private contract/docs, ticket assignment/priority/history/rating/templates, workload suggestion, legal/FAQ EN/UR and native URL fix. 69 tests pass; public signed-out/mobile guards and translated legal page checked, not authenticated save/read flows.

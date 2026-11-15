@@ -24,3 +24,9 @@ export async function updateTicket(id: string, patch: { status?: Ticket["status"
 }
 export async function ticketConversation(id:string) { const r=await supabase.from('ticket_replies').select('*').eq('ticket_id',id).order('created_at');if(r.error)throw new Error('تعذّر تحميل الردود');return r.data; }
 export async function rateTicket(ticket_id:string,closure_version:number,score:number) { const r=await supabase.from('ticket_ratings').insert({ticket_id,closure_version,score});if(r.error)throw new Error('التقييم متاح لصاحب التذكرة بعد الإغلاق مرة واحدة'); }
+
+/** Staff start an in-app conversation with an account; it appears in that account's help center. */
+export async function staffContactUser(user: string, subject: string, body: string) {
+  const { error } = await supabase.rpc('staff_contact_user', { _user: user, _subject: subject, _body: body });
+  if (error) throw new Error('تعذّر إرسال الرسالة');
+}

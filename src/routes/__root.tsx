@@ -1,5 +1,6 @@
 import { joinPresence, trackView } from "@/lib/track";
 import { loadUiPrefs, useT, useUiPrefs } from "@/lib/prefs";
+import { applyDomLanguage } from "@/lib/dom-translate";
 import { startCatalog } from '@/lib/catalog';
 import { Logo } from '@/components/safqa/ui';
 import { Button } from '@/components/ui/button';
@@ -152,6 +153,8 @@ function RootComponent() {
     }
     startCloudSync(); loadUiPrefs(); startCatalog();
   }, []);
+  // Whole-page translation after React has committed the new language.
+  useEffect(() => { applyDomLanguage(lang); }, [lang]);
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   useEffect(() => { if (isDesignPreview()) return; const update = () => { trackView(pathname); joinPresence(pathname); }; update(); window.addEventListener('safqa-consent', update); return () => window.removeEventListener('safqa-consent', update); }, [pathname]);
 

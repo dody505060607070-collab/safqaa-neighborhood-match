@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { HelpCircle, LifeBuoy, Plus } from "lucide-react";
-import { Body, Btn, Card, Empty, LinkBtn, MobileFrame, Pill, Section, TopBar } from "@/components/safqa/ui";
+import { Body, BottomNav, Btn, Card, Empty, LinkBtn, MobileFrame, Pill, Section, TopBar } from "@/components/safqa/ui";
 import { dateAr } from "@/lib/format";
 import { seo } from "@/lib/seo";
 import { useApp, loadTickets, loadTicketConversation, rateSupportTicket } from "@/lib/store";
@@ -14,7 +14,7 @@ function Support() {
   const mine = tickets.filter((t) => t.user_id === app.cloudUser);
   return (
     <MobileFrame>
-      <TopBar title="الدعم والمساعدة" />
+      <TopBar title={app.role === "office" ? "مركز المساعدة" : "الدعم والمساعدة"} back={app.role !== "office"} />
       <Body>
         <div className="grid grid-cols-2 gap-3"><LinkBtn to="/support/new"><Plus className="size-5" />تذكرة أو شكوى</LinkBtn><LinkBtn to="/help/faq" variant="outline"><HelpCircle className="size-5" />الأسئلة</LinkBtn></div>
         <Section title="تذاكري">
@@ -22,11 +22,12 @@ function Support() {
           : isLoading ? <div className="skeleton h-24" />
           : mine.length === 0 ? <Empty icon={LifeBuoy} title="لا توجد تذاكر" desc="أرسل تذكرة أو شكوى وسيتابعها فريق الإدارة" /> : mine.map((t) => (
             <Card key={t.id}><div className="flex items-center justify-between"><span className="ltr text-xs text-muted-foreground">{t.ref}</span><Pill tone={t.status === "closed" ? "success" : "gold"}>{TICKET_STATUS[t.status]}</Pill></div>
-              <p className="mt-1 font-bold">{t.category}: {t.subject}</p><p className="line-clamp-2 text-sm text-muted-foreground">{t.body}</p>
+              <p className="mt-1 font-bold"><span>{t.category}</span>: <span data-user-content>{t.subject}</span></p><p className="line-clamp-2 text-sm text-muted-foreground">{t.body}</p>
               <TicketHistory id={t.id}/>{t.status==="closed"&&<div className="mt-3"><p className="text-sm">تقييم رضاك</p><div className="flex gap-2">{[1,2,3,4,5].map(score=><Btn key={score} variant="outline" className="size-10 p-0" aria-label={`تقييم ${score}`} onClick={async()=>{try{await rateSupportTicket(t.id,t.closure_version,score);alert("شكرًا لتقييمك");}catch(e){alert(e instanceof Error?e.message:"تعذّر");}}}>{score}</Btn>)}</div></div>}
               <p className="mt-1 text-xs text-muted-foreground">{dateAr(t.created_at)}</p></Card>))}
         </Section>
       </Body>
+      {app.role === "office" && <BottomNav kind="office" />}
     </MobileFrame>
   );
 }

@@ -62,7 +62,7 @@ function Verify() {
           {code.map((c, i) => (
             <input key={i} ref={(el) => { refs.current[i] = el; }} value={c} inputMode="numeric" autoComplete={i === 0 ? "one-time-code" : "off"} aria-label={`الرقم ${i + 1}`}
               onChange={(e) => set(i, e.target.value)} onKeyDown={(e) => e.key === "Backspace" && !c && i > 0 && refs.current[i - 1]?.focus()}
-              className="size-12 rounded-[12px] border bg-card text-center text-xl font-semibold outline-none focus:border-gold sm:size-14" />
+              className="size-12 rounded-[22px] border bg-card text-center text-xl font-semibold outline-none focus:border-gold sm:size-14" />
           ))}
         </div>
         {err && <p role="alert" className="text-center text-sm text-destructive">{err}</p>}

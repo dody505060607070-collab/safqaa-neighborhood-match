@@ -44,7 +44,7 @@ function Detail() {
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
           <Row label="الفئة" value={r.category || "سكني"} /></Card>
         {offers.length === 0 ? (
-          <div className="space-y-4 rounded-[18px] border bg-card p-6 text-center">
+          <div className="space-y-4 rounded-[26px] border bg-card p-6 text-center">
             <span className="anim-float mx-auto grid size-28 place-items-center rounded-full bg-gold-soft"><Clock className="size-14 text-gold" strokeWidth={1.2} /></span>
             <h2 className="text-xl font-bold">طلبك بانتظار العروض</h2>
             <p className="text-sm text-muted-foreground">أرسلنا طلبك للمكاتب المعتمدة المطابقة في {r.city}. ستصلك العروض هنا وسنُشعرك فور وصولها.</p>
@@ -59,13 +59,13 @@ function Detail() {
             </Section>
           </>
         )}
-        {r.status !== "active" && <p className="rounded-[12px] bg-muted p-3 text-center text-sm text-muted-foreground">هذا الطلب مغلق ولا يستقبل عروضًا جديدة.</p>}
+        {r.status !== "active" && <p className="rounded-[22px] bg-muted p-3 text-center text-sm text-muted-foreground">هذا الطلب مغلق ولا يستقبل عروضًا جديدة.</p>}
       </Body>
-      {offers.length >= 2 && <Footer><Link to="/requests/$id/compare" params={{ id }} data-flow="primary" data-arrow="" className="flow-btn inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-primary font-semibold text-primary-foreground"><Scale className="size-5" />قارن العروض</Link></Footer>}
+      {offers.length >= 2 && <Footer><Link to="/requests/$id/compare" params={{ id }} data-flow="primary" data-arrow="" className="flow-btn inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] bg-primary font-semibold text-primary-foreground"><Scale className="size-5" />قارن العروض</Link></Footer>}
       <Sheet open={closeOpen} onClose={() => setCloseOpen(false)} title="هل وجدت العقار المناسب؟">
         <p className="mb-3 text-sm text-muted-foreground">بعد الإغلاق لن يستقبل الطلب عروضًا جديدة، وتبقى محادثاتك السابقة متاحة.</p>
         <div className="mb-4 flex flex-wrap gap-2">{REASONS.map((x) => <Chip key={x} active={reason === x} onClick={() => setReason(x)}>{x}</Chip>)}</div>
-        {reason === "وجدت عبر صفقة" && <label className="mb-4 block space-y-1.5"><span className="text-sm font-medium">اختر المكتب (اختياري)</span><select className="h-12 w-full rounded-[12px] border bg-card px-3">{offers.map((o) => <option key={o.id}>{o.title}</option>)}</select></label>}
+        {reason === "وجدت عبر صفقة" && <label className="mb-4 block space-y-1.5"><span className="text-sm font-medium">اختر المكتب (اختياري)</span><select className="h-12 w-full rounded-[22px] border bg-card px-3">{offers.map((o) => <option key={o.id}>{o.title}</option>)}</select></label>}
         <p className="mb-2 font-medium">ما تقييم تجربتك مع صفقة؟ (اختياري)</p>
         <div className="mb-3 flex gap-1" dir="ltr">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-label={`${n} نجوم`} onClick={() => setRating(n)} className={`size-11 text-2xl ${n <= rating ? "text-gold" : "text-border"}`}>★</button>)}</div>
         <TextArea label="ملاحظات (اختياري)" value={comment} onChange={(e) => setComment(e.target.value)} />

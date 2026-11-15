@@ -38,7 +38,7 @@ function Insights() {
     const stop = watchPresence((l) => alive && setLive(l));
     return () => { alive = false; stopRefresh(); stop(); };
   }, []);
-  if (err) return <AdminShell title="مركز المتابعة"><p className="rounded-[14px] bg-destructive-soft p-4 text-destructive">{err}</p></AdminShell>;
+  if (err) return <AdminShell title="مركز المتابعة"><p className="rounded-[22px] bg-destructive-soft p-4 text-destructive">{err}</p></AdminShell>;
   if (!m) return <AdminShell title="مركز المتابعة"><div className="grid gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div></AdminShell>;
   const maxDay = Math.max(1, ...m.daily.map((d) => Math.max(d.requests, d.offers, d.opens)));
   const livePages = Object.entries(live.reduce<Record<string, number>>((a, x) => ({ ...a, [x.path]: (a[x.path] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
@@ -82,7 +82,7 @@ function Insights() {
               <span className="w-1/3 safqa-vbar rounded-t bg-bento-deep" style={{ height: `${(d.offers / maxDay) * 100}%` }} />
             </div><span className="text-[10px] text-muted-foreground">{d.d.slice(8, 10)}</span>
           </div>))}</div>
-        <p className="mt-2 flex gap-4 text-xs"><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-primary/30" />فتح التطبيق</span><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-primary" />طلبات</span><span className="flex items-center gap-1"><span className="size-2.5 rounded bg-success" />عروض</span></p>
+        <p className="mt-2 flex gap-4 text-xs"><span className="flex items-center gap-1"><span className="size-2.5 rounded-xl bg-primary/30" />فتح التطبيق</span><span className="flex items-center gap-1"><span className="size-2.5 rounded-xl bg-primary" />طلبات</span><span className="flex items-center gap-1"><span className="size-2.5 rounded-xl bg-success" />عروض</span></p>
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">

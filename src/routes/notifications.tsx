@@ -17,7 +17,7 @@ function Notifs() {
       <Body>
         {items.length === 0 ? <Empty icon={Bell} title="لا توجد إشعارات" /> : items.map((n, i) => (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          <Link key={n.id} to={n.to as any} params={n.params as any} className={"flex gap-3 rounded-[18px] border bg-card p-4 hover:border-gold" + (n.unread ? " border-gold/60" : "")}>
+          <Link key={n.id} to={n.to as any} params={n.params as any} className={"flex gap-3 rounded-[26px] border bg-card p-4 hover:border-gold" + (n.unread ? " border-gold/60" : "")}>
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft"><n.icon className="size-5 text-accent-foreground" /></span>
             <div><p className="font-semibold">{n.title}</p><p className="text-sm text-muted-foreground">{n.body}</p>{n.at && <p className="mt-1 text-xs text-muted-foreground">{new Date(n.at).toLocaleString("ar-SA-u-nu-latn")}</p>}</div></Link>))}
       </Body>

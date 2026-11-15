@@ -1,0 +1,3726 @@
+{
+"جارٍ الإرسال": {
+"en": "Sending...",
+"ur": "بھیجا جا رہا ہے..."
+},
+"تعذّر الإرسال · إعادة محاولة تلقائية": {
+"en": "Failed to send · Auto-retrying",
+"ur": "ارسال ناکام · خودکار دوبارہ کوشش"
+},
+"نتيجة الإرسال غير مؤكدة · تحتاج مراجعة": {
+"en": "Sending result unconfirmed · Needs review",
+"ur": "ارسال کا نتیجہ غیر یقینی · جائزے کی ضرورت ہے"
+},
+"حالة المهمة": {
+"en": "Task Status",
+"ur": "کام کی حیثیت"
+},
+"عنوان المهمة": {
+"en": "Task Title",
+"ur": "کام کا عنوان"
+},
+"تعذّر رفع الملف": {
+"en": "Failed to upload file",
+"ur": "فائل اپ لوڈ نہیں ہو سکی"
+},
+"تعذّر الإرسال": {
+"en": "Failed to send",
+"ur": "ارسال ناکام ہو گیا"
+},
+"تم حفظ الموظف": {
+"en": "Employee saved",
+"ur": "ملازم محفوظ کر لیا گیا"
+},
+"مكتب قيد المراجعة": {
+"en": "Office Under Review",
+"ur": "دفتر زیرِ جائزہ"
+},
+"مكتب بحاجة لاستكمال": {
+"en": "Office Needs Completion",
+"ur": "دفتر کی معلومات نامکمل"
+},
+"مكتب معتمد": {
+"en": "Approved Office",
+"ur": "منظور شدہ دفتر"
+},
+"مكتب مرفوض": {
+"en": "Rejected Office",
+"ur": "مسترد شدہ دفتر"
+},
+"مكتب موقوف": {
+"en": "Suspended Office",
+"ur": "معطل شدہ دفتر"
+},
+"الرياض": {
+"en": "Riyadh",
+"ur": "ریاض"
+},
+"جدة": {
+"en": "Jeddah",
+"ur": "جدہ"
+},
+"مكة المكرمة": {
+"en": "Makkah",
+"ur": "مکہ مکرمہ"
+},
+"المدينة المنورة": {
+"en": "Madinah",
+"ur": "مدینہ منورہ"
+},
+"الدمام": {
+"en": "Dammam",
+"ur": "دمام"
+},
+"الخبر": {
+"en": "Al Khobar",
+"ur": "الخبر"
+},
+"الأحساء": {
+"en": "Al-Ahsa",
+"ur": "الاحساء"
+},
+"بريدة": {
+"en": "Buraidah",
+"ur": "بریدہ"
+},
+"عنيزة": {
+"en": "Unaizah",
+"ur": "عنیزہ"
+},
+"الطائف": {
+"en": "Taif",
+"ur": "طائف"
+},
+"أبها": {
+"en": "Abha",
+"ur": "ابہا"
+},
+"خميس مشيط": {
+"en": "Khamis Mushait",
+"ur": "خمیس مشیط"
+},
+"تبوك": {
+"en": "Tabuk",
+"ur": "تبوک"
+},
+"حائل": {
+"en": "Hail",
+"ur": "حائل"
+},
+"جازان": {
+"en": "Jazan",
+"ur": "جازان"
+},
+"نجران": {
+"en": "Najran",
+"ur": "نجران"
+},
+"الجوف": {
+"en": "Al Jouf",
+"ur": "الجوف"
+},
+"عرعر": {
+"en": "Arar",
+"ur": "عرعر"
+},
+"الباحثون عن عقار": {
+"en": "Property Seekers",
+"ur": "جائیداد کے متلاشی"
+},
+"المكاتب العقارية": {
+"en": "Real Estate Offices",
+"ur": "رئیل اسٹیٹ دفاتر"
+},
+"كل الحسابات": {
+"en": "All Accounts",
+"ur": "تمام اکاؤنٹس"
+},
+"أقسام الحسابات": {
+"en": "Account Categories",
+"ur": "اکاؤنٹ کے زمرے"
+},
+"تعذّر تحميل المستخدمين. تأكد أنك مسجّل كمدير.": {
+"en": "Failed to load users. Make sure you are logged in as an admin.",
+"ur": "صارفین کو لوڈ نہیں کیا جا سکا۔ یقینی بنائیں کہ آپ بطور ایڈمن لاگ ان ہیں۔"
+},
+"لا يوجد باحثون عن عقار مطابقون.": {
+"en": "No matching property seekers.",
+"ur": "کوئی مماثل جائیداد کے متلاشی نہیں ملے۔"
+},
+"لا توجد مكاتب مطابقة.": {
+"en": "No matching offices.",
+"ur": "کوئی مماثل دفاتر نہیں ملے۔"
+},
+"؟": {
+"en": "?",
+"ur": "؟"
+},
+"• سجّل": {
+"en": "• Registered",
+"ur": "• رجسٹرڈ"
+},
+"• آخر دخول {0}": {
+"en": "• Last login {0}",
+"ur": "• آخری لاگ ان {0}"
+},
+"• آخر دخول": {
+"en": "• Last login",
+"ur": "• آخری لاگ ان"
+},
+"طلب": {
+"en": "Request",
+"ur": "درخواست"
+},
+"مكتب {0}": {
+"en": "Office {0}",
+"ur": "دفتر {0}"
+},
+"تم تحويل الحساب إلى مكتب معتمد": {
+"en": "Account converted to approved office",
+"ur": "اکاؤنٹ منظور شدہ دفتر میں تبدیل کر دیا گیا"
+},
+"تم تحويل الحساب إلى مكتب قيد المراجعة": {
+"en": "Account converted to office under review",
+"ur": "اکاؤنٹ زیرِ جائزہ دفتر میں تبدیل کر دیا گیا"
+},
+"تعذّر تحويل الحساب": {
+"en": "Failed to convert account",
+"ur": "اکاؤنٹ تبدیل نہیں کیا جا سکا"
+},
+"تحويل «": {
+"en": "Convert \"",
+"ur": "تبدیل کریں \""
+},
+"» إلى مكتب عقاري": {
+"en": "\" to a real estate office",
+"ur": "\" کو رئیل اسٹیٹ دفتر میں"
+},
+"سيدخل صاحب الحساب بنفس رقمه ويجد لوحة المكتب، وتبقى طلباته السابقة محفوظة. يبدأ المكتب بتغطية كل أحياء المدينة وكل أنواع العقار، ويستطيع تعديلها لاحقًا.": {
+"en": "The account owner will log in with the same number to access the office dashboard, and their previous requests will be preserved. The office starts with coverage of all city districts and property types, and can modify them later.",
+"ur": "اکاؤنٹ کا مالک اسی نمبر سے لاگ ان کر کے دفتر کا ڈیش بورڈ دیکھے گا، اور اس کی سابقہ درخواستیں محفوظ رہیں گی۔ دفتر شہر کے تمام محلوں اور جائیداد کی تمام اقسام کی کوریج سے شروع ہوگا، اور بعد میں ان میں ترمیم کر سکتا ہے۔"
+},
+"مثال: بريدة": {
+"en": "e.g., Buraidah",
+"ur": "مثال: بریدہ"
+},
+"طلبات العقار": {
+"en": "Property Requests",
+"ur": "جائیداد کی درخواستیں"
+},
+"صفقة — لوحة التحكم": {
+"en": "Safqa — Dashboard",
+"ur": "صفقہ — ڈیش بورڈ"
+},
+"التنقل الرئيسي": {
+"en": "Main Navigation",
+"ur": "مرکزی نیویگیشن"
+},
+"صفقة": {
+"en": "Safqa",
+"ur": "صفقہ"
+},
+"· بيانات تجريبية": {
+"en": "· Demo data",
+"ur": "· آزمائشی ڈیٹا"
+},
+"العقاري": {
+"en": "Real Estate Agent",
+"ur": "رئیل اسٹیٹ ایجنٹ"
+},
+"(تجريبي)": {
+"en": "(Demo)",
+"ur": "(آزمائشی)"
+},
+"(حسابك)": {
+"en": "(Your account)",
+"ur": "(آپ کا اکاؤنٹ)"
+},
+"{0} عروض": {
+"en": "{0} offers",
+"ur": "{0} پیشکشیں"
+},
+"مغلق": {
+"en": "Closed",
+"ur": "بند"
+},
+"منتهي": {
+"en": "Expired",
+"ur": "ختم شدہ"
+},
+"مسودة": {
+"en": "Draft",
+"ur": "مسودہ"
+},
+"و": {
+"en": "and",
+"ur": "اور"
+},
+"،": {
+"en": ",",
+"ur": "،"
+},
+"{0} – {1} م²": {
+"en": "{0} – {1} m²",
+"ur": "{0} – {1} m²"
+},
+"م²": {
+"en": "m²",
+"ur": "m²"
+},
+"م² •": {
+"en": "m² •",
+"ur": "m² •"
+},
+"غرف •": {
+"en": "rooms •",
+"ur": "کمرے •"
+},
+"هذه الصفحة متاحة لنوع حساب آخر.": {
+"en": "This page is available for another account type.",
+"ur": "یہ صفحہ اکاؤنٹ کی کسی دوسری قسم کے لیے دستیاب ہے۔"
+},
+"العربية": {
+"en": "Arabic",
+"ur": "عربی"
+},
+"ع": {
+"en": "AR",
+"ur": "ع"
+},
+"اردو": {
+"en": "Urdu",
+"ur": "اردو"
+},
+"اللغة · Language · زبان": {
+"en": "Language · اللغة · زبان",
+"ur": "زبان · Language · اللغة"
+},
+"تعذّر تحميل أسباب المطابقة": {
+"en": "Failed to load matching reasons",
+"ur": "مطابقت کی وجوہات لوڈ نہیں کی جا سکیں"
+},
+"سجل الاعتماد والنطاق": {
+"en": "Approval & Scope Log",
+"ur": "منظوری اور دائرہ کار کا لاگ"
+},
+"لا توجد تغييرات مسجلة منذ تفعيل السجل": {
+"en": "No changes recorded since log activation",
+"ur": "لاگ فعال ہونے کے بعد سے کوئی تبدیلی درج نہیں ہوئی"
+},
+"أكمل تسجيل مكتبك": {
+"en": "Complete your office registration",
+"ur": "اپنے دفتر کی رجسٹریشن مکمل کریں"
+},
+"حساب المكتب غير معتمد بعد": {
+"en": "Office account is not approved yet",
+"ur": "دفتر کا اکاؤنٹ ابھی منظور نہیں ہوا ہے"
+},
+"لا يمكن الاطلاع على تفاصيل الطلبات قبل اعتماد المكتب.": {
+"en": "Request details cannot be viewed before the office is approved.",
+"ur": "دفتر کی منظوری سے پہلے درخواستوں کی تفصیلات نہیں دیکھی جا سکتیں۔"
+},
+"تسجيل المكتب": {
+"en": "Register Office",
+"ur": "دفتر رجسٹر کریں"
+},
+"انتهت مدة مكتبك، فلا تصلك طلبات جديدة حاليًا.": {
+"en": "Your office subscription has expired, so you won't receive new requests currently.",
+"ur": "آپ کے دفتر کی میعاد ختم ہو گئی ہے، اس لیے فی الحال نئی درخواستیں موصول نہیں ہوں گی۔"
+},
+"تواصل مع صفقة": {
+"en": "Contact Safqa",
+"ur": "صفقہ سے رابطہ کریں"
+},
+"صفقة SAFQA": {
+"en": "Safqa SAFQA",
+"ur": "صفقہ SAFQA"
+},
+"شعار صفقة الأصلي": {
+"en": "Original Safqa Logo",
+"ur": "صفقہ کا اصل لوگو"
+},
+"عقارك يبدأ بطلب": {
+"en": "Your property starts with a request",
+"ur": "آپ کی جائیداد ایک درخواست سے شروع ہوتی ہے"
+},
+"عقارك": {
+"en": "Your Property",
+"ur": "آپ کی جائیداد"
+},
+"يبدأ": {
+"en": "Starts",
+"ur": "شروع ہوتی ہے"
+},
+"بطلب": {
+"en": "With a Request",
+"ur": "درخواست کے ساتھ"
+},
+"زيارات الصفحات": {
+"en": "Page Views",
+"ur": "صفحات کے مشاہدات"
+},
+"بداية الفترة الأولى": {
+"en": "Start of First Period",
+"ur": "پہلی مدت کا آغاز"
+},
+"نهاية الفترة الأولى": {
+"en": "End of First Period",
+"ur": "پہلی مدت کا اختتام"
+},
+"بداية الفترة الثانية": {
+"en": "Start of Second Period",
+"ur": "دوسری مدت کا آغاز"
+},
+"نهاية الفترة الثانية": {
+"en": "End of Second Period",
+"ur": "دوسری مدت کا اختتام"
+},
+"مقارنة": {
+"en": "Compare",
+"ur": "موازنہ"
+},
+"تواصل معنا للتعاقد وسنفعّل اشتراك مكتبك.": {
+"en": "Contact us to contract, and we will activate your office subscription.",
+"ur": "معاہدے کے لیے ہم سے رابطہ کریں اور ہم آپ کے دفتر کا سبسکرپشن فعال کر دیں گے۔"
+},
+"الدفع بالبطاقة داخل التطبيق غير مفعّل بعد. اطلب التعاقد ليتم تفعيل اشتراكك.": {
+"en": "In-app card payment is not enabled yet. Request a contract to activate your subscription.",
+"ur": "ایپ کے اندر کارڈ سے ادائیگی ابھی فعال نہیں ہے۔ اپنا سبسکرپشن فعال کرنے کے لیے معاہدے کی درخواست کریں۔"
+},
+"أدخل عنوانًا للعقار": {
+"en": "Enter a property title",
+"ur": "جائیداد کا عنوان درج کریں"
+},
+"أدخل الحي": {
+"en": "Enter district",
+"ur": "محلہ درج کریں"
+},
+"أدخل السعر": {
+"en": "Enter price",
+"ur": "قیمت درج کریں"
+},
+"أدخل المساحة": {
+"en": "Enter area",
+"ur": "رقبہ درج کریں"
+},
+"رقم ترخيص الإعلان مطلوب للعقار المتاح": {
+"en": "Ad license number is required for available properties",
+"ur": "دستیاب جائیداد کے لیے اشتہار کا لائسنس نمبر درکار ہے"
+},
+"{0} صور مختارة": {
+"en": "{0} photos selected",
+"ur": "{0} تصاویر منتخب کی گئیں"
+},
+"صور مختارة": {
+"en": "Selected Photos",
+"ur": "منتخب تصاویر"
+},
+"أضف صور العقار": {
+"en": "Add Property Photos",
+"ur": "جائیداد کی تصاویر شامل کریں"
+},
+"الحي": {
+"en": "District",
+"ur": "محلہ"
+},
+"الدورية": {
+"en": "Frequency",
+"ur": "تواتر"
+},
+"رقم ترخيص الإعلان": {
+"en": "Ad License Number",
+"ur": "اشتہار کا لائسنس نمبر"
+},
+"مطلوب عند عرض العقار المتاح وفق أنظمة الهيئة العامة للعقار": {
+"en": "Required when listing available properties per REGA regulations",
+"ur": "جنرل اتھارٹی فار رئیل اسٹیٹ کے ضوابط کے مطابق دستیاب جائیداد دکھاتے وقت درکار ہے"
+},
+"العقارات غير المتاحة لا تُختار في العروض": {
+"en": "Unavailable properties cannot be selected for offers",
+"ur": "پیشکشوں میں غیر دستیاب جائیدادیں منتخب نہیں کی جا سکتیں"
+},
+"حفظ التعديلات": {
+"en": "Save Changes",
+"ur": "تبدیلیاں محفوظ کریں"
+},
+"إضافة العقار": {
+"en": "Add Property",
+"ur": "جائیداد شامل کریں"
+},
+"اختر المكتب أولًا": {
+"en": "Select the office first",
+"ur": "پہلے دفتر منتخب کریں"
+},
+"حُفظ وأُضيف إلى الاشتراكات": {
+"en": "Saved and added to subscriptions",
+"ur": "محفوظ کر کے سبسکرپشنز میں شامل کر دیا گیا"
+},
+"بدون": {
+"en": "None",
+"ur": "بغیر"
+},
+"{0} يوم": {
+"en": "{0} days",
+"ur": "{0} دن"
+},
+"يوم": {
+"en": "Day",
+"ur": "دن"
+},
+"اختر المكتب": {
+"en": "Select Office",
+"ur": "دفتر منتخب کریں"
+},
+"تاريخ البداية": {
+"en": "Start Date",
+"ur": "شروعات کی تاریخ"
+},
+"المبلغ المدفوع": {
+"en": "Paid Amount",
+"ur": "ادا شدہ رقم"
+},
+"مثال: 1500": {
+"en": "e.g., 1500",
+"ur": "مثال: 1500"
+},
+"لا يوجد دفع": {
+"en": "No payment",
+"ur": "کوئی ادائیگی نہیں"
+},
+"الباقة (اختياري)": {
+"en": "Package (optional)",
+"ur": "پیکیج (اختیاری)"
+},
+"عدد الأيام المجانية": {
+"en": "Number of Free Days",
+"ur": "مفت دنوں کی تعداد"
+},
+"عدد الأيام المدفوعة": {
+"en": "Number of Paid Days",
+"ur": "ادا شدہ دنوں کی تعداد"
+},
+"المجموع": {
+"en": "Total",
+"ur": "کل"
+},
+"· حتى": {
+"en": "· Until",
+"ur": "· تا"
+},
+"· مجاني": {
+"en": "· Free",
+"ur": "· مفت"
+},
+"· {0} ريال": {
+"en": "· {0} SAR",
+"ur": "· {0} SAR"
+},
+"تسجيل يدوي من المالك لما تم الاتفاق عليه · لا يحصّل أي دفعة تلقائيًا": {
+"en": "Manual record by owner of what was agreed upon · Does not collect any payment automatically",
+"ur": "طے شدہ امور کا مالک کی طرف سے دستی اندراج · خودکار طور پر کوئی ادائیگی وصول نہیں کی جاتی"
+},
+"تعذّر إنشاء المهمة": {
+"en": "Could not create task",
+"ur": "ٹاسک بنانا ممکن نہیں ہو سکا"
+},
+"المهام تحتاج حسابًا حقيقيًا؛ الدخول التجريبي لا يحفظ مهامًا مشتركة": {
+"en": "Tasks require a real account; demo login does not save shared tasks",
+"ur": "ٹاسکس کے لیے حقیقی اکاؤنٹ درکار ہے؛ ڈیمو لاگ ان مشترکہ ٹاسکس محفوظ نہیں کرتا"
+},
+"مكتبي": {
+"en": "My Office",
+"ur": "میرا دفتر"
+},
+"الفريق": {
+"en": "Team",
+"ur": "ٹیم"
+},
+"أنت": {
+"en": "You",
+"ur": "آپ"
+},
+"إضافة مهمة": {
+"en": "Add Task",
+"ur": "ٹاسک شامل کریں"
+},
+"المهام المفتوحة": {
+"en": "Open Tasks",
+"ur": "کھلے ٹاسکس"
+},
+"المهام المكتملة": {
+"en": "Completed Tasks",
+"ur": "مکمل شدہ ٹاسکس"
+},
+"صيغة البريد الإلكتروني غير صحيحة": {
+"en": "Invalid email format",
+"ur": "ای میل کا فارمیٹ غلط ہے"
+},
+"رقم جوال سعودي غير صحيح (مثال: 05XXXXXXXX)": {
+"en": "Invalid Saudi mobile number (e.g., 05XXXXXXXX)",
+"ur": "غلط سعودی موبائل نمبر (مثال: 05XXXXXXXX)"
+},
+"أدخل أرقامًا فقط": {
+"en": "Enter numbers only",
+"ur": "صرف نمبر درج کریں"
+},
+"هذه الخانة مطلوبة": {
+"en": "This field is required",
+"ur": "یہ خانہ لازمی ہے"
+},
+"الخطوة {0} من {1}": {
+"en": "Step {0} of {1}",
+"ur": "مرحلہ {0} از {1}"
+},
+"الخطوة": {
+"en": "Step",
+"ur": "مرحلہ"
+},
+"من": {
+"en": "of",
+"ur": "از"
+},
+"مركز المساعدة": {
+"en": "Help Center",
+"ur": "ہیلپ سنٹر"
+},
+"تعذّر حذف ملفات الحساب؛ حاول مجددًا": {
+"en": "Could not delete account files; please try again",
+"ur": "اکاؤنٹ کی فائلیں حذف نہیں ہو سکیں؛ دوبارہ کوشش کریں"
+},
+"تعذّر إكمال حذف البيانات؛ حاول مجددًا": {
+"en": "Could not complete data deletion; please try again",
+"ur": "ڈیٹا حذف کرنے کا عمل مکمل نہیں ہو سکا؛ دوبارہ کوشش کریں"
+},
+"حُذفت بيانات التطبيق لكن إغلاق حساب الدخول لم يكتمل؛ أعد المحاولة": {
+"en": "App data was deleted, but account closure was incomplete; please try again",
+"ur": "ایپ کا ڈیٹا حذف کر دیا گیا لیکن لاگ ان اکاؤنٹ بند نہیں ہو سکا؛ دوبارہ کوشش کریں"
+},
+"تعذّر تحميل توزيع الطلبات": {
+"en": "Could not load requests distribution",
+"ur": "درخواستوں کی تقسیم لوڈ نہیں ہو سکی"
+},
+"أضف ملاحظة توضح السبب": {
+"en": "Add a note explaining the reason",
+"ur": "وجہ بتانے کے لیے ایک نوٹ شامل کریں"
+},
+"سجّل الدخول": {
+"en": "Log In",
+"ur": "لاگ ان کریں"
+},
+"تعذّر تحديث حالة المكتب": {
+"en": "Could not update office status",
+"ur": "دفتر کی حیثیت اپ ڈیٹ نہیں ہو سکی"
+},
+"حُفظ القرار، لكن تعذّر تسجيل الإجراء": {
+"en": "Decision was saved, but could not log the action",
+"ur": "فیصلہ محفوظ ہو گیا، لیکن کارروائی لاگ نہیں ہو سکی"
+},
+"تعذّر تحميل المكتب": {
+"en": "Could not load office",
+"ur": "دفتر لوڈ نہیں ہو سکا"
+},
+"تعذّر تحميل المستخدمين": {
+"en": "Could not load users",
+"ur": "صارفین لوڈ نہیں ہو سکے"
+},
+"هذا حساب إداري ولا يمكن تحويله إلى مكتب": {
+"en": "This is an admin account and cannot be converted to an office",
+"ur": "یہ ایک انتظامی اکاؤنٹ ہے اور اسے دفتر میں تبدیل نہیں کیا جا سکتا"
+},
+"هذا الحساب مكتب بالفعل": {
+"en": "This account is already an office",
+"ur": "یہ اکاؤنٹ پہلے سے ہی ایک دفتر ہے"
+},
+"اكتب اسم المكتب (حرفان على الأقل)": {
+"en": "Enter office name (at least 2 characters)",
+"ur": "دفتر کا نام درج کریں (کم از کم 2 حروف)"
+},
+"اختر مدينة المكتب": {
+"en": "Select office city",
+"ur": "دفتر کا شہر منتخب کریں"
+},
+"رقم واتساب غير صالح": {
+"en": "Invalid WhatsApp number",
+"ur": "غلط واٹس ایپ نمبر"
+},
+"الحساب غير موجود": {
+"en": "Account does not exist",
+"ur": "اکاؤنٹ موجود نہیں ہے"
+},
+"تعذّر تحميل عمليات الإدارة": {
+"en": "Failed to load admin operations",
+"ur": "ایڈمن آپریشنز لوڈ نہیں ہو سکے"
+},
+"تعذّر حفظ السجل أو لا تملك صلاحية": {
+"en": "Failed to save record, or you lack permission",
+"ur": "ریکارڈ محفوظ نہ ہو سکا یا آپ کے پاس اجازت نہیں ہے"
+},
+"تعذّر إزالة السجل": {
+"en": "Failed to delete record",
+"ur": "ریکارڈ ہٹایا نہیں جا سکا"
+},
+"أدخل سببًا وتاريخ تمديد لاحقًا وتأكد من صلاحيتك": {
+"en": "Enter a reason and a future extension date, and verify your permissions",
+"ur": "وجہ اور توسیع کی آئندہ تاریخ درج کریں اور اپنے اختیارات چیک کریں"
+},
+"تعذّر تفعيل الاشتراك": {
+"en": "Failed to activate subscription",
+"ur": "سبسکرپشن فعال نہ ہو سکی"
+},
+"هذا الحساب ليس مكتبًا بعد؛ حوّله إلى مكتب أولًا": {
+"en": "This account is not an office yet; convert it to an office first",
+"ur": "یہ اکاؤنٹ ابھی دفتر نہیں ہے؛ پہلے اسے دفتر میں تبدیل کریں"
+},
+"تعذّر حفظ الاشتراك؛ تحقق من الأيام والمبلغ وصلاحيتك": {
+"en": "Failed to save subscription; check days, amount, and your permissions",
+"ur": "سبسکرپشن محفوظ نہ ہو سکی؛ دن، رقم اور اپنے اختیارات چیک کریں"
+},
+"تعذّر حفظ التعاقد": {
+"en": "Failed to save contract",
+"ur": "معاہدہ محفوظ نہ ہو سکا"
+},
+"تعذّر حفظ قرار البلاغ": {
+"en": "Failed to save report decision",
+"ur": "رپورٹ کا فیصلہ محفوظ نہ ہو سکا"
+},
+"تعذّر إرسال البلاغ؛ سجّل الدخول وتأكد من وصولك للعرض": {
+"en": "Failed to submit report; log in and ensure access to the offer",
+"ur": "رپورٹ بھیجی نہ جا سکی؛ لاگ ان کریں اور پیشکش تک اپنی رسائی یقینی بنائیں"
+},
+"اختر فترة صحيحة لا تتجاوز سنة": {
+"en": "Select a valid period not exceeding one year",
+"ur": "درست مدت منتخب کریں جو ایک سال سے زیادہ نہ ہو"
+},
+"حجم الملف يتجاوز 10 ميجابايت": {
+"en": "File size exceeds 10 MB",
+"ur": "فائل کا سائز 10 ایم بی سے زیادہ ہے"
+},
+"اختر صورة JPG أو PNG أو WEBP أو ملف PDF": {
+"en": "Select a JPG, PNG, WEBP image or a PDF file",
+"ur": "JPG، PNG، WEBP تصویر یا PDF فائل منتخب کریں"
+},
+"سجّل الدخول بحساب حقيقي لرفع الملفات": {
+"en": "Log in with a real account to upload files",
+"ur": "فائلیں اپ لوڈ کرنے کے لیے اصل اکاؤنٹ سے لاگ ان کریں"
+},
+"تعذّر رفع الملف؛ لم يُرفق بالطلب": {
+"en": "Failed to upload file; not attached to request",
+"ur": "فائل اپ لوڈ نہ ہو سکی؛ درخواست کے ساتھ منسلک نہیں تھی"
+},
+"الملف غير متاح أو لا تملك صلاحية فتحه": {
+"en": "File is unavailable or you lack permission to open it",
+"ur": "فائل دستیاب نہیں ہے یا آپ کے پاس اسے کھولنے کی اجازت نہیں ہے"
+},
+"نوع الخيار غير صحيح": {
+"en": "Invalid option type",
+"ur": "آپشن کی قسم غلط ہے"
+},
+"معرّف الخيار غير صحيح": {
+"en": "Invalid option ID",
+"ur": "آپشن آئی ڈی غلط ہے"
+},
+"أدخل اسمًا صالحًا لا يتجاوز 100 حرف": {
+"en": "Enter a valid name up to 100 characters",
+"ur": "ایک درست نام درج کریں جو 100 حروف سے زیادہ نہ ہو"
+},
+"اختر المنطقة أو المدينة": {
+"en": "Select region or city",
+"ur": "علاقہ یا شہر منتخب کریں"
+},
+"تعذّر تحميل خيارات الطلبات": {
+"en": "Failed to load request options",
+"ur": "درخواست کے آپشنز لوڈ نہیں ہو سکے"
+},
+"سجّل الدخول بحساب إداري حقيقي": {
+"en": "Log in with an actual admin account",
+"ur": "اصل ایڈمن اکاؤنٹ کے ساتھ لاگ ان کریں"
+},
+"تعذّر حفظ الخيار؛ تحقق من صلاحية الإدارة": {
+"en": "Failed to save option; check admin permissions",
+"ur": "آپشن محفوظ نہ ہو سکا؛ ایڈمن کے اختیارات چیک کریں"
+},
+"تعذّر استعادة الحساب؛ أعد تحميل الصفحة": {
+"en": "Failed to restore account; reload the page",
+"ur": "اکاؤنٹ بحال نہ ہو سکا؛ صفحہ ری لوڈ کریں"
+},
+"تعذّر استعادة الحساب": {
+"en": "Failed to restore account",
+"ur": "اکاؤنٹ بحال نہ ہو سکا"
+},
+"تعذّر حفظ بيانات الحساب": {
+"en": "Failed to save account details",
+"ur": "اکاؤنٹ کی تفصیلات محفوظ نہ ہو سکیں"
+},
+"مصعد": {
+"en": "Elevator",
+"ur": "لفٹ"
+},
+"موقف": {
+"en": "Parking",
+"ur": "پارکنگ"
+},
+"مطبخ راكب": {
+"en": "Fitted kitchen",
+"ur": "فٹڈ کچن"
+},
+"مكيفات": {
+"en": "ACs",
+"ur": "اے سی"
+},
+"مدخل خاص": {
+"en": "Private entrance",
+"ur": "نجی راستہ"
+},
+"حوش": {
+"en": "Yard",
+"ur": "صحن"
+},
+"مسبح": {
+"en": "Swimming pool",
+"ur": "سوئمنگ پول"
+},
+"غرفة خادمة": {
+"en": "Maid's room",
+"ur": "خادمہ کا کمرہ"
+},
+"مكتب الديار العقاري": {
+"en": "Al Diyar Real Estate Office",
+"ur": "الدیار رئیل اسٹیٹ آفس"
+},
+"مكتب عقاري معتمد في مدينة بريدة، متخصص في الشقق والفلل السكنية للإيجار والبيع.": {
+"en": "Certified real estate office in Buraidah, specializing in residential apartments and villas for rent and sale.",
+"ur": "بریدہ شہر میں ایک تصدیق شدہ رئیل اسٹیٹ آفس، جو رہائشی اپارٹمنٹس اور ولاز کے کرایہ اور فروخت میں مہارت رکھتا ہے۔"
+},
+"مكتب المسكن العقاري": {
+"en": "Al Masken Real Estate Office",
+"ur": "المسکن رئیل اسٹیٹ آفس"
+},
+"خدمات تأجير وإدارة أملاك في أحياء شمال بريدة.": {
+"en": "Leasing and property management services in North Buraidah districts.",
+"ur": "شمالی بریدہ کے محلوں میں کرایہ داری اور پراپرٹی مینجمنٹ کی خدمات۔"
+},
+"مكتب الأفق العقاري": {
+"en": "Al Ofoq Real Estate Office",
+"ur": "الافق رئیل اسٹیٹ آفس"
+},
+"حلول سكنية وتجارية في القصيم.": {
+"en": "Residential and commercial solutions in Al Qassim.",
+"ur": "القصیم میں رہائشی اور تجارتی حل۔"
+},
+"مكتب عقاري": {
+"en": "Real estate office",
+"ur": "رئیل اسٹیٹ آفس"
+},
+"القصيم": {
+"en": "Al Qassim",
+"ur": "القصیم"
+},
+"الريان": {
+"en": "Al Rayyan",
+"ur": "الریان"
+},
+"سلطانة": {
+"en": "Sultana",
+"ur": "سلطانہ"
+},
+"عائلي": {
+"en": "Family",
+"ur": "خاندانی"
+},
+"خلال شهر": {
+"en": "Within a month",
+"ur": "ایک ماہ کے اندر"
+},
+"الملقا": {
+"en": "Al Malqa",
+"ur": "الملقا"
+},
+"خلال 3 أشهر": {
+"en": "Within 3 months",
+"ur": "3 ماہ کے اندر"
+},
+"الإسكان": {
+"en": "Al Iskan",
+"ur": "الاسکان"
+},
+"فورًا": {
+"en": "Immediately",
+"ur": "فوری"
+},
+"شقة بحي الريان": {
+"en": "Apartment in Al Rayyan",
+"ur": "الریان محلے میں اپارٹمنٹ"
+},
+"دفعة سنوية": {
+"en": "Annual payment",
+"ur": "سالانہ ادائیگی"
+},
+"شقة بحي سلطانة": {
+"en": "Apartment in Sultana",
+"ur": "سلطانہ محلے میں اپارٹمنٹ"
+},
+"دفعتان": {
+"en": "Two installments",
+"ur": "دو اقساط"
+},
+"فيلا بحي الملقا": {
+"en": "Villa in Al Malqa",
+"ur": "الملقا محلے میں ولا"
+},
+"كاش أو تمويل": {
+"en": "Cash or financing",
+"ur": "نقد یا فنانسنگ"
+},
+"فيلا درج داخلي": {
+"en": "Villa with internal stairs",
+"ur": "اندرونی سیڑھیوں والا ولا"
+},
+"تمويل": {
+"en": "Financing",
+"ur": "فنانسنگ"
+},
+"مرحبًا، لدينا شقة مناسبة لطلبك في حي الريان بمواصفات ممتازة، هل تناسبك معاينتها هذا الأسبوع؟": {
+"en": "Hello, we have an apartment matching your request in Al Rayyan with excellent specs. Would you like to view it this week?",
+"ur": "ہیلو، ہمارے پاس الریان محلے میں آپ کی درخواست کے مطابق بہترین خصوصیات والا اپارٹمنٹ ہے، کیا آپ اس ہفتے اس کا معائنہ کرنا چاہیں گے؟"
+},
+"9:30 ص": {
+"en": "9:30 AM",
+"ur": "9:30 صبح"
+},
+"نعم، أود معاينتها. ما هو الوقت المتاح للمعاينة؟": {
+"en": "Yes, I would like to view it. What time is available?",
+"ur": "جی ہاں، میں اس کا معائنہ کرنا چاہوں گا۔ دیکھنے کے لیے کون سا وقت دستیاب ہے؟"
+},
+"9:36 ص": {
+"en": "9:36 AM",
+"ur": "9:36 صبح"
+},
+"9:38 ص": {
+"en": "9:38 AM",
+"ur": "9:38 صبح"
+},
+"يمكننا ترتيب موعد للمعاينة يوم الثلاثاء الساعة 4:00 عصرًا في موقع العقار.": {
+"en": "We can arrange a viewing on Tuesday at 4:00 PM at the property site.",
+"ur": "ہم منگل کو شام 4:00 بجے جائیداد کے مقام پر معائنے کا وقت طے کر سکتے ہیں۔"
+},
+"9:40 ص": {
+"en": "9:40 AM",
+"ur": "9:40 صبح"
+},
+"مرحبًا، يمكننا ترتيب موعد لمعاينة الشقة المتاحة في حي سلطانة.": {
+"en": "Hello, we can arrange a viewing for the apartment available in Sultana.",
+"ur": "ہیلو، ہم سلطانہ محلے میں دستیاب اپارٹمنٹ کے معائنے کے لیے وقت طے کر سکتے ہیں۔"
+},
+"9:15 ص": {
+"en": "9:15 AM",
+"ur": "9:15 صبح"
+},
+"تم ترشيح عرض آخر مناسب لطلبك بمواصفات قريبة في نفس الحي.": {
+"en": "Another offer matching your request with similar specs has been recommended in the same neighborhood.",
+"ur": "اسی محلے میں ملتی جلتی خصوصیات کے ساتھ آپ کی درخواست کے لیے ایک اور موزوں پیشکش تجویز کی گئی ہے۔"
+},
+"أمس": {
+"en": "Yesterday",
+"ur": "کل"
+},
+"شقة دور ثاني بواجهة شمالية.": {
+"en": "Second-floor apartment with a north-facing facade.",
+"ur": "شمالی رخ کے ساتھ دوسری منزل کا اپارٹمنٹ۔"
+},
+"فيلا بحي الأفق": {
+"en": "Villa in Al Ofoq",
+"ur": "الافق محلے میں ولا"
+},
+"الأفق": {
+"en": "Al Ofoq",
+"ur": "الافق"
+},
+"اسم مكان غير صالح": {
+"en": "Invalid place name",
+"ur": "جگہ کا نام غلط ہے"
+},
+"الخريطة غير مفعّلة بعد": {
+"en": "Map is not activated yet",
+"ur": "نقشہ ابھی فعال نہیں ہے"
+},
+"رفضت خرائط Google الطلب (403). تحقق من صلاحيات مفتاح الخرائط.": {
+"en": "Google Maps rejected the request (403). Check map key permissions.",
+"ur": "Google Maps نے درخواست مسترد کر دی (403)۔ میپ کی (Key) کے اختیارات چیک کریں۔"
+},
+"تعذّر تحديد المكان [{0}]": {
+"en": "Failed to locate [{0}]",
+"ur": "مقام کا تعین نہیں کیا جا سکا [{0}]"
+},
+"تعذّر تحديد المكان [": {
+"en": "Failed to locate [",
+"ur": "مقام کا تعین نہیں کیا جا سکا ["
+},
+"^{0}\\s*[,،]\\s*{1}$": {
+"en": "^{0}\\s*[,،]\\s*{1}$",
+"ur": "^{0}\\s*[,،]\\s*{1}$"
+},
+"\\s*[,،]\\s*": {
+"en": "\\s*[,،]\\s*",
+"ur": "\\s*[,،]\\s*"
+},
+"حي {0}": {
+"en": "{0} District",
+"ur": "{0} محلہ"
+},
+"منطقة {0}": {
+"en": "{0} Region",
+"ur": "{0} علاقہ"
+},
+"منطقة": {
+"en": "Region",
+"ur": "علاقہ"
+},
+"سجّل الدخول بحساب حقيقي لإرسال الطلب": {
+"en": "Log in with an active account to submit the request",
+"ur": "درخواست بھیجنے کے لیے اصلی اکاؤنٹ سے لاگ ان کریں"
+},
+"تعذّر حفظ الطلب؛ مسودتك محفوظة، حاول مجددًا": {
+"en": "Could not save request; draft saved, please try again",
+"ur": "درخواست محفوظ نہیں ہو سکی؛ آپ کا ڈرافٹ محفوظ ہے، دوبارہ کوشش کریں"
+},
+"سجّل الدخول بحساب حقيقي لإرسال تسجيل المكتب": {
+"en": "Log in with an active account to submit office registration",
+"ur": "دفتر کی رجسٹریشن جمع کرانے کے لیے اصلی اکاؤنٹ سے لاگ ان کریں"
+},
+"تعذّر حفظ المكتب؛ بياناتك محفوظة، حاول مجددًا": {
+"en": "Could not save office; your data is saved, please try again",
+"ur": "دفتر محفوظ نہیں ہو سکا؛ آپ کا ڈیٹا محفوظ ہے، دوبارہ کوشش کریں"
+},
+"صفقة · تقرير {0} الطلبات النشطة: {1} إجمالي العروض: {2} مكاتب تنتظر المراجعة: {3} https://safqaa.lovable.app/admin/insights": {
+"en": "Safqa · Report {0} Active requests: {1} Total offers: {2} Offices pending review: {3} https://safqaa.lovable.app/admin/insights",
+"ur": "صفقہ · رپورٹ {0} فعال درخواستیں: {1} کل پیشکشیں: {2} زیر جائزہ دفاتر: {3} https://safqaa.lovable.app/admin/insights"
+},
+"صفقة · تقرير": {
+"en": "Safqa · Report",
+"ur": "صفقہ · رپورٹ"
+},
+"الطلبات النشطة:": {
+"en": "Active requests:",
+"ur": "فعال درخواستیں:"
+},
+"إجمالي العروض:": {
+"en": "Total offers:",
+"ur": "کل پیشکشیں:"
+},
+"مكاتب تنتظر المراجعة:": {
+"en": "Offices pending review:",
+"ur": "زیر جائزہ دفاتر:"
+},
+"نتيجة الإرسال غير مؤكدة؛ راجع المستلم قبل أي إعادة إرسال": {
+"en": "Delivery status unconfirmed; verify with recipient before resending",
+"ur": "بھیجنے کا نتیجہ غیر یقینی ہے؛ دوبارہ بھیجنے سے پہلے وصول کنندہ سے تصدیق کر لیں"
+},
+"حالة مكتبك": {
+"en": "Your office status",
+"ur": "آپ کے دفتر کی حیثیت"
+},
+"اطّلع على حالة التحقق والاشتراك": {
+"en": "View verification and subscription status",
+"ur": "تصدیق اور سبسکرپشن کی حیثیت دیکھیں"
+},
+"عرض جديد على {0}": {
+"en": "New offer on {0}",
+"ur": "{0} پر نئی پیشکش"
+},
+"عرض جديد على": {
+"en": "New offer on",
+"ur": "نئی پیشکش برائے"
+},
+"رقم جوال غير صالح": {
+"en": "Invalid mobile number",
+"ur": "غلط موبائل نمبر"
+},
+"تعذّر إرسال الرمز عبر واتساب": {
+"en": "Could not send code via WhatsApp",
+"ur": "واٹس ایپ کے ذریعے کوڈ نہیں بھیجا جا سکا"
+},
+"تعذّر قراءة حالة التحقق": {
+"en": "Could not retrieve verification status",
+"ur": "تصدیق کی حیثیت معلوم نہیں ہو سکی"
+},
+"رمز الدخول إلى صفقة: {0} صالح لمدة 10 دقائق. لا تشاركه مع أحد.": {
+"en": "Safqa login code: {0} valid for 10 minutes. Do not share it with anyone.",
+"ur": "صفقہ لاگ ان کوڈ: {0} جو 10 منٹ کے لیے کارآمد ہے۔ اسے کسی کے ساتھ شیئر نہ کریں۔"
+},
+"رمز الدخول إلى صفقة:": {
+"en": "Safqa login code:",
+"ur": "صفقہ لاگ ان کوڈ:"
+},
+"صالح لمدة 10 دقائق. لا تشاركه مع أحد.": {
+"en": "Valid for 10 minutes. Do not share it with anyone.",
+"ur": "10 منٹ کے لیے کارآمد ہے۔ اسے کسی کے ساتھ شیئر نہ کریں۔"
+},
+"أدخل الرمز كاملًا": {
+"en": "Enter the complete code",
+"ur": "مکمل کوڈ درج کریں"
+},
+"تعذّر حفظ محاولة التحقق": {
+"en": "Could not save verification attempt",
+"ur": "تصدیق کی کوشش محفوظ نہیں ہو سکی"
+},
+"تعذّر إتمام التحقق": {
+"en": "Could not complete verification",
+"ur": "تصدیق مکمل نہیں ہو سکی"
+},
+"تعذّر استعادة حساب الهاتف": {
+"en": "Could not retrieve phone account",
+"ur": "فون اکاؤنٹ بحال نہیں ہو سکا"
+},
+"تعذّر تأكيد حساب الهاتف": {
+"en": "Could not confirm phone account",
+"ur": "فون اکاؤنٹ کی تصدیق نہیں ہو سکی"
+},
+"تعذّر إنشاء حساب الهاتف": {
+"en": "Could not create phone account",
+"ur": "فون اکاؤنٹ نہیں بنایا جا سکا"
+},
+"تعذّر إنشاء جلسة الدخول": {
+"en": "Could not create login session",
+"ur": "لاگ ان سیشن نہیں بنایا جا سکا"
+},
+"السعودية": {
+"en": "Saudi Arabia",
+"ur": "سعودی عرب"
+},
+"مصر": {
+"en": "Egypt",
+"ur": "مصر"
+},
+"الإمارات": {
+"en": "UAE",
+"ur": "متحدہ عرب امارات"
+},
+"الكويت": {
+"en": "Kuwait",
+"ur": "کویت"
+},
+"قطر": {
+"en": "Qatar",
+"ur": "قطر"
+},
+"البحرين": {
+"en": "Bahrain",
+"ur": "بحرین"
+},
+"عُمان": {
+"en": "Oman",
+"ur": "عمان"
+},
+"الأردن": {
+"en": "Jordan",
+"ur": "اردن"
+},
+"عقارات المكتب": {
+"en": "Office properties",
+"ur": "دفتر کی جائیدادیں"
+},
+"وش العقار": {
+"en": "What property",
+"ur": "کون سی جائیداد"
+},
+"اللي تبحث عنه؟": {
+"en": "are you looking for?",
+"ur": "آپ تلاش کر رہے ہیں؟"
+},
+"وش العقار اللي تبحث عنه؟": {
+"en": "What property are you looking for?",
+"ur": "آپ کون سی جائیداد تلاش کر رہے ہیں؟"
+},
+"عرض": {
+"en": "Offer",
+"ur": "پیشکش"
+},
+"{0} | صفقة SAFQA": {
+"en": "{0} | Safqa SAFQA",
+"ur": "{0} | صفقہ SAFQA"
+},
+"| صفقة SAFQA": {
+"en": "| Safqa SAFQA",
+"ur": "| صفقہ SAFQA"
+},
+"عبدالعزيز": {
+"en": "Abdulaziz",
+"ur": "عبدالعزیز"
+},
+"حساب توضيحي · بيانات تجريبية": {
+"en": "Demo account · Sample data",
+"ur": "ڈیمو اکاؤنٹ · آزمائشی ڈیٹا"
+},
+"مكتب صفقة · بيانات تجريبية": {
+"en": "Safqa Office · Sample data",
+"ur": "صفقہ دفتر · آزمائشی ڈیٹا"
+},
+"تجربة مجانية 14 يومًا": {
+"en": "14-day free trial",
+"ur": "14 دن کا مفت ٹرائل"
+},
+"اشتراك شهر": {
+"en": "1-month subscription",
+"ur": "1 ماہ کی سبسکرپشن"
+},
+"اشتراك 3 أشهر": {
+"en": "3-month subscription",
+"ur": "3 ماہ کی سبسکرپشن"
+},
+"اشتراك 6 أشهر": {
+"en": "6-month subscription",
+"ur": "6 ماہ کی سبسکرپشن"
+},
+"اشتراك سنة": {
+"en": "1-year subscription",
+"ur": "1 سال کی سبسکرپشن"
+},
+"مدة يحددها المالك": {
+"en": "Custom duration set by owner",
+"ur": "مالک کی متعین کردہ مدت"
+},
+"أدخل عدد أيام صحيحًا": {
+"en": "Enter a valid number of days",
+"ur": "دنوں کی درست تعداد درج کریں"
+},
+"مجموع الأيام يجب أن يكون بين 1 و3650": {
+"en": "Total days must be between 1 and 3650",
+"ur": "کل دن 1 اور 3650 کے درمیان ہونے چاہئیں"
+},
+"المبلغ غير صحيح": {
+"en": "Invalid amount",
+"ur": "رقم غلط ہے"
+},
+"أدخل المبلغ المدفوع للأيام المدفوعة": {
+"en": "Enter the amount paid for the paid days",
+"ur": "ادا شدہ دنوں کے لیے ادا کی گئی رقم درج کریں"
+},
+"اختر تاريخ البداية": {
+"en": "Select start date",
+"ur": "شروع کی تاریخ منتخب کریں"
+},
+"شكوى": {
+"en": "Complaint",
+"ur": "شکایت"
+},
+"استفسار عام": {
+"en": "General inquiry",
+"ur": "عام استفسار"
+},
+"مشكلة تقنية": {
+"en": "Technical issue",
+"ur": "تکنیکی مسئلہ"
+},
+"الحساب": {
+"en": "Account",
+"ur": "اکاؤنٹ"
+},
+"المكتب والاشتراك": {
+"en": "Office and subscription",
+"ur": "دفتر اور سبسکرپشن"
+},
+"سجّل الدخول برقم جوالك أولًا لإرسال التذكرة": {
+"en": "Log in with your mobile number first to submit the ticket",
+"ur": "ٹکٹ بھیجنے کے لیے پہلے اپنے موبائل نمبر سے لاگ ان کریں"
+},
+"تعذّر إرسال التذكرة": {
+"en": "Could not submit ticket",
+"ur": "ٹکٹ نہیں بھیجی جا سکی"
+},
+"تعذّر حفظ الرد": {
+"en": "Could not save reply",
+"ur": "جواب محفوظ نہیں ہو سکا"
+},
+"تعذّر تحميل الردود": {
+"en": "Could not load replies",
+"ur": "جوابات لوڈ نہیں ہو سکے"
+},
+"التقييم متاح لصاحب التذكرة بعد الإغلاق مرة واحدة": {
+"en": "Rating is available once to the ticket creator after closing",
+"ur": "ٹکٹ بند ہونے کے بعد اس کے مالک کے لیے صرف ایک بار درجہ بندی دستیاب ہے"
+},
+"تعذّر إرسال الرسالة": {
+"en": "Could not send message",
+"ur": "پیغام نہیں بھیجا جا سکا"
+},
+"مهمة غير صالحة": {
+"en": "Invalid task",
+"ur": "غلط ٹاسک"
+},
+"للإدارة فقط": {
+"en": "Admin only",
+"ur": "صرف انتظامیہ کے لیے"
+},
+"انقطع الاتصال أثناء الإرسال؛ تحقق قبل إعادة الإرسال": {
+"en": "Connection lost while sending; check before resending",
+"ur": "بھیجتے وقت رابطہ منقطع ہو گیا؛ دوبارہ بھیجنے سے پہلے تصدیق کر لیں"
+},
+"أدخل روابط http أو https صحيحة": {
+"en": "Enter valid http or https links",
+"ur": "درست http یا https لنکس درج کریں"
+},
+"الأولوية: عاجلة": {
+"en": "Priority: Urgent",
+"ur": "ترجیح: فوری"
+},
+"الأولوية: عادية": {
+"en": "Priority: Normal",
+"ur": "ترجیح: عام"
+},
+"الموعد: {0} (توقيت السعودية)": {
+"en": "Time: {0} (Saudi time)",
+"ur": "وقت: {0} (سعودی وقت)"
+},
+"الموعد:": {
+"en": "Time:",
+"ur": "وقت:"
+},
+"(توقيت السعودية)": {
+"en": "(Saudi time)",
+"ur": "(سعودی وقت)"
+},
+"الحالة: {0}": {
+"en": "Status: {0}",
+"ur": "حالت: {0}"
+},
+"الحالة:": {
+"en": "Status:",
+"ur": "حالت:"
+},
+"رد الخادم {0}: {1}": {
+"en": "Server response {0}: {1}",
+"ur": "سرور کا جواب {0}: {1}"
+},
+"رد الخادم": {
+"en": "Server response",
+"ur": "سرور کا جواب"
+},
+"لم يُرجع الخادم رمز QR — قد يكون الرقم مربوطًا بالفعل": {
+"en": "Server did not return a QR code — the number may already be linked",
+"ur": "سرور نے QR کوڈ واپس نہیں کیا — ہو سکتا ہے نمبر پہلے سے منسلک ہو"
+},
+"تعذّر الفصل ({0}): {1}": {
+"en": "Failed to disconnect ({0}): {1}",
+"ur": "منقطع کرنے میں ناکامی ({0}): {1}"
+},
+"تعذّر الفصل (": {
+"en": "Failed to disconnect (",
+"ur": "منقطع نہیں ہو سکا ("
+},
+"غير مصرح": {
+"en": "Unauthorized",
+"ur": "غیر مجاز"
+},
+"تعذّر الوصول للخادم": {
+"en": "Cannot connect to server",
+"ur": "سرور تک رسائی ممکن نہیں"
+},
+"خادم واتساب غير مفعّل بعد": {
+"en": "WhatsApp server is not activated yet",
+"ur": "واٹس ایپ سرور ابھی فعال نہیں ہے"
+},
+"تعذّر تحميل الفريق والمهام": {
+"en": "Failed to load team and tasks",
+"ur": "ٹیم اور ٹاسکس لوڈ نہیں ہو سکے"
+},
+"تعذّر تحميل الموظفين والإرسال": {
+"en": "Failed to load staff and dispatch data",
+"ur": "عملہ اور ترسیل لوڈ نہیں ہو سکے"
+},
+"أدخل رقم جوال صحيحًا مع رمز الدولة": {
+"en": "Enter a valid mobile number with country code",
+"ur": "ملکی کوڈ کے ساتھ درست موبائل نمبر درج کریں"
+},
+"تعذّر حفظ الموظف؛ ربما الرقم مكرر": {
+"en": "Failed to save employee; number may be a duplicate",
+"ur": "ملازم محفوظ نہیں ہو سکا؛ ہو سکتا ہے نمبر پہلے سے موجود ہو"
+},
+"حدد موظفًا نشطًا وتأكد من مراجعة الإرسال السابق": {
+"en": "Select an active employee and ensure previous dispatch is reviewed",
+"ur": "ایک فعال ملازم منتخب کریں اور پچھلی ترسیل کی جانچ یقینی بنائیں"
+},
+"تعذّر حفظ المهمة": {
+"en": "Failed to save task",
+"ur": "ٹاسک محفوظ نہیں کیا جا سکا"
+},
+"سجّل الدخول بحساب حقيقي": {
+"en": "Log in with a real account",
+"ur": "اصل اکاؤنٹ سے لاگ ان کریں"
+},
+"تعذّر حفظ العضو؛ تأكد من صلاحيتك والبريد": {
+"en": "Failed to save member; check your permissions and email",
+"ur": "رکن کو محفوظ نہیں کیا جا سکا؛ اپنے اختیارات اور ای میل کی تصدیق کریں"
+},
+"تعذّر قبول الدعوة؛ يجب تأكيد البريد المرتبط بها": {
+"en": "Failed to accept invite; the associated email must be verified",
+"ur": "دعوت قبول نہیں کی جا سکی؛ منسلک ای میل کی تصدیق ضروری ہے"
+},
+"تعذّر إنشاء المهمة؛ تحقق من صلاحيتك": {
+"en": "Failed to create task; check your permissions",
+"ur": "ٹاسک بنانا ممکن نہیں ہوا؛ اپنے اختیارات چیک کریں"
+},
+"تعذّر تحديث المهمة": {
+"en": "Failed to update task",
+"ur": "ٹاسک اپ ڈیٹ نہیں ہو سکا"
+},
+"صفقة SAFQA — اطلب عقارك والعروض توصلك": {
+"en": "Safqa SAFQA — Request your property and offers come to you",
+"ur": "صفقہ SAFQA — اپنی جائیداد کی درخواست دیں اور پیشکشیں حاصل کریں"
+},
+"صفقة: منصة سعودية لطلبات العقار. اكتب ما تبحث عنه من شراء أو إيجار، واستقبل عروضًا من مكاتب عقارية معتمدة، وقارن وتواصل بأمان.": {
+"en": "Safqa: A Saudi platform for real estate requests. Post what you want to buy or rent, receive offers from licensed real estate offices, compare, and connect securely.",
+"ur": "صفقہ: رئیل اسٹیٹ کی درخواستوں کا سعودی پلیٹ فارم۔ خرید یا کرایہ کے لیے اپنی مطلوبہ جائیداد لکھیں، تصدیق شدہ رئیل اسٹیٹ دفاتر سے پیشکشیں حاصل کریں، موازنہ کریں اور محفوظ طریقے سے رابطہ کریں۔"
+},
+"قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة.": {
+"en": "Submit your property request and receive offers from licensed offices.",
+"ur": "اپنی جائیداد کی درخواست جمع کروائیں اور تصدیق شدہ دفاتر سے پیشکشیں حاصل کریں۔"
+},
+"صفقة سوق طلبات عقارية في السعودية.": {
+"en": "Safqa is a real estate request marketplace in Saudi Arabia.",
+"ur": "صفقہ سعودی عرب میں رئیل اسٹیٹ کی درخواستوں کی مارکیٹ ہے۔"
+},
+"صفقة سوق طلبات عقارية: العميل يحدد احتياجه، والمكاتب المعتمدة في نطاقه ترسل عروضها. لا نعرض إعلانات عامة، بل نوصل طلبك لمن يستطيع خدمته.": {
+"en": "Safqa is a real estate request marketplace: clients specify their needs, and licensed offices in their area send offers. We don't display public listings; we deliver your request directly to those who can fulfill it.",
+"ur": "صفقہ رئیل اسٹیٹ کی درخواستوں کی مارکیٹ ہے: صارف اپنی ضرورت بتاتا ہے، اور اس کے دائرہ کار کے تصدیق شدہ دفاتر اپنی پیشکشیں بھیجتے ہیں۔ ہم عوامی اشتہارات نہیں دکھاتے، بلکہ آپ کی درخواست ان تک پہنچاتے ہیں جو اسے پورا کر سکتے ہیں۔"
+},
+"مبادئنا": {
+"en": "Our Principles",
+"ur": "ہمارے اصول"
+},
+"• خصوصيتك أولًا: رقمك لا يظهر إلا بموافقتك.": {
+"en": "• Your privacy first: Your number is only shared with your consent.",
+"ur": "• آپ کی پرائیویسی سب سے پہلے: آپ کا نمبر صرف آپ کی رضامندی سے ظاہر ہوگا۔"
+},
+"• مكاتب معتمدة بعد التحقق من السجل والترخيص.": {
+"en": "• Certified offices verified by commercial registration and license.",
+"ur": "• کمرشل رجسٹریشن اور لائسنس کی تصدیق کے بعد مصدقہ دفاتر۔"
+},
+"• اختيار العرض يعني بدء التواصل، لا إتمام صفقة.": {
+"en": "• Selecting an offer means starting communication, not closing a deal.",
+"ur": "• پیشکش منتخب کرنے کا مطلب رابطہ شروع کرنا ہے، ڈیل مکمل کرنا نہیں۔"
+},
+"تواصل معنا": {
+"en": "Contact Us",
+"ur": "ہم سے رابطہ کریں"
+},
+"الرياض، المملكة العربية السعودية": {
+"en": "Riyadh, Saudi Arabia",
+"ur": "ریاض، سعودی عرب"
+},
+"تعديل اسمك وبريدك ورقم جوالك.": {
+"en": "Edit your name, email, and mobile number.",
+"ur": "اپنا نام، ای میل اور موبائل نمبر تبدیل کریں۔"
+},
+"أدخل اسمك": {
+"en": "Enter your name",
+"ur": "اپنا نام درج کریں"
+},
+"بريد غير صحيح": {
+"en": "Invalid email",
+"ur": "غلط ای میل"
+},
+"رقم جوال غير صحيح": {
+"en": "Invalid mobile number",
+"ur": "غلط موبائل نمبر"
+},
+"أكّد رقمك الجديد برمز التحقق": {
+"en": "Confirm your new number with the verification code",
+"ur": "تصدیقی کوڈ کے ذریعے اپنے نئے نمبر کی تصدیق کریں"
+},
+"تم الحفظ": {
+"en": "Saved",
+"ur": "محفوظ ہو گیا"
+},
+"تغيير الرقم يتطلب إعادة التحقق": {
+"en": "Changing the number requires re-verification",
+"ur": "نمبر تبدیل کرنے کے لیے دوبارہ تصدیق درکار ہے"
+},
+"بياناتك وإعداداتك والدعم.": {
+"en": "Your profile, settings, and support.",
+"ur": "آپ کی تفصیلات، ترتیبات اور سپورٹ۔"
+},
+"بياناتي": {
+"en": "My Profile",
+"ur": "میری تفصیلات"
+},
+"بيانات المكتب": {
+"en": "Office Details",
+"ur": "دفتر کی تفصیلات"
+},
+"انتهت المدة": {
+"en": "Expired",
+"ur": "مدت ختم ہو گئی"
+},
+"مفعّل": {
+"en": "Active",
+"ur": "فعال"
+},
+"يحتاج استكمالًا": {
+"en": "Needs completion",
+"ur": "مکمل کرنے کی ضرورت ہے"
+},
+"لم يكتمل التسجيل": {
+"en": "Registration incomplete",
+"ur": "رجسٹریشن نامکمل ہے"
+},
+"المدة تنتهي في": {
+"en": "Expires on",
+"ur": "مدت ختم ہوگی بتاریخ"
+},
+"المناطق التي تصلك طلباتها": {
+"en": "Areas you receive requests from",
+"ur": "وہ علاقے جن کی درخواستیں آپ کو ملتی ہیں"
+},
+"لتعديل المدة أو المناطق تواصل مع صفقة من مركز المساعدة.": {
+"en": "To modify duration or areas, contact Safqa via the Help Center.",
+"ur": "مدت یا علاقوں میں ترمیم کے لیے ہیلپ سینٹر سے صفقہ سے رابطہ کریں۔"
+},
+"معرّف حسابك": {
+"en": "Account ID",
+"ur": "آپ کا اکاؤنٹ ID"
+},
+"صفقة SAFQA • الإصدار 1.0.0": {
+"en": "Safqa SAFQA • Version 1.0.0",
+"ur": "صفقہ SAFQA • ورژن 1.0.0"
+},
+"تحكم بموافقاتك وإشعاراتك وحذف الحساب.": {
+"en": "Manage your consents, notifications, and account deletion.",
+"ur": "اپنی رضامندیوں، نوٹیفکیشنز اور اکاؤنٹ حذف کرنے کا انتظام کریں۔"
+},
+"إشعارات الهاتف تعمل داخل تطبيق صفقة على الجوال. في المتصفح تصلك الإشعارات داخل الجرس.": {
+"en": "Push notifications work inside the Safqa mobile app. In the browser, you receive notifications under the bell icon.",
+"ur": "موبائل نوٹیفکیشنز صفقہ موبائل ایپ میں کام کرتی ہیں۔ براؤزر میں نوٹیفکیشنز گھنٹی کے آئیکن میں موصول ہوتی ہیں۔"
+},
+"رفضت إذن الإشعارات. فعّله من إعدادات الجهاز ← التطبيقات ← صفقة ← الإشعارات.": {
+"en": "You denied notification permission. Enable it in Device Settings → Apps → Safqa → Notifications.",
+"ur": "آپ نے نوٹیفکیشن کی اجازت مسترد کر دی تھی۔ ڈیوائس سیٹنگز ← ایپس ← صفقہ ← نوٹیفکیشنز سے اسے فعال کریں۔"
+},
+"سجّل الدخول أولًا لتفعيل الإشعارات.": {
+"en": "Log in first to enable notifications.",
+"ur": "نوٹیفکیشنز فعال کرنے کے لیے پہلے لاگ ان کریں۔"
+},
+"تعذّر تسجيل الجهاز للإشعارات، حاول مرة أخرى.": {
+"en": "Failed to register device for notifications, please try again.",
+"ur": "نوٹیفکیشنز کے لیے ڈیوائس رجسٹر نہیں ہو سکی، دوبارہ کوشش کریں۔"
+},
+"إشعارات التطبيق": {
+"en": "App Notifications",
+"ur": "ایپ نوٹیفکیشنز"
+},
+"العروض والرسائل الجديدة": {
+"en": "New offers and messages",
+"ur": "نئی پیشکشیں اور پیغامات"
+},
+"البريد الإلكتروني": {
+"en": "Email",
+"ur": "ای میل"
+},
+"تنبيهات واتساب غير مفعّلة بعد؛ ستحتاج موافقة منفصلة عند إتاحتها": {
+"en": "WhatsApp alerts are not active yet; separate consent will be required when available",
+"ur": "واٹس ایپ الرٹس ابھی فعال نہیں ہیں؛ دستیاب ہونے پر الگ سے منظوری درکار ہوگی"
+},
+"تنبيهات واتساب": {
+"en": "WhatsApp Alerts",
+"ur": "واٹس ایپ الرٹس"
+},
+"غير مفعّلة — قيد الربط": {
+"en": "Inactive — linking in progress",
+"ur": "غیر فعال — منسلک کیا جا رہا ہے"
+},
+"رسائل تسويقية": {
+"en": "Marketing messages",
+"ur": "مارکیٹنگ پیغامات"
+},
+"مشاركة رقم الجوال": {
+"en": "Share mobile number",
+"ur": "موبائل نمبر شیئرنگ"
+},
+"منذ": {
+"en": "Since",
+"ur": "سے"
+},
+"إيقاف": {
+"en": "Stop",
+"ur": "روکیں"
+},
+"لم تشارك رقمك مع أي مكتب.": {
+"en": "You have not shared your number with any office.",
+"ur": "آپ نے اپنا نمبر کسی دفتر کے ساتھ شیئر نہیں کیا ہے۔"
+},
+"الإيقاف يمنع الظهور مستقبلًا ولا يمحو نسخة سبق أن رآها المكتب.": {
+"en": "Stopping prevents future visibility but does not erase details already viewed by the office.",
+"ur": "روکنے سے مستقبل میں نمبر نظر نہیں آئے گا لیکن دفتر کے پاس پہلے سے موجود تفصیلات حذف نہیں ہوں گی۔"
+},
+"الدخول التجريبي لا يثبت هويتك؛ سجّل الدخول بحساب حقيقي لحذفه.": {
+"en": "Demo login does not verify your identity; log in with a real account to delete it.",
+"ur": "ڈیمو لاگ ان آپ کی شناخت ثابت نہیں کرتا؛ اسے حذف کرنے کے لیے اصل اکاؤنٹ سے لاگ ان کریں۔"
+},
+"سيُحذف حسابك وطلباتك وعروضك ومحادثاتك وملفاتك نهائيًا. لا يمكن التراجع عن الحذف.": {
+"en": "Your account, requests, offers, chats, and files will be permanently deleted. This action cannot be undone.",
+"ur": "آپ کا اکاؤنٹ، درخواستیں، پیشکشیں، چیٹس اور فائلیں مستقل طور پر حذف ہو جائیں گی۔ اس عمل کو واپس نہیں لایا جا سکتا۔"
+},
+"تم حذف الحساب": {
+"en": "Account deleted",
+"ur": "اکاؤنٹ حذف کر دیا گیا"
+},
+"تعذّر حذف الحساب": {
+"en": "Failed to delete account",
+"ur": "اکاؤنٹ حذف نہیں کیا جا سکا"
+},
+"اشتراكات المكاتب وتنبيهات التجديد والباقات.": {
+"en": "Office subscriptions, renewal alerts, and packages.",
+"ur": "دفاتر کی سبسکرپشنز، تجدید کے الرٹس اور پیکجز۔"
+},
+"معلق": {
+"en": "Pending",
+"ur": "زیر التواء"
+},
+"ملغي": {
+"en": "Canceled",
+"ur": "منسوخ"
+},
+"يبدأ لاحقًا": {
+"en": "Starts later",
+"ur": "بعد میں شروع ہوگا"
+},
+"كل اشتراك تضيفه من «طلبات الاشتراك» يظهر هنا، ويصلك تنبيه إذا انتهت مدة مكتب ولم يجدد.": {
+"en": "Every subscription added from \"Subscription Requests\" appears here, and you will be notified if an office's period expires without renewal.",
+"ur": "ہر وہ سبسکرپشن جو آپ \"سبسکرپشن کی درخواستیں\" سے شامل کرتے ہیں یہاں ظاہر ہوگی، اور دفتر کی مدت تجدید کے بغیر ختم ہونے پر آپ کو الرٹ موصول ہوگا۔"
+},
+"تعذّر تحميل الاشتراكات": {
+"en": "Failed to load subscriptions",
+"ur": "سبسکرپشنز لوڈ نہیں ہو سکیں"
+},
+"انتهت ولم يجدد في": {
+"en": "Expired and not renewed on",
+"ur": "ختم ہو گئی اور تجدید نہیں ہوئی بتاریخ"
+},
+"تنتهي في": {
+"en": "Expires on",
+"ur": "ختم ہوگی بتاریخ"
+},
+"مكاتب بلا اشتراك:": {
+"en": "Offices without subscription:",
+"ur": "بغیر سبسکرپشن والے دفاتر:"
+},
+"تنتهي في شهر": {
+"en": "Expires in month",
+"ur": "مہینے میں ختم ہوتی ہے"
+},
+"شهر الانتهاء": {
+"en": "Expiry month",
+"ur": "ختم ہونے کا مہینہ"
+},
+"لا توجد اشتراكات بعد.": {
+"en": "No subscriptions yet.",
+"ur": "ابھی تک کوئی سبسکرپشن نہیں ہے۔"
+},
+"مجاني": {
+"en": "Free",
+"ur": "مفت"
+},
+"مدفوع": {
+"en": "Paid",
+"ur": "پیڈ"
+},
+"المبلغ": {
+"en": "Amount",
+"ur": "رقم"
+},
+"إلى": {
+"en": "To",
+"ur": "تک"
+},
+"{0} ريال": {
+"en": "{0} SAR",
+"ur": "{0} SAR"
+},
+"تمديد أو تعليق أو إلغاء اشتراك": {
+"en": "Extend, suspend, or cancel subscription",
+"ur": "سبسکرپشن میں توسیع، معطلی یا منسوخی"
+},
+"اختر الاشتراك": {
+"en": "Select subscription",
+"ur": "سبسکرپشن منتخب کریں"
+},
+"الإجراء": {
+"en": "Action",
+"ur": "کارروائی"
+},
+"تمديد": {
+"en": "Extend",
+"ur": "توسیع کریں"
+},
+"تعليق": {
+"en": "Suspend",
+"ur": "معطل کریں"
+},
+"استئناف": {
+"en": "Resume",
+"ur": "بحال کریں"
+},
+"تاريخ الانتهاء الجديد": {
+"en": "New expiry date",
+"ur": "ختم ہونے کی نئی تاریخ"
+},
+"السبب": {
+"en": "Reason",
+"ur": "وجہ"
+},
+"تأكيد تغيير الاشتراك؟": {
+"en": "Confirm subscription change?",
+"ur": "کیا سبسکرپشن میں تبدیلی کی تصدیق ہے؟"
+},
+"حُفظ التغيير": {
+"en": "Change saved",
+"ur": "تبدیلی محفوظ ہو گئی"
+},
+"الباقات (": {
+"en": "Packages (",
+"ur": "پیکیجز ("
+},
+"متاحة)": {
+"en": "available)",
+"ur": "دستیاب)"
+},
+"إدارة أنواع العقار والمدن والأحياء.": {
+"en": "Manage property types, cities, and neighborhoods.",
+"ur": "جائیداد کی اقسام، شہروں اور محلوں کا انتظام کریں۔"
+},
+"تعديل {0}": {
+"en": "Edit {0}",
+"ur": "{0} میں ترمیم کریں"
+},
+"العملاء الذين سجّلوا للبحث عن عقار وطلباتهم.": {
+"en": "Clients who registered to search for property and their requests.",
+"ur": "وہ کلائنٹس جنہوں نے جائیداد کی تلاش کے لیے رجسٹریشن کی اور ان کی درخواستیں۔"
+},
+"العملاء الذين دخلوا يبحثون عن عقار، الأحدث أولًا.": {
+"en": "Clients looking for property, newest first.",
+"ur": "جائیداد تلاش کرنے والے کلائنٹس، پہلے نئے شامل کردہ۔"
+},
+"طلبات المكاتب، وإدخال الأيام المجانية والمدفوعة والمبلغ ثم إضافتها للاشتراكات.": {
+"en": "Office requests, entering free and paid days and amount, then adding them to subscriptions.",
+"ur": "دفاتر کی درخواستیں، مفت اور پیڈ دنوں اور رقم کا اندراج، پھر انہیں سبسکرپشنز میں شامل کرنا۔"
+},
+"تم الاشتراك": {
+"en": "Subscribed",
+"ur": "سبسکرائب ہو گیا"
+},
+"حُفظ": {
+"en": "Saved",
+"ur": "محفوظ ہو گیا"
+},
+"بعد أن يرسل المكتب طلبه: حدد الأيام المجانية والمدفوعة والمبلغ، فيُضاف تلقائيًا إلى الاشتراكات.": {
+"en": "After the office submits its request: set free and paid days and amount, and it will be added automatically to subscriptions.",
+"ur": "دفتر کی جانب سے درخواست بھیجنے کے بعد: مفت و پیڈ دن اور رقم متعین کریں، تو یہ خودکار طور پر سبسکرپشنز میں شامل ہو جائے گا۔"
+},
+"بانتظار تحديد الاشتراك": {
+"en": "Awaiting subscription setup",
+"ur": "سبسکرپشن کے تعین کا انتظار ہے"
+},
+"تحولت إلى اشتراك": {
+"en": "Converted to subscription",
+"ur": "سبسکرپشن میں تبدیل ہو گیا"
+},
+"تعذّر تحميل الطلبات": {
+"en": "Failed to load requests",
+"ur": "درخواستیں لوڈ نہیں ہو سکیں"
+},
+"لا توجد طلبات اشتراك بعد.": {
+"en": "No subscription requests yet.",
+"ur": "ابھی تک سبسکرپشن کی کوئی درخواست نہیں ہے۔"
+},
+"حالة {0}": {
+"en": "{0} status",
+"ur": "{0} کی حالت"
+},
+"حالة": {
+"en": "Status",
+"ur": "حالت"
+},
+"متابعة {0}": {
+"en": "Follow up {0}",
+"ur": "{0} کی پیروی کریں"
+},
+"نسخة العقد": {
+"en": "Contract copy",
+"ur": "معاہدے کی کاپی"
+},
+"عقد {0}": {
+"en": "{0} contract",
+"ur": "{0} کا معاہدہ"
+},
+"عقد": {
+"en": "Contract",
+"ur": "معاہدہ"
+},
+"إضافة مدة أخرى": {
+"en": "Add another period",
+"ur": "ایک اور مدت شامل کریں"
+},
+"في الاشتراكات:": {
+"en": "In subscriptions:",
+"ur": "سبسکرپشنز میں:"
+},
+"مجاني ·": {
+"en": "Free ·",
+"ur": "مفت ·"
+},
+"مدفوع)": {
+"en": "Paid)",
+"ur": "پیڈ)"
+},
+"لوحة الإدارة": {
+"en": "Admin Dashboard",
+"ur": "ایڈمن ڈیش بورڈ"
+},
+"نظرة عامة على المنصة.": {
+"en": "Platform overview.",
+"ur": "پلیٹ فارم کا جائزہ۔"
+},
+"طلب اشتراك جديد: {0}": {
+"en": "New subscription request: {0}",
+"ur": "نئی سبسکرپشن کی درخواست: {0}"
+},
+"طلب اشتراك جديد:": {
+"en": "New subscription request:",
+"ur": "نئی سبسکرپشن کی درخواست:"
+},
+"لم يجدد: {0}": {
+"en": "Not renewed: {0}",
+"ur": "تجدید نہیں ہوئی: {0}"
+},
+"لم يجدد:": {
+"en": "Not renewed:",
+"ur": "تجدید نہیں ہوئی:"
+},
+"ينتهي قريبًا: {0}": {
+"en": "Expiring soon: {0}",
+"ur": "جلد ختم ہو رہا ہے: {0}"
+},
+"ينتهي قريبًا:": {
+"en": "Expiring soon:",
+"ur": "جلد ختم ہو رہا ہے:"
+},
+"الطلبات المعروضة تتضمن بيانات تجريبية": {
+"en": "Displayed requests include demo data",
+"ur": "دکھائی گئی درخواستوں میں آزمائشی ڈیٹا شامل ہے"
+},
+"{0} طلب اشتراك جديد": {
+"en": "{0} new subscription requests",
+"ur": "{0} نئی سبسکرپشن کی درخواستیں"
+},
+"طلب اشتراك جديد": {
+"en": "New subscription request",
+"ur": "نئی سبسکرپشن کی درخواست"
+},
+"لا توجد طلبات اشتراك جديدة": {
+"en": "No new subscription requests",
+"ur": "سبسکرپشن کی کوئی نئی درخواست نہیں ہے"
+},
+"لا توجد طلبات اشتراك جديدة أو تجديدات متأخرة": {
+"en": "No new subscription requests or overdue renewals",
+"ur": "سبسکرپشن کی کوئی نئی درخواست یا تاخیر شدہ تجدیدات نہیں ہیں"
+},
+"أحدث المستخدمين{0}": {
+"en": "Latest users{0}",
+"ur": "حالیہ صارفین{0}"
+},
+"أحدث المستخدمين": {
+"en": "Latest users",
+"ur": "حالیہ صارفین"
+},
+"({0} جديد اليوم)": {
+"en": "({0} new today)",
+"ur": "({0} آج نئے)"
+},
+"جديد اليوم)": {
+"en": "new today)",
+"ur": "آج نئے)"
+},
+"{0} طلب": {
+"en": "{0} requests",
+"ur": "{0} درخواستیں"
+},
+"لا توجد طلبات": {
+"en": "No requests",
+"ur": "کوئی درخواست نہیں ہے"
+},
+"الأرقام الحية والتقرير اليومي ورحلة المستخدمين.": {
+"en": "Live numbers, daily report, and user journey.",
+"ur": "براہ راست اعداد و شمار، روزانہ کی رپورٹ اور صارفین کا سفر۔"
+},
+"تسجيل الدخول": {
+"en": "Log in",
+"ur": "لاگ ان کریں"
+},
+"مجسمات مبانٍ ومخطط عقاري": {
+"en": "Building models and real estate master plan",
+"ur": "عمارتوں کے ماڈلز اور رئیل اسٹیٹ کا نقشہ"
+},
+"+{0} اليوم": {
+"en": "+{0} today",
+"ur": "آج +{0}"
+},
+"{0} عرض": {
+"en": "{0} offers",
+"ur": "{0} پیشکشیں"
+},
+"{0}: {1} فتح • {2} طلب • {3} عرض": {
+"en": "{0}: {1} views • {2} requests • {3} offers",
+"ur": "{0}: {1} اوپن • {2} درخواستیں • {3} پیشکشیں"
+},
+"فتح •": {
+"en": "Views •",
+"ur": "اوپن •"
+},
+"طلب •": {
+"en": "Request •",
+"ur": "درخواست •"
+},
+"اعتماد المكاتب المسجّلة بحسابات حقيقية.": {
+"en": "Verification of offices registered with real accounts.",
+"ur": "حقیقی اکاؤنٹس کے ساتھ رجسٹرڈ دفاتر کی تصدیق۔"
+},
+"تم: {0}": {
+"en": "Completed: {0}",
+"ur": "مکمل: {0}"
+},
+"تم:": {
+"en": "Completed:",
+"ur": "مکمل:"
+},
+"النطاق": {
+"en": "Scope",
+"ur": "دائرہ کار"
+},
+"رقم الحساب": {
+"en": "Account number",
+"ur": "اکاؤنٹ نمبر"
+},
+"المكاتب المسجلة ومن يرغب في التسجيل كمكتب.": {
+"en": "Registered offices and those wishing to register as an office.",
+"ur": "رجسٹرڈ دفاتر اور وہ جو بطور دفتر رجسٹر ہونا چاہتے ہیں۔"
+},
+"كل مكتب سجّل أو طلب التسجيل كمكتب، الأحدث أولًا.": {
+"en": "Every office that registered or requested registration as an office, newest first.",
+"ur": "ہر وہ دفتر جس نے رجسٹریشن کروائی یا بطور دفتر رجسٹریشن کی درخواست دی، پہلے نئے شامل کردہ۔"
+},
+"بيانات المكتب ونشاطه واشتراكه ومراجعة اعتماده.": {
+"en": "Office details, activity, subscription, and approval review.",
+"ur": "دفتر کی تفصیلات، سرگرمی، سبسکرپشن اور منظوری کا جائزہ۔"
+},
+"رسالة من فريق صفقة": {
+"en": "Message from Safqa team",
+"ur": "صفقہ ٹیم کی جانب سے پیغام"
+},
+"أُرسلت الرسالة إلى مركز المساعدة لدى المكتب": {
+"en": "Message sent to the office's help center",
+"ur": "پیغام دفتر کے ہیلپ سینٹر کو بھیج دیا گیا ہے"
+},
+"المكتب غير موجود": {
+"en": "Office not found",
+"ur": "دفتر موجود نہیں ہے"
+},
+"طلبات مطابقة": {
+"en": "Matching requests",
+"ur": "مطابق درخواستیں"
+},
+"اشتراك نشط": {
+"en": "Active subscription",
+"ur": "فعال سبسکرپشن"
+},
+"تجربة مجانية نشطة": {
+"en": "Active free trial",
+"ur": "فعال مفت ٹرائل"
+},
+"الأنواع": {
+"en": "Types",
+"ur": "اقسام"
+},
+"التواصل مع المكتب": {
+"en": "Contact office",
+"ur": "دفتر سے رابطہ کریں"
+},
+"رسالة داخل التطبيق": {
+"en": "In-app message",
+"ur": "ایپ کے اندر پیغام"
+},
+"إرسال داخل التطبيق": {
+"en": "Send in-app",
+"ur": "ایپ میں ارسال کریں"
+},
+"فتح واتساب": {
+"en": "Open WhatsApp",
+"ur": "واٹس ایپ کھولیں"
+},
+"تحديد مدة المكتب": {
+"en": "Set office duration",
+"ur": "دفتر کی مدت متعین کریں"
+},
+"بعد الاعتماد حدّد المدة؛ تظهر للمكتب في حسابه وتصله طلبات مناطقه حتى نهايتها.": {
+"en": "After approval, set the duration; it appears in the office account and they receive their area requests until it ends.",
+"ur": "منظوری کے بعد مدت کا تعین کریں؛ یہ دفتر کے اکاؤنٹ میں ظاہر ہوگی اور اختتام تک ان کے علاقے کی درخواستیں موصول ہوتی رہیں گی۔"
+},
+"البلاغات الواردة وقرارات مراجعتها.": {
+"en": "Incoming reports and review decisions.",
+"ur": "موصولہ رپورٹیں اور جائزے کے فیصلے"
+},
+"البلاغات الواردة من المستخدمين وقرارك في كل بلاغ.": {
+"en": "Incoming user reports and your decision on each report.",
+"ur": "صارفین کی موصولہ رپورٹیں اور ہر رپورٹ پر آپ کا فیصلہ۔"
+},
+"بلاغات جديدة": {
+"en": "New reports",
+"ur": "نئی رپورٹیں"
+},
+"تم الحل": {
+"en": "Resolved",
+"ur": "حل شدہ"
+},
+"تعذّر تحميل البلاغات": {
+"en": "Failed to load reports",
+"ur": "رپورٹیں لوڈ نہیں ہو سکیں"
+},
+"لا توجد بلاغات.": {
+"en": "No reports.",
+"ur": "کوئی رپورٹ نہیں ہے۔"
+},
+"فتح موضوع البلاغ": {
+"en": "Open reported item",
+"ur": "رپورٹ کا موضوع کھولیں"
+},
+"سبب القرار": {
+"en": "Decision reason",
+"ur": "فیصلے کی وجہ"
+},
+"أضف سبب القرار": {
+"en": "Add decision reason",
+"ur": "فیصلے کی وجہ شامل کریں"
+},
+"معاينة شكل التطبيق": {
+"en": "Preview app layout",
+"ur": "ایپ لے آؤٹ کا پیش منظر"
+},
+"شاهد شكل صفحات العميل والمكتب كما تظهر على الجوال.": {
+"en": "See client and office pages as they appear on mobile.",
+"ur": "کلائنٹ اور دفتر کے صفحات کو موبائل پر ظاہر ہونے والے انداز میں دیکھیں۔"
+},
+"شاشة الترحيب": {
+"en": "Welcome screen",
+"ur": "خوش آمدید اسکرین"
+},
+"رمز التحقق": {
+"en": "Verification code",
+"ur": "تصدیقی کوڈ"
+},
+"رئيسية العميل": {
+"en": "Client home",
+"ur": "کلائنٹ ہوم"
+},
+"الميزانية والمساحة": {
+"en": "Budget and area",
+"ur": "بجٹ اور رقبہ"
+},
+"مراجعة الطلب": {
+"en": "Review request",
+"ur": "درخواست کا جائزہ"
+},
+"الإبلاغ عن العرض": {
+"en": "Report offer",
+"ur": "پیشکش کی رپورٹ کریں"
+},
+"حجم الجهاز": {
+"en": "Device size",
+"ur": "ڈیوائس کا سائز"
+},
+"جوال صغير": {
+"en": "Small phone",
+"ur": "چھوٹا موبائل"
+},
+"آيفون": {
+"en": "iPhone",
+"ur": "آئی فون"
+},
+"جوال كبير": {
+"en": "Large phone",
+"ur": "بڑا موبائل"
+},
+"تابلت": {
+"en": "Tablet",
+"ur": "ٹیبلٹ"
+},
+"صفحات المعاينة": {
+"en": "Preview pages",
+"ur": "پیش منظر کے صفحات"
+},
+"مراجعة الترجمة والردود الجاهزة والإرسال والتعافي.": {
+"en": "Review translation, canned responses, dispatch, and recovery.",
+"ur": "ترجمہ، تیار شدہ جوابات، ترسیل اور ریکوری کا جائزہ۔"
+},
+"أكمل اللغات الثلاث": {
+"en": "Complete all three languages",
+"ur": "تینوں زبانیں مکمل کریں"
+},
+"أدخل رقمًا صحيحًا": {
+"en": "Enter a valid number",
+"ur": "درست نمبر درج کریں"
+},
+"حُفظت الإعدادات": {
+"en": "Settings saved",
+"ur": "ترتیبات محفوظ ہو گئیں"
+},
+"بحث العبارة": {
+"en": "Search phrase",
+"ur": "جملہ تلاش کریں"
+},
+"مراجعة عبارات الواجهة العامة فقط · لا تُجمع رسائل المستخدمين": {
+"en": "Review public UI phrases only · User messages are not collected",
+"ur": "صرف پبلک انٹرفیس کے جملوں کا جائزہ · صارفین کے پیغامات جمع نہیں کیے جاتے"
+},
+"تحتاج مراجعة أردو": {
+"en": "Needs Urdu review",
+"ur": "اردو جائزے کی ضرورت ہے"
+},
+"نص الرد بالعربية": {
+"en": "Response text in Arabic",
+"ur": "عربی میں جواب کا متن"
+},
+"نص الرد بالإنجليزية": {
+"en": "Response text in English",
+"ur": "انگریزی میں جواب کا متن"
+},
+"نص الرد بالأردو": {
+"en": "Response text in Urdu",
+"ur": "اردو میں جواب کا متن"
+},
+"اعتماد المالك للاستخدام": {
+"en": "Owner approval for use",
+"ur": "استعمال کے لیے مالک کی منظوری"
+},
+"حفظ الرد": {
+"en": "Save response",
+"ur": "جواب محفوظ کریں"
+},
+"رقم المستلم": {
+"en": "Recipient number",
+"ur": "وصول کنندہ کا نمبر"
+},
+"موعد الرياض": {
+"en": "Riyadh time",
+"ur": "ریاض کا وقت"
+},
+"وافق المستلم على التقرير": {
+"en": "Recipient approved the report",
+"ur": "وصول کنندہ نے رپورٹ منظور کر لی"
+},
+"تحقق المالك من وصول رسالة للمستلم": {
+"en": "Owner verified message delivery to recipient",
+"ur": "مالک نے وصول کنندہ تک پیغام پہنچنے کی تصدیق کی"
+},
+"تفعيل الجدولة": {
+"en": "Enable scheduling",
+"ur": "شیڈولنگ فعال کریں"
+},
+"معطل افتراضيًا · حفظ الإعداد لا يثبت وصول التقرير": {
+"en": "Disabled by default · Saving setting does not confirm report delivery",
+"ur": "پہلے سے غیر فعال · ترتیب محفوظ کرنے سے رپورٹ کی ترسیل ثابت نہیں ہوتی"
+},
+"مفعل": {
+"en": "Enabled",
+"ur": "فعال"
+},
+"معطل": {
+"en": "Disabled",
+"ur": "غیر فعال"
+},
+"إرسال غير مؤكد · لا تعاود دون مراجعة": {
+"en": "Unconfirmed delivery · Do not retry without review",
+"ur": "غیر مصدقہ ترسیل · جائزے کے بغیر دوبارہ کوشش نہ کریں"
+},
+"إرسال متعثر": {
+"en": "Delivery failed",
+"ur": "ترسیل ناکام"
+},
+"إرسال معلق": {
+"en": "Delivery pending",
+"ur": "ترسیل زیر التواء"
+},
+"محاولات": {
+"en": "Attempts",
+"ur": "کوششیں"
+},
+"قبله الخادم · الوصول غير مؤكد": {
+"en": "Accepted by server · Delivery unconfirmed",
+"ur": "سرور نے قبول کر لیا · ترسیل غیر مصدقہ ہے"
+},
+"نتيجة مبهمة تحتاج مراجعة": {
+"en": "Ambiguous result requiring review",
+"ur": "مبہم نتیجہ، جائزے کی ضرورت ہے"
+},
+"إشعارات الهاتف تحتاج جهازًا فعليًا لإثبات الوصول": {
+"en": "Push notifications require a physical device to confirm delivery",
+"ur": "پش نوٹیفکیشنز کی ترسیل کی تصدیق کے لیے اصل ڈیوائس ضروری ہے"
+},
+"إجراء التعافي": {
+"en": "Recovery procedure",
+"ur": "ریکوری کا طریقہ کار"
+},
+"نسخة احتياطية مشفرة تشمل البيانات والملفات الخاصة، دون مفاتيح داخل النسخة.": {
+"en": "Encrypted backup including data and private files, with no keys inside the backup.",
+"ur": "خفیہ کردہ بیک اپ بشمول ڈیٹا اور نجی فائلیں، بیک اپ کے اندر چابیاں شامل نہیں ہیں۔"
+},
+"استعادة في بيئة منفصلة لا تتصل بإرسال واتساب أو إشعارات الإنتاج.": {
+"en": "Restore in an isolated environment not connected to WhatsApp dispatch or production notifications.",
+"ur": "علیحدہ ماحول میں بحالی جو واٹس ایپ کی ترسیل یا پروڈکشن نوٹیفکیشنز سے منسلک نہ ہو۔"
+},
+"مقارنة أعداد السجلات والمرفقات واختبار الصلاحيات والطلب والعرض والمحادثة.": {
+"en": "Compare counts of records and attachments, and test permissions, requests, offers, and chat.",
+"ur": "ریکارڈز اور منسلکات کی تعداد کا موازنہ، اور اختیارات، درخواست، پیشکش اور چیٹ کی جانچ۔"
+},
+"تسجيل وقت الاستعادة والبيانات المفقودة وخطة العودة بعد موافقة المالك.": {
+"en": "Log restore time, missing data, and rollback plan after owner approval.",
+"ur": "بحالی کا وقت، ضائع شدہ ڈیٹا، اور مالک کی منظوری کے بعد واپسی کا منصوبہ درج کریں۔"
+},
+"اختبار الاستعادة الفعلي لم يُنفذ؛ يحتاج نسخة احتياطية وبيئة مستقلة.": {
+"en": "Actual restore test has not been performed; it requires a backup and an independent environment.",
+"ur": "بحالی کا عملی ٹیسٹ نہیں کیا گیا؛ اس کے لیے بیک اپ اور ایک آزاد ماحول درکار ہے۔"
+},
+"مراجعة المطابقة والتسليم.": {
+"en": "Review matching and delivery.",
+"ur": "مطابقت اور ترسیل کا جائزہ۔"
+},
+"اسم مجموعة الفلاتر": {
+"en": "Filter group name",
+"ur": "فلٹر گروپ کا نام"
+},
+"حُفظت الفلاتر": {
+"en": "Filters saved",
+"ur": "فلٹرز محفوظ ہو گئے"
+},
+"حفظ الفلاتر": {
+"en": "Save filters",
+"ur": "فلٹرز محفوظ کریں"
+},
+"الفلاتر المحفوظة": {
+"en": "Saved filters",
+"ur": "محفوظ کردہ فلٹرز"
+},
+"الحالة: الكل": {
+"en": "Status: All",
+"ur": "حالت: تمام"
+},
+"أرقام المالكين والمديرين.": {
+"en": "Numbers of owners and managers.",
+"ur": "مالکان اور مینیجرز کے نمبرز۔"
+},
+"شكاوى وتذاكر المستخدمين.": {
+"en": "User complaints and tickets.",
+"ur": "صارفین کی شکایات اور ٹکٹیں۔"
+},
+"موعد معالجة التذكرة": {
+"en": "Ticket processing time",
+"ur": "ٹکٹ پر کارروائی کا وقت"
+},
+"رد جاهز معتمد": {
+"en": "Approved canned response",
+"ur": "منظور شدہ تیار جواب"
+},
+"كل الحسابات المسجلة في صفقة.": {
+"en": "All registered accounts in Safqa.",
+"ur": "صفقہ میں تمام رجسٹرڈ اکاؤنٹس۔"
+},
+"ربط واتساب": {
+"en": "Link WhatsApp",
+"ur": "واٹس ایپ لنک کریں"
+},
+"ربط رقم واتساب بمسح رمز QR.": {
+"en": "Link WhatsApp number by scanning QR code.",
+"ur": "کیو آر کوڈ اسکین کر کے واٹس ایپ نمبر لنک کریں۔"
+},
+"تعذّر التحقق": {
+"en": "Verification failed",
+"ur": "تصدیق نہیں ہو سکی"
+},
+"حدث خطأ": {
+"en": "An error occurred",
+"ur": "ایک خرابی پیش آگئی"
+},
+"افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز، وامسح الرمز.": {
+"en": "Open WhatsApp → Linked Devices → Link a Device, and scan the code.",
+"ur": "WhatsApp کھولیں ← لنک شدہ ڈیوائسز ← ڈیوائس لنک کریں، اور کوڈ اسکین کریں۔"
+},
+"الدخول إلى صفقة برقم الهاتف ورمز واتساب.": {
+"en": "Sign in to Safqa with your phone number and WhatsApp code.",
+"ur": "فون نمبر اور WhatsApp کوڈ کے ذریعے صفقہ میں لاگ ان کریں۔"
+},
+"أكمل بياناتك": {
+"en": "Complete your profile",
+"ur": "اپنی تفصیلات مکمل کریں"
+},
+"أدخل اسمك ورقم جوالك لإكمال حسابك.": {
+"en": "Enter your name and mobile number to complete your account.",
+"ur": "اپنا اکاؤنٹ مکمل کرنے کے لیے اپنا نام اور موبائل نمبر درج کریں۔"
+},
+"أدخل رمز دولة صحيح مثل +966 أو +20": {
+"en": "Enter a valid country code like +966 or +20",
+"ur": "درست کنٹری کوڈ درج کریں جیسے +966 یا +20"
+},
+"خطوة واحدة: اسمك ورقم جوالك": {
+"en": "One step: your name and mobile number",
+"ur": "ایک قدم: آپ کا نام اور موبائل نمبر"
+},
+"الرمز الافتراضي للسعودية +966، ويمكنك تغييره لأي دولة.": {
+"en": "Default code for Saudi Arabia is +966, and you can change it to any country.",
+"ur": "سعودی عرب کا ڈیفالٹ کوڈ +966 ہے، اور آپ اسے کسی بھی ملک کے لیے تبدیل کر سکتے ہیں۔"
+},
+"أدخل رقم جوالك للدخول.": {
+"en": "Enter your mobile number to sign in.",
+"ur": "لاگ ان کرنے کے لیے اپنا موبائل نمبر درج کریں۔"
+},
+"أدخل رقم جوال سعودي صحيح يبدأ بـ 5 ومكوّن من 9 أرقام": {
+"en": "Enter a valid 9-digit Saudi mobile number starting with 5",
+"ur": "ایک درست 9 ہندسوں پر مشتمل سعودی موبائل نمبر درج کریں جو 5 سے شروع ہوتا ہو"
+},
+"يلزم الموافقة على الشروط والأحكام وسياسة الخصوصية": {
+"en": "You must agree to the Terms & Conditions and Privacy Policy",
+"ur": "شرائط و ضوابط اور رازداری کی پالیسی سے اتفاق کرنا لازمی ہے"
+},
+"انتظر {0} ثانية قبل طلب رمز جديد": {
+"en": "Wait {0} seconds before requesting a new code",
+"ur": "نیا کوڈ طلب کرنے سے پہلے {0} سیکنڈ انتظار کریں"
+},
+"انتظر": {
+"en": "Wait",
+"ur": "انتظار کریں"
+},
+"ثانية قبل طلب رمز جديد": {
+"en": "seconds before requesting a new code",
+"ur": "سیکنڈ نیا کوڈ طلب کرنے سے پہلے"
+},
+"تعذّر إرسال الرمز": {
+"en": "Failed to send code",
+"ur": "کوڈ بھیجنے میں ناکامی"
+},
+"سنرسل لك رمز دخول على واتساب": {
+"en": "We will send you a login code on WhatsApp",
+"ur": "ہم آپ کو WhatsApp پر لاگ ان کوڈ بھیجیں گے"
+},
+"أوافق على": {
+"en": "I agree to",
+"ur": "میں متفق ہوں"
+},
+"رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول لاحقًا، أو تابع كتجربة (بدون صلاحيات الإدارة).": {
+"en": "The WhatsApp number used to send codes is currently offline, so the code cannot be sent right now. Try again later, or continue as a demo (without admin privileges).",
+"ur": "کوڈ بھیجنے والا WhatsApp نمبر فی الحال آف لائن ہے، اس لیے ابھی کوڈ نہیں بھیجا جا سکتا۔ بعد میں کوشش کریں، یا بطور آزمائش جاری رکھیں (ایڈمن کے اختیارات کے بغیر)۔"
+},
+"إرسال الرمز عبر واتساب غير مفعّل بعد. يمكنك المتابعة كتجربة (بدون صلاحيات الإدارة).": {
+"en": "Sending codes via WhatsApp is not yet enabled. You can continue as a demo (without admin privileges).",
+"ur": "WhatsApp کے ذریعے کوڈ بھیجنا ابھی فعال نہیں ہے۔ آپ بطور آزمائش جاری رکھ سکتے ہیں (ایڈمن اختیارات کے بغیر)۔"
+},
+"متابعة تجريبية": {
+"en": "Continue Demo",
+"ur": "آزمائشی جاری رکھیں"
+},
+"إرسال الرمز على واتساب": {
+"en": "Send code via WhatsApp",
+"ur": "WhatsApp پر کوڈ بھیجیں"
+},
+"أدخل الرمز المكوّن من 6 أرقام.": {
+"en": "Enter the 6-digit code.",
+"ur": "6 ہندسوں کا کوڈ درج کریں۔"
+},
+"اطلب رمزًا جديدًا": {
+"en": "Request a new code",
+"ur": "نیا کوڈ طلب کریں"
+},
+"انتهت صلاحية الرمز، اطلب رمزًا جديدًا": {
+"en": "Code expired, request a new code",
+"ur": "کوڈ کی میعاد ختم ہو گئی ہے، نیا کوڈ طلب کریں"
+},
+"تجاوزت حد المحاولات، اطلب رمزًا جديدًا": {
+"en": "Attempts limit exceeded, request a new code",
+"ur": "کوششوں کی حد ختم ہو گئی، نیا کوڈ طلب کریں"
+},
+"الرمز غير صحيح. المحاولات المتبقية: {0}": {
+"en": "Incorrect code. Remaining attempts: {0}",
+"ur": "کوڈ غلط ہے۔ باقی کوششیں: {0}"
+},
+"الرمز غير صحيح. المحاولات المتبقية:": {
+"en": "Incorrect code. Remaining attempts:",
+"ur": "کوڈ غلط ہے۔ باقی کوششیں:"
+},
+"تعذّر تسجيل الدخول": {
+"en": "Sign in failed",
+"ur": "لاگ ان نہیں ہو سکا"
+},
+"أُرسل رمز جديد على واتساب": {
+"en": "A new code was sent to WhatsApp",
+"ur": "WhatsApp پر نیا کوڈ بھیج دیا گیا ہے"
+},
+"انتظر {0} ثانية": {
+"en": "Wait {0} seconds",
+"ur": "{0} سیکنڈ انتظار کریں"
+},
+"ثانية": {
+"en": "seconds",
+"ur": "سیکنڈ"
+},
+"رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا": {
+"en": "The WhatsApp number used to send codes is currently offline",
+"ur": "کوڈ بھیجنے والا WhatsApp نمبر فی الحال آف لائن ہے"
+},
+"إرسال الرمز عبر واتساب غير مفعّل": {
+"en": "Sending codes via WhatsApp is disabled",
+"ur": "WhatsApp کے ذریعے کوڈ بھیجنا غیر فعال ہے"
+},
+"أدخل رمز واتساب": {
+"en": "Enter WhatsApp code",
+"ur": "WhatsApp کوڈ درج کریں"
+},
+"أرسلنا رمزًا من 6 أرقام إلى واتساب على رقمك": {
+"en": "We sent a 6-digit code to WhatsApp on your number",
+"ur": "ہم نے آپ کے نمبر پر WhatsApp پر 6 ہندسوں کا کوڈ بھیجا ہے"
+},
+"الرقم {0}": {
+"en": "Number {0}",
+"ur": "نمبر {0}"
+},
+"إعادة إرسال الرمز بعد": {
+"en": "Resend code in",
+"ur": "کوڈ دوبارہ بھیجیں بعد از"
+},
+"إعادة إرسال الرمز": {
+"en": "Resend code",
+"ur": "کوڈ دوبارہ بھیجیں"
+},
+"باحث عن عقار أو ممثل مكتب عقاري.": {
+"en": "Property seeker or real-estate office representative.",
+"ur": "پراپرٹی کے متلاشی یا رئیل اسٹیٹ آفس کے نمائندے۔"
+},
+"لنتمكن من تقديم تجربة مناسبة لك": {
+"en": "So we can provide the right experience for you",
+"ur": "تاکہ ہم آپ کو مناسب تجربہ فراہم کر سکیں"
+},
+"قدّم طلبًا لعقار بمواصفاتك واستقبل العروض من المكاتب العقارية": {
+"en": "Submit a request with your property specs and receive offers from real-estate offices",
+"ur": "اپنی ترجیحات کے مطابق پراپرٹی کی درخواست جمع کریں اور رئیل اسٹیٹ دفاتر سے پیشکشیں حاصل کریں"
+},
+"استقبل طلبات الباحثين عن العقارات وقدّم عروضك المناسبة": {
+"en": "Receive requests from property seekers and submit your matching offers",
+"ur": "پراپرٹی کے متلاشیوں کی درخواستیں وصول کریں اور اپنی مناسب پیشکشیں جمع کروائیں"
+},
+"للمكاتب العقارية: اطلب التعاقد وتفعيل الاشتراك.": {
+"en": "For real-estate offices: request partnership and subscription activation.",
+"ur": "رئیل اسٹیٹ دفاتر کے لیے: معاہدہ اور سبسکرپشن ایکٹیویشن کی درخواست کریں۔"
+},
+"أدخل اسم المكتب أو الشركة": {
+"en": "Enter office or company name",
+"ur": "دفتر یا کمپنی کا نام درج کریں"
+},
+"أدخل اسم المسؤول": {
+"en": "Enter manager's name",
+"ur": "ذمہ دار شخص کا نام درج کریں"
+},
+"أدخل المدينة": {
+"en": "Enter city",
+"ur": "شہر درج کریں"
+},
+"تعذّر الإرسال. حاول مجددًا.": {
+"en": "Failed to send. Please try again.",
+"ur": "بھیجنے میں ناکامی۔ دوبارہ کوشش کریں۔"
+},
+"سيتواصل معك فريق صفقة قريبًا لإتمام التعاقد وتفعيل الاشتراك.": {
+"en": "The Safqa team will contact you soon to finalize the contract and activate your subscription.",
+"ur": "معاہدہ مکمل کرنے اور سبسکرپشن فعال کرنے کے لیے صفقہ کی ٹیم جلد آپ سے رابطہ کرے گی۔"
+},
+"للمكاتب والشركات العقارية فقط": {
+"en": "For real-estate offices and companies only",
+"ur": "صرف رئیل اسٹیٹ دفاتر اور کمپنیوں کے لیے"
+},
+"اسم المكتب / الشركة": {
+"en": "Office / Company name",
+"ur": "دفتر / کمپنی کا نام"
+},
+"ملاحظات (عدد الفروع، الاحتياج…)": {
+"en": "Notes (number of branches, requirements...)",
+"ur": "نوٹس (برانچوں کی تعداد، ضروریات...)"
+},
+"إرسال طلب التعاقد": {
+"en": "Send Contract Request",
+"ur": "معاہدے کی درخواست بھیجیں"
+},
+"إجابات عن أكثر الأسئلة شيوعًا.": {
+"en": "Answers to frequently asked questions.",
+"ur": "اکثر پوچھے جانے والے سوالات کے جوابات۔"
+},
+"ابحث في الأسئلة": {
+"en": "Search questions",
+"ur": "سوالات میں تلاش کریں"
+},
+"اطلب عقارك الجديد وتواصل مباشرة مع مكاتب مدينتك.": {
+"en": "Request your new property and connect directly with offices in your city.",
+"ur": "اپنی نئی پراپرٹی کی درخواست کریں اور اپنے شہر کے دفاتر سے براہ راست رابطہ کریں۔"
+},
+"قدّم طلبك مرة واحدة، ويصل لمكاتب مدينتك المعتمدة.": {
+"en": "Submit your request once, and it reaches certified offices in your city.",
+"ur": "اپنی درخواست ایک بار جمع کریں، اور یہ آپ کے شہر کے تصدیق شدہ دفاتر تک پہنچ جائے گی۔"
+},
+"أحدث الطلبات على صفقة": {
+"en": "Latest requests on Safqa",
+"ur": "صفقہ پر تازہ ترین درخواستیں"
+},
+"(بيانات تجريبية)": {
+"en": "(Demo data)",
+"ur": "(آزمائشی ڈیٹا)"
+},
+"طلبك النشط": {
+"en": "Your active request",
+"ur": "آپ کی فعال درخواست"
+},
+"لا يوجد طلب نشط": {
+"en": "No active requests",
+"ur": "کوئی فعال درخواست نہیں ہے"
+},
+"قدّم طلبك الأول وستتواصل معك مكاتب مدينتك": {
+"en": "Submit your first request and offices in your city will contact you",
+"ur": "اپنی پہلی درخواست جمع کریں اور آپ کے شہر کے دفاتر آپ سے رابطہ کریں گے"
+},
+"طلب جديد": {
+"en": "New Request",
+"ur": "نئی درخواست"
+},
+"هل تمثّل مكتبًا عقاريًا؟": {
+"en": "Do you represent a real-estate office?",
+"ur": "کیا آپ رئیل اسٹیٹ آفس کے نمائندے ہیں؟"
+},
+"انضم كشريك واستقبل طلبات مدينتك على واتساب وداخل التطبيق": {
+"en": "Join as a partner and receive requests for your city on WhatsApp and in-app",
+"ur": "بطور پارٹنر شامل ہوں اور WhatsApp اور ایپ میں اپنے شہر کی درخواستیں وصول کریں"
+},
+"صفقة: قدّم طلبك العقاري واستقبل عروضًا من مكاتب معتمدة في السعودية.": {
+"en": "Safqa: Submit your property request and receive offers from certified offices in Saudi Arabia.",
+"ur": "صفقہ: اپنی پراپرٹی کی درخواست جمع کروائیں اور سعودی عرب کے تصدیق شدہ دفاتر سے پیشکشیں حاصل کریں۔"
+},
+"الشروط والأحكام وسياسة الخصوصية.": {
+"en": "Terms & Conditions and Privacy Policy.",
+"ur": "شرائط و ضوابط اور رازداری کی پالیسی۔"
+},
+"صفقة منصة وساطة تقنية لنقل طلبات العقار إلى مكاتب معتمدة، ولا تكون طرفًا في أي عقد بيع أو إيجار.": {
+"en": "Safqa is a technical brokerage platform connecting property requests to certified offices, and is not a party to any sale or lease agreement.",
+"ur": "صفقہ ایک تکنیکی بروکریج پلیٹ فارم ہے جو پراپرٹی کی درخواستوں کو تصدیق شدہ دفاتر تک پہنچاتا ہے، اور یہ فروخت یا کرایہ کے کسی معاہدے کا فریق نہیں ہوتا ہے۔"
+},
+"يلتزم المكتب بصحة بياناته وتراخيصه ودقة عروضه.": {
+"en": "The office is committed to the validity of its data, licenses, and accuracy of its offers.",
+"ur": "دفتر اپنے ڈیٹا، لائسنسوں کی درستگی اور اپنی پیشکشوں کی صداقت کا پابند ہے۔"
+},
+"يُمنع نشر معلومات مضللة أو إساءة استخدام المحادثات.": {
+"en": "Posting misleading information or misusing chats is prohibited.",
+"ur": "گمراہ کن معلومات پوسٹ کرنا یا بات چیت کا غلط استعمال ممنوع ہے۔"
+},
+"المكاتب فقط تدفع الاشتراك وفق الباقة المتفق عليها. الدفع داخل التطبيق غير مفعّل، والعميل يستخدم الخدمة مجانًا.": {
+"en": "Only offices pay subscriptions according to the agreed package. In-app payment is disabled, and clients use the service for free.",
+"ur": "صرف دفاتر طے شدہ پیکیج کے مطابق سبسکرپشن ادا کرتے ہیں۔ ایپ کے اندر ادائیگی غیر فعال ہے، اور کلائنٹ یہ سروس مفت استعمال کرتا ہے۔"
+},
+"يمكن إرسال شكوى أو استفسار من صفحة الدعم. اختيار عرض لا يمثل إتمام معاملة أو ضمانًا للعقار.": {
+"en": "A complaint or inquiry can be submitted via the support page. Selecting an offer does not represent a completed transaction or a property guarantee.",
+"ur": "سپورٹ پیج سے شکایت یا پوچھ گچھ بھیجی جا سکتی ہے۔ کسی پیشکش کا انتخاب لین دین کی تکمیل یا جائیداد کی ضمانت کی نمائندگی نہیں کرتا۔"
+},
+"رقم الجوال، تفاصيل الطلب، المحادثات.": {
+"en": "Mobile number, request details, chats.",
+"ur": "موبائل نمبر، درخواست کی تفصیلات، چیٹس۔"
+},
+"لا يظهر رقمك لأي مكتب إلا بموافقة صريحة لكل مكتب، وتُسجّل الموافقة مع وقتها.": {
+"en": "Your number is not shown to any office without explicit consent for each office, and consent is recorded with its timestamp.",
+"ur": "آپ کا نمبر کسی بھی دفتر کو اس کی واضح منظوری کے بغیر ظاہر نہیں کیا جاتا، اور منظوری کو وقت کے ساتھ ریکارڈ کیا جاتا ہے۔"
+},
+"يمكنك إيقاف المشاركة أو حذف حسابك من إعدادات الخصوصية.": {
+"en": "You can stop sharing or delete your account from privacy settings.",
+"ur": "آپ رازداری کی ترتیبات سے شیئرنگ روک سکتے ہیں یا اپنا اکاؤنٹ حذف کر سکتے ہیں۔"
+},
+"المرفقات خاصة؛ الوصول إليها يخضع لصلاحيات الطلب أو المحادثة وروابط مؤقتة.": {
+"en": "Attachments are private; access is subject to request or chat permissions and temporary links.",
+"ur": "منسلکات نجی ہیں؛ ان تک رسائی درخواست یا چیٹ کے اختیارات اور عارضی لنکس کے تحت ہے۔"
+},
+"نرصد زيارات الصفحات والنشاط لتحسين الخدمة فقط عند الموافقة على التحليلات الاختيارية. يمكنك سحب الموافقة أدناه.": {
+"en": "We monitor page visits and activity to improve the service only when you agree to optional analytics. You can withdraw consent below.",
+"ur": "ہم سروس کو بہتر بنانے کے لیے پیج کے دوروں اور سرگرمی کی نگرانی صرف اختیاری اینالیٹکس کی رضامندی کی صورت میں کرتے ہیں۔ آپ نیچے رضامندی واپس لے سکتے ہیں۔"
+},
+"يُستخدم لحفظ تسجيل الدخول واللغة والمظهر والمسودات.": {
+"en": "Used to save login session, language, theme, and drafts.",
+"ur": "لاگ ان، زبان، تھیم اور ڈرافٹس کو محفوظ کرنے کے لیے استعمال ہوتا ہے۔"
+},
+"محادثة": {
+"en": "Chat",
+"ur": "بات چیت"
+},
+"محادثة مرتبطة بطلبك.": {
+"en": "Chat linked to your request.",
+"ur": "آپ کی درخواست سے منسلک بات چیت۔"
+},
+"المحادثة غير متاحة": {
+"en": "Chat unavailable",
+"ur": "چیٹ دستیاب نہیں ہے"
+},
+"بخصوص الطلب": {
+"en": "Regarding request",
+"ur": "درخواست کے حوالے سے"
+},
+"ابدأ بالتعريف بمكتبك وما لديك مما يناسب الطلب. يصل إشعار لصاحب الطلب، ويظهر رقمه لك فقط إذا شاركه.": {
+"en": "Start by introducing your office and what matches this request. The requester will be notified, and their number will only appear if they share it.",
+"ur": "اپنے دفتر کا تعارف کرائیں اور بتائیں کہ اس درخواست کے مطابق کیا دستیاب ہے۔ سائل کو اطلاع موصول ہوگی، اور اس کا نمبر صرف تب نظر آئے گا جب وہ شیئر کرے گا۔"
+},
+"لا توجد رسائل بعد.": {
+"en": "No messages yet.",
+"ur": "ابھی تک کوئی پیغام نہیں ہے۔"
+},
+"عرض مناسب لطلبك": {
+"en": "Offer matching your request",
+"ur": "آپ کی درخواست کے مطابق پیشکش"
+},
+"رقمك مُشارك مع هذا المكتب": {
+"en": "Your number is shared with this office",
+"ur": "آپ کا نمبر اس دفتر کے ساتھ شیئر کیا گیا ہے"
+},
+"اضغط لإيقاف المشاركة المستقبلية": {
+"en": "Tap to stop future sharing",
+"ur": "مستقبل میں شیئرنگ روکنے کے لیے دبائیں"
+},
+"اختياري وبموافقتك لتسهيل التنسيق": {
+"en": "Optional, with your consent to ease coordination",
+"ur": "رابطے کو آسان بنانے کے لیے آپ کی رضامندی کے ساتھ اختیاری"
+},
+"اكتب رسالتك...": {
+"en": "Type your message...",
+"ur": "اپنا پیغام لکھیں..."
+},
+"إيقاف مشاركة الرقم": {
+"en": "Stop sharing number",
+"ur": "نمبر کی شیئرنگ روکیں"
+},
+"شاركت رقمك مع": {
+"en": "You shared your number with",
+"ur": "آپ نے اپنا نمبر شیئر کیا بذریعہ"
+},
+"في هذه المحادثة. إيقاف المشاركة يسجّل رغبتك، لكنه لا يمحو الرسالة التي وصلت للمكتب.": {
+"en": "in this chat. Stopping sharing saves your preference, but doesn't erase the message already sent to the office.",
+"ur": "اس چیٹ میں۔ شیئرنگ روکنے سے آپ کی ترجیح محفوظ ہو جائے گی، لیکن دفتر کو پہنچ چکا پیغام حذف نہیں ہوگا۔"
+},
+"تم إيقاف المشاركة": {
+"en": "Sharing stopped",
+"ur": "شیئرنگ روک دی گئی"
+},
+"إيقاف المشاركة": {
+"en": "Stop sharing",
+"ur": "شیئرنگ روکیں"
+},
+"سيظهر رقمك": {
+"en": "Your number will appear",
+"ur": "آپ کا نمبر ظاہر ہوگا"
+},
+"لـ": {
+"en": "to",
+"ur": "برائے"
+},
+"فقط.": {
+"en": "only.",
+"ur": "صرف۔"
+},
+"يُرسل رقمك في هذه المحادثة ليتواصل معك المكتب مباشرة عبر الاتصال أو واتساب.": {
+"en": "Your number is sent in this chat so the office can contact you directly via call or WhatsApp.",
+"ur": "آپ کا نمبر اس چیٹ میں بھیجا جائے گا تاکہ دفتر کال یا واٹس ایپ پر آپ سے براہِ راست رابطہ کر سکے۔"
+},
+"رقم جوالي للتواصل: {0}": {
+"en": "My contact number: {0}",
+"ur": "رابطے کے لیے میرا موبائل نمبر: {0}"
+},
+"رقم جوالي للتواصل:": {
+"en": "My contact number:",
+"ur": "رابطے کے لیے میرا موبائل نمبر:"
+},
+"أُرسل رقمك إلى المكتب في المحادثة": {
+"en": "Your number was sent to the office in the chat",
+"ur": "چیٹ میں آپ کا نمبر دفتر کو بھیج دیا گیا ہے"
+},
+"أوافق على مشاركة رقمي": {
+"en": "I agree to share my number",
+"ur": "میں اپنا نمبر شیئر کرنے پر راضی ہوں"
+},
+"محادثاتك مع المكاتب العقارية.": {
+"en": "Your chats with real estate offices.",
+"ur": "رئیل اسٹیٹ دفاتر کے ساتھ آپ کی چیٹس۔"
+},
+"محادثاتك مع العملاء": {
+"en": "Your chats with clients",
+"ur": "گاہکوں کے ساتھ آپ کی چیٹس"
+},
+"محادثاتك مع المكاتب العقارية": {
+"en": "Your chats with real estate offices",
+"ur": "رئیل اسٹیٹ دفاتر کے ساتھ آپ کی چیٹس"
+},
+"تبدأ المحادثة عند تواصلك مع مكتب بخصوص عرض": {
+"en": "Chat starts when you contact an office regarding an offer",
+"ur": "کسی پیشکش کے سلسلے میں دفتر سے رابطہ کرنے پر چیٹ شروع ہوتی ہے"
+},
+"عميل • {0}": {
+"en": "Client • {0}",
+"ur": "گاہک • {0}"
+},
+"عميل •": {
+"en": "Client •",
+"ur": "گاہک •"
+},
+"ابدأ المحادثة": {
+"en": "Start chat",
+"ur": "چیٹ شروع کریں"
+},
+"{0} غير مقروءة": {
+"en": "{0} unread",
+"ur": "{0} ان پڑھ"
+},
+"غير مقروءة": {
+"en": "Unread",
+"ur": "ان پڑھ"
+},
+"آخر التحديثات على طلباتك.": {
+"en": "Latest updates on your requests.",
+"ur": "آپ کی درخواستوں پر تازہ ترین اپڈیٹس۔"
+},
+"تفاصيل العرض المقدم من المكتب.": {
+"en": "Details of the offer submitted by the office.",
+"ur": "دفتر کی طرف سے پیش کردہ آفر کی تفصیلات۔"
+},
+"العرض غير متاح": {
+"en": "Offer unavailable",
+"ur": "پیشکش دستیاب نہیں ہے"
+},
+"ربما سحبه المكتب": {
+"en": "The office may have withdrawn it",
+"ur": "شاید دفتر نے اسے واپس لے لیا ہے"
+},
+"إزالة من المفضلة": {
+"en": "Remove from favorites",
+"ur": "پسندیدہ سے ہٹائیں"
+},
+"إضافة للمفضلة": {
+"en": "Add to favorites",
+"ur": "پسندیدہ میں شامل کریں"
+},
+"عرض الصور بملء الشاشة": {
+"en": "View photos in full screen",
+"ur": "تصاویر فل اسکرین میں دیکھیں"
+},
+"الصور توضيحية وليست توثيقًا لهذا العقار.": {
+"en": "Photos are illustrative and not documentation of this property.",
+"ur": "تصاویر صرف وضاحتی ہیں، اس جائیداد کی تصدیقی دستاویز نہیں۔"
+},
+"أبرز المزايا": {
+"en": "Key features",
+"ur": "نمایاں خصوصیات"
+},
+"مكتب معتمد في مدينة": {
+"en": "Certified office in",
+"ur": "شہر میں تصدیق شدہ دفتر"
+},
+"الموقع التقريبي": {
+"en": "Approximate location",
+"ur": "تخمینی مقام"
+},
+"يُحدد الموقع الدقيق مع المكتب": {
+"en": "Exact location is determined with the office",
+"ur": "درست مقام کا تعین دفتر کے ساتھ مل کر کیا جاتا ہے"
+},
+"معرض الصور": {
+"en": "Photo gallery",
+"ur": "تصویروں کی گیلری"
+},
+"بلاغ عن عرض": {
+"en": "Report an offer",
+"ur": "پیشکش کی شکایت کریں"
+},
+"أرسل بلاغًا للمراجعة.": {
+"en": "Submit a report for review.",
+"ur": "جائزے کے لیے رپورٹ بھیجیں۔"
+},
+"معلومات مضللة أو غير صحيحة": {
+"en": "Misleading or incorrect information",
+"ur": "گمراہ کن یا غلط معلومات"
+},
+"العقار غير متاح": {
+"en": "Property unavailable",
+"ur": "جائیداد دستیاب نہیں ہے"
+},
+"سعر مختلف عن المعلن": {
+"en": "Price differs from listed",
+"ur": "قیمت مشتہر شدہ سے مختلف ہے"
+},
+"سلوك غير لائق": {
+"en": "Inappropriate behavior",
+"ur": "نامناسب رویہ"
+},
+"أخرى": {
+"en": "Other",
+"ur": "دیگر"
+},
+"يراجع فريق صفقة البلاغات بسرية، ولن يعرف المكتب هويتك.": {
+"en": "The Safqa team reviews reports confidentially; the office will not know your identity.",
+"ur": "صفقہ کی ٹیم رپورٹس کا صیغہ راز میں جائزہ لیتی ہے، اور دفتر کو آپ کی شناخت کا علم نہیں ہوگا۔"
+},
+"بيانات تجريبية · لم يُرسل بلاغ حقيقي": {
+"en": "Demo data · No real report sent",
+"ur": "آزمائشی ڈیٹا · کوئی حقیقی رپورٹ نہیں بھیجی گئی"
+},
+"تم حفظ البلاغ للمراجعة": {
+"en": "Report saved for review",
+"ur": "رپورٹ جائزے کے لیے محفوظ کر لی گئی"
+},
+"تعذّر إرسال البلاغ": {
+"en": "Could not send report",
+"ur": "رپورٹ بھیجی نہیں جا سکی"
+},
+"إرسال البلاغ": {
+"en": "Submit report",
+"ur": "رپورٹ بھیجیں"
+},
+"طلب {0}": {
+"en": "Request {0}",
+"ur": "درخواست {0}"
+},
+"تفاصيل طلب العميل.": {
+"en": "Client request details.",
+"ur": "گاہک کی درخواست کی تفصیلات۔"
+},
+"الطلب غير متاح لمكتبك": {
+"en": "Request unavailable for your office",
+"ur": "درخواست آپ کے دفتر کے لیے دستیاب نہیں ہے"
+},
+"قد يكون خارج نطاق خدمتك أو مغلقًا.": {
+"en": "It may be outside your service area or closed.",
+"ur": "یہ آپ کے دائرہ کار سے باہر یا بند ہو سکتی ہے۔"
+},
+"هوية العميل ورقمه محميان حتى يوافق على المشاركة.": {
+"en": "Client's identity and number are protected until they agree to share.",
+"ur": "گاہک کی شناخت اور نمبر محفوظ ہیں جب تک وہ شیئر کرنے پر راضی نہ ہوں۔"
+},
+"طلبات العملاء المطابقة لنطاق خدمتك.": {
+"en": "Client requests matching your service area.",
+"ur": "آپ کے سروس ایریا سے مطابقت رکھنے والی گاہکوں کی درخواستیں۔"
+},
+"طلبات عقارية من الباحثين في نطاق عملك": {
+"en": "Property requests from seekers in your coverage area",
+"ur": "آپ کے دائرہ کار میں متلاشیوں کی جانب سے رئیل اسٹیٹ کی درخواستیں"
+},
+"محادثاتي مع أصحاب الطلبات": {
+"en": "My chats with requesters",
+"ur": "درخواست گزاروں کے ساتھ میری چیٹس"
+},
+"جديدة ({0})": {
+"en": "New ({0})",
+"ur": "نئی ({0})"
+},
+"جديدة (": {
+"en": "New (",
+"ur": "نئی ("
+},
+"محفوظة ({0})": {
+"en": "Saved ({0})",
+"ur": "محفوظ شدہ ({0})"
+},
+"محفوظة (": {
+"en": "Saved (",
+"ur": "محفوظ شدہ ("
+},
+"إلغاء الحفظ": {
+"en": "Unsave",
+"ur": "محفوظ منسوخ کریں"
+},
+"حفظ الطلب": {
+"en": "Save request",
+"ur": "درخواست محفوظ کریں"
+},
+"انتهت الفترة التجريبية؛ لا تصلك طلبات جديدة.": {
+"en": "Trial period ended; you won't receive new requests.",
+"ur": "آزمائشی مدت ختم ہو گئی؛ اب نئی درخواستیں موصول نہیں ہوں گی۔"
+},
+"جرّب توسيع نطاق الخدمة أو إزالة الفلاتر": {
+"en": "Try expanding your service area or removing filters",
+"ur": "سروس ایریا وسیع کرنے یا فلٹرز ہٹانے کی کوشش کریں"
+},
+"المنطقة والمدن التي يخدمها مكتبك.": {
+"en": "Region and cities served by your office.",
+"ur": "علاقہ اور وہ شہر جن میں آپ کا دفتر خدمات فراہم کرتا ہے۔"
+},
+"تعذّر إرسال المكتب": {
+"en": "Could not submit office details",
+"ur": "دفتر کی تفصیلات بھیجی نہیں جا سکیں"
+},
+"حفظ النطاق": {
+"en": "Save area",
+"ur": "دائرہ کار محفوظ کریں"
+},
+"إرسال للمراجعة": {
+"en": "Submit for review",
+"ur": "جائزے کے لیے بھیجیں"
+},
+"بيانات المكتب ورخصة فال والموقع لإرسال طلب التعاقد.": {
+"en": "Office details, FAL license, and location to submit contract request.",
+"ur": "معاہدے کی درخواست بھیجنے کے لیے دفتر کی تفصیلات، FAL license اور مقام۔"
+},
+"سجّل الدخول بحساب حقيقي لرفع المستندات": {
+"en": "Log in with a real account to upload documents",
+"ur": "دستاویزات اپلوڈ کرنے کے لیے اصل اکاؤنٹ سے لاگ ان کریں"
+},
+"تم الرفع": {
+"en": "Uploaded",
+"ur": "اپلوڈ ہو گیا"
+},
+"استبدال": {
+"en": "Replace",
+"ur": "تبدیل کریں"
+},
+"رفع": {
+"en": "Upload",
+"ur": "اپ لوڈ کریں"
+},
+"أدخل اسم المكتب": {
+"en": "Enter office name",
+"ur": "دفتر کا نام درج کریں"
+},
+"رقم رخصة فال 10 أرقام": {
+"en": "FAL license number is 10 digits",
+"ur": "FAL license نمبر 10 ہندسوں پر مشتمل ہے"
+},
+"أدخل رقم واتساب صحيح لاستقبال الطلبات": {
+"en": "Enter a valid WhatsApp number to receive requests",
+"ur": "درخواستیں موصول کرنے کے لیے درست واٹس ایپ نمبر درج کریں"
+},
+"ارفع صورة رخصة فال": {
+"en": "Upload FAL license photo",
+"ur": "FAL license کی تصویر اپ لوڈ کریں"
+},
+"ارفع صورتك أو شعار المكتب": {
+"en": "Upload your photo or office logo",
+"ur": "اپنی تصویر یا دفتر کا لوگو اپ لوڈ کریں"
+},
+"تعذّر إرسال الطلب": {
+"en": "Failed to submit request",
+"ur": "درخواست بھیجنے میں ناکامی ہوئی"
+},
+"املأ بياناتك وارفع رخصة فال، وسيراجعها فريق صفقة ويتواصل معك على رقمك.": {
+"en": "Fill in your details and upload your FAL license; the Safqa team will review them and contact your number.",
+"ur": "اپنی تفصیلات درج کریں اور FAL license اپ لوڈ کریں، صفقہ کی ٹیم جائزہ لے کر آپ کے نمبر پر رابطہ کرے گی۔"
+},
+"اسمك": {
+"en": "Your name",
+"ur": "آپ کا نام"
+},
+"رخصة الوساطة العقارية من الهيئة العامة للعقار": {
+"en": "Real estate brokerage license from the General Real Estate Authority",
+"ur": "جنرل اتھارٹی فار رئیل اسٹیٹ سے رئیل اسٹیٹ بروکریج کا لائسنس"
+},
+"تصلك عليه الطلبات الجديدة في منطقتك": {
+"en": "You will receive new requests in your area on it",
+"ur": "آپ کو اس پر اپنے علاقے کی نئی درخواستیں موصول ہوں گی"
+},
+"صورة رخصة فال": {
+"en": "FAL license image",
+"ur": "FAL license کی تصویر"
+},
+"PDF أو صورة، حتى 10 ميجابايت": {
+"en": "PDF or image, up to 10 MB",
+"ur": "PDF یا تصویر، 10 MB تک"
+},
+"صورتك أو شعار المكتب": {
+"en": "Your photo or office logo",
+"ur": "آپ کی تصویر یا دفتر کا لوگو"
+},
+"صورة واضحة، حتى 10 ميجابايت": {
+"en": "Clear image, up to 10 MB",
+"ur": "واضح تصویر، 10 MB تک"
+},
+"تطّلع إدارة صفقة وحدها على هذه الملفات.": {
+"en": "Only Safqa administration can view these files.",
+"ur": "صرف صفقہ کی انتظامیہ ان فائلز کو دیکھ سکتی ہے۔"
+},
+"{0}، {1}، المملكة العربية السعودية": {
+"en": "{0}, {1}, Saudi Arabia",
+"ur": "{0}، {1}، سعودی عرب"
+},
+"، المملكة العربية السعودية": {
+"en": ", Saudi Arabia",
+"ur": "، سعودی عرب"
+},
+"منطقة {0}، المملكة العربية السعودية": {
+"en": "{0} Region, Saudi Arabia",
+"ur": "علاقہ {0}، سعودی عرب"
+},
+"رفع الطلب": {
+"en": "Submit request",
+"ur": "درخواست جمع کرائیں"
+},
+"شكرًا لتعاقدك مع صفقة": {
+"en": "Thank you for partnering with Safqa",
+"ur": "صفقہ کے ساتھ معاہدہ کرنے کا شکریہ"
+},
+"وصل طلب تعاقد مكتبك وسيتواصل معك فريق صفقة.": {
+"en": "Your office partnership request has been received, and the Safqa team will contact you.",
+"ur": "آپ کے دفتر کی معاہدے کی درخواست موصول ہو گئی ہے اور صفقہ ٹیم آپ سے رابطہ کرے گی۔"
+},
+"أكمل بيانات المكتب لإرسال طلب التعاقد.": {
+"en": "Complete the office details to send the partnership request.",
+"ur": "معاہدے کی درخواست بھیجنے کے لیے دفتر کی تفصیلات مکمل کریں۔"
+},
+"شكرًا لك!": {
+"en": "Thank you!",
+"ur": "شکریہ!"
+},
+"وصلنا طلب تعاقد مكتبك. سيراجع فريق صفقة بياناتك ويتواصل معك قريبًا على رقمك عبر التطبيق أو واتساب.": {
+"en": "We received your office partnership request. The Safqa team will review your details and contact you soon via the app or WhatsApp.",
+"ur": "ہمیں آپ کے دفتر کی معاہدے کی درخواست موصول ہو گئی ہے۔ صفقہ ٹیم آپ کی تفصیلات کا جائزہ لے کر جلد ایپ یا واٹس ایپ پر آپ سے رابطہ کرے گی۔"
+},
+"نحتاج بعض البيانات": {
+"en": "We need some details",
+"ur": "ہمیں کچھ معلومات درکار ہیں"
+},
+"طلب فريق صفقة استكمال بعض البيانات أو الملفات.": {
+"en": "The Safqa team requested completion of some details or files.",
+"ur": "صفقہ ٹیم نے کچھ معلومات یا فائلیں مکمل کرنے کی درخواست کی ہے۔"
+},
+"لم يُقبل الطلب": {
+"en": "Request not accepted",
+"ur": "درخواست قبول نہیں کی گئی"
+},
+"لم يُعتمد المكتب. تواصل معنا من مركز المساعدة.": {
+"en": "The office was not approved. Contact us via the help center.",
+"ur": "دفتر کی منظوری نہیں ہوئی۔ ہیلپ سینٹر کے ذریعے ہم سے رابطہ کریں۔"
+},
+"تم تفعيل مكتبك": {
+"en": "Your office has been activated",
+"ur": "آپ کا دفتر فعال کر دیا گیا ہے"
+},
+"فُتح حساب مكتبك، وتصلك طلبات منطقتك الآن.": {
+"en": "Your office account is open, and you are now receiving requests from your area.",
+"ur": "آپ کے دفتر کا اکاؤنٹ کھول دیا گیا ہے، اور اب آپ کو اپنے علاقے کی درخواستیں موصول ہو رہی ہیں۔"
+},
+"الحساب موقوف": {
+"en": "Account suspended",
+"ur": "اکاؤنٹ معطل ہے"
+},
+"تم إيقاف الحساب مؤقتًا. تواصل معنا من مركز المساعدة.": {
+"en": "Account temporarily suspended. Contact us via the help center.",
+"ur": "اکاؤنٹ عارضی طور پر معطل کر دیا گیا ہے۔ ہیلپ سینٹر کے ذریعے ہم سے رابطہ کریں۔"
+},
+"رقم الدخول": {
+"en": "Access number",
+"ur": "رسائی نمبر"
+},
+"تنتهي المدة في": {
+"en": "Expires on",
+"ur": "مدت ختم ہونے کی تاریخ"
+},
+"إصدار تجريبي: لا يوجد فريق مراجعة متصل بعد. يمكنك محاكاة قرار الإدارة لتجربة رحلة المكتب.": {
+"en": "Beta version: No review team online yet. You can simulate the admin decision to test the office journey.",
+"ur": "آزمائشی ورژن: ابھی کوئی جائزہ ٹیم آن لائن نہیں ہے۔ آپ دفتر کے تجربے کو جانچنے کے لیے انتظامیہ کے فیصلے کی نقل کر سکتے ہیں۔"
+},
+"محاكاة الاعتماد (تجريبي)": {
+"en": "Simulate approval (Demo)",
+"ur": "منظوری کی نقالی (آزمائشی)"
+},
+"صفحة المكتب": {
+"en": "Office page",
+"ur": "دفتر کا صفحہ"
+},
+"تعرّف على المكتب العقاري.": {
+"en": "Learn more about the real estate office.",
+"ur": "رئیل اسٹیٹ دفتر کے بارے میں جانیں۔"
+},
+"مكتب معتمد من صفقة": {
+"en": "Safqa certified office",
+"ur": "صفقہ سے تصدیق شدہ دفتر"
+},
+"غير معتمد": {
+"en": "Unverified",
+"ur": "غیر تصدیق شدہ"
+},
+"في صفقة منذ": {
+"en": "On Safqa since",
+"ur": "صفقہ پر رکنیت از"
+},
+"عنوان المكتب": {
+"en": "Office address",
+"ur": "دفتر کا پتہ"
+},
+"لا تُعرض مستندات التحقق في الصفحة العامة.": {
+"en": "Verification documents are not shown on the public page.",
+"ur": "تصدیقی دستاویزات عوامی صفحے پر ظاہر نہیں کی جاتیں۔"
+},
+"قدّم طلبًا ليصلك عرض": {
+"en": "Submit a request to receive an offer",
+"ur": "پیشکش حاصل کرنے کے لیے درخواست دیں"
+},
+"بلاغ عن المكتب": {
+"en": "Report office",
+"ur": "دفتر کی شکایت کریں"
+},
+"انضم كمكتب عقاري": {
+"en": "Join as a real estate office",
+"ur": "بطور رئیل اسٹیٹ دفتر شامل ہوں"
+},
+"تعاقد مع صفقة واستقبل طلبات العقار في منطقتك على جوالك.": {
+"en": "Partner with Safqa and receive real estate requests in your area on your mobile.",
+"ur": "صفقہ کے ساتھ معاہدہ کریں اور اپنے موبائل پر اپنے علاقے کی پراپرٹی کی درخواستیں حاصل کریں۔"
+},
+"طلبات حقيقية في منطقتك": {
+"en": "Real requests in your area",
+"ur": "آپ کے علاقے میں حقیقی درخواستیں"
+},
+"كل طلب عقار جديد في المناطق التي تخدمها يصلك بكل تفاصيله": {
+"en": "Every new property request in your service areas reaches you with full details",
+"ur": "آپ کے کوریج والے علاقوں میں پراپرٹی کی ہر نئی درخواست پوری تفصیلات کے ساتھ آپ کو موصول ہوگی"
+},
+"يصل الطلب إلى رقمك مباشرة وداخل التطبيق": {
+"en": "Requests reach your number directly and within the app",
+"ur": "درخواست براہ راست آپ کے نمبر اور ایپ پر موصول ہوگی"
+},
+"أنت تحدد مناطقك": {
+"en": "You choose your areas",
+"ur": "آپ اپنے علاقے خود منتخب کریں"
+},
+"تحدد صفقة معك المناطق والمدة المناسبة لمكتبك": {
+"en": "Safqa agrees with you on suitable areas and duration for your office",
+"ur": "صفقہ آپ کے ساتھ مل کر آپ کے دفتر کے لیے مناسب علاقے اور مدت کا تعین کرے گی"
+},
+"بعد مراجعة رخصة فال من فريق صفقة": {
+"en": "After review of FAL license by Safqa team",
+"ur": "صفقہ ٹیم کی طرف سے FAL license کے جائزے کے بعد"
+},
+"دعم مباشر": {
+"en": "Direct support",
+"ur": "براہِ راست سپورٹ"
+},
+"فريق صفقة معك عبر التطبيق وواتساب": {
+"en": "Safqa team is with you via the app and WhatsApp",
+"ur": "صفقہ ٹیم ایپ اور واٹس ایپ کے ذریعے آپ کے ساتھ ہے"
+},
+"طلبات عقارية من منطقتك": {
+"en": "Property requests from your area",
+"ur": "آپ کے علاقے سے رئیل اسٹیٹ درخواستیں"
+},
+"تصل مكتبك مباشرة": {
+"en": "Directly to your office",
+"ur": "براہ راست آپ کے دفتر کو موصول"
+},
+"طلبات عقارية من منطقتك تصل مكتبك مباشرة": {
+"en": "Property requests from your area delivered directly to your office",
+"ur": "آپ کے علاقے سے پراپرٹی کی درخواستیں براہ راست آپ کے دفتر کو موصول ہوتی ہیں"
+},
+"صفقة تربط مكتبك بالباحثين عن عقار في منطقتك.": {
+"en": "Safqa connects your office with property seekers in your area.",
+"ur": "صفقہ آپ کے دفتر کو آپ کے علاقے میں پراپرٹی کے متلاشی افراد سے جوڑتی ہے۔"
+},
+"تعاقد معنا": {
+"en": "Partner with us",
+"ur": "ہمارے ساتھ معاہدہ کریں"
+},
+"قارن بين عرضين أو ثلاثة.": {
+"en": "Compare two or three offers.",
+"ur": "دو یا تین پیشکشوں کا موازنہ کریں۔"
+},
+"{0}م²": {
+"en": "{0} m²",
+"ur": "{0} م²"
+},
+"{0} غرف": {
+"en": "{0} rooms",
+"ur": "{0} کمرے"
+},
+"متوفر": {
+"en": "Available",
+"ur": "دستیاب"
+},
+"غير متوفر": {
+"en": "Unavailable",
+"ur": "دستیاب نہیں"
+},
+"الدفعات": {
+"en": "Installments",
+"ur": "اقساط"
+},
+"مقارنة {0}": {
+"en": "Compare {0}",
+"ur": "موازنہ {0}"
+},
+"ثلاثة عروض": {
+"en": "Three offers",
+"ur": "تین پیشکشیں"
+},
+"بين عرضين": {
+"en": "Between two offers",
+"ur": "دو پیشکشوں کے درمیان"
+},
+"اختيار العرض": {
+"en": "Select offer",
+"ur": "پیشکش منتخب کریں"
+},
+"اختيار العرض يعني متابعة التواصل مع المكتب فقط، ولا يعني إتمام صفقة أو دفع عربون.": {
+"en": "Selecting an offer only means continuing communication with the office, not closing a deal or paying a deposit.",
+"ur": "پیشکش منتخب کرنے کا مطلب صرف دفتر کے ساتھ بات چیت جاری رکھنا ہے، اس کا مطلب سودا طے پانا یا بیعانہ دینا نہیں۔"
+},
+"تم اختيار العرض": {
+"en": "Offer selected",
+"ur": "پیشکش منتخب کر لی گئی"
+},
+"متابعة التواصل مع المكتب": {
+"en": "Continue chatting with the office",
+"ur": "دفتر سے بات چیت جاری رکھیں"
+},
+"الطلب {0}": {
+"en": "Request {0}",
+"ur": "درخواست {0}"
+},
+"تفاصيل الطلب والعروض الواردة.": {
+"en": "Request details and incoming offers.",
+"ur": "درخواست کی تفصیلات اور موصول شدہ پیشکشیں۔"
+},
+"وجدت عبر صفقة": {
+"en": "Found via Safqa",
+"ur": "صفقہ کے ذریعے مل گیا"
+},
+"وجدت خارج التطبيق": {
+"en": "Found outside the app",
+"ur": "ایپ سے باہر مل گیا"
+},
+"لم أعد أبحث": {
+"en": "No longer looking",
+"ur": "اب مزید تلاش نہیں ہے"
+},
+"لم تناسبني العروض": {
+"en": "Offers did not suit me",
+"ur": "پیشکشیں میرے لیے موزوں نہیں تھیں"
+},
+"الطلب غير موجود": {
+"en": "Request not found",
+"ur": "درخواست نہیں ملی"
+},
+"تعديل الطلب": {
+"en": "Edit request",
+"ur": "درخواست میں ترمیم کریں"
+},
+"إغلاق الطلب": {
+"en": "Close request",
+"ur": "درخواست بند کریں"
+},
+"طلب:": {
+"en": "Request:",
+"ur": "درخواست:"
+},
+"ملخص الطلب": {
+"en": "Request summary",
+"ur": "درخواست کا خلاصہ"
+},
+"الموقع المطلوب": {
+"en": "Requested location",
+"ur": "مطلوبہ مقام"
+},
+"طلبك بانتظار العروض": {
+"en": "Your request is awaiting offers",
+"ur": "آپ کی درخواست پیشکشوں کی منتظر ہے"
+},
+"أرسلنا طلبك للمكاتب المعتمدة المطابقة في": {
+"en": "We sent your request to matching licensed offices in",
+"ur": "ہم نے آپ کی درخواست کو مماثل تصدیق شدہ دفاتر کو بھیج دیا ہے بمقام"
+},
+". ستصلك العروض هنا وسنُشعرك فور وصولها.": {
+"en": ". Offers will arrive here, and we'll notify you as soon as they do.",
+"ur": "۔ پیشکشیں یہاں موصول ہوں گی اور آتے ہی ہم آپ کو مطلع کریں گے۔"
+},
+"تعديل البحث": {
+"en": "Edit search",
+"ur": "تلاش میں ترمیم کریں"
+},
+"العروض الواردة ({0})": {
+"en": "Incoming offers ({0})",
+"ur": "موصول شدہ پیشکشیں ({0})"
+},
+"العروض الواردة (": {
+"en": "Incoming offers (",
+"ur": "موصول شدہ پیشکشیں ("
+},
+"أسباب العروض لطلبك": {
+"en": "Offer match reasons for your request",
+"ur": "آپ کی درخواست کے لیے پیشکش کی وجوہات"
+},
+"ضمن الميزانية": {
+"en": "Within budget",
+"ur": "بجٹ کے اندر"
+},
+"مواصفات مناسبة": {
+"en": "Matching specifications",
+"ur": "مناسب خصوصیات"
+},
+"هذا الطلب مغلق ولا يستقبل عروضًا جديدة.": {
+"en": "This request is closed and no longer accepts new offers.",
+"ur": "یہ درخواست بند ہے اور نئی پیشکشیں قبول نہیں کر رہی۔"
+},
+"قارن العروض": {
+"en": "Compare offers",
+"ur": "پیشکشوں کا موازنہ کریں"
+},
+"هل وجدت العقار المناسب؟": {
+"en": "Did you find the right property?",
+"ur": "کیا آپ کو مناسب پراپرٹی مل گئی؟"
+},
+"بعد الإغلاق لن يستقبل الطلب عروضًا جديدة، وتبقى محادثاتك السابقة متاحة.": {
+"en": "After closing, the request will not receive new offers, but your previous chats will remain accessible.",
+"ur": "بند ہونے کے بعد، درخواست پر نئی پیشکشیں موصول نہیں ہوں گی، جبکہ آپ کی سابقہ چیٹس دستیاب رہیں گی۔"
+},
+"اختر المكتب (اختياري)": {
+"en": "Select office (optional)",
+"ur": "دفتر منتخب کریں (اختیاری)"
+},
+"ما تقييم تجربتك مع صفقة؟ (اختياري)": {
+"en": "How would you rate your experience with Safqa? (optional)",
+"ur": "صفقہ کے ساتھ آپ کا تجربہ کیسا رہا؟ (اختیاری)"
+},
+"{0} نجوم": {
+"en": "{0} stars",
+"ur": "{0} ستارے"
+},
+"نجوم": {
+"en": "Stars",
+"ur": "ستارے"
+},
+"ملاحظات (اختياري)": {
+"en": "Notes (optional)",
+"ur": "نوٹس (اختیاری)"
+},
+"تم إغلاق الطلب": {
+"en": "Request closed",
+"ur": "درخواست بند کر دی گئی"
+},
+"تأكيد الإغلاق": {
+"en": "Confirm closing",
+"ur": "بند کرنے کی تصدیق کریں"
+},
+"إدارة ومتابعة طلباتك العقارية.": {
+"en": "Manage and track your real estate requests.",
+"ur": "اپنی رئیل اسٹیٹ درخواستوں کا انتظام اور نگرانی کریں۔"
+},
+"إدارة ومتابعة طلباتك العقارية": {
+"en": "Manage and track your real estate requests",
+"ur": "اپنی رئیل اسٹیٹ درخواستوں کا انتظام اور نگرانی کریں"
+},
+"نشطة": {
+"en": "Active",
+"ur": "فعال"
+},
+"مسودات": {
+"en": "Drafts",
+"ur": "ڈرافٹس"
+},
+"مسودة طلب": {
+"en": "Draft request",
+"ur": "ڈرافٹ درخواست"
+},
+"في": {
+"en": "in",
+"ur": "میں"
+},
+"أكمل الطلب من حيث توقفت": {
+"en": "Resume request where you left off",
+"ur": "درخواست وہیں سے مکمل کریں جہاں چھوڑی تھی"
+},
+"استكمال المسودة": {
+"en": "Resume draft",
+"ur": "ڈرافٹ مکمل کریں"
+},
+"لا توجد مسودات": {
+"en": "No drafts",
+"ur": "کوئی ڈرافٹ نہیں ہے"
+},
+"لا توجد طلبات نشطة": {
+"en": "No active requests",
+"ur": "کوئی فعال درخواست نہیں ہے"
+},
+"لا توجد طلبات مكتملة": {
+"en": "No completed requests",
+"ur": "کوئی مکمل درخواست نہیں ہے"
+},
+"العروض المفضلة": {
+"en": "Favorite offers",
+"ur": "پسندیدہ پیشکشیں"
+},
+"اختر المنطقة ثم المدينة ثم الأحياء.": {
+"en": "Select the region, then city, then districts.",
+"ur": "پہلے خطہ، پھر شہر، پھر محلے منتخب کریں۔"
+},
+"حدد موقع العقار المطلوب بدقة للحصول على عروض أكثر ملاءمة": {
+"en": "Specify the property location accurately to get more relevant offers",
+"ur": "زیادہ موزوں پیشکشیں حاصل کرنے کے لیے مطلوبہ پراپرٹی کا مقام درست طریقے سے منتخب کریں"
+},
+"اختيار المنطقة": {
+"en": "Select region",
+"ur": "خطہ منتخب کریں"
+},
+"اضغط لتغيير المنطقة": {
+"en": "Tap to change region",
+"ur": "خطہ تبدیل کرنے کے لیے دبائیں"
+},
+"تم (": {
+"en": "Done (",
+"ur": "مکمل ("
+},
+"راجع طلبك قبل الإرسال.": {
+"en": "Review your request before sending.",
+"ur": "بھیجنے سے پہلے اپنی درخواست کا جائزہ لیں۔"
+},
+"الطلب غير مكتمل، أكمل الخطوات السابقة": {
+"en": "Request incomplete, complete the previous steps",
+"ur": "درخواست نامکمل ہے، پچھلے مراحل مکمل کریں"
+},
+"يلزم الموافقة على إرسال الطلب للمكاتب المطابقة": {
+"en": "Consent is required to send the request to matching offices",
+"ur": "مماثل دفاتر کو درخواست بھیجنے کے لیے رضامندی درکار ہے"
+},
+"تأكد من الموقع والميزانية ونوع الطلب": {
+"en": "Verify location, budget, and request type",
+"ur": "مقام، بجٹ اور درخواست کی قسم کی تصدیق کریں"
+},
+"مرن": {
+"en": "Flexible",
+"ur": "لچکدار"
+},
+"تأكد من تفاصيل طلبك قبل الإرسال": {
+"en": "Review your request details before sending",
+"ur": "بھیجنے سے پہلے اپنی درخواست کی تفصیلات چیک کر لیں"
+},
+"يظهر طلبك للمكاتب المعتمدة التي تخدم منطقتك، ولا يُشارك رقمك دون إذنك.": {
+"en": "Your request appears to licensed offices serving your area, and your number is not shared without your permission.",
+"ur": "آپ کی درخواست آپ کے علاقے میں خدمات انجام دینے والے تصدیق شدہ دفاتر کو دکھائی دے گی، اور آپ کی اجازت کے بغیر آپ کا نمبر شیئر نہیں کیا جائے گا۔"
+},
+"أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، دون إظهار رقم جوالي.": {
+"en": "I agree to send my request to licensed offices matching its scope, without showing my mobile number.",
+"ur": "میں اپنا موبائل نمبر ظاہر کیے بغیر، اپنے دائرہ کار سے مماثل تصدیق شدہ دفاتر کو درخواست بھیجنے پر رضامند ہوں۔"
+},
+"إرسال الطلب": {
+"en": "Send request",
+"ur": "درخواست بھیجیں"
+},
+"تحقق من جوالك للإرسال": {
+"en": "Verify your mobile to send",
+"ur": "بھیجنے کے لیے اپنا موبائل نمبر تصدیق کریں"
+},
+"حدد نطاق السعر والمساحة.": {
+"en": "Set the price range and area.",
+"ur": "قیمت اور رقبے کی حد متعین کریں۔"
+},
+"حدد ميزانيتك والمساحة المطلوبة": {
+"en": "Set your budget and required area",
+"ur": "اپنا بجٹ اور مطلوبہ رقبہ متعین کریں"
+},
+"أدخل الحد الأدنى": {
+"en": "Enter minimum",
+"ur": "کم از کم درج کریں"
+},
+"أدخل الحد الأعلى": {
+"en": "Enter maximum",
+"ur": "زیادہ سے زیادہ درج کریں"
+},
+"يجب أن يكون الحد الأعلى أكبر من الأدنى": {
+"en": "Maximum must be greater than minimum",
+"ur": "زیادہ سے زیادہ حد کم از کم سے بڑی ہونی چاہیے"
+},
+"المساحة القصوى أقل من الدنيا": {
+"en": "Maximum area is less than minimum",
+"ur": "زیادہ سے زیادہ رقبہ کم از کم سے کم ہے"
+},
+"(ريال": {
+"en": "(SAR",
+"ur": "(SAR"
+},
+"المساحة (م²)": {
+"en": "Area (m²)",
+"ur": "رقبہ (m²)"
+},
+"تم إرسال طلبك": {
+"en": "Your request has been sent",
+"ur": "آپ کی درخواست بھیج دی گئی ہے"
+},
+"طلبك وصل للمكاتب المطابقة.": {
+"en": "Your request reached matching offices.",
+"ur": "آپ کی درخواست مماثل دفاتر تک پہنچ گئی ہے۔"
+},
+"تم النشر": {
+"en": "Published",
+"ur": "شائع ہو گیا"
+},
+"تم نشر طلبك الآن للمكاتب المعتمدة.": {
+"en": "Your request has now been published to licensed offices.",
+"ur": "آپ کی درخواست اب تصدیق شدہ دفاتر کے لیے شائع کر دی گئی ہے۔"
+},
+"بانتظار العروض": {
+"en": "Awaiting offers",
+"ur": "پیشکشوں کا انتظار ہے"
+},
+"ستصلك العروض المناسبة قريبًا.": {
+"en": "Suitable offers will reach you soon.",
+"ur": "مناسب پیشکشیں جلد آپ کو موصول ہوں گی۔"
+},
+"راجع العروض واختر ما يناسبك.": {
+"en": "Review offers and choose what suits you.",
+"ur": "پیشکشوں کا جائزہ لیں اور اپنی پسند کا انتخاب کریں۔"
+},
+"هذا طلب تجريبي؛ لم يُرسل إلى المكاتب.": {
+"en": "This is a test request; it was not sent to offices.",
+"ur": "یہ ایک آزمائشی درخواست ہے؛ دفاتر کو نہیں بھیجی گئی۔"
+},
+"تم تحديث طلبك": {
+"en": "Your request has been updated",
+"ur": "آپ کی درخواست اپ ڈیٹ کر دی گئی ہے"
+},
+"تم نسخ رقم الطلب": {
+"en": "Request number copied",
+"ur": "درخواست نمبر کاپی ہو گیا"
+},
+"رقم الطلب:": {
+"en": "Request number:",
+"ur": "درخواست نمبر:"
+},
+"أعدنا مطابقة الطلب وسنُشعر المكاتب المتأثرة بالتغيير.": {
+"en": "We re-matched the request and will notify the affected offices of the change.",
+"ur": "ہم نے درخواست کی دوبارہ مطابقت کی ہے اور متعلقہ دفاتر کو تبدیلی کی اطلاع دیں گے۔"
+},
+"سننبهك عند وصول عرض مناسب.": {
+"en": "We'll alert you when a suitable offer arrives.",
+"ur": "مناسب پیشکش آنے پر ہم آپ کو مطلع کریں گے۔"
+},
+"متابعة الطلب": {
+"en": "Track request",
+"ur": "درخواست کی پیش رفت دیکھیں"
+},
+"الغرض ونوع العقار": {
+"en": "Purpose and property type",
+"ur": "مقصد اور پراپرٹی کی قسم"
+},
+"حدد إيجار أو شراء ونوع العقار.": {
+"en": "Select rent or buy and property type.",
+"ur": "کرایہ یا خریداری اور پراپرٹی کی قسم منتخب کریں۔"
+},
+"أخبرنا بتفاصيل طلبك لنوصلك بالعرض المناسب": {
+"en": "Tell us your request details to connect you with the right offer",
+"ur": "ہمیں اپنی درخواست کی تفصیلات بتائیں تاکہ ہم آپ کو مناسب پیشکش سے جوڑ سکیں"
+},
+"اختر الغرض ونوع العقار للمتابعة": {
+"en": "Select purpose and property type to continue",
+"ur": "آگے بڑھنے کے لیے مقصد اور پراپرٹی کی قسم منتخب کریں"
+},
+"افتتاح صفقة": {
+"en": "Launch Safqa",
+"ur": "صفقہ کا آغاز"
+},
+"انتقل إلى تطبيق صفقة العقاري.": {
+"en": "Go to Safqa real estate app.",
+"ur": "صفقہ ریئل اسٹیٹ ایپ پر جائیں۔"
+},
+"تذاكر الدعم والشكاوى.": {
+"en": "Support & complaint tickets.",
+"ur": "سپورٹ اور شکایات کے ٹکٹس۔"
+},
+"تذكرة أو شكوى": {
+"en": "Ticket or Complaint",
+"ur": "ٹکٹ یا شکایت"
+},
+"الأسئلة": {
+"en": "Questions",
+"ur": "سوالات"
+},
+"سجّل الدخول برقم جوالك": {
+"en": "Log in with your mobile number",
+"ur": "اپنے موبائل نمبر سے لاگ ان کریں"
+},
+"بعد الدخول تظهر تذاكرك وردود الإدارة هنا": {
+"en": "After logging in, your tickets and admin replies will appear here",
+"ur": "لاگ ان کرنے کے بعد آپ کے ٹکٹس اور انتظامیہ کے جوابات یہاں ظاہر ہوں گے"
+},
+"أرسل تذكرة أو شكوى وسيتابعها فريق الإدارة": {
+"en": "Submit a ticket or complaint and the admin team will follow up",
+"ur": "ٹکٹ یا شکایت بھیجیں، انتظامیہ کی ٹیم اس کا فالو اپ کرے گی"
+},
+"تقييم {0}": {
+"en": "Rate {0}",
+"ur": "{0} کی ریٹنگ"
+},
+"تقييم": {
+"en": "Rating",
+"ur": "ریٹنگ"
+},
+"شكرًا لتقييمك": {
+"en": "Thank you for your rating",
+"ur": "آپ کی ریٹنگ کا شکریہ"
+},
+"تذكرة دعم أو شكوى": {
+"en": "Support ticket or complaint",
+"ur": "سپورٹ ٹکٹ یا شکایت"
+},
+"أرسل شكواك أو استفسارك لإدارة صفقة.": {
+"en": "Send your complaint or inquiry to Safqa management.",
+"ur": "اپنی شکایت یا استفسار صفقہ انتظامیہ کو بھیجیں۔"
+},
+"أدخل الموضوع وتفاصيل لا تقل عن 10 أحرف": {
+"en": "Enter a subject and details of at least 10 characters",
+"ur": "موضوع اور کم از کم 10 حروف پر مشتمل تفصیلات درج کریں"
+},
+"سجّل الدخول برقم جوالك (رمز واتساب) لتصل تذكرتك إلى الإدارة": {
+"en": "Log in with your mobile number (WhatsApp code) to send your ticket to management",
+"ur": "اپنے موبائل نمبر (واٹس ایپ کوڈ) سے لاگ ان کریں تاکہ آپ کا ٹکٹ انتظامیہ تک پہنچ سکے"
+},
+"تذكرة أو شكوى جديدة": {
+"en": "New ticket or complaint",
+"ur": "نیا ٹکٹ یا شکایت"
+},
+"تصل تذكرتك مباشرة إلى لوحة الإدارة، ويصلك إشعار عند الرد.": {
+"en": "Your ticket goes directly to the admin dashboard, and you will be notified upon reply.",
+"ur": "آپ کا ٹکٹ براہ راست ایڈمن ڈیش بورڈ پر جائے گا، اور جواب آنے پر آپ کو نوٹیفکیشن موصول ہوگا۔"
+},
+"اطلب عقارك.. ومكاتب مدينتك تتواصل معك مباشرة.": {
+"en": "Request your property.. and offices in your city will contact you directly.",
+"ur": "اپنی پراپرٹی کی درخواست کریں.. اور آپ کے شہر کے دفاتر آپ سے براہ راست رابطہ کریں گے۔"
+},
+"اطلب عقارك..": {
+"en": "Request your property..",
+"ur": "اپنی پراپرٹی کی درخواست کریں.."
+},
+"والمكاتب تتواصل معك": {
+"en": "and offices will contact you",
+"ur": "اور دفاتر آپ سے رابطہ کریں گے"
+},
+"اطلب عقارك.. والمكاتب تتواصل معك": {
+"en": "Request your property.. and offices will contact you",
+"ur": "اپنی پراپرٹی کی درخواست کریں.. اور دفاتر آپ سے رابطہ کریں گے"
+},
+"شقة للإيجار في بريدة": {
+"en": "Apartment for rent in Buraidah",
+"ur": "بریدہ میں کرائے کے لیے اپارٹمنٹ"
+},
+"فيلا للشراء في الرياض": {
+"en": "Villa to buy in Riyadh",
+"ur": "ریاض میں خریدنے کے لیے ولا"
+},
+"دور عائلي في جدة": {
+"en": "Family floor in Jeddah",
+"ur": "جدہ میں فیملی فلور"
+},
+"منصة صفقة لطلبات العقارات في السعودية. قدّم طلبك بمواصفاتك، فيصل فورًا للمكاتب المعتمدة في مدينتك لتتواصل معك مباشرة.": {
+"en": "Safqa platform for real estate requests in Saudi Arabia. Submit your request with your specifications, and it will instantly reach certified offices in your city to contact you directly.",
+"ur": "سعودی عرب میں پراپرٹی کی درخواستوں کے لیے صفقہ پلیٹ فارم۔ اپنی مطلوبہ خصوصیات کے ساتھ درخواست دیں، اور یہ فوری طور پر آپ کے شہر کے تصدیق شدہ دفاتر تک پہنچ جائے گی تاکہ وہ آپ سے براہ راست رابطہ کریں۔"
+},
+"أكمل بيانات المكتب لمراجعتها واعتمادها.": {
+"en": "Complete your office details for review and approval.",
+"ur": "جائزے اور منظوری کے لیے دفتر کی تفصیلات مکمل کریں۔"
+},
+"العميل حدّث حالة عرضك": {
+"en": "The client updated your offer status",
+"ur": "کلائنٹ نے آپ کی پیشکش کی حیثیت اپ ڈیٹ کر دی ہے"
+},
+"تحديث حالة مكتبك": {
+"en": "Office status update",
+"ur": "آپ کے دفتر کی حیثیت کی اپ ڈیٹ"
+},
+"تم تحديث الحالة": {
+"en": "Status updated",
+"ur": "حیثیت اپ ڈیٹ کر دی گئی"
+},
+"تم تحويل حسابك إلى مكتب عقاري": {
+"en": "Your account has been converted to a real estate office",
+"ur": "آپ کا اکاؤنٹ رئیل اسٹیٹ آفس میں تبدیل کر دیا گیا ہے"
+},
+"تم تفعيل اشتراكك في صفقة": {
+"en": "Your Safqa subscription has been activated",
+"ur": "صفقہ میں آپ کا سبسکرپشن فعال کر دیا گیا ہے"
+},
+"حُوّل من حساب عميل بواسطة الإدارة": {
+"en": "Converted from a client account by admin",
+"ur": "انتظامیہ کی جانب سے کلائنٹ اکاؤنٹ سے تبدیل کیا گیا"
+},
+"رد جديد على تذكرة": {
+"en": "New reply on ticket",
+"ur": "ٹکٹ پر نیا جواب"
+},
+"رسالة جديدة من عميل": {
+"en": "New message from a client",
+"ur": "کلائنٹ کی طرف سے نیا پیغام"
+},
+"رسالة جديدة من مكتب": {
+"en": "New message from an office",
+"ur": "دفتر کی طرف سے نیا پیغام"
+},
+"شكوى/تذكرة جديدة": {
+"en": "New complaint/ticket",
+"ur": "نئی شکایت/ٹکٹ"
+},
+"طلب تعاقد جديد": {
+"en": "New contract request",
+"ur": "معاہدے کی نئی درخواست"
+},
+"طلب جديد في نطاقك": {
+"en": "New request in your area",
+"ur": "آپ کے علاقے میں نئی درخواست"
+},
+"مكتب جديد ينتظر الاعتماد": {
+"en": "New office awaiting approval",
+"ur": "نیا دفتر منظوری کا منتظر ہے"
+},
+"مكتب لم يجدد اشتراكه": {
+"en": "An office has not renewed its subscription",
+"ur": "ایک دفتر نے اپنا سبسکرپشن رینیو نہیں کیا"
+},
+"مكتب ينتظر الاعتماد": {
+"en": "Office awaiting approval",
+"ur": "دفتر منظوری کا منتظر ہے"
+},
+"مكتبك معتمد الآن. أكمل نطاق الخدمة وبيانات المكتب.": {
+"en": "Your office is now approved. Complete your service coverage and office details.",
+"ur": "آپ کا دفتر اب منظور ہو چکا ہے۔ سروس کا دائرہ کار اور دفتر کی تفصیلات مکمل کریں۔"
+},
+"وصلك عرض من مكتب عقاري": {
+"en": "You received an offer from a real estate office",
+"ur": "آپ کو رئیل اسٹیٹ آفس سے ایک پیشکش موصول ہوئی ہے"
+},
+"تحديث على تذكرتك {0}": {
+"en": "Update on your ticket {0}",
+"ur": "آپ کے ٹکٹ {0} پر اپ ڈیٹ"
+},
+"الحالة الآن: {0}": {
+"en": "Current status: {0}",
+"ur": "موجودہ حیثیت: {0}"
+},
+"عرض جديد على طلبك {0}": {
+"en": "New offer on your request {0}",
+"ur": "آپ کی درخواست {0} پر نئی پیشکش"
+},
+"تحديث على عرض لطلبك {0}": {
+"en": "Update on an offer for your request {0}",
+"ur": "آپ کی درخواست {0} کی پیشکش پر اپ ڈیٹ"
+},
+"حالة العرض: {0}": {
+"en": "Offer status: {0}",
+"ur": "پیشکش کی حیثیت: {0}"
+},
+"متابعة التعاقد: {0}": {
+"en": "Contract follow-up: {0}",
+"ur": "معاہدے کی پیروی: {0}"
+},
+"مراجعة المكتب: {0}": {
+"en": "Office review: {0}",
+"ur": "دفتر کا جائزہ: {0}"
+},
+"{0} • انتهت مدته ولم يُجدَّد": {
+"en": "{0} • Expired and not renewed",
+"ur": "{0} • میعاد ختم ہو گئی اور تجدید نہیں کی گئی"
+},
+"{0} يوم (منها {1} مجانية)": {
+"en": "{0} days ({1} free)",
+"ur": "{0} دن (بشمول {1} مفت)"
+}
+}

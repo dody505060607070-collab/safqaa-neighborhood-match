@@ -49,7 +49,7 @@ function Phone() {
       <PageHead language={false} title="دخولك بخطوة" sub="سنرسل لك رمز دخول على واتساب" />
       <Body>
         <Field label="الاسم" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-        <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">
+        <div className="flex h-14 items-center gap-3 rounded-[22px] border bg-card px-4 focus-within:border-gold" dir="ltr">
           <select aria-label="رمز الدولة" value={cc} onChange={(e) => setCc(e.target.value)} className="h-full shrink-0 bg-transparent font-semibold outline-none">{COUNTRIES.map((c) => <option key={c.cc} value={c.cc}>{c.label}</option>)}</select><span className="h-6 w-px bg-border" />
           <input inputMode="numeric" autoComplete="tel-national" aria-label="رقم الجوال" placeholder={cc === "966" ? "5X XXX XXXX" : ""} value={phone} maxLength={16}
             onChange={(e) => setPhone(e.target.value.replace(/[^0-9٠-٩۰-۹+]/g, ""))} className="h-full flex-1 bg-transparent text-lg outline-none" />
@@ -58,11 +58,11 @@ function Phone() {
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
           <span>أوافق على <Link to="/legal" className="font-semibold text-primary underline">الشروط والأحكام</Link> و<Link to="/legal" className="font-semibold text-primary underline">سياسة الخصوصية</Link></span>
         </label>
-        {off && <div role="status" className="space-y-3 rounded-[12px] border border-dashed border-gold bg-gold-soft/50 p-3 text-sm">
+        {off && <div role="status" className="space-y-3 rounded-[22px] border border-dashed border-gold bg-gold-soft/50 p-3 text-sm">
           <p>{off === "disconnected" ? "رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول لاحقًا، أو تابع كتجربة (بدون صلاحيات الإدارة)." : "إرسال الرمز عبر واتساب غير مفعّل بعد. يمكنك المتابعة كتجربة (بدون صلاحيات الإدارة)."}</p>
           <Btn variant="ghost" onClick={demo}>متابعة تجريبية</Btn>
         </div>}
-        {err && <p role="alert" className="rounded-[12px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
+        {err && <p role="alert" className="rounded-[22px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>
       <Footer><Btn loading={loading} onClick={submit}>إرسال الرمز على واتساب</Btn></Footer>
     </MobileFrame>

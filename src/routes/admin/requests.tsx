@@ -15,7 +15,7 @@ export const Route = createFileRoute("/admin/requests")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
   head: () => seo("الطلبات والتوزيع", "مراجعة المطابقة والتسليم."), component: Requests,
 });
-const sel = "h-12 w-full rounded-[14px] border bg-card px-4 text-sm";
+const sel = "h-12 w-full rounded-[22px] border bg-card px-4 text-sm";
 function Requests() {
   const app = useApp();
   const { q: q0 } = Route.useSearch();

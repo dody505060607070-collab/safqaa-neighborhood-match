@@ -24,7 +24,7 @@ function Step() {
       <h3 className="pt-2 font-semibold">نوع العقار</h3>
       <div className="grid grid-cols-3 gap-3">
         {TYPES.map((t) => { const a = draft.type === t.id; return (
-          <button key={t.id} aria-pressed={a} onClick={() => up({ type: t.id })} className={`press flex h-28 flex-col items-center justify-center gap-2 rounded-[18px] border bg-card transition-colors ${a ? "border-gold bg-gold-soft ring-1 ring-gold" : "hover:border-gold/50"}`}>
+          <button key={t.id} aria-pressed={a} onClick={() => up({ type: t.id })} className={`press flex h-28 flex-col items-center justify-center gap-2 rounded-[26px] border bg-card transition-colors ${a ? "border-gold bg-gold-soft ring-1 ring-gold" : "hover:border-gold/50"}`}>
             <DrawnIcon art={typeArt(t.id)} active={a} /><span className="text-sm font-medium">{t.label}</span></button>); })}
       </div>
       <h3 className="pt-2 font-semibold">الفئة</h3>

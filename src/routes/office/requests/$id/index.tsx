@@ -30,7 +30,7 @@ function Detail() {
         <Attachments paths={r.attachments} />
         <div className="flex items-center gap-2"><span className="ltr text-sm">{r.id}</span>{statusPill(r.status)}<span className="text-xs text-muted-foreground">{dateAr(r.createdAt)}</span></div>
         <Card className="space-y-2"><p className="flex items-center gap-2"><span className="text-muted-foreground">صاحب الطلب:</span><b>عميل صفقة</b></p>
-          <p className="rounded-[10px] bg-gold-soft/60 p-2 text-xs">راسل صاحب الطلب مباشرة؛ يظهر رقمه لك عندما يشاركه في المحادثة</p></Card>
+          <p className="rounded-[28px] bg-gold-soft/60 p-2 text-xs">راسل صاحب الطلب مباشرة؛ يظهر رقمه لك عندما يشاركه في المحادثة</p></Card>
         <Card><Row label="الموقع" value={`${r.city} • ${r.districts.join("، ")}`} /><Row label="الميزانية" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
           <Row label="الفئة" value={r.category || "سكني"} /></Card>

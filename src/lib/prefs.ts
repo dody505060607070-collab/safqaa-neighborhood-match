@@ -2,6 +2,7 @@ import { Children, Fragment, isValidElement, cloneElement, useSyncExternalStore,
 import SCREENS_EN from "./i18n-en.json";
 import SCREENS_UR from './i18n-ur.json';
 import EXTRA from './i18n-extra.json';
+import AUTO from './i18n-auto.json';
 import { isDesignPreview } from './design-preview';
 
 export type Lang = "ar" | "en" | "ur";
@@ -23,7 +24,7 @@ let locationsRequested = false;
 function ensureLanguageData(lang: Lang) {
   if (lang !== 'en' || locationsRequested || typeof window === 'undefined') return;
   locationsRequested = true;
-  void import('./location-labels-en.json').then((m) => { LOCATION_EN = m.default as Record<string, string>; prefs = { ...prefs }; subs.forEach((f) => f()); }).catch(() => { locationsRequested = false; });
+  void import('./location-labels-en.json').then((m) => { LOCATION_EN = m.default as Record<string, string>; cache.en.clear(); prefs = { ...prefs }; subs.forEach((f) => f()); }).catch(() => { locationsRequested = false; });
 }
 // Custom option labels come from the in-memory app state (registered by the store).
 type CatalogLabel = { label_ar: string; label_en?: string; label_ur?: string };
@@ -85,19 +86,60 @@ export function useT() {
   const { lang } = useUiPrefs();
   return (s: string) => translate(s, lang);
 }
-export function translate(s: string, lang: Lang): string {
-  if (lang === 'ar') return s;
-  const option = catalogLabel(s); const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom;
+const AR = /[\u0600-\u06FF]/;
+const SEGMENT = /(\s[·•|—–-]\s|:\s|،\s|\n|\s\/\s)/;
+const cache: Record<'en' | 'ur', Map<string, string>> = { en: new Map(), ur: new Map() };
+type Templates = { re: RegExp; key: string }[];
+let templates: Templates | null = null;
+/** Sentences with {0} slots (numbers, names) match any filled-in value. */
+function templateList(): Templates {
+  if (templates) return templates;
+  const keys = new Set<string>();
+  for (const k of [...Object.keys(EXTRA), ...Object.keys(AUTO)]) if (/\{\d\}/.test(k) && AR.test(k.replace(/\{\d\}/g, ''))) keys.add(k);
+  templates = [];
+  for (const key of keys) { try { templates.push({ key, re: new RegExp('^' + key.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, '(?<s$1>.+?)') + '$') }); } catch { /* repeated slot */ } }
+  return templates;
+}
+function lookup(s: string, lang: 'en' | 'ur'): string | undefined {
   const dictionary: Record<string, string> = lang === 'ur' ? SCREENS_UR : EN;
   const places = lang === 'en' ? LOCATION_EN : undefined;
   const additional = EXTRA as Record<string, { en: string; ur: string }>;
-  const exact = additional[s]?.[lang] ?? places?.[s] ?? dictionary[s]; if (exact) return exact;
-  const trimmed = s.trim(); const translation = additional[trimmed]?.[lang] ?? places?.[trimmed] ?? dictionary[trimmed];
-  if (translation) return s.replace(trimmed, translation);
-  const count = trimmed.match(/^([+\d,.]+)\s+(عروض|عرض|طلب|طلبات|اليوم)$/);
-  if (count) return `${count[1]} ${translate(count[2] === 'عرض' ? 'عروض' : count[2] === 'طلب' ? 'طلبات' : count[2] ?? '', lang)}`;
+  const auto = AUTO as Record<string, { en: string; ur: string }>;
+  return additional[s]?.[lang] ?? places?.[s] ?? dictionary[s] ?? auto[s]?.[lang];
+}
+function translateText(s: string, lang: 'en' | 'ur', depth: number): string {
+  const option = catalogLabel(s); const custom = lang === 'ur' ? option?.label_ur : option?.label_en; if (custom) return custom;
+  const exact = lookup(s, lang); if (exact) return exact;
+  const trimmed = s.trim(); if (!trimmed) return s;
+  const norm = trimmed.replace(/\s+/g, ' ');
+  const hit = lookup(trimmed, lang) ?? lookup(norm, lang);
+  if (hit) return s.replace(trimmed, hit);
+  const count = norm.match(/^([+\d,.]+)\s+(عروض|عرض|طلب|طلبات|اليوم)$/);
+  if (count) return s.replace(trimmed, `${count[1]} ${translateText(count[2] === 'عرض' ? 'عروض' : count[2] === 'طلب' ? 'طلبات' : count[2] ?? '', lang, depth + 1)}`);
+  if (depth > 2) return s;
+  for (const { re, key } of templateList()) {
+    const m = norm.match(re); if (!m?.groups) continue;
+    const out = lookup(key, lang); if (!out) continue;
+    return s.replace(trimmed, out.replace(/\{(\d)\}/g, (_, i: string) => { const v = m.groups?.[`s${i}`] ?? ''; return AR.test(v) ? translateText(v, lang, depth + 1) : v; }));
+  }
+  const parts = norm.split(SEGMENT);
+  if (parts.length > 1) {
+    const joined = parts.map((p) => (AR.test(p) && !SEGMENT.test(p) ? translateText(p, lang, depth + 1) : p)).join('');
+    if (joined !== norm) return s.replace(trimmed, joined);
+  }
   return s;
 }
+export function translate(s: string, lang: Lang): string {
+  if (lang === 'ar' || !s || !AR.test(s)) return s;
+  if (catalogSource() !== catalogRef) { catalogLabel(''); clearTranslationCache(); }
+  const c = cache[lang]; const known = c.get(s); if (known !== undefined) return known;
+  const out = translateText(s, lang, 0);
+  if (c.size > 5000) c.clear();
+  c.set(s, out);
+  return out;
+}
+/** Custom catalog labels can change at runtime; drop memoized results. */
+export function clearTranslationCache() { cache.en.clear(); cache.ur.clear(); }
 export function translateNode(node: ReactNode, lang: Lang): ReactNode {
   // Arabic is the source language: skip walking and copying the whole page.
   if (lang === 'ar') return node;

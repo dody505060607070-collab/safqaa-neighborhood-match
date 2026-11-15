@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Bookmark } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Bookmark, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { OfficeGate, visibleRequests } from "@/components/safqa/office";
 import { RequestCard } from "@/components/safqa/cards";
@@ -20,10 +20,12 @@ function OfficeRequests() {
   const all = app.office.entitlement === "expired" ? [] : visibleRequests(app);
   const list = all.filter((r) => (!type || r.type === type) && (!saved || app.favorites.includes(r.id)));
   const result = paginate(list, page);
+  const unread = app.threads.filter((th) => th.officeId === "me").reduce((n, th) => n + th.unread, 0);
   return (
     <MobileFrame>
       <PageHead title="الطلبات المتاحة" sub="طلبات عقارية من الباحثين في نطاق عملك" />
       <Body>
+        <Link to="/messages" className="flex min-h-12 items-center gap-3 rounded-full border border-gold/30 bg-card px-5 text-sm"><MessageCircle className="size-5 text-gold" /><span className="flex-1">محادثاتي مع أصحاب الطلبات</span>{unread > 0 && <span className="grid min-w-6 place-items-center rounded-full bg-primary px-2 text-xs font-bold text-primary-foreground">{unread}</span>}</Link>
         <Segmented value={saved ? "saved" : "new"} onChange={(v) => setSaved(v === "saved")} options={[{ id: "new", label: `جديدة (${all.length})` }, { id: "saved", label: `محفوظة (${all.filter((r) => app.favorites.includes(r.id)).length})` }]} />
         <div className="flex gap-2 overflow-x-auto pb-1"><Chip active={!type} onClick={() => setType("")}>كل الأنواع</Chip>
           {TYPES.filter((t) => !app.office.types.length || app.office.types.includes(t.id)).map((t) => <Chip key={t.id} active={type === t.id} onClick={() => setType(type === t.id ? "" : t.id)}>{t.label}</Chip>)}</div>

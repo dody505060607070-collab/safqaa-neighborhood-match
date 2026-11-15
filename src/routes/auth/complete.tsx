@@ -37,7 +37,7 @@ function Complete() {
       <PageHead language={false} title="أكمل بياناتك" sub="خطوة واحدة: اسمك ورقم جوالك" />
       <Body>
         <Field label="الاسم" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-        <div className="flex h-14 items-center gap-3 rounded-[12px] border bg-card px-4 focus-within:border-gold" dir="ltr">
+        <div className="flex h-14 items-center gap-3 rounded-[22px] border bg-card px-4 focus-within:border-gold" dir="ltr">
           <input aria-label="رمز الدولة" value={code} maxLength={5} inputMode="tel"
             onChange={(e) => setCode("+" + e.target.value.replace(/[^0-9٠-٩۰-۹]/g, ""))} className="w-16 shrink-0 bg-transparent font-semibold outline-none" />
           <span className="h-6 w-px bg-border" />
@@ -45,7 +45,7 @@ function Complete() {
             onChange={(e) => setPhone(e.target.value.replace(/[^0-9٠-٩۰-۹]/g, ""))} className="h-full flex-1 bg-transparent text-lg outline-none" />
         </div>
         <p className="text-xs text-muted-foreground">الرمز الافتراضي للسعودية +966، ويمكنك تغييره لأي دولة.</p>
-        {err && <p role="alert" className="rounded-[12px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
+        {err && <p role="alert" className="rounded-[22px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>
       <Footer><Btn onClick={submit}>متابعة</Btn></Footer>
     </MobileFrame>

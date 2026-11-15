@@ -15,7 +15,7 @@ export function Plans() {
       {data.map((p) => (
         <Card key={p.id} className="space-y-3 rounded-lg border p-5"><Layers3 className="size-6 text-primary" /><h3 className="break-words text-xl font-bold">{p.name}</h3><p className="text-2xl font-bold">{p.price_sar == null ? t('الأسعار قريبًا') : Number(p.price_sar).toLocaleString('ar-SA')} {p.price_sar != null && <span className="text-sm font-normal">{t('ريال')}</span>}</p><p className="text-sm text-muted-foreground">{t(periodLabel(p.period))}</p></Card>
       ))}
-      <p className="rounded-[12px] border border-dashed border-gold p-3 text-center text-xs">الدفع بالبطاقة داخل التطبيق غير مفعّل بعد. اطلب التعاقد ليتم تفعيل اشتراكك.</p>
+      <p className="rounded-[22px] border border-dashed border-gold p-3 text-center text-xs">الدفع بالبطاقة داخل التطبيق غير مفعّل بعد. اطلب التعاقد ليتم تفعيل اشتراكك.</p>
     </div>
   );
 }

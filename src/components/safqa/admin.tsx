@@ -2,10 +2,11 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Building2, CreditCard, FileText, LayoutGrid, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck, Users, Settings } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
-import { Logo, Btn } from "./ui";
+import { Logo, Btn, ThemeSwitch } from "./ui";
 import { Attachments } from './attachments';
 import { asMatchOffice } from "./office";
 import { useT, useTn } from "@/lib/prefs";
+import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
 import { cn } from "@/lib/utils";
 import { visibleInterval } from "@/lib/visibility";
@@ -34,6 +35,7 @@ const NAV = SECTIONS.flatMap((sec) => sec.tabs.map(([to, l]) => [to, sec.icon, l
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const app = useApp();
+  useEffect(() => { markHydrated(); }, []);
   useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); return visibleInterval(load, 30000); }, [app.cloudUser, app.role]);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const motionRef = useScrollReveal(path);
@@ -62,7 +64,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
           <p className="mb-3 mt-3 border-y border-gold/25 px-3 py-2 text-center text-xs text-muted-foreground">{t('إدارة المنصة')}</p>
           <nav aria-label={t('التنقل الرئيسي')} className="min-h-0 flex-1 space-y-1 overflow-y-auto pb-4">{SECTIONS.map((sec) => { const a = sectionActive(sec); const I = sec.icon; return (
             <Link key={sec.label} to={sec.tabs[0][0] as never} aria-current={a ? "page" : undefined} className={cn("relative flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} /><span className="min-w-0">{t(sec.label)}</span></Link>); })}</nav>
-          <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
+          <div className="relative mt-auto overflow-hidden rounded-[28px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
             <BentoLines className="absolute inset-x-0 bottom-0 h-20 w-full opacity-50" />
             <LayoutGrid className="relative ms-auto size-5 opacity-80" strokeWidth={1.5} />
             <Link to="/admin/preview" className="relative mt-2 block font-bold">{t('معاينة التصميم')}</Link>
@@ -78,7 +80,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ابحث عن طلب، مكتب، أو صفحة...')} aria-label={t('بحث')} className="h-11 w-full rounded-full bg-card ps-11 pe-4 text-sm outline-none ring-primary/40 placeholder:text-muted-foreground focus:ring-2" />
               {(hits.length > 0 || officeHits.length>0) && <ul className="safqa-tooltip absolute inset-x-0 top-12 z-20 rounded-lg border bg-card p-1 shadow-lg">{officeHits.map(o=><li key={o.user_id}><Link to="/admin/offices/$id" params={{id:o.user_id}} onClick={()=>setQ('')} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{o.name} · {o.city}</Link></li>)}{hits.map(([to, , l]) => <li key={to}><Link to={to as never} onClick={() => setQ("")} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted">{t(l)}</Link></li>)}</ul>}
             </form>
-            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><LanguagePicker />
+            <span className="hidden flex-1 text-center text-xs text-muted-foreground lg:block">{t('الإدارة')}</span><ThemeSwitch /><LanguagePicker />
             <div className="ms-auto flex max-w-full flex-wrap items-center gap-3">{tn(actions)}
               <Link to="/admin/billing" aria-label="تنبيهات الاشتراكات" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-card"><CircleAlert className="size-[18px]" strokeWidth={1.6} /></Link>
               <Link to="/account" aria-label={t("العودة للتطبيق")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{initials(app.name)}</Link>
@@ -197,7 +199,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
         {r && <>
           <div className="mt-8 flex items-center justify-between"><span className="ltr text-lg font-bold text-primary">{r.id}</span><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></div>
           <div className="mt-6 flex-1 overflow-y-auto"><dl>{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl><MatchReasons id={r.id} demo={!!r.demo}/></div>
-          <div className="mt-6 rounded-[18px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
+          <div className="mt-6 rounded-[26px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
           <Link to="/admin/requests" search={{ q: r.id } as never} onClick={onClose} data-flow="primary" data-arrow="" className="flow-btn mt-6 grid h-11 place-items-center rounded-full bg-primary font-bold text-primary-foreground">عرض الطلب</Link>
         </>}
       </div>
