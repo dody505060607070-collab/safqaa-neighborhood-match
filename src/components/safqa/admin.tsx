@@ -6,6 +6,7 @@ import { Logo, Btn, ThemeSwitch } from "./ui";
 import { Attachments } from './attachments';
 import { asMatchOffice } from "./office";
 import { useT, useTn } from "@/lib/prefs";
+import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
 import { cn } from "@/lib/utils";
 import { visibleInterval } from "@/lib/visibility";
@@ -34,6 +35,7 @@ const NAV = SECTIONS.flatMap((sec) => sec.tabs.map(([to, l]) => [to, sec.icon, l
 
 export function AdminShell({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
   const app = useApp();
+  useEffect(() => { markHydrated(); }, []);
   useEffect(() => { if (app.role !== 'admin' || !app.cloudUser) return; const load = () => { void refreshWork().catch(() => {}); void refreshAdminData().catch(() => {}); }; load(); return visibleInterval(load, 30000); }, [app.cloudUser, app.role]);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const motionRef = useScrollReveal(path);

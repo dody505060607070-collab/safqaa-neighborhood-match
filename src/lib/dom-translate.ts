@@ -63,8 +63,22 @@ function restore(root: Element) {
   }
 }
 
+let hydrated = false;
+let waiting: Lang | null = null;
+/** Pages call this once React finished hydrating them; touching server HTML earlier breaks hydration. */
+export function markHydrated() {
+  if (hydrated || typeof window === 'undefined') return;
+  hydrated = true;
+  requestAnimationFrame(() => { if (waiting) { const l = waiting; waiting = null; applyDomLanguage(l); } });
+}
 export function applyDomLanguage(next: Lang) {
   if (typeof document === 'undefined') return;
+  if (!hydrated) {
+    waiting = next;
+    // Pages without a shared frame still get translated shortly after load.
+    setTimeout(markHydrated, 2500);
+    return;
+  }
   const root = document.documentElement;
   if (lang !== 'ar') { observer?.disconnect(); observer = null; restore(root); }
   lang = next;

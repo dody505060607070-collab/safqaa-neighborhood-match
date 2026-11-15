@@ -10,6 +10,7 @@ import logoClear from "@/assets/safqa-logo-clear.webp";
 import { useState, useRef } from "react";
 import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
+import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
 
 /** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
@@ -27,6 +28,7 @@ export function MobileFrame({ children, dark }: { children: ReactNode; dark?: bo
   const tn = useTn();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ref = useScrollReveal(pathname);
+  useEffect(() => { markHydrated(); }, []);
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
