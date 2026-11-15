@@ -323,7 +323,8 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 
 /* Everything rounded: no square corners anywhere in the app or dashboard. */
 @layer base {
-  button, [role="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), ::file-selector-button { border-radius: 9999px; }
+  button, [role="button"], ::file-selector-button { border-radius: 18px; }
+  select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { border-radius: 9999px; }
   textarea { border-radius: 22px; }
   img, video, iframe, table, pre, dialog, fieldset { border-radius: 22px; }
 }
