@@ -74,3 +74,7 @@
 - [x] تسريع التطبيق ومنع التعليق: حفظ مجمّع، تجاهل البيانات المكررة، إيقاف التحديث عند إخفاء الصفحة، صور WebP، تحميل قوائم المدن عند الحاجة.
 
 - [x] صفحة المستخدمين في الإدارة + تحويل عميل إلى مكتب
+
+- [x] Restore premium photos (welcome, home hero, partner card, offer rows) with new generated images
+- [x] Slower, smoother opening; tagline typed letter by letter
+- [x] Back arrow from sign-in returns to the explore page

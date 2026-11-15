@@ -40,7 +40,7 @@ export function MobileFrame({ children, dark }: { children: ReactNode; dark?: bo
 export function BackButton({ to }: { to?: string }) {
   const router = useRouter();
   return (
-    <button aria-label={useT()("رجوع")} onClick={() => (to ? router.navigate({ to }) : router.history.back())} className="grid size-12 place-items-center rounded-full hover:bg-muted">
+    <button aria-label={useT()("رجوع")} onClick={() => (to ? router.navigate({ to }) : router.history.canGoBack() ? router.history.back() : router.navigate({ to: "/home" }))} className="grid size-12 place-items-center rounded-full hover:bg-muted">
       <ArrowRight className="size-6 ltr:rotate-180" />
     </button>
   );

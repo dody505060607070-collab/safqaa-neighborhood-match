@@ -1,9 +1,27 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import logo from '@/assets/safqa-logo-clear.webp';
+import { useT } from '@/lib/prefs';
+import { TAGLINE_TYPING } from '@/lib/splash';
+
+/** Types the tagline letter by letter, like the welcome typewriter. */
+function useTyped(text: string, mode: 'first' | 'short' | 'reduced') {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (mode === 'reduced') { setN(text.length); return; }
+    const { start, step } = TAGLINE_TYPING[mode];
+    setN(0);
+    let iv: ReturnType<typeof setInterval> | undefined;
+    const t = setTimeout(() => { let i = 0; iv = setInterval(() => { i += 1; setN(i); if (i >= text.length && iv) clearInterval(iv); }, step); }, start);
+    return () => { clearTimeout(t); if (iv) clearInterval(iv); };
+  }, [text, mode]);
+  return text.slice(0, n);
+}
 
 /** Separate SVG layers reuse original pixels, including the metallic texture. */
 export function Opening({ mode, leaving }: { mode: 'first' | 'short' | 'reduced'; leaving: boolean }) {
   const id = useId().replace(/:/g, '');
+  const tagline = useT()('عقارك يبدأ بطلب');
+  const typed = useTyped(tagline, mode);
   return <main className={`safqa-opening safqa-opening-${mode}${leaving ? ' safqa-opening-leaving' : ''}`} aria-label="صفقة SAFQA" dir="rtl">
     <svg className="opening-architecture" viewBox="0 0 852 1846" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path className="opening-plan" pathLength="1" d="M45 673 427 388 592 499V440H651V539L733 595V1680M152 1170V587M152 686H60M427 183V388M733 595H806M427 1060V1660" />
@@ -26,7 +44,7 @@ export function Opening({ mode, leaving }: { mode: 'first' | 'short' | 'reduced'
         <image className="opening-name-ar" href={logo} width="545" height="545" clipPath={`url(#${id}-ar)`} />
         <image className="opening-name-en" href={logo} width="545" height="545" clipPath={`url(#${id}-en)`} />
       </svg>
-      <p className="opening-tagline" aria-label="عقارك يبدأ بطلب"><span>عقارك</span>{' '}<span>يبدأ</span>{' '}<span>بطلب</span></p>
+      <p className="opening-tagline type-caret" aria-label={tagline} data-no-translate>{typed}</p>
     </div>
   </main>;
 }
