@@ -23,7 +23,7 @@ function HomePage() {
         <BellLink />
       </header>
       <Body>
-        <div className="safqa-hero relative overflow-hidden rounded-[32px] border border-gold/30 bg-card px-6 py-8">
+        <div className="safqa-hero relative mt-2 overflow-hidden rounded-[32px] border border-gold/30 bg-card px-6 py-8">
           <div className="relative z-10 max-w-md space-y-5">
             <h2 className="text-2xl font-bold leading-snug sm:text-3xl"><Words key={t("رجوع")} text={t("وش العقار\nاللي تبحث عنه؟")} delay={150} step={110} /></h2>
             <p className="text-sm text-muted-foreground">{t("قدّم طلبك مرة واحدة، ويصل لمكاتب مدينتك المعتمدة.")}</p>
