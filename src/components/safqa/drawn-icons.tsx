@@ -1,33 +1,113 @@
+import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/prefs";
 
 /**
- * Hand-drawn line illustrations for the request choices. Each stroke uses
- * pathLength=1 so CSS can "draw" it in; selecting a card re-draws it in gold.
+ * Premium architectural icon set for the request choices: fine gold-ready
+ * strokes ("ln") draw in, while warm "lit" surfaces ("fl") glow with a
+ * metallic gradient, inside a round medallion.
  */
-type Art = "rent" | "buy" | "apartment" | "villa" | "floor" | "land" | "office" | "shop" | "residential" | "commercial";
+type Art = "rent" | "buy" | "apartment" | "villa" | "floor" | "land" | "office" | "shop" | "residential" | "commercial" | "brandNew" | "used";
+type Layers = { ln: string[]; fl?: string[] };
 
-const ART: Record<Art, string[]> = {
-  // Key turning in a door frame
-  rent: ["M14 44V10h22v34", "M10 44h30", "M30 27h0.01", "M20 27a5 5 0 1 0 10 0a5 5 0 1 0 -10 0", "M25 32v8M25 36h4"],
-  // House with a price tag
-  buy: ["M8 24L22 12l14 12", "M12 21v19h20V21", "M19 40v-9h6v9", "M32 10h8l4 4v8l-8 8-12-12z", "M38 15h0.01"],
-  apartment: ["M12 42V8h18v34", "M30 18h8v24", "M8 42h34", "M17 14h3M23 14h3M17 21h3M23 21h3M17 28h3M23 28h3", "M19 42v-6h4v6", "M33 24h2M33 30h2M33 36h2"],
-  villa: ["M6 24L20 12l14 12", "M10 21v19h20V21", "M30 26h12v14H30", "M28 22l8-7 8 7", "M17 40v-8h6v8", "M34 31h4", "M12 12V7h4v5"],
-  floor: ["M10 42V10h28v32", "M10 20h28M10 30h28", "M15 25h4M23 25h4M31 25h3", "M6 42h36", "M15 15h4M29 35h4"],
-  land: ["M6 34l12-6 12 4 12-6", "M6 40l12-6 12 4 12-6", "M24 30V10", "M24 10l10 4-10 4", "M14 30c0-3 2-5 4-5"],
-  office: ["M10 42V12l14-4v34", "M24 16h14v26", "M6 42h36", "M14 17h5M14 24h5M14 31h5", "M28 22h6M28 29h6M28 36h6"],
-  shop: ["M8 18l3-9h26l3 9", "M8 18c0 3 3 5 5 5s5-2 5-5c0 3 3 5 6 5s6-2 6-5c0 3 3 5 5 5s5-2 5-5", "M10 23v19h28V23", "M15 42v-12h8v12", "M27 30h7v6h-7z"],
-  residential: ["M8 24L24 10l16 14", "M12 20v22h24V20", "M20 42v-9h8v9", "M24 22a3 3 0 1 0 0.01 0", "M33 14V8h4v9"],
-  commercial: ["M8 42V16h12v26", "M20 42V8h14v34", "M34 42V22h8v20", "M4 42h40", "M12 21h4M12 28h4M12 35h4M24 14h6M24 21h6M24 28h6M24 35h6M37 28h2M37 34h2"],
+const ART: Record<Art, Layers> = {
+  // A key whose bow is a house: renting means receiving the keys.
+  rent: {
+    ln: ["M7 24 15 17l8 7v10H7Z", "M12.5 34v-5h5v5", "M23 27.5h18", "M35 27.5v5M39.5 27.5v3.5", "M41 27.5l2 0"],
+    fl: ["M15 20.2 20 24.6V31H10V24.6Z"],
+  },
+  // A home crowned with an ownership seal.
+  buy: {
+    ln: ["M6 25 20 13l14 12", "M10 22v18h20V22", "M17 40v-8h6v8", "M4 40h34", "M33.5 15.5l2.2 2.2 4.3-4.6"],
+    fl: ["M36.5 7a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15Z"],
+  },
+  // A slim residential tower with a few lit windows.
+  apartment: {
+    ln: ["M13 42V8.5h17V42", "M30 17h7v25", "M7 42h36", "M19.5 42v-5h4v5", "M33 22h1M33 28h1M33 34h1"],
+    fl: ["M16.5 12h3v3h-3Z", "M23.5 12h3v3h-3Z", "M16.5 19h3v3h-3Z", "M23.5 26h3v3h-3Z", "M16.5 26h3v3h-3Z"],
+  },
+  // A modern Najdi-style villa with cantilevered upper volume and a palm.
+  villa: {
+    ln: ["M5 40V28h22v12", "M12 28v-9h20v9", "M27 31h8v9", "M3 40h43", "M40 40V25", "M40 25c-2.5-2.2-5.5-1.8-7 .6M40 25c2.5-2.2 5.5-1.8 7 .6M40 25c-.6-3-3-4.4-5.5-3.8M40 25c.6-3 3-4.4 5.5-3.8"],
+    fl: ["M15 21.5h14v4H15Z", "M8 31h7v6H8Z", "M18 31h6v9h-6Z"],
+  },
+  // A building where one floor is the glowing one you get.
+  floor: {
+    ln: ["M10 42V8h28v34", "M10 18h28M10 30h28", "M15 12.5h4M29 12.5h4M15 35.5h4M29 35.5h4", "M5 42h38"],
+    fl: ["M11 19h26v10H11Z"],
+  },
+  // A surveyed plot with a location pin.
+  land: {
+    ln: ["M4 34 18 27l26 4-14 9Z", "M11 30.5l22 4.5M25 29l-7 9", "M24 25s7-6.4 7-11.5a7 7 0 1 0-14 0C17 18.6 24 25 24 25Z"],
+    fl: ["M24 10.8a2.7 2.7 0 1 1 0 5.4a2.7 2.7 0 1 1 0-5.4Z"],
+  },
+  // A glass office tower with mullions.
+  office: {
+    ln: ["M11 42V11l16-5v36", "M27 15h10v27", "M5 42h38", "M16 14v28M22 12v30", "M31 20h2M31 26h2M31 32h2"],
+    fl: ["M12 17h3v5h-3Z", "M17 16h4v5h-4Z", "M17 28h4v5h-4Z", "M23 22h3v5h-3Z"],
+  },
+  // A boutique storefront under a scalloped awning.
+  shop: {
+    ln: ["M7 19l3.5-10h27L41 19", "M10 24v18h28V24", "M15 42V31h8v11", "M27 31h7v6h-7Z", "M5 42h38"],
+    fl: ["M7 19h8.5c0 3-1.9 5-4.25 5S7 22 7 19Z", "M15.5 19H24c0 3-1.9 5-4.25 5s-4.25-2-4.25-5Z", "M24 19h8.5c0 3-1.9 5-4.25 5S24 22 24 19Z", "M32.5 19H41c0 3-1.9 5-4.25 5s-4.25-2-4.25-5Z"],
+  },
+  // A family home with a warm doorway.
+  residential: {
+    ln: ["M6 25 24 10l18 15", "M11 21v21h26V21", "M33 15V8h4v10.5", "M4 42h40"],
+    fl: ["M20 42V31.5a4 4 0 0 1 8 0V42Z", "M15 25h4v4h-4Z", "M29 25h4v4h-4Z"],
+  },
+  // A business district skyline.
+  commercial: {
+    ln: ["M7 42V18h11v24", "M18 42V7h13v35", "M31 42V23h10v19", "M3 42h42", "M10.5 23h4M10.5 29h4M10.5 35h4M35 28h2.5M35 34h2.5"],
+    fl: ["M21.5 11h6v4h-6Z", "M21.5 19h6v4h-6Z", "M21.5 27h6v4h-6Z"],
+  },
+  // A fresh home with a sparkle: brand new.
+  brandNew: {
+    ln: ["M6 27 20 15l14 12", "M10 24v18h20V24", "M17 42v-8h6v8", "M4 42h34"],
+    fl: ["M37 4.5c.7 3.8 2.2 5.3 6 6-3.8.7-5.3 2.2-6 6-.7-3.8-2.2-5.3-6-6 3.8-.7 5.3-2.2 6-6Z", "M29 2.5c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6Z"],
+  },
+  // A lived-in home with its years marked by a clock.
+  used: {
+    ln: ["M4 27 18 15l14 12", "M8 24v18h20V24", "M15 42v-8h6v8", "M2 42h32", "M37 9.5v4.5l3 2"],
+    fl: ["M37 6a8 8 0 1 1 0 16a8 8 0 1 1 0-16Z"],
+  },
 };
 
 export function DrawnIcon({ art, active, className }: { art: Art; active?: boolean; className?: string }) {
+  const g = `pi-${useId().replace(/:/g, "")}`;
+  const { ln, fl = [] } = ART[art];
   return (
-    <svg key={active ? "on" : "off"} viewBox="0 0 48 48" aria-hidden fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round"
-      className={cn("drawn-icon size-11 shrink-0", active ? "text-gold drawn-icon-active" : "text-foreground/80", className)}>
-      {ART[art].map((d, i) => <path key={i} d={d} pathLength={1} style={{ animationDelay: `${i * 90}ms` }} />)}
-    </svg>
+    <span className={cn("premium-icon", active && "premium-icon-active", className)} aria-hidden>
+      <svg key={active ? "on" : "off"} viewBox="0 0 48 48" fill="none" strokeLinecap="round" strokeLinejoin="round" className="drawn-icon">
+        <defs>
+          <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--gold-light, var(--gold))" }} />
+            <stop offset=".55" style={{ stopColor: "var(--gold)" }} />
+            <stop offset="1" style={{ stopColor: "var(--primary)" }} />
+          </linearGradient>
+        </defs>
+        {fl.map((d, i) => <path key={`f${i}`} className="fl" d={d} fill={`url(#${g})`} style={{ animationDelay: `${450 + i * 70}ms` }} />)}
+        {ln.map((d, i) => <path key={`l${i}`} className="ln" d={d} pathLength={1} stroke={`url(#${g})`} strokeWidth={1.35} style={{ animationDelay: `${i * 80}ms` }} />)}
+      </svg>
+    </span>
   );
+}
+
+/** Large tappable card: medallion icon, title and an optional short line. */
+export function ChoiceTile({ active, onClick, art, title, desc, radio }: { active: boolean; onClick: () => void; art: Art; title: string; desc?: string; radio?: boolean }) {
+  const t = useT();
+  return (
+    <button type="button" {...(radio ? { role: "radio", "aria-checked": active } : { "aria-pressed": active })} onClick={onClick}
+      className={cn("premium-tile press flex flex-col items-center justify-center gap-2.5 rounded-[26px] border bg-card px-3 py-4 text-center transition-colors", active ? "premium-tile-active border-gold" : "hover:border-gold/50")}>
+      <DrawnIcon art={art} active={active} />
+      <span className="text-sm font-semibold">{t(title)}</span>
+      {desc && <span className="-mt-1.5 text-xs text-muted-foreground">{t(desc)}</span>}
+    </button>
+  );
+}
+export type { Art };
+export function TileGrid({ children, cols = 2 }: { children: ReactNode; cols?: 2 | 3 }) {
+  return <div className={cn("grid gap-3", cols === 3 ? "grid-cols-3" : "grid-cols-2")}>{children}</div>;
 }
 
 export const typeArt = (t: string): Art => (["apartment", "villa", "floor", "land", "office", "shop"].includes(t) ? (t as Art) : "apartment");
