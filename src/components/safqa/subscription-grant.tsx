@@ -7,16 +7,16 @@ import { useApp, grantSubscription } from "@/lib/store";
 import { grantPlan } from "@/lib/subscription-terms";
 import { cn } from "@/lib/utils";
 
-const input = "h-11 w-full rounded-[12px] border bg-card px-3";
+const input = "h-11 w-full rounded-full border bg-card px-4";
 const FREE = [0, 7, 14, 30];
 const PAID = [0, 30, 90, 180, 365];
 
 /** Owner enters free days, paid days and amount paid; saving puts the office into subscriptions. */
-export function SubscriptionGrant({ contractId, officeId, plans, onDone }: { contractId?: string | undefined; officeId?: string | undefined; plans?: { id: string; name: string }[] | undefined; onDone?: (() => void) | undefined }) {
+export function SubscriptionGrant({ contractId, officeId, officeName, plans, onDone }: { contractId?: string | undefined; officeId?: string | undefined; officeName?: string | undefined; plans?: { id: string; name: string }[] | undefined; onDone?: (() => void) | undefined }) {
   const app = useApp();
   const qc = useQueryClient();
   const today = new Date().toISOString().slice(0, 10);
-  const [office, setOffice] = useState(officeId && app.adminOffices.some((o) => o.user_id === officeId) ? officeId : "");
+  const [office, setOffice] = useState(officeId ?? "");
   const [starts, setStarts] = useState(today);
   const [free, setFree] = useState("14");
   const [paid, setPaid] = useState("0");
@@ -40,11 +40,12 @@ export function SubscriptionGrant({ contractId, officeId, plans, onDone }: { con
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">{vals.map((n) => <button key={n} type="button" role="radio" aria-checked={Number(v || 0) === n} onClick={() => set(String(n))} className={cn("h-9 rounded-full border px-3 text-xs transition-colors", Number(v || 0) === n ? "border-primary bg-accent font-bold text-accent-foreground" : "text-muted-foreground hover:text-foreground")}>{n === 0 ? "بدون" : `${n} يوم`}</button>)}</div>
   );
   return (
-    <div className="space-y-4 rounded-lg border border-gold/30 p-4">
+    <div className="space-y-4 rounded-[26px] border border-gold/30 p-5">
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <label className="space-y-1.5 text-sm">المكتب
           <select aria-label="المكتب" className={input} value={office} onChange={(e) => setOffice(e.target.value)}>
             <option value="">اختر المكتب</option>
+            {officeId && !app.adminOffices.some((o) => o.user_id === officeId) && <option value={officeId}>{officeName ?? officeId}</option>}
             {app.adminOffices.map((o) => <option key={o.user_id} value={o.user_id}>{o.name} · {o.city}</option>)}
           </select>
         </label>
