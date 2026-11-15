@@ -88,7 +88,7 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
       data-flow={variant === "primary" || variant === "outline" || variant === "soft" ? variant : undefined}
       data-arrow={(variant === "primary" || variant === "outline") && !/\bp-0\b|\bsize-/.test(className ?? "") ? "" : undefined}
       className={cn(
-        "flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] px-5 text-base font-semibold transition disabled:opacity-50",
+        "flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition disabled:opacity-50",
         variant === "primary" && "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
         variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
         variant === "ghost" && "text-primary hover:bg-accent",
@@ -154,7 +154,7 @@ export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInpu
   return (
     <label htmlFor={id} className="block space-y-1.5">
       <span className="text-sm font-medium">{t(label)}</span>
-      <input id={id} {...p} placeholder={p.placeholder && t(p.placeholder)} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[22px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
+      <input id={id} {...p} placeholder={p.placeholder && t(p.placeholder)} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-full border bg-card px-5 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
       {error ? <span className="block text-sm text-destructive">{t(error)}</span> : hint ? <span className="block text-xs text-muted-foreground">{t(hint)}</span> : null}
     </label>
   );
@@ -171,10 +171,10 @@ export function TextArea({ label, ...p }: React.TextareaHTMLAttributes<HTMLTextA
 export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
   const t = useT();
   return (
-    <div role="tablist" className="flex rounded-[22px] border bg-card p-1">
+    <div role="tablist" className="flex rounded-full border bg-card p-1">
       {options.map((o) => (
         <button key={o.id} role="tab" aria-selected={value === o.id} onClick={() => onChange(o.id)}
-          className={cn("h-10 flex-1 rounded-[28px] font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(o.label)}</button>
+          className={cn("h-10 flex-1 rounded-full font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(o.label)}</button>
       ))}
     </div>
   );
