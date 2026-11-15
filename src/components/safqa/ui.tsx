@@ -1,5 +1,5 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Bell, Check, FileText, Home, LayoutGrid, MessageCircle, User, X, Loader2, Inbox, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bell, Check, FileText, Home, LayoutGrid, LifeBuoy, MessageCircle, User, X, Loader2, Inbox, type LucideIcon } from "lucide-react";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { toSaudiE164 } from "@/lib/phone";
 import { cn } from "@/lib/utils";
@@ -267,10 +267,9 @@ const CLIENT_NAV = [
   { to: "/account", label: "حسابي", icon: User, match: ["/account", "/notifications", "/support"] },
 ];
 const OFFICE_NAV = [
-  { to: "/office/home", label: "الرئيسية", icon: LayoutGrid, match: ["/office/home"] },
-  { to: "/office/requests", label: "الطلبات", icon: Inbox, match: ["/office/requests"] },
-  { to: "/messages", label: "الرسائل", icon: MessageCircle, match: ["/messages"] },
-  { to: "/account", label: "حسابي", icon: User, match: ["/account", "/notifications", "/support", "/office/setup"] },
+  { to: "/office/requests", label: "الطلبات", icon: Inbox, match: ["/office/requests", "/office/home", "/messages"] },
+  { to: "/account", label: "حسابي", icon: User, match: ["/account", "/notifications", "/office/setup"] },
+  { to: "/support", label: "مركز المساعدة", icon: LifeBuoy, match: ["/support", "/help"] },
 ];
 export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
