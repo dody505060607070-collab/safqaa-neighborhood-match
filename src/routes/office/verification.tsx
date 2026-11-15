@@ -1,49 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BadgeCheck, Ban, Clock, FileWarning, XCircle } from "lucide-react";
+import { BadgeCheck, Ban, FileWarning, PartyPopper, XCircle } from "lucide-react";
 import { RequireAuth } from "@/components/safqa/guards";
-import { Body, Btn, Card, Footer, LinkBtn, MobileFrame, PageHead, Row } from "@/components/safqa/ui";
+import { Body, Btn, Card, Footer, LinkBtn, Logo, MobileFrame, Row } from "@/components/safqa/ui";
 import { dateAr } from "@/lib/format";
+import { phoneDisplay } from "@/lib/phone";
+import { useT } from "@/lib/prefs";
 import { trialEnd } from "@/lib/matching";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/office/verification")({ head: () => seo("حالة التحقق", "متابعة مراجعة بيانات مكتبك."), component: () => <RequireAuth role="office"><Verification /></RequireAuth> });
+export const Route = createFileRoute("/office/verification")({ head: () => seo("شكرًا لتعاقدك مع صفقة", "وصل طلب تعاقد مكتبك وسيتواصل معك فريق صفقة."), component: () => <RequireAuth role="office"><Verification /></RequireAuth> });
 const MAP = {
-  none: [FileWarning, "لم يكتمل التسجيل", "أكمل بيانات المكتب لإرسالها للمراجعة", "gold"],
-  pending: [Clock, "قيد المراجعة", "يراجع فريق صفقة بيانات مكتبك ومستنداته، وعادة يستغرق ذلك يومي عمل.", "gold"],
-  needs_info: [FileWarning, "يحتاج استكمالًا", "طلب فريق المراجعة استكمال بعض البيانات أو المستندات.", "gold"],
-  rejected: [XCircle, "مرفوض", "لم يُعتمد المكتب. راجع الملاحظات أو تواصل مع الدعم.", "danger"],
-  approved: [BadgeCheck, "معتمد", "تم اعتماد مكتبك وبدأت الفترة التجريبية.", "success"],
-  suspended: [Ban, "موقوف", "تم إيقاف الحساب مؤقتًا. تواصل مع الدعم.", "danger"],
+  none: [FileWarning, "لم يكتمل التسجيل", "أكمل بيانات المكتب لإرسال طلب التعاقد.", "gold"],
+  pending: [PartyPopper, "شكرًا لك!", "وصلنا طلب تعاقد مكتبك. سيراجع فريق صفقة بياناتك ويتواصل معك قريبًا على رقمك عبر التطبيق أو واتساب.", "gold"],
+  needs_info: [FileWarning, "نحتاج بعض البيانات", "طلب فريق صفقة استكمال بعض البيانات أو الملفات.", "gold"],
+  rejected: [XCircle, "لم يُقبل الطلب", "لم يُعتمد المكتب. تواصل معنا من مركز المساعدة.", "danger"],
+  approved: [BadgeCheck, "تم تفعيل مكتبك", "فُتح حساب مكتبك، وتصلك طلبات منطقتك الآن.", "success"],
+  suspended: [Ban, "الحساب موقوف", "تم إيقاف الحساب مؤقتًا. تواصل معنا من مركز المساعدة.", "danger"],
 } as const;
 function Verification() {
-  const { office, cloudUser } = useApp();
-  const [Icon, t, d, tone] = MAP[office.status];
+  const app = useApp();
+  const { office, cloudUser } = app;
+  const t = useT();
+  const [Icon, title, desc, tone] = MAP[office.status];
   return (
     <MobileFrame>
-      <PageHead title="حالة التحقق" />
-      <Body>
-        <ol className="flex items-start justify-between px-2" aria-label="مراحل التحقق">
-          {["تم الإرسال", "قيد المراجعة", "الاعتماد"].map((l, i) => { const done = office.status === "approved" ? true : office.status === "none" ? false : i === 0; const cur = office.status !== "approved" && office.status !== "none" && i === 1; return (
-            <li key={l} className="anim-fade-up flex flex-1 flex-col items-center gap-1 text-xs" style={{ animationDelay: `${i * 200}ms` }}>
-              <span className={`grid size-10 place-items-center rounded-full border-2 ${done ? "border-gold bg-gold text-primary-foreground" : cur ? "border-primary bg-primary/10 animate-pulse" : "border-border bg-card"}`}>{done ? "✓" : i + 1}</span>
-              <span className={cur ? "font-bold text-primary" : ""}>{l}</span></li>); })}
-        </ol>
-        <Card className="space-y-2 text-center">
-          <Icon className={`mx-auto size-14 ${tone === "success" ? "text-success" : tone === "danger" ? "text-destructive" : "text-gold"}`} strokeWidth={1.3} />
-          <h2 className="text-xl font-bold">{t}</h2><p className="text-sm text-muted-foreground">{d}</p>
+      <Body className="pt-10">
+        <div className="flex justify-center"><Logo size="md" variant="mark" /></div>
+        <Card className="space-y-3 py-8 text-center">
+          <span className="mx-auto grid size-20 place-items-center rounded-full border border-gold/50"><Icon className={`size-9 ${tone === "success" ? "text-success" : tone === "danger" ? "text-destructive" : "text-gold"}`} strokeWidth={1.4} /></span>
+          <h1 className="text-2xl font-bold">{t(title)}</h1>
+          <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">{t(desc)}</p>
         </Card>
-        <Card><Row label="المكتب" value={office.name || "—"} /><Row label="المدينة" value={office.city || "—"} /><Row label="رخصة فال" value={<span className="ltr">{office.fal || "—"}</span>} />
-          <Row label="المدن" value={office.coverage.map((c) => c.city).join("، ") || "—"} />
-          {office.trialEndsAt && <Row label="نهاية التجربة" value={dateAr(office.trialEndsAt)} />}</Card>
-        {office.status === "pending" && !cloudUser && <div className="rounded-[12px] border border-dashed border-gold p-3 text-xs text-accent-foreground">
-          إصدار تجريبي: لا يوجد فريق مراجعة متصل بعد. يمكنك محاكاة قرار الإدارة لتجربة رحلة المكتب.
+        <Card>
+          <Row label="المكتب" value={office.name || "—"} />
+          <Row label="الاسم" value={office.manager || "—"} />
+          <Row label="رقم الدخول" value={<span className="ltr">{phoneDisplay(app.phone) || "—"}</span>} />
+          <Row label="رخصة فال" value={<span className="ltr">{office.fal || "—"}</span>} />
+          <Row label="المدينة" value={office.city || "—"} />
+          {office.status === "approved" && office.trialEndsAt && <Row label="تنتهي المدة في" value={dateAr(office.trialEndsAt)} />}
+        </Card>
+        {office.status === "pending" && !cloudUser && <div className="rounded-[22px] border border-dashed border-gold p-4 text-xs text-accent-foreground">
+          {t("إصدار تجريبي: لا يوجد فريق مراجعة متصل بعد. يمكنك محاكاة قرار الإدارة لتجربة رحلة المكتب.")}
           <Btn variant="soft" className="mt-2 h-11" onClick={() => { const now = new Date().toISOString(); setState((s) => ({ office: { ...s.office, status: "approved", entitlement: "trial_active", trialEndsAt: trialEnd(now) } })); }}>محاكاة الاعتماد (تجريبي)</Btn></div>}
       </Body>
       <Footer>
-        {office.status === "approved" ? <LinkBtn to="/office/home">الانتقال للوحة المكتب</LinkBtn>
+        {office.status === "approved" ? <LinkBtn to="/office/requests">الطلبات</LinkBtn>
           : office.status === "needs_info" || office.status === "none" ? <LinkBtn to="/office/setup/profile">استكمال البيانات</LinkBtn>
-          : <LinkBtn to="/support/new" variant="outline">تواصل مع الدعم</LinkBtn>}
+          : <LinkBtn to="/support" variant="outline">مركز المساعدة</LinkBtn>}
       </Footer>
     </MobileFrame>
   );
