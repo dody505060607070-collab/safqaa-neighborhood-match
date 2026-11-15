@@ -8,7 +8,7 @@ import { isDesignPreview } from './design-preview';
 import { registerCatalogLabels } from './prefs';
 
 export type Role = "client" | "office" | "admin";
-export interface Draft { submissionId?: string; category?: "سكني" | "تجاري"; title?: string; attachments?: string[]; purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
+export interface Draft { submissionId?: string; category?: "سكني" | "تجاري"; condition?: "new" | "used" | undefined; title?: string; attachments?: string[]; purpose?: Req["purpose"]; type?: Req["type"]; region?: string; city?: string; districts: string[]; allDistricts?: boolean; min?: number; max?: number; areaMin?: number; areaMax?: number; rooms?: number; baths?: number; family?: string; features: string[]; when?: string; notes?: string; agreed?: boolean; editingId?: string }
 export interface AppState {
   catalogOptions: CatalogOption[];
   role: Role | null; phone: string | null; verified: boolean; name: string; email: string;

@@ -78,3 +78,5 @@
 - [x] Restore premium photos (welcome, home hero, partner card, offer rows) with new generated images
 - [x] Slower, smoother opening; tagline typed letter by letter
 - [x] Back arrow from sign-in returns to the explore page
+- [x] Premium icons for request purpose/type/category
+- [x] New/used question for apartment, villa, floor
