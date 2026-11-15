@@ -41,7 +41,7 @@ use the editor.
 - SMS demo role selection is restricted by `demoRole` to client/office; it cannot grant admin authority because only verified cloud roles authorize administration.
 
 - Owner (super_admin) role is granted only by a DB trigger when a confirmed auth phone matches `owner_phones`; never from client code. Packages, subscriptions and contract requests live in their own tables managed from /admin.
-- Language (ar/en/ur) and theme live in `src/lib/prefs.ts`; `src/lib/dom-translate.ts` translates every rendered Arabic text/label after hydration (skip with data-user-content / data-no-translate), using the dictionaries plus generated `i18n-auto.json` ({0} slots for values), so new Arabic strings must be added there to stay translated.
+- Language/theme live in `src/lib/prefs.ts`; `dom-translate.ts` translates all rendered Arabic after hydration (opt out: data-user-content/data-no-translate) from the dictionaries + `i18n-auto.json`, so add new Arabic strings there.
 - The native apps are a Capacitor shell (`capacitor.config.ts`) loading the published URL, so web publishes update the apps without store resubmission.
 - Notifications are rows written only by DB triggers (`notify`/`notify_admins`, not client-callable); screens read them via `src/lib/notifications.ts` with realtime.
 - Admin analytics come from `app_events` (logged by `src/lib/track.ts`) and the admin-only `admin_metrics()` RPC; live presence uses the shared `safqa-presence` channel.
@@ -49,7 +49,6 @@ use the editor.
 - Phone numbers are normalized to E.164 via `toE164` (which uses `toSaudiE164` for Saudi numbers) in `src/lib/phone.ts` (tested) before storage or comparison.
 - WhatsApp server credentials live in the admin-only `whatsapp_config` row and are used only inside admin-checked server functions (`src/lib/whatsapp.functions.ts`); the API key is never returned to the browser.
 - Owner/admin can also be granted by confirmed email via `owner_emails` (DB trigger), mirroring `owner_phones`.
-- Phone push: devices register FCM tokens in `push_tokens` (`src/lib/push.ts`, native only); a per-minute cron hits `/api/public/push/dispatch` (cron-secret auth) which sends unpushed `notifications` rows through the Firebase connector and marks `pushed_at`.
 
 - Request submission uses a persistent draft identity and awaits the acknowledged market write before navigating; retries must not create a second row.
 - Team and task screens access durable state through store wrappers backed by work.ts; membership RPCs and task RLS enforce permissions, and team roles never imply platform admin authority.
@@ -65,4 +64,3 @@ use the editor.
 - Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
 - Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
 - Performance: store skips unchanged data and batches saves; hidden tabs pause refreshes; big location data loads only where needed (see src/lib/AGENTS.md).
-- The office portal is only requests / account / help center; sign-up is one form that submits for review, staff reach offices in-app via the staff-only `staff_contact_user` RPC (a help-center ticket) and set access through subscriptions, whose latest end date is the office's shown period.
