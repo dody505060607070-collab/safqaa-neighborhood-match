@@ -48,7 +48,7 @@ function Profile() {
   const { office } = app;
   const nav = useNavigate();
   const applying = office.status === "none" || office.status === "needs_info";
-  const [f, setF] = useState({ manager: office.manager ?? app.name ?? "", name: office.name, fal: office.fal, phone: office.phone || app.phone || "" });
+  const [f, setF] = useState({ manager: office.manager || (app.cloudUser ? app.name : ""), name: office.name, fal: office.fal, phone: office.phone || app.phone || "" });
   const [region, setRegion] = useState(office.region || regionOf(REGIONS, office.city));
   const [city, setCity] = useState(office.region || office.status !== "none" ? office.city : "");
   const [cityQuery, setCityQuery] = useState("");
