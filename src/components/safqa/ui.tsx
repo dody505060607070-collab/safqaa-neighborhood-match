@@ -106,7 +106,7 @@ export function LinkBtn({ to, params, variant = "primary", children, className }
   const tn = useTn();
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link to={to as any} params={params as any} data-flow={variant === "ghost" ? undefined : variant} data-arrow={variant === "primary" || variant === "outline" ? "" : undefined} className={cn("flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] px-5 text-base font-semibold transition",
+    <Link to={to as any} params={params as any} data-flow={variant === "ghost" ? undefined : variant} data-arrow={variant === "primary" || variant === "outline" ? "" : undefined} className={cn("flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition",
       variant === "primary" && "bg-primary text-primary-foreground hover:brightness-110",
       variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
       variant === "ghost" && "text-primary hover:bg-accent",
