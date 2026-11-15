@@ -296,7 +296,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 .drawn-icon { display: block; width: 100%; height: 100%; overflow: visible; }
 .drawn-icon .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawn-stroke 1000ms cubic-bezier(.65,0,.35,1) forwards; }
 .drawn-icon .fl { opacity: 0; animation: drawn-glow 700ms ease-out forwards; }
-.premium-icon { --pi-ring: color-mix(in oklab, var(--gold) 30%, transparent); position: relative; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; flex-shrink: 0; padding: .85rem; border-radius: 9999px; border: 1px solid var(--pi-ring);
+.premium-icon { --pi-ring: color-mix(in oklab, var(--gold) 30%, transparent); position: relative; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; flex-shrink: 0; padding: .7rem; border-radius: 9999px; border: 1px solid var(--pi-ring);
   background: radial-gradient(circle at 32% 24%, color-mix(in oklab, var(--gold) 20%, transparent), transparent 62%), linear-gradient(160deg, color-mix(in oklab, var(--card) 85%, var(--gold) 6%), var(--card));
   box-shadow: inset 0 1px 0 color-mix(in oklab, var(--gold) 28%, transparent), 0 10px 24px -14px color-mix(in oklab, var(--gold) 45%, transparent); transition: border-color 300ms, box-shadow 300ms, transform 300ms; }
 .premium-icon::after { content: ""; position: absolute; inset: 4px; border-radius: inherit; border: 1px solid color-mix(in oklab, var(--gold) 12%, transparent); pointer-events: none; }

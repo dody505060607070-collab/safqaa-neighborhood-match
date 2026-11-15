@@ -80,14 +80,14 @@ export function DrawnIcon({ art, active, className }: { art: Art; active?: boole
     <span className={cn("premium-icon", active && "premium-icon-active", className)} aria-hidden>
       <svg key={active ? "on" : "off"} viewBox="0 0 48 48" fill="none" strokeLinecap="round" strokeLinejoin="round" className="drawn-icon">
         <defs>
-          <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={g} gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="44" y2="44">
             <stop offset="0" style={{ stopColor: "var(--gold-light, var(--gold))" }} />
             <stop offset=".55" style={{ stopColor: "var(--gold)" }} />
             <stop offset="1" style={{ stopColor: "var(--primary)" }} />
           </linearGradient>
         </defs>
         {fl.map((d, i) => <path key={`f${i}`} className="fl" d={d} fill={`url(#${g})`} style={{ animationDelay: `${450 + i * 70}ms` }} />)}
-        {ln.map((d, i) => <path key={`l${i}`} className="ln" d={d} pathLength={1} stroke={`url(#${g})`} strokeWidth={1.35} style={{ animationDelay: `${i * 80}ms` }} />)}
+        {ln.map((d, i) => <path key={`l${i}`} className="ln" d={d} pathLength={1} stroke={`url(#${g})`} strokeWidth={1.5} style={{ animationDelay: `${i * 80}ms` }} />)}
       </svg>
     </span>
   );
