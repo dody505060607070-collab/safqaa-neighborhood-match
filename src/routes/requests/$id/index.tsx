@@ -26,7 +26,7 @@ function Detail() {
   if (!r) return <MobileFrame><TopBar backTo="/requests" /><Body><Empty title="الطلب غير موجود" action={<LinkBtn to="/requests">طلباتي</LinkBtn>} /></Body></MobileFrame>;
   const Icon = typeIcon(r.type);
   const edit = () => {
-    setState(() => ({ draft: { editingId: r.id, title: r.title ?? "", category: r.category === "تجاري" ? "تجاري" : "سكني", attachments: r.attachments ?? [], purpose: r.purpose, type: r.type, region: r.region, city: r.city, districts: r.districts.filter((d) => d !== "كل الأحياء"), allDistricts: r.districts.includes("كل الأحياء"), min: r.min, max: r.max, areaMin: r.areaMin, areaMax: r.areaMax, rooms: r.rooms, baths: r.baths, family: r.family, features: r.features, when: r.when, notes: r.notes } }));
+    setState(() => ({ draft: { editingId: r.id, title: r.title ?? "", category: r.category === "تجاري" ? "تجاري" : "سكني", condition: r.condition, attachments: r.attachments ?? [], purpose: r.purpose, type: r.type, region: r.region, city: r.city, districts: r.districts.filter((d) => d !== "كل الأحياء"), allDistricts: r.districts.includes("كل الأحياء"), min: r.min, max: r.max, areaMin: r.areaMin, areaMax: r.areaMax, rooms: r.rooms, baths: r.baths, family: r.family, features: r.features, when: r.when, notes: r.notes } }));
     nav({ to: "/requests/new/type" });
   };
   return (
@@ -42,7 +42,7 @@ function Detail() {
           <Row label="الموقع المطلوب" value={`${r.city} • ${r.districts.map((d) => (d === "كل الأحياء" ? d : "حي " + d)).join("، ")}`} />
           <Row label="الميزانية" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
-          <Row label="الفئة" value={r.category || "سكني"} /></Card>
+          <Row label="الفئة" value={r.category || "سكني"} />{r.condition && <Row label="حالة العقار" value={conditionLabel(r.condition)} />}</Card>
         {offers.length === 0 ? (
           <div className="space-y-4 rounded-[26px] border bg-card p-6 text-center">
             <span className="anim-float mx-auto grid size-28 place-items-center rounded-full bg-gold-soft"><Clock className="size-14 text-gold" strokeWidth={1.2} /></span>

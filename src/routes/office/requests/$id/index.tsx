@@ -33,7 +33,7 @@ function Detail() {
           <p className="rounded-[28px] bg-gold-soft/60 p-2 text-xs">راسل صاحب الطلب مباشرة؛ يظهر رقمه لك عندما يشاركه في المحادثة</p></Card>
         <Card><Row label="الموقع" value={`${r.city} • ${r.districts.join("، ")}`} /><Row label="الميزانية" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
-          <Row label="الفئة" value={r.category || "سكني"} /></Card>
+          <Row label="الفئة" value={r.category || "سكني"} />{r.condition && <Row label="حالة العقار" value={conditionLabel(r.condition)} />}</Card>
         <p className="flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 text-success" />هوية العميل ورقمه محميان حتى يوافق على المشاركة.</p>
       </Body>
       <Footer><Btn onClick={contact} className="gap-2"><MessageCircle className="size-5" />{existing?.messages.length ? "متابعة المحادثة مع صاحب الطلب" : "تواصل مع صاحب الطلب"}</Btn></Footer>

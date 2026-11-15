@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Choice } from "@/components/safqa/ui";
 import { WizardShell } from "@/components/safqa/wizard";
-import { DrawnIcon, typeArt } from "@/components/safqa/drawn-icons";
+import { ChoiceTile, TileGrid, typeArt } from "@/components/safqa/drawn-icons";
 import { useCatalog } from "@/lib/data";
+import { conditionApplies, conditionReady } from "@/lib/condition";
 import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 
@@ -13,25 +13,39 @@ function Step() {
   const { draft } = useApp();
   const [err, setErr] = useState("");
   const up = (p: Partial<typeof draft>) => setState((s) => ({ draft: { ...s.draft, ...p } }));
+  const category = draft.category ?? "سكني";
+  const askCondition = conditionApplies(draft.type);
   return (
     <WizardShell step={1} title="طلب عقار جديد" sub="أخبرنا بتفاصيل طلبك لنوصلك بالعرض المناسب" back="/home" next="/requests/new/location"
-      onNext={() => { if (!draft.purpose || !TYPES.some(t => t.id === draft.type)) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; } return true; }}>
+      onNext={() => {
+        if (!draft.purpose || !TYPES.some(t => t.id === draft.type)) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; }
+        if (!conditionReady(draft.type, draft.condition)) { setErr("اختر هل تريد العقار جديدًا أم مستعملًا"); return false; }
+        return true;
+      }}>
       <h3 className="font-semibold">الغرض من الطلب</h3>
-      <div role="radiogroup" aria-label="الغرض" className="grid grid-cols-2 gap-3">
-        <Choice active={draft.purpose === "rent"} onClick={() => up({ purpose: "rent", period: undefined } as never)} art={<DrawnIcon art="rent" active={draft.purpose === "rent"} />} title="إيجار" />
-        <Choice active={draft.purpose === "buy"} onClick={() => up({ purpose: "buy" })} art={<DrawnIcon art="buy" active={draft.purpose === "buy"} />} title="شراء" />
-      </div>
+      <div role="radiogroup" aria-label="الغرض"><TileGrid>
+        <ChoiceTile radio active={draft.purpose === "rent"} onClick={() => up({ purpose: "rent", period: undefined } as never)} art="rent" title="إيجار" desc="استلم مفتاحك" />
+        <ChoiceTile radio active={draft.purpose === "buy"} onClick={() => up({ purpose: "buy" })} art="buy" title="شراء" desc="تملّك عقارك" />
+      </TileGrid></div>
       <h3 className="pt-2 font-semibold">نوع العقار</h3>
-      <div className="grid grid-cols-3 gap-3">
-        {TYPES.map((t) => { const a = draft.type === t.id; return (
-          <button key={t.id} aria-pressed={a} onClick={() => up({ type: t.id })} className={`press flex h-28 flex-col items-center justify-center gap-2 rounded-[26px] border bg-card transition-colors ${a ? "border-gold bg-gold-soft ring-1 ring-gold" : "hover:border-gold/50"}`}>
-            <DrawnIcon art={typeArt(t.id)} active={a} /><span className="text-sm font-medium">{t.label}</span></button>); })}
+      <TileGrid cols={3}>
+        {TYPES.map((t) => <ChoiceTile key={t.id} active={draft.type === t.id} art={typeArt(t.id)} title={t.label}
+          onClick={() => up(conditionApplies(t.id) ? { type: t.id } : { type: t.id, condition: undefined })} />)}
+      </TileGrid>
+      <div className="safqa-collapse" data-open={askCondition}>
+        <div>
+          <h3 className="pt-2 pb-3 font-semibold">حالة العقار</h3>
+          <div role="radiogroup" aria-label="حالة العقار"><TileGrid>
+            <ChoiceTile radio active={draft.condition === "new"} onClick={() => up({ condition: "new" })} art="brandNew" title="جديد" desc="لم يُسكن من قبل" />
+            <ChoiceTile radio active={draft.condition === "used"} onClick={() => up({ condition: "used" })} art="used" title="مستعمل" desc="سبق سكنه" />
+          </TileGrid></div>
+        </div>
       </div>
       <h3 className="pt-2 font-semibold">الفئة</h3>
-      <div role="radiogroup" aria-label="الفئة" className="grid grid-cols-2 gap-3">
-        <Choice active={(draft.category ?? "سكني") === "سكني"} onClick={() => up({ category: "سكني" })} art={<DrawnIcon art="residential" active={(draft.category ?? "سكني") === "سكني"} />} title="سكني" />
-        <Choice active={draft.category === "تجاري"} onClick={() => up({ category: "تجاري" })} art={<DrawnIcon art="commercial" active={draft.category === "تجاري"} />} title="تجاري" />
-      </div>
+      <div role="radiogroup" aria-label="الفئة"><TileGrid>
+        <ChoiceTile radio active={category === "سكني"} onClick={() => up({ category: "سكني" })} art="residential" title="سكني" />
+        <ChoiceTile radio active={category === "تجاري"} onClick={() => up({ category: "تجاري" })} art="commercial" title="تجاري" />
+      </TileGrid></div>
       {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
     </WizardShell>
   );
