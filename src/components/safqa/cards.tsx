@@ -5,7 +5,6 @@ import { officeById, purposeLabel, typeLabel } from "@/lib/data";
 import { price, range } from "@/lib/format";
 import type { PropType } from "@/lib/matching";
 import { DemoTag, IconTile, Pill } from "./ui";
-import apt from "@/assets/apartment.webp";
 
 export const typeIcon = (t: PropType) => ({ apartment: Building2, villa: Home, floor: Building, land: LandPlot, office: Building, shop: Store } as Record<string, typeof Building2>)[t] ?? Building2;
 export const statusPill = (s: Req["status"]) =>
@@ -30,7 +29,7 @@ export function OfferRow({ o }: { o: Offer }) {
   const off = officeById(o.officeId);
   return (
     <Link to="/offers/$id" params={{ id: o.id }} className="flex items-center gap-3 rounded-[26px] border bg-card p-3 transition hover:border-gold">
-      <img src={apt} alt="" loading="lazy" width={1024} height={768} className="h-16 w-20 rounded-[22px] object-cover" />
+      <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/40"><BadgeCheck className="size-6 text-gold" strokeWidth={1.5} /></span>
       <div className="min-w-0 flex-1">
         <div className="font-bold">{price(o.price, o.period)}</div>
         <div className="flex items-center gap-1 text-sm text-muted-foreground">{off?.verified && <BadgeCheck className="size-4 text-gold" aria-label="معتمد" />}{off?.name}</div>

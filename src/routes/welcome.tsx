@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LinkBtn, MobileFrame } from "@/components/safqa/ui";
-import villa from "@/assets/villa.webp";
+import { LinkBtn, Logo, MobileFrame } from "@/components/safqa/ui";
 import { Typewriter, Words } from "@/components/safqa/motion";
 import { seo } from "@/lib/seo";
 
@@ -8,7 +7,7 @@ export const Route = createFileRoute("/welcome")({ head: () => seo("مرحبًا
 function Welcome() {
   return (
     <MobileFrame>
-      <div className="h-[46dvh] overflow-hidden rounded-b-[28px]"><img src={villa} alt="" width={1024} height={768} className="anim-ken h-full w-full object-cover" /></div>
+      <div className="grid h-[42dvh] place-items-center"><Logo size="lg" variant="signature" animate /></div>
       <div className="flex flex-1 flex-col px-6 pt-8">
         <h1 className="text-[28px] font-bold leading-snug"><Words text={"اطلب عقارك..\nوالمكاتب تتواصل معك"} delay={200} step={120} /></h1>
         <p className="mt-2 h-6 font-semibold text-primary"><Typewriter phrases={["شقة للإيجار في بريدة", "فيلا للشراء في الرياض", "دور عائلي في جدة"]} /></p>
