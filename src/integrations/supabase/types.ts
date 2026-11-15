@@ -1156,6 +1156,10 @@ export type Database = {
         Args: { _confirmed?: boolean; _task: string }
         Returns: undefined
       }
+      staff_contact_user: {
+        Args: { _body: string; _subject: string; _user: string }
+        Returns: string
+      }
       staff_phone_remove: { Args: { _phone: string }; Returns: undefined }
       staff_phone_set: {
         Args: { _phone: string; _role: Database["public"]["Enums"]["app_role"] }
