@@ -28,7 +28,7 @@ function Step() {
     <WizardShell step={2} title="الموقع" sub="حدد موقع العقار المطلوب بدقة للحصول على عروض أكثر ملاءمة" back="/requests/new/type" next="/requests/new/specs"
       onNext={() => { if (!draft.city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } return true; }}>
       <button type="button" aria-expanded={regionsOpen} aria-controls="region-list" onClick={() => setRegionsOpen((v) => !v)}
-        className={`press flex min-h-14 w-full items-center gap-3 rounded-[16px] border bg-card px-4 text-start transition-colors ${regionsOpen || draft.region ? "border-gold" : "hover:border-gold/50"}`}>
+        className={`press flex min-h-14 w-full items-center gap-3 rounded-[24px] border bg-card px-4 text-start transition-colors ${regionsOpen || draft.region ? "border-gold" : "hover:border-gold/50"}`}>
         <MapPin className="size-5 shrink-0 text-gold" />
         <span className="min-w-0 flex-1"><span className="block font-semibold">{draft.region ? t(draft.region) : t("اختيار المنطقة")}</span>{draft.region && <span className="block text-xs text-muted-foreground">{t("اضغط لتغيير المنطقة")}</span>}</span>
         <ChevronDown className={`size-5 shrink-0 text-muted-foreground transition-transform duration-300 ${regionsOpen ? "rotate-180" : ""}`} />
@@ -50,7 +50,7 @@ function Step() {
       <PlaceMap region={draft.region} city={draft.city} district={draft.allDistricts ? undefined : draft.districts[draft.districts.length - 1]} />
       {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
       <Sheet open={open} onClose={() => setOpen(false)} title="اختر الأحياء">
-        <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن حي" className="mb-3 h-12 w-full rounded-[12px] border px-4 outline-none focus:border-gold" />
+        <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن حي" className="mb-3 h-12 w-full rounded-[22px] border px-4 outline-none focus:border-gold" />
         <div className="flex flex-wrap gap-2">{districts.filter((d) => d.includes(q)).map((d) => <Chip key={d} active={draft.districts.includes(d)} onClick={() => toggle(d)}>{d}</Chip>)}</div>
         {districts.filter((d) => d.includes(q)).length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">لا توجد نتائج</p>}
         <Btn className="mt-6" onClick={() => setOpen(false)}>تم ({draft.districts.length})</Btn>

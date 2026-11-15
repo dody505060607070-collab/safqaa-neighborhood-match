@@ -62,7 +62,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
           <p className="mb-3 mt-3 border-y border-gold/25 px-3 py-2 text-center text-xs text-muted-foreground">{t('إدارة المنصة')}</p>
           <nav aria-label={t('التنقل الرئيسي')} className="min-h-0 flex-1 space-y-1 overflow-y-auto pb-4">{SECTIONS.map((sec) => { const a = sectionActive(sec); const I = sec.icon; return (
             <Link key={sec.label} to={sec.tabs[0][0] as never} aria-current={a ? "page" : undefined} className={cn("relative flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-200", a ? "bg-accent font-bold text-accent-foreground after:absolute after:-end-1.5 after:top-2 after:h-7 after:w-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}><I className="size-[18px] shrink-0" strokeWidth={1.6} /><span className="min-w-0">{t(sec.label)}</span></Link>); })}</nav>
-          <div className="relative mt-auto overflow-hidden rounded-[20px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
+          <div className="relative mt-auto overflow-hidden rounded-[28px] bg-[var(--bento-deep)] p-4 text-primary-foreground">
             <BentoLines className="absolute inset-x-0 bottom-0 h-20 w-full opacity-50" />
             <LayoutGrid className="relative ms-auto size-5 opacity-80" strokeWidth={1.5} />
             <Link to="/admin/preview" className="relative mt-2 block font-bold">{t('معاينة التصميم')}</Link>
@@ -197,7 +197,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
         {r && <>
           <div className="mt-8 flex items-center justify-between"><span className="ltr text-lg font-bold text-primary">{r.id}</span><Pill muted={r.status !== "active"}>{statusLabel(r.status)}</Pill></div>
           <div className="mt-6 flex-1 overflow-y-auto"><dl>{rows.map(([k, v]) => <div key={k} className="border-b py-5"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-3 text-lg">{v}</dd></div>)}</dl><MatchReasons id={r.id} demo={!!r.demo}/></div>
-          <div className="mt-6 rounded-[18px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
+          <div className="mt-6 rounded-[26px] bg-accent p-5"><p className="font-bold">لماذا وصل الطلب لهذه المكاتب؟</p><p className="mt-3 text-xs text-accent-foreground">{r.status !== "active" ? "الطلب مغلق، فلا يُوزَّع على أي مكتب." : "اعتماد المكتب + نطاق مطابق + استحقاق سارٍ + نوع وغرض مطابقان"}</p></div>
           <Link to="/admin/requests" search={{ q: r.id } as never} onClick={onClose} data-flow="primary" data-arrow="" className="flow-btn mt-6 grid h-11 place-items-center rounded-full bg-primary font-bold text-primary-foreground">عرض الطلب</Link>
         </>}
       </div>

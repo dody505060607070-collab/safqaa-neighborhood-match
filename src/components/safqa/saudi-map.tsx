@@ -19,11 +19,11 @@ export function PlaceMap({ region, city, district, className }: { region?: strin
   const mode = useMapMode();
   const { lang } = useUiPrefs();
   const t = useT();
-  if (mode === null) return <div className={cn('animate-pulse rounded-[18px] bg-muted h-64', className)} />;
+  if (mode === null) return <div className={cn('animate-pulse rounded-[26px] bg-muted h-64', className)} />;
   const label = district ? `${t('حي')} ${district} · ${city}` : city ? `${city} · ${region}` : region ?? t('المملكة العربية السعودية');
   const p = { region, city, district };
   return (
-    <div className={cn('relative overflow-hidden rounded-[18px] border border-gold/30', className)}>
+    <div className={cn('relative overflow-hidden rounded-[26px] border border-gold/30', className)}>
       <iframe key={placeQuery(p) + mode} title={t('خريطة الموقع')} src={mode === 'keyed' ? embedUrl(p, lang) : keylessEmbedUrl(placeQuery(p), zoomFor(p), lang)} className="anim-fade-up h-64 w-full border-0 md:h-80" loading="lazy" referrerPolicy={mode === 'keyed' ? 'strict-origin-when-cross-origin' : 'no-referrer'} allowFullScreen />
       <span data-user-content className="pointer-events-none absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold shadow"><MapPin className="size-3.5 text-gold" />{label}</span>
     </div>
@@ -111,10 +111,10 @@ export function LocationPicker({ lat, lng, onChange, focus, className }: { lat: 
     finally { setLinkBusy(false); }
   };
 
-  if (mode === null) return <div className={cn('animate-pulse rounded-[18px] bg-muted h-72', className)} />;
+  if (mode === null) return <div className={cn('animate-pulse rounded-[26px] bg-muted h-72', className)} />;
   return (
     <div className={cn('space-y-2', className)}>
-      <div className="relative overflow-hidden rounded-[18px] border border-gold/30">
+      <div className="relative overflow-hidden rounded-[26px] border border-gold/30">
         {interactive
           ? <div ref={box} className="h-72 w-full md:h-80" role="application" aria-label={t('خريطة اختيار موقع المكتب')} />
           : <iframe key={has ? `${lat},${lng}` : focus ?? ''} title={t('خريطة موقع المكتب')} src={keylessEmbedUrl(has ? { lat: lat as number, lng: lng as number } : (focus || 'المملكة العربية السعودية'), has ? 16 : focus ? 12 : 5, lang)} className="h-72 w-full border-0 md:h-80" loading="lazy" referrerPolicy="no-referrer" allowFullScreen />}

@@ -44,13 +44,13 @@ function WhatsApp() {
           ) : (
             <>
               <p className="font-bold">غير مربوط</p>
-              <div className="mx-auto grid aspect-square w-60 place-items-center rounded-[18px] border-2 border-dashed text-sm text-muted-foreground">
-                {qr ? <img src={qr} alt="رمز QR لربط واتساب" className="size-full rounded-[16px] object-contain p-2" /> : <span><QrCode className="mx-auto mb-2 size-12" />سيظهر رمز QR هنا</span>}
+              <div className="mx-auto grid aspect-square w-60 place-items-center rounded-[26px] border-2 border-dashed text-sm text-muted-foreground">
+                {qr ? <img src={qr} alt="رمز QR لربط واتساب" className="size-full rounded-[24px] object-contain p-2" /> : <span><QrCode className="mx-auto mb-2 size-12" />سيظهر رمز QR هنا</span>}
               </div>
               <Btn loading={busy} onClick={onQr} className="w-auto"><QrCode className="size-4" />إظهار رمز QR</Btn>
             </>
           )}
-        {(msg || st?.error) && <p className="rounded-[12px] bg-muted p-3 text-sm">{msg ?? st?.error}</p>}
+        {(msg || st?.error) && <p className="rounded-[22px] bg-muted p-3 text-sm">{msg ?? st?.error}</p>}
       </section>
     </AdminShell>
   );

@@ -41,14 +41,14 @@ function Chat() {
           <Link to="/offices/$id" params={{ id: o.id }} className="flex-1"><div className="flex items-center gap-1 font-bold">{o.name}{o.verified && <BadgeCheck className="size-4 text-gold" />}</div><div className="text-xs text-muted-foreground">بخصوص الطلب <span className="ltr">{t.requestId}</span></div></Link></>}
       </header>
       <main className="flex-1 space-y-3 p-4" aria-live="polite">
-        {t.messages.length === 0 && <p className="mx-auto max-w-xs rounded-[14px] border border-dashed border-gold/50 p-3 text-center text-xs text-muted-foreground">{asOffice ? "ابدأ بالتعريف بمكتبك وما لديك مما يناسب الطلب. يصل إشعار لصاحب الطلب، ويظهر رقمه لك فقط إذا شاركه." : "لا توجد رسائل بعد."}</p>}
+        {t.messages.length === 0 && <p className="mx-auto max-w-xs rounded-[22px] border border-dashed border-gold/50 p-3 text-center text-xs text-muted-foreground">{asOffice ? "ابدأ بالتعريف بمكتبك وما لديك مما يناسب الطلب. يصل إشعار لصاحب الطلب، ويظهر رقمه لك فقط إذا شاركه." : "لا توجد رسائل بعد."}</p>}
         {t.messages.length > 0 && <p className="mx-auto w-fit rounded-full bg-muted px-3 py-1 text-xs">اليوم</p>}
         {t.messages.map((m, i) => {
           const offer = m.offerId ? app.offers.find((x) => x.id === m.offerId) : undefined;
           return (
             <div key={i} className={`flex ${m.from === "me" ? "justify-start" : "justify-end"}`}>
-              <div className={`max-w-[80%] rounded-[18px] p-3 text-sm ${m.from === "me" ? "rounded-ss-md bg-gold-soft" : "rounded-se-md border bg-card"}`}>
-                {offer ? <Link to="/offers/$id" params={{ id: offer.id }} className="flex gap-2"><img src={apt} alt="" loading="lazy" decoding="async" width={1024} height={768} className="h-14 w-16 rounded-[10px] object-cover" /><div><div className="text-xs">عرض مناسب لطلبك</div><div className="font-bold text-primary">{price(offer.price, offer.period)}</div><div className="text-xs">{offer.area}م² • {offer.rooms} غرف</div></div></Link> : <MessageText text={m.text} />}
+              <div className={`max-w-[80%] rounded-[26px] p-3 text-sm ${m.from === "me" ? "rounded-ss-md bg-gold-soft" : "rounded-se-md border bg-card"}`}>
+                {offer ? <Link to="/offers/$id" params={{ id: offer.id }} className="flex gap-2"><img src={apt} alt="" loading="lazy" decoding="async" width={1024} height={768} className="h-14 w-16 rounded-[28px] object-cover" /><div><div className="text-xs">عرض مناسب لطلبك</div><div className="font-bold text-primary">{price(offer.price, offer.period)}</div><div className="text-xs">{offer.area}م² • {offer.rooms} غرف</div></div></Link> : <MessageText text={m.text} />}
                 <Attachments paths={m.attachments} /><div className="mt-1 text-[10px] text-muted-foreground">{m.at}</div>
               </div>
             </div>
@@ -57,7 +57,7 @@ function Chat() {
         <div ref={end} />
       </main>
       <div className="sticky bottom-0 space-y-2 border-t bg-card p-3 safe-bottom">
-        {app.role !== "office" && <button onClick={() => setShare(true)} className="flex w-full items-center gap-3 rounded-[14px] border border-gold bg-gold-soft/50 p-3 text-start">
+        {app.role !== "office" && <button onClick={() => setShare(true)} className="flex w-full items-center gap-3 rounded-[22px] border border-gold bg-gold-soft/50 p-3 text-start">
           <Phone className="size-5 text-primary" /><span className="flex-1"><span className="block text-sm font-bold">{shared ? "رقمك مُشارك مع هذا المكتب" : "مشاركة رقم الجوال"}</span><span className="block text-xs text-muted-foreground">{shared ? "اضغط لإيقاف المشاركة المستقبلية" : "اختياري وبموافقتك لتسهيل التنسيق"}</span></span></button>}
         <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-center gap-2">
           <input ref={picker} type="file" className="hidden" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={async (e) => { const file = e.target.files?.[0]; e.target.value = ""; if (!file) return; setUploading(true); try { const path = await uploadPrivateAttachment(file); setState((s) => ({ threads: s.threads.map((x) => x.id === id ? { ...x, messages: [...x.messages, { from: "me", text: "", at: now(), attachments: [path] }] } : x) })); } catch(e) { toast.error(e instanceof Error ? e.message : "تعذّر رفع الملف"); } finally { setUploading(false); } }} />

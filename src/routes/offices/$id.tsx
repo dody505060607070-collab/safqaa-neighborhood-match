@@ -21,7 +21,7 @@ function OfficePage() {
   return (
     <MobileFrame>
       <TopBar />
-      <img src={villa} alt="صورة عقار توضيحية، وليست صورة مقر المكتب" width={1024} height={768} className="anim-ken mx-6 mb-4 h-44 w-[calc(100%-3rem)] rounded-[18px] object-cover" />
+      <img src={villa} alt="صورة عقار توضيحية، وليست صورة مقر المكتب" width={1024} height={768} className="anim-ken mx-6 mb-4 h-44 w-[calc(100%-3rem)] rounded-[26px] object-cover" />
       <Body>
         <div className="flex flex-col items-center gap-2 text-center"><Initials name={o.name} size={88} /><h1 className="flex items-center gap-1 text-2xl font-bold">{o.name}{o.verified && <BadgeCheck className="size-5 text-gold" aria-label="معتمد" />}</h1>
           <p className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-4" />{o.city}</p>{demo && <DemoTag />}</div>
@@ -30,7 +30,7 @@ function OfficePage() {
         {!demo && result.data?.address && <Row label="عنوان المكتب" value={result.data.address} />}
         {!demo && typeof result.data?.latitude === 'number' && typeof result.data?.longitude === 'number' && <a target="_blank" rel="noopener noreferrer" className="text-primary underline" href={`https://www.google.com/maps/search/?api=1&query=${result.data.latitude},${result.data.longitude}`}>موقع المكتب على الخريطة</a>}
         <p className="text-xs text-muted-foreground">لا تُعرض مستندات التحقق في الصفحة العامة.</p>
-        <div className="grid grid-cols-2 gap-2"><LinkBtn to="/requests/new/type">قدّم طلبًا ليصلك عرض</LinkBtn><Link to="/support/new" className="press inline-flex h-[52px] items-center justify-center gap-2 rounded-[14px] border border-destructive/40 font-semibold text-destructive"><Flag className="size-4" />بلاغ عن المكتب</Link></div>
+        <div className="grid grid-cols-2 gap-2"><LinkBtn to="/requests/new/type">قدّم طلبًا ليصلك عرض</LinkBtn><Link to="/support/new" className="press inline-flex h-[52px] items-center justify-center gap-2 rounded-[22px] border border-destructive/40 font-semibold text-destructive"><Flag className="size-4" />بلاغ عن المكتب</Link></div>
       </Body>
     </MobileFrame>
   );

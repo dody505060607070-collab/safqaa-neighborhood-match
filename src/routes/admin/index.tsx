@@ -54,13 +54,13 @@ function Overview() {
             {reqs.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات في هذه الفترة</p>}</div>
         </Card>
         <Card className="xl:order-1" title="تنبيهات الاشتراكات" icon={<BellRing />} visual="workday">
-          {alerts.length ? <ul className="space-y-2 text-sm">{alerts.map((x) => <li key={x.id + x.text}><Link to={x.to as never} className="block rounded-[12px] border px-3 py-2 hover:border-primary" data-user-content>{x.text}</Link></li>)}</ul>
+          {alerts.length ? <ul className="space-y-2 text-sm">{alerts.map((x) => <li key={x.id + x.text}><Link to={x.to as never} className="block rounded-[22px] border px-3 py-2 hover:border-primary" data-user-content>{x.text}</Link></li>)}</ul>
             : <div className="py-6 text-center"><span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary"><Check className="size-5" /></span><p className="mt-5 text-xl font-bold">كل شيء تحت المتابعة</p><p className="mt-3 text-sm text-muted-foreground">لا توجد طلبات اشتراك جديدة أو تجديدات متأخرة</p></div>}
         </Card>
       </div>
 
       <Card title={`أحدث المستخدمين${users.data ? ` (${users.data.today} جديد اليوم)` : ""}`} icon={<Users />} action={<Link to="/admin/users" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">عرض الكل <ArrowLeft className="size-3 ltr:rotate-180" /></Link>}>
-        {users.data?.rows.length ? <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{users.data.rows.slice(0, 4).map((u, i) => <li key={u.id}><Link to="/admin/users" className="flex items-center gap-3 rounded-[12px] bg-muted px-3 py-3"><Initials name={u.name || "؟"} tone={i} /><div className="min-w-0"><p className="truncate text-sm font-bold" data-user-content>{u.name || "بدون اسم"}</p><p className="mt-1 text-[11px] text-muted-foreground"><span dir="ltr" data-no-translate>{u.phone ? `+${u.phone}` : "—"}</span> • {dateAr(u.created_at)}</p></div></Link></li>)}</ul>
+        {users.data?.rows.length ? <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{users.data.rows.slice(0, 4).map((u, i) => <li key={u.id}><Link to="/admin/users" className="flex items-center gap-3 rounded-[22px] bg-muted px-3 py-3"><Initials name={u.name || "؟"} tone={i} /><div className="min-w-0"><p className="truncate text-sm font-bold" data-user-content>{u.name || "بدون اسم"}</p><p className="mt-1 text-[11px] text-muted-foreground"><span dir="ltr" data-no-translate>{u.phone ? `+${u.phone}` : "—"}</span> • {dateAr(u.created_at)}</p></div></Link></li>)}</ul>
           : <p className="py-4 text-sm text-muted-foreground">{users.isLoading ? "جارٍ التحميل…" : "لا يوجد مستخدمون بعد"}</p>}
       </Card>
 

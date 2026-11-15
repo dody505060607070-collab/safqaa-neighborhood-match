@@ -29,12 +29,12 @@ function Compare() {
       <TopBar title={`مقارنة ${list.length === 3 ? "ثلاثة عروض" : "بين عرضين"}`} backTo={`/requests/${id}`} />
       <Body>
         <div className="flex flex-wrap gap-2">{all.map((o) => <Chip key={o.id} active={sel.includes(o.id)} onClick={() => setSel(sel.includes(o.id) ? (sel.length > 2 ? sel.filter((x) => x !== o.id) : sel) : sel.length < 3 ? [...sel, o.id] : sel)}>{officeById(o.officeId)?.name.replace("مكتب ", "")}</Chip>)}</div>
-        <div className="overflow-x-auto rounded-[18px] border bg-card">
+        <div className="overflow-x-auto rounded-[26px] border bg-card">
           <table className="w-full text-sm">
             <thead><tr><th className="w-20" />{list.map((o) => <th key={o.id} className="p-2 align-top">
-              <img src={apt} alt="" loading="lazy" width={1024} height={768} className="mb-2 h-16 w-full rounded-[10px] object-cover" />
+              <img src={apt} alt="" loading="lazy" width={1024} height={768} className="mb-2 h-16 w-full rounded-[28px] object-cover" />
               <div className="flex items-center justify-center gap-1 text-xs"><BadgeCheck className="size-3.5 text-gold" />{officeById(o.officeId)?.name}</div>
-              <div className="mt-1 rounded-[10px] bg-gold-soft p-2"><div className="text-lg font-bold">{num(o.price)}</div><div className="text-xs">ريال {periodLabel(o.period)}</div></div></th>)}</tr></thead>
+              <div className="mt-1 rounded-[28px] bg-gold-soft p-2"><div className="text-lg font-bold">{num(o.price)}</div><div className="text-xs">ريال {periodLabel(o.period)}</div></div></th>)}</tr></thead>
             <tbody>{rows.map(([l, f]) => <tr key={l} className="border-t"><th className="p-2 text-start text-xs font-semibold">{l}</th>{list.map((o) => <td key={o.id} className="p-2 text-center">{f(o)}</td>)}</tr>)}</tbody>
           </table>
         </div>

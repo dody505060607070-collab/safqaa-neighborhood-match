@@ -13,7 +13,7 @@ import type { AdminUser, AdminUserKind } from "@/lib/admin-data";
 const OFFICE_ST: Record<string, string> = { pending: "مكتب قيد المراجعة", needs_info: "مكتب بحاجة لاستكمال", approved: "مكتب معتمد", rejected: "مكتب مرفوض", suspended: "مكتب موقوف" };
 const CITIES = ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام", "الخبر", "الأحساء", "بريدة", "عنيزة", "الطائف", "أبها", "خميس مشيط", "تبوك", "حائل", "جازان", "نجران", "الجوف", "عرعر"];
 const isNew = (iso: string) => Date.now() - new Date(iso).getTime() < 864e5;
-const field = "h-11 w-full rounded-[12px] border bg-card px-3 text-sm";
+const field = "h-11 w-full rounded-[22px] border bg-card px-3 text-sm";
 
 function kindLabel(u: AdminUser) {
   if (u.roles?.some((r) => r === "admin" || r === "super_admin")) return "فريق الإدارة";

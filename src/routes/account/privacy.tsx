@@ -37,10 +37,10 @@ function Privacy() {
           <Toggle checked={false} onChange={() => toast("تنبيهات واتساب غير مفعّلة بعد؛ ستحتاج موافقة منفصلة عند إتاحتها")} label="تنبيهات واتساب" desc="غير مفعّلة — قيد الربط" />
           <Toggle checked={app.prefs.marketing} onChange={(v) => setPref("marketing", v)} label="رسائل تسويقية" />
         </Card>
-        {permMsg && <p role="alert" className="rounded-[12px] bg-gold-soft p-3 text-sm">{permMsg}</p>}
+        {permMsg && <p role="alert" className="rounded-[22px] bg-gold-soft p-3 text-sm">{permMsg}</p>}
         <Card><h3 className="mb-2 font-bold">مشاركة رقم الجوال</h3>
           {shares.length ? shares.map(([id, at]) => <div key={id} className="flex items-center justify-between py-2 text-sm"><span>{officeById(id)?.name}<span className="block text-xs text-muted-foreground">منذ {dateAr(at!)}</span></span>
-            <button className="h-11 rounded-[12px] border px-3 text-destructive" onClick={() => setState((s) => ({ phoneShares: { ...s.phoneShares, [id]: null } }))}>إيقاف</button></div>)
+            <button className="h-11 rounded-[22px] border px-3 text-destructive" onClick={() => setState((s) => ({ phoneShares: { ...s.phoneShares, [id]: null } }))}>إيقاف</button></div>)
             : <p className="text-sm text-muted-foreground">لم تشارك رقمك مع أي مكتب.</p>}
           <p className="mt-2 text-xs text-muted-foreground">الإيقاف يمنع الظهور مستقبلًا ولا يمحو نسخة سبق أن رآها المكتب.</p></Card>
         <Btn variant="ghost" className="text-destructive" onClick={() => setDel(true)}>حذف الحساب</Btn>

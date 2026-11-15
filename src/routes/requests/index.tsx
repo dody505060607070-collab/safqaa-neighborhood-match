@@ -23,7 +23,7 @@ function MyRequests() {
       <PageHead title="طلباتي" sub="إدارة ومتابعة طلباتك العقارية" />
       <Body>
         <Segmented value={tab} onChange={(v) => { setTab(v); setPage(1); }} options={[{ id: "active", label: "نشطة" }, { id: "done", label: "مكتملة" }, { id: "draft", label: "مسودات" }]} />
-        {tab === "draft" ? (hasDraft ? <div className="rounded-[18px] border border-dashed border-gold bg-card p-4"><p className="font-bold">مسودة طلب {app.draft.city ? "في " + app.draft.city : ""}</p><p className="mb-3 text-sm text-muted-foreground">أكمل الطلب من حيث توقفت</p><LinkBtn to="/requests/new/review" variant="soft">استكمال المسودة</LinkBtn></div>
+        {tab === "draft" ? (hasDraft ? <div className="rounded-[26px] border border-dashed border-gold bg-card p-4"><p className="font-bold">مسودة طلب {app.draft.city ? "في " + app.draft.city : ""}</p><p className="mb-3 text-sm text-muted-foreground">أكمل الطلب من حيث توقفت</p><LinkBtn to="/requests/new/review" variant="soft">استكمال المسودة</LinkBtn></div>
           : <Empty title="لا توجد مسودات" />) :
           list.length ? result.items.map((r) => <RequestCard key={r.id} r={r} offers={app.offers.filter((o) => o.requestId === r.id && o.status !== "withdrawn").length} />)
           : <Empty title={tab === "active" ? "لا توجد طلبات نشطة" : "لا توجد طلبات مكتملة"} action={<LinkBtn to="/requests/new/type">طلب جديد</LinkBtn>} />}

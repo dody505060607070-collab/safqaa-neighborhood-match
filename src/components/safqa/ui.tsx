@@ -88,7 +88,7 @@ export function Btn({ variant = "primary", loading, className, children, ...p }:
       data-flow={variant === "primary" || variant === "outline" || variant === "soft" ? variant : undefined}
       data-arrow={(variant === "primary" || variant === "outline") && !/\bp-0\b|\bsize-/.test(className ?? "") ? "" : undefined}
       className={cn(
-        "flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition disabled:opacity-50",
+        "flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] px-5 text-base font-semibold transition disabled:opacity-50",
         variant === "primary" && "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
         variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
         variant === "ghost" && "text-primary hover:bg-accent",
@@ -106,7 +106,7 @@ export function LinkBtn({ to, params, variant = "primary", children, className }
   const tn = useTn();
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link to={to as any} params={params as any} data-flow={variant === "ghost" ? undefined : variant} data-arrow={variant === "primary" || variant === "outline" ? "" : undefined} className={cn("flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-base font-semibold transition",
+    <Link to={to as any} params={params as any} data-flow={variant === "ghost" ? undefined : variant} data-arrow={variant === "primary" || variant === "outline" ? "" : undefined} className={cn("flow-btn press inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] px-5 text-base font-semibold transition",
       variant === "primary" && "bg-primary text-primary-foreground hover:brightness-110",
       variant === "outline" && "border border-foreground/25 bg-card hover:bg-muted",
       variant === "ghost" && "text-primary hover:bg-accent",
@@ -116,7 +116,7 @@ export function LinkBtn({ to, params, variant = "primary", children, className }
 
 export function Card({ children, className, ...p }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
   const tn = useTn();
-  return <div {...p} className={cn("safqa-surface rounded-[18px] border bg-card p-4", className)}>{tn(children)}</div>;
+  return <div {...p} className={cn("safqa-surface rounded-[26px] border bg-card p-4", className)}>{tn(children)}</div>;
 }
 export function Chip({ active, onClick, children, icon: Icon }: { active?: boolean; onClick?: () => void; children: ReactNode; icon?: LucideIcon }) {
   const tn = useTn();
@@ -133,7 +133,7 @@ export function Choice({ active, onClick, title, desc, icon: Icon, art }: { acti
   const t = useT();
   return (
     <button type="button" role="radio" aria-checked={active} onClick={onClick}
-      className={cn("flex w-full items-center gap-3 rounded-[18px] border bg-card p-4 text-start transition", active && "border-gold bg-gold-soft/60 ring-1 ring-gold")}>
+      className={cn("flex w-full items-center gap-3 rounded-[26px] border bg-card p-4 text-start transition", active && "border-gold bg-gold-soft/60 ring-1 ring-gold")}>
       <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", active ? "border-primary" : "border-muted-foreground/40")}>{active && <span className="size-3 rounded-full bg-primary" />}</span>
       <span className="flex-1"><span className="block font-semibold">{t(title)}</span>{desc && <span className="mt-0.5 block text-sm text-muted-foreground">{t(desc)}</span>}</span>
       {art ?? (Icon && <Icon className="size-8 text-foreground/80" strokeWidth={1.4} />)}
@@ -154,7 +154,7 @@ export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInpu
   return (
     <label htmlFor={id} className="block space-y-1.5">
       <span className="text-sm font-medium">{t(label)}</span>
-      <input id={id} {...p} placeholder={p.placeholder && t(p.placeholder)} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[12px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
+      <input id={id} {...p} placeholder={p.placeholder && t(p.placeholder)} onBlur={(e) => { setTouched(true); p.onBlur?.(e); }} aria-invalid={!!error} className={cn("h-12 w-full rounded-[22px] border bg-card px-4 text-base outline-none focus:border-gold", error && "border-destructive", p.className)} />
       {error ? <span className="block text-sm text-destructive">{t(error)}</span> : hint ? <span className="block text-xs text-muted-foreground">{t(hint)}</span> : null}
     </label>
   );
@@ -164,17 +164,17 @@ export function TextArea({ label, ...p }: React.TextareaHTMLAttributes<HTMLTextA
   return (
     <label className="block space-y-1.5">
       <span className="text-sm font-medium">{t(label)}</span>
-      <textarea {...p} placeholder={p.placeholder && t(p.placeholder)} className="min-h-28 w-full rounded-[12px] border bg-card p-4 text-base outline-none focus:border-gold" />
+      <textarea {...p} placeholder={p.placeholder && t(p.placeholder)} className="min-h-28 w-full rounded-[22px] border bg-card p-4 text-base outline-none focus:border-gold" />
     </label>
   );
 }
 export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
   const t = useT();
   return (
-    <div role="tablist" className="flex rounded-[14px] border bg-card p-1">
+    <div role="tablist" className="flex rounded-[22px] border bg-card p-1">
       {options.map((o) => (
         <button key={o.id} role="tab" aria-selected={value === o.id} onClick={() => onChange(o.id)}
-          className={cn("h-10 flex-1 rounded-[10px] font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(o.label)}</button>
+          className={cn("h-10 flex-1 rounded-[28px] font-semibold transition-all duration-300", options.length > 3 ? "text-[11px]" : "text-sm", value === o.id ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(o.label)}</button>
       ))}
     </div>
   );
@@ -200,7 +200,7 @@ export function IconTile({ icon: Icon }: { icon: LucideIcon }) {
 export function Empty({ icon: Icon = Inbox, title, desc, action }: { icon?: LucideIcon; title: string; desc?: string; action?: ReactNode }) {
   const t = useT();
   return (
-    <div className="flex flex-col items-center gap-2 rounded-[18px] border border-dashed bg-card px-6 py-10 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-[26px] border border-dashed bg-card px-6 py-10 text-center">
       <Icon className="size-10 text-gold" strokeWidth={1.3} />
       <p className="font-semibold">{t(title)}</p>{desc && <p className="text-sm text-muted-foreground">{t(desc)}</p>}
       {action && <div className="mt-2 w-full max-w-60">{action}</div>}
@@ -307,7 +307,7 @@ export function BellLink() {
         <Bell className="size-6" />{nf.unread > 0 && <span className="absolute end-1.5 top-1.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground ring-2 ring-background">{nf.unread > 9 ? "9+" : nf.unread}</span>}
       </button>
       {open && (
-        <div role="menu" className="anim-drop absolute end-0 top-14 z-40 w-[min(340px,calc(100vw-24px))] overflow-hidden rounded-[18px] border bg-popover shadow-xl">
+        <div role="menu" className="anim-drop absolute end-0 top-14 z-40 w-[min(340px,calc(100vw-24px))] overflow-hidden rounded-[26px] border bg-popover shadow-xl">
           {items.length === 0 ? <p className="p-5 text-center text-sm text-muted-foreground">{t("لا توجد إشعارات")}</p> : items.map((n, i) => (
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             <Link key={n.id ?? i} role="menuitem" to={n.to as any} params={n.params as any} onClick={() => setOpen(false)} className={cn("flex gap-3 border-b p-3 hover:bg-muted", n.unread && "bg-gold-soft/40")}>

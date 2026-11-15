@@ -15,7 +15,7 @@ import { subscriptionIsActive } from '@/lib/admin-rules';
 import { dateAr } from '@/lib/format';
 
 export const Route = createFileRoute("/admin/billing")({ head: () => seo("الاشتراكات", "اشتراكات المكاتب وتنبيهات التجديد والباقات."), component: Billing });
-const input = "h-11 rounded-[12px] border bg-card px-3";
+const input = "h-11 rounded-[22px] border bg-card px-3";
 const DAY = 864e5;
 async function audit(action: string, detail: object) { const { data: u } = await supabase.auth.getUser(); if (u.user) await supabase.from("audit_log").insert({ actor: u.user.id, action, detail: detail as never }); }
 

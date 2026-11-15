@@ -24,11 +24,11 @@ function HomePage() {
         <BellLink />
       </header>
       <Body>
-        <div className="relative overflow-hidden rounded-[20px] bg-gold-soft">
+        <div className="relative overflow-hidden rounded-[28px] bg-gold-soft">
           <img src={villa} alt="" width={1024} height={768} className="anim-ken absolute inset-y-0 start-auto end-0 h-full w-[42%] object-cover opacity-90 [mask-image:linear-gradient(to_left,black,transparent)]" />
           <div className="relative z-10 w-[60%] min-w-0 space-y-4 p-5">
             <h2 className="text-xl font-bold leading-snug sm:text-2xl"><Words key={t("رجوع")} text={t("وش العقار\nاللي تبحث عنه؟")} delay={150} step={110} /></h2>
-            <Link to="/requests/new/type" data-flow="primary" data-arrow="" className="flow-btn press anim-fade-up [animation-delay:500ms] inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[14px] bg-primary px-4 text-sm font-semibold sm:px-5 sm:text-base text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
+            <Link to="/requests/new/type" data-flow="primary" data-arrow="" className="flow-btn press anim-fade-up [animation-delay:500ms] inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[22px] bg-primary px-4 text-sm font-semibold sm:px-5 sm:text-base text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
           </div>
         </div>
         <div data-reveal className="space-y-2">
@@ -40,7 +40,7 @@ function HomePage() {
           {!app.ready ? <div className="skeleton h-28" /> : latest ? <RequestCard r={latest} offers={app.offers.filter((o) => o.requestId === latest.id && o.status !== "withdrawn").length} /> :
             <Empty title="لا يوجد طلب نشط" desc="قدّم طلبك الأول وستتواصل معك مكاتب مدينتك" action={<LinkBtn to="/requests/new/type">طلب جديد</LinkBtn>} />}
         </Section>
-        <Link to="/partner" className="block rounded-[18px] bg-ink p-5 text-ink-foreground"><p className="font-bold text-gold">هل تمثّل مكتبًا عقاريًا؟</p><p className="mt-1 text-sm opacity-80">انضم كشريك واستقبل طلبات مدينتك على واتساب وداخل التطبيق</p></Link>
+        <Link to="/partner" className="block rounded-[26px] bg-ink p-5 text-ink-foreground"><p className="font-bold text-gold">هل تمثّل مكتبًا عقاريًا؟</p><p className="mt-1 text-sm opacity-80">انضم كشريك واستقبل طلبات مدينتك على واتساب وداخل التطبيق</p></Link>
       </Body>
       <BottomNav />
     </MobileFrame>
