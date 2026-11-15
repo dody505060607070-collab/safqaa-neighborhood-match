@@ -17,7 +17,7 @@ export function RequestCard({ r, offers, to = "client" }: { r: Req; offers: numb
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className="ltr">{r.id}</span>{statusPill(r.status)}{r.demo && <DemoTag />}</div>
         <div className="font-bold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</div>
-        <div className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{r.city} • {r.districts.map((d) => "حي " + d).join("، ")}</div>
+        <div className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{r.city} • {r.districts.join("، ")}</div>
         <div className="text-sm">{range(r.min, r.max, r.period)}</div>
         {to === "client" && offers > 0 && <Pill tone="gold" icon={Tag}>{offers} عروض</Pill>}
       </div>
