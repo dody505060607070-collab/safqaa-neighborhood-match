@@ -8,6 +8,18 @@ export function mapsAllowedHere(): boolean {
   if (typeof window === 'undefined' || !mapsBrowserKey()) return false;
   return !/-devserver-/.test(window.location.hostname);
 }
+/** The free managed key is accepted by Google only on lovable.app / lovableproject.com addresses. */
+export function managedKeyWorksHere(): boolean {
+  if (!mapsAllowedHere()) return false;
+  return /\.(lovable\.app|lovableproject\.com)$/.test(window.location.hostname);
+}
+/** Key-free Google map embed: works on any domain (custom domain, preview) and shows a pin for coordinates. */
+export function keylessEmbedUrl(q: { lat: number; lng: number } | string, zoom: number, lang: string): string {
+  const query = typeof q === 'string' ? encodeURIComponent(q) : `${q.lat},${q.lng}`;
+  return `https://maps.google.com/maps?q=${query}&z=${zoom}&hl=${lang === 'en' ? 'en' : lang === 'ur' ? 'ur' : 'ar'}&output=embed`;
+}
+/** Link that opens a point in the Google Maps app/site. */
+export const openInMapsUrl = (lat: number, lng: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 
 /** Text query used to place the map on a Saudi region, city or district. */
 export function placeQuery(p: { region?: string | undefined; city?: string | undefined; district?: string | undefined }): string {

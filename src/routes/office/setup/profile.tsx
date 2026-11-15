@@ -37,7 +37,7 @@ function Profile() {
     const phone = toE164(f.phone);
     if (!phone) err["phone"] = "أدخل رقم واتساب صحيح لاستقبال الطلبات";
     const la = Number(lat), ln = Number(lng);
-    if (!lat.trim() || !lng.trim() || !Number.isFinite(la) || !Number.isFinite(ln) || la < -90 || la > 90 || ln < -180 || ln > 180) err["latitude"] = "حدد موقع المكتب على الخريطة أو أدخل خط العرض والطول";
+    if (!lat.trim() || !lng.trim() || !Number.isFinite(la) || !Number.isFinite(ln) || la < -90 || la > 90 || ln < -180 || ln > 180) err["latitude"] = "حدد موقع المكتب: «موقعي الحالي» أو الصق رابط خرائط Google أو أدخل خط العرض والطول";
     setE(err); if (Object.keys(err).length) return;
     setState((s) => {
       // The main city is always part of the service area.

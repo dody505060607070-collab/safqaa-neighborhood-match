@@ -6,8 +6,8 @@ import { Body, Btn, Card, Footer, MobileFrame, Steps, TopBar } from "@/component
 import { seo } from "@/lib/seo";
 import { setState, uploadPrivateAttachment, useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/office/setup/documents")({ head: () => seo("مستندات التحقق", "ارفع رخصة فال وهوية المفوّض."), component: () => <RequireAuth role="office"><Docs /></RequireAuth> });
-const DOCS = [["fal", "رخصة فال"], ["id", "هوية المفوّض"]] as const;
+export const Route = createFileRoute("/office/setup/documents")({ head: () => seo("مستندات التحقق", "ارفع رخصة فال للمكتب."), component: () => <RequireAuth role="office"><Docs /></RequireAuth> });
+const DOCS = [["fal", "رخصة فال"]] as const;
 function Uploader({ k, label }: { k: string; label: string }) {
   const { office } = useApp();
   const ref = useRef<HTMLInputElement>(null);
@@ -48,7 +48,11 @@ function Docs() {
         {DOCS.map(([k, l]) => <Uploader key={k} k={k} label={l} />)}
         <p className="rounded-[12px] border border-dashed border-gold p-3 text-xs text-accent-foreground">المستندات محفوظة بشكل خاص، ولا تظهر في ملف المكتب العام.</p>
       </Body>
-      <Footer><Btn disabled={!ready} onClick={() => nav({ to: "/office/setup/coverage" })}>متابعة</Btn></Footer>
+      <Footer><Btn disabled={!ready} onClick={() => {
+        // The authorised-person ID is no longer collected; drop any earlier upload reference.
+        setState(s => { const { id: _drop, ...docs } = s.office.docs; return { office: { ...s.office, docs } }; });
+        nav({ to: "/office/setup/coverage" });
+      }}>متابعة</Btn></Footer>
     </MobileFrame>
   );
 }
