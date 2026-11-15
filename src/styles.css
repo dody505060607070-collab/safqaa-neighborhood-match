@@ -328,7 +328,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
   textarea { border-radius: 22px; }
   img, video, iframe, table, pre, dialog, fieldset { border-radius: 22px; }
 }
-.safqa-app img.safqa-logo-image { border-radius: 0; }
+.safqa-logo:not(.safqa-logo-boxed) img { border-radius: 0; }
 
 /* ===== Flow buttons (every Btn / LinkBtn): a circle fills on hover, corners tighten, arrow flows through ===== */
 .flow-btn { position: relative; overflow: hidden; isolation: isolate; transition: border-radius 600ms cubic-bezier(.23,1,.32,1), color 600ms cubic-bezier(.23,1,.32,1), border-color 600ms ease, transform 200ms ease, filter 200ms ease; }
