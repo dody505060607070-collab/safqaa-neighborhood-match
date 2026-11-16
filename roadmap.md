@@ -80,3 +80,14 @@
 - [x] Back arrow from sign-in returns to the explore page
 - [x] Premium icons for request purpose/type/category
 - [x] New/used question for apartment, villa, floor
+
+## Log 2026-11-16 16:27
+- [ ] Remove thin gold vertical line (welcome); lighten black background and logo background slightly
+- [ ] Admin: offices page (click office → full detail → approve with period → WhatsApp notice); clients + requests page; delete requests/clients, suspend accounts
+- [ ] Admin: edit office coverage (cities/districts); office logo + contact numbers visible to admin
+- [ ] Property types: add استراحة، شاليه، مزرعة (استراحة/شاليه have new/used)
+- [ ] Cities only الرياض و القصيم, chip picker; districts of chosen city only; multiple districts → pins on map
+- [ ] Request form order: purpose → category → type → condition; compact, centered sticky step indicator, each step fits phone screen
+- [ ] Thank-you page: «استكشف الآن» button
+- [ ] Remove demo/sample content from the live site
+- [ ] Verify requests reach admin and matching offices
