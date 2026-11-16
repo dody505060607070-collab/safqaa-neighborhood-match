@@ -49,14 +49,12 @@ function Profile() {
   const nav = useNavigate();
   const applying = office.status === "none" || office.status === "needs_info";
   const [f, setF] = useState({ manager: office.manager || (app.cloudUser ? app.name : ""), name: office.name, fal: office.fal, phone: office.phone || app.phone || "" });
-  const [region, setRegion] = useState(office.region || regionOf(REGIONS, office.city));
-  const [city, setCity] = useState(office.region || office.status !== "none" ? office.city : "");
-  const [cityQuery, setCityQuery] = useState("");
+  const [region, setRegion] = useState(isServiceCity(office.city) ? office.city : "");
+  const [city, setCity] = useState(isServiceCity(office.city) ? office.city : "");
   const [lat, setLat] = useState(office.latitude?.toString() ?? "");
   const [lng, setLng] = useState(office.longitude?.toString() ?? "");
   const [e, setE] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
-  const cities = region ? Object.keys(REGIONS[region] ?? {}) : [];
   const submit = async () => {
     if (loading) return;
     const err: Record<string, string> = {};
@@ -65,8 +63,7 @@ function Profile() {
     if (!/^\d{10}$/.test(f.fal)) err["fal"] = "رقم رخصة فال 10 أرقام";
     const phone = toE164(f.phone);
     if (!phone) err["phone"] = "أدخل رقم واتساب صحيح لاستقبال الطلبات";
-    if (!region) err["region"] = "اختر المنطقة";
-    if (!city) err["city"] = "اختر المدينة";
+        if (!city) err["city"] = "اختر المدينة: الرياض أو القصيم";
     const la = Number(lat), ln = Number(lng);
     if (!lat.trim() || !lng.trim() || !Number.isFinite(la) || !Number.isFinite(ln) || la < -90 || la > 90 || ln < -180 || ln > 180) err["latitude"] = "حدد موقع المكتب: «موقعي الحالي» أو الصق رابط خرائط Google أو أدخل خط العرض والطول";
     if (app.cloudUser && !office.docs["fal"]?.includes("/")) err["docs"] = "ارفع صورة رخصة فال";
@@ -98,18 +95,12 @@ function Profile() {
         {e["docs"] && <p role="alert" className="text-sm text-destructive">{t(e["docs"])}</p>}
         <p className="text-xs text-muted-foreground">{t("تطّلع إدارة صفقة وحدها على هذه الملفات.")}</p>
 
-        <h3 className="pt-2 font-semibold">{t("المنطقة")}</h3>
-        <div className="flex flex-wrap gap-2">{Object.keys(REGIONS).map((r) => <Chip key={r} active={region === r} onClick={() => { setRegion(r); setCity(""); setCityQuery(""); }}>{r}</Chip>)}</div>
-        {e["region"] && <p role="alert" className="text-sm text-destructive">{t(e["region"])}</p>}
-        {region && <>
-          <h3 className="font-semibold">{t("المدينة")}</h3>
-          <input value={cityQuery} onChange={(ev) => setCityQuery(ev.target.value)} placeholder={t("ابحث عن مدينة أو قرية")} aria-label={t("بحث المدن")} className="h-12 w-full rounded-full border bg-card px-5" />
-          <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto">{cities.filter((c) => c.includes(cityQuery) || t(c).toLocaleLowerCase().includes(cityQuery.toLocaleLowerCase())).map((c) => <Chip key={c} active={city === c} onClick={() => setCity(c)}>{c}</Chip>)}</div>
-          {e["city"] && <p role="alert" className="text-sm text-destructive">{t(e["city"])}</p>}
-        </>}
+        <h3 className="pt-2 font-semibold">{t("المدينة")}</h3>
+        <div role="radiogroup" aria-label={t("المدينة")} className="grid grid-cols-2 gap-2">{SERVICE_CITIES.map((c) => <button key={c} type="button" role="radio" aria-checked={city === c} onClick={() => { setRegion(c); setCity(c); }} className={`press min-h-12 rounded-[22px] border bg-card text-sm font-semibold ${city === c ? "premium-tile-active border-gold" : "hover:border-gold/50"}`}>{t(c)}</button>)}</div>
+        {(e["city"] || e["region"]) && <p role="alert" className="text-sm text-destructive">{t(e["city"] || e["region"] || "")}</p>}
 
         <h3 className="pt-2 font-semibold">{t("موقع المكتب على الخريطة")}</h3>
-        <LocationPicker lat={lat && Number.isFinite(Number(lat)) ? Number(lat) : null} lng={lng && Number.isFinite(Number(lng)) ? Number(lng) : null} focus={city ? `${city}، ${region}، المملكة العربية السعودية` : region ? `منطقة ${region}، المملكة العربية السعودية` : ""} onChange={(a, o) => { setLat(String(a)); setLng(String(o)); }} />
+        <LocationPicker lat={lat && Number.isFinite(Number(lat)) ? Number(lat) : null} lng={lng && Number.isFinite(Number(lng)) ? Number(lng) : null} focus={city ? `${city === "القصيم" ? "بريدة، القصيم" : city}، المملكة العربية السعودية` : ""} onChange={(a, o) => { setLat(String(a)); setLng(String(o)); }} />
         <div className="grid grid-cols-2 gap-3">
           <Field label="خط العرض" inputMode="decimal" dir="ltr" value={lat} onChange={(ev) => setLat(ev.target.value)} error={e["latitude"]} placeholder="26.3" />
           <Field label="خط الطول" inputMode="decimal" dir="ltr" value={lng} onChange={(ev) => setLng(ev.target.value)} placeholder="43.9" />
