@@ -32,7 +32,7 @@ function Detail() {
         <div className="flex items-center gap-2"><span className="ltr text-sm">{r.id}</span>{statusPill(r.status)}<span className="text-xs text-muted-foreground">{dateAr(r.createdAt)}</span></div>
         <Card className="space-y-2"><p className="flex items-center gap-2"><span className="text-muted-foreground">صاحب الطلب:</span><b>عميل صفقة</b></p>
           <p className="rounded-[28px] bg-gold-soft/60 p-2 text-xs">راسل صاحب الطلب مباشرة؛ يظهر رقمه لك عندما يشاركه في المحادثة</p></Card>
-        <Card><Row label="الموقع" value={`${r.city} • ${r.districts.join("، ")}`} /><Row label="الميزانية" value={range(r.min, r.max, r.period)} />
+        <Card><Row label="الموقع" value={`${r.city} • ${r.districts.join("، ")}`} /><Row label="نطاق السعر" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
           <Row label="الفئة" value={r.category || "سكني"} />{r.condition && <Row label="حالة العقار" value={conditionLabel(r.condition)} />}</Card>
         <p className="flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 text-success" />هوية العميل ورقمه محميان حتى يوافق على المشاركة.</p>
