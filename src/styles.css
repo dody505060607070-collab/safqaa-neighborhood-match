@@ -377,3 +377,5 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 .safqa-pins-map { isolation: isolate; z-index: 0; }
 .safqa-pin-label { background: var(--card); color: var(--foreground); border: 1px solid var(--gold); border-radius: 9999px; padding: 2px 8px; font-family: inherit; font-size: 12px; font-weight: 600; box-shadow: none; }
 .safqa-pin-label::before { display: none; }
+/* Night theme: dim the street map so it sits on the dark screen. */
+.dark .safqa-map-tiles { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.4); }

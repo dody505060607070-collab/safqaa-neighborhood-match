@@ -37,9 +37,8 @@ export function PinsMap({ city, pins, className }: { city?: string | undefined; 
     let alive = true;
     void import("leaflet").then((L) => {
       if (!alive || !box.current || map.current) return;
-      const dark = document.documentElement.classList.contains("dark");
       const m = L.map(box.current, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView([24.7136, 46.6753], 10);
-      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, { attribution: "© OpenStreetMap © CARTO", maxZoom: 18 }).addTo(m);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", maxZoom: 18, className: "safqa-map-tiles" }).addTo(m);
       map.current = m; layer.current = L.layerGroup().addTo(m); setReady(true);
     });
     return () => { alive = false; map.current?.remove(); map.current = null; };
@@ -62,7 +61,7 @@ export function PinsMap({ city, pins, className }: { city?: string | undefined; 
         if (!at) { miss.push(p.label); continue; }
         found.push(at);
         L.circleMarker(at, { radius: 9, color: gold, weight: 2, fillColor: gold, fillOpacity: 0.85 }).bindTooltip(t(p.label), { permanent: true, direction: "top", offset: [0, -8], className: "safqa-pin-label" }).addTo(group);
-        if (found.length === 1) m.setView(at, 13); else m.fitBounds(L.latLngBounds(found), { padding: [36, 36], maxZoom: 14 });
+        if (found.length === 1) m.setView(at, 13); else m.fitBounds(L.latLngBounds(found), { padding: [70, 70], maxZoom: 14 });
       }
       setMissing(miss);
       if (!found.length && center) m.setView(center, 10);
