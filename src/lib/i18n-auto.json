@@ -991,9 +991,9 @@
 "en": "Could not save office; your data is saved, please try again",
 "ur": "دفتر محفوظ نہیں ہو سکا؛ آپ کا ڈیٹا محفوظ ہے، دوبارہ کوشش کریں"
 },
-"صفقة · تقرير {0} الطلبات النشطة: {1} إجمالي العروض: {2} مكاتب تنتظر المراجعة: {3} https://safqaa.lovable.app/admin/insights": {
-"en": "Safqa · Report {0} Active requests: {1} Total offers: {2} Offices pending review: {3} https://safqaa.lovable.app/admin/insights",
-"ur": "صفقہ · رپورٹ {0} فعال درخواستیں: {1} کل پیشکشیں: {2} زیر جائزہ دفاتر: {3} https://safqaa.lovable.app/admin/insights"
+"صفقة · تقرير {0} الطلبات النشطة: {1} إجمالي العروض: {2} مكاتب تنتظر المراجعة: {3} https://safqa.website/admin/insights": {
+"en": "Safqa · Report {0} Active requests: {1} Total offers: {2} Offices pending review: {3} https://safqa.website/admin/insights",
+"ur": "صفقہ · رپورٹ {0} فعال درخواستیں: {1} کل پیشکشیں: {2} زیر جائزہ دفاتر: {3} https://safqa.website/admin/insights"
 },
 "صفقة · تقرير": {
 "en": "Safqa · Report",
