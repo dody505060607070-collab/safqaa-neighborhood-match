@@ -20,7 +20,7 @@ const field = "h-11 w-full rounded-[22px] border bg-card px-3 text-sm";
 function kindLabel(u: AdminUser) {
   if (u.roles?.some((r) => r === "admin" || r === "super_admin")) return "فريق الإدارة";
   if (u.office_status) return OFFICE_ST[u.office_status] ?? "مكتب";
-  return u.saved_role === "office" ? "يريد التسجيل كمكتب" : "عميل";
+  return u.kind === "office" || (!u.kind && u.saved_role === "office") ? "يريد التسجيل كمكتب" : "عميل";
 }
 
 const TABS: { to: "/admin/users" | "/admin/clients" | "/admin/office-signups"; kind: AdminUserKind | ""; label: string }[] = [
@@ -102,7 +102,7 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
                   {u.requests > 0 && <Link to="/admin/requests" search={{}} className="grid h-10 place-items-center rounded-full border px-4 text-xs">الطلبات</Link>}
                   {u.office_status ? <Link to="/admin/offices/$id" params={{ id: u.id }} className="grid h-10 place-items-center rounded-full border px-4 text-xs">ملف المكتب</Link>
                     : !staff && <Btn className="h-10 px-4 text-xs" onClick={() => setConvert(u)}>تحويل إلى مكتب</Btn>}
-                  {!staff && (u.office_status || u.saved_role === "office") && <button type="button" disabled={busy === u.id} onClick={() => void toClient(u)} className="inline-flex h-10 items-center rounded-full border px-4 text-xs hover:border-gold disabled:opacity-50">تحويل إلى عميل</button>}
+                  {!staff && u.kind === "office" && <button type="button" disabled={busy === u.id} onClick={() => void toClient(u)} className="inline-flex h-10 items-center rounded-full border px-4 text-xs hover:border-gold disabled:opacity-50">تحويل إلى عميل</button>}
                   {!staff && <>
                     <button type="button" disabled={busy === u.id} onClick={() => void suspend(u)} className="inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-xs hover:border-gold disabled:opacity-50">{u.suspended ? <><RotateCcw className="size-4" />إعادة التفعيل</> : <><Ban className="size-4" />إيقاف الحساب</>}</button>
                     <button type="button" disabled={busy === u.id} onClick={() => void remove(u)} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-destructive/40 px-4 text-xs text-destructive hover:bg-destructive/10 disabled:opacity-50"><Trash2 className="size-4" />حذف</button>
@@ -119,7 +119,7 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
   );
 }
 
-function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onClose: () => void; onDone: () => void }) {
+export function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onClose: () => void; onDone: () => void }) {
   const [name, setName] = useState(user.name ? `مكتب ${user.name}` : "");
   const [city, setCity] = useState("");
   const [phone, setPhone] = useState(user.phone ? `+${user.phone}` : "");
