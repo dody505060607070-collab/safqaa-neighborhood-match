@@ -80,7 +80,7 @@ function Step() {
         </div>
       </Fold>}
       {draft.districts.length > 0 && <div className="flex flex-wrap gap-2">
-        {draft.districts.map((d) => <Chip key={d} active onClick={() => toggle(d)}>{t('حي')} {t(d)} ×</Chip>)}
+        {draft.districts.map((d) => <Chip key={d} active onClick={() => toggle(d)}>{t('حي')} {t(d)}</Chip>)}
       </div>}
       {err && <p role="alert" className="text-sm text-destructive">{t(err)}</p>}
     </WizardShell>
