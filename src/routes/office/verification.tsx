@@ -35,7 +35,7 @@ function Verification() {
           <Row label="المكتب" value={office.name || "—"} />
           <Row label="الاسم" value={office.manager || "—"} />
           <Row label="رقم الدخول" value={<span className="ltr">{phoneDisplay(app.phone) || "—"}</span>} />
-          <Row label="رخصة فال" value={<span className="ltr">{office.fal || "—"}</span>} />
+          <Row label={office.cr && !office.fal ? "السجل التجاري" : "رخصة فال"} value={<span className="ltr">{(office.cr && !office.fal ? office.cr : office.fal) || "—"}</span>} />
           <Row label="المدينة" value={office.city || "—"} />
           {office.status === "approved" && office.trialEndsAt && <Row label="تنتهي المدة في" value={dateAr(office.trialEndsAt)} />}
         </Card>
