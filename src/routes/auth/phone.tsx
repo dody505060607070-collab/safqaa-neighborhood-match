@@ -35,14 +35,6 @@ function Phone() {
       setOff(r.status);
     }).catch((e) => setErr(e instanceof Error ? e.message : "تعذّر إرسال الرمز")).finally(() => setLoading(false));
   };
-  const demo = () => {
-    // WhatsApp not connected: demo session only, never admin.
-    const e = toE164(phone, cc); if (!e) return;
-    const st = getState(); const role = demoRole(st.role);
-    const dest = accountDestination(role, st.office.status, st.afterAuth);
-    setState(() => ({ name: name.trim(), phone: e.startsWith("+966") ? e.slice(4) : e, verified: true, role, afterAuth: null }));
-    nav({ to: dest });
-  };
   return (
     <MobileFrame>
       <TopBar />
@@ -60,7 +52,6 @@ function Phone() {
         </label>
         {off && <div role="status" className="space-y-3 rounded-[22px] border border-dashed border-gold bg-gold-soft/50 p-3 text-sm">
           <p>{off === "disconnected" ? "رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول لاحقًا، أو تابع كتجربة (بدون صلاحيات الإدارة)." : "إرسال الرمز عبر واتساب غير مفعّل بعد. يمكنك المتابعة كتجربة (بدون صلاحيات الإدارة)."}</p>
-          <Btn variant="ghost" onClick={demo}>متابعة تجريبية</Btn>
         </div>}
         {err && <p role="alert" className="rounded-[22px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>

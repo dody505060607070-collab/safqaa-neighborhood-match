@@ -33,11 +33,11 @@ function HomePage() {
             <Link to="/requests/new/type" data-flow="primary" data-arrow="" className="flow-btn press anim-fade-up [animation-delay:500ms] inline-flex h-[52px] items-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground"><Plus className="size-5" />{t("طلب عقار جديد")}</Link>
           </div>
         </div>
-        <div data-reveal className="space-y-2">
-          <p className="flex items-center gap-2 text-sm font-semibold"><span className="size-2 animate-pulse rounded-full bg-success" />أحدث الطلبات على صفقة <span className="text-xs font-normal text-muted-foreground">(بيانات تجريبية)</span></p>
+        {app.requests.some((r) => r.status === "active") && <div data-reveal className="space-y-2">
+          <p className="flex items-center gap-2 text-sm font-semibold"><span className="size-2 animate-pulse rounded-full bg-success" />طلباتك النشطة على صفقة</p>
           <Marquee>{app.requests.filter((r) => r.status === "active").map((r) => (
             <span key={r.id} className="flex shrink-0 items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm"><span className="font-semibold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</span><span className="text-muted-foreground">{r.city} • {range(r.min, r.max, r.period)}</span></span>))}</Marquee>
-        </div>
+        </div>}
         <Section title="طلبك النشط" action={active.length > 1 ? <Link to="/requests" className="text-sm text-primary">عرض الكل</Link> : undefined}>
           {!app.ready ? <div className="skeleton h-28" /> : latest ? <RequestCard r={latest} offers={app.offers.filter((o) => o.requestId === latest.id && o.status !== "withdrawn").length} /> :
             <Empty title="لا يوجد طلب نشط" desc="قدّم طلبك الأول وستتواصل معك مكاتب مدينتك" action={<LinkBtn to="/requests/new/type">طلب جديد</LinkBtn>} />}

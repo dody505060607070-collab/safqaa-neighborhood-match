@@ -25,7 +25,7 @@ function Review() {
   const submit = async () => {
     if (!complete) return setErr("الطلب غير مكتمل، أكمل الخطوات السابقة");
     if (!agree) return setErr("يلزم الموافقة على إرسال الطلب للمكاتب المطابقة");
-    if (!app.verified) { setState(() => ({ afterAuth: "/requests/new/review" })); nav({ to: "/auth/phone" }); return; }
+    if (!app.verified || !app.cloudUser) { setState(() => ({ afterAuth: "/requests/new/review" })); nav({ to: "/auth/phone" }); return; }
     if (inflight.current) return; // prevent duplicate submit
     inflight.current = true; setLoading(true); setErr("");
     try {
