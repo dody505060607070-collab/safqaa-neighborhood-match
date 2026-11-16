@@ -55,3 +55,20 @@ export async function makeOffice(user: string, name: string, city: string, phone
   if (error) throw new Error(Object.entries(MAKE_ERR).find(([k]) => error.message.includes(k))?.[1] ?? 'تعذّر تحويل الحساب');
   await loadAdminData();
 }
+
+/** Staff-only: removes a request with its offers and chat (audited server-side). */
+export async function deleteRequest(id: string) {
+  const { error } = await supabase.rpc('admin_delete_request', { _id: id });
+  if (error) throw new Error('تعذّر حذف الطلب');
+  setState((s) => ({ requests: s.requests.filter((r) => r.id !== id), offers: s.offers.filter((o) => o.requestId !== id) }));
+}
+/** Staff-only: replace an office's service cities (whole cities, every neighbourhood). */
+export async function updateOfficeCoverage(id: string, cities: string[]) {
+  if (!cities.length) throw new Error('اختر مدينة واحدة على الأقل');
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) throw new Error('سجّل الدخول');
+  const coverage = cities.map((city) => ({ city, districts: 'all' }));
+  const { error } = await supabase.from('office_profiles').update({ coverage }).eq('user_id', id);
+  if (error) throw new Error('تعذّر حفظ نطاق الخدمة');
+  await supabase.from('audit_log').insert({ actor: auth.user.id, action: 'office_coverage', detail: { office: id, cities } });
+}
