@@ -4186,5 +4186,193 @@
 "كل أحياء": {
 "en": "All neighbourhoods of",
 "ur": "تمام محلے"
+},
+"أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، وأن تتواصل معي على واتساب أو داخل التطبيق.": {
+"en": "I agree to send my request to approved offices matching its area, and that they may contact me on WhatsApp or in the app.",
+"ur": "میں اپنی درخواست اس علاقے کے منظور شدہ دفاتر کو بھیجنے اور ان کے واٹس ایپ یا ایپ کے ذریعے مجھ سے رابطہ کرنے پر رضامند ہوں۔"
+},
+"يصل رقمك فقط للمكاتب المعتمدة المطابقة لطلبك، وبعد موافقتك عند إرسال الطلب، عشان تتواصل معك على واتساب مباشرة أو داخل التطبيق.": {
+"en": "Your number reaches only approved offices matching your request, after you agree when sending it, so they can contact you directly on WhatsApp or in the app.",
+"ur": "آپ کا نمبر صرف آپ کی درخواست سے مطابقت رکھنے والے منظور شدہ دفاتر تک پہنچتا ہے، درخواست بھیجتے وقت آپ کی رضامندی کے بعد، تاکہ وہ واٹس ایپ یا ایپ پر براہ راست رابطہ کر سکیں۔"
+},
+"عند إرسال طلبك وموافقتك، يصل رقمك مع تفاصيل الطلب للمكاتب المعتمدة المطابقة لنطاقه فقط، لتتواصل معك على واتساب أو داخل التطبيق.": {
+"en": "When you send your request and agree, your number and request details reach only approved offices matching its area, so they can contact you on WhatsApp or in the app.",
+"ur": "جب آپ درخواست بھیجتے اور رضامندی دیتے ہیں تو آپ کا نمبر اور درخواست کی تفصیلات صرف اس علاقے کے منظور شدہ دفاتر تک پہنچتی ہیں تاکہ وہ واٹس ایپ یا ایپ پر رابطہ کریں۔"
+},
+"خصوصيتك أولًا: رقمك يصل فقط للمكاتب المعتمدة المطابقة لطلبك وبموافقتك.": {
+"en": "Your privacy first: your number reaches only approved offices matching your request, with your consent.",
+"ur": "آپ کی رازداری پہلے: آپ کا نمبر صرف آپ کی رضامندی سے مطابقت رکھنے والے منظور شدہ دفاتر تک پہنچتا ہے۔"
+},
+"• خصوصيتك أولًا: رقمك يصل فقط للمكاتب المعتمدة المطابقة لطلبك وبموافقتك.": {
+"en": "• Your privacy first: your number reaches only approved offices matching your request, with your consent.",
+"ur": "• آپ کی رازداری پہلے: آپ کا نمبر صرف آپ کی رضامندی سے مطابقت رکھنے والے منظور شدہ دفاتر تک پہنچتا ہے۔"
+},
+"ملف الحساب": {
+"en": "Account profile",
+"ur": "اکاؤنٹ پروفائل"
+},
+"بيانات الباحث عن عقار أو المكتب العقاري وطلباته ونوع حسابه.": {
+"en": "Details of the property seeker or office, their requests and account type.",
+"ur": "پراپرٹی تلاش کرنے والے یا دفتر کی تفصیلات، درخواستیں اور اکاؤنٹ کی قسم۔"
+},
+"تعذّر تحميل ملف الحساب": {
+"en": "Couldn't load the account profile",
+"ur": "اکاؤنٹ پروفائل لوڈ نہیں ہو سکا"
+},
+"فريق الإدارة": {
+"en": "Admin team",
+"ur": "انتظامی ٹیم"
+},
+"يريد التسجيل كمكتب": {
+"en": "Wants to register as an office",
+"ur": "دفتر کے طور پر رجسٹر ہونا چاہتا ہے"
+},
+"باحث عن عقار": {
+"en": "Property seeker",
+"ur": "پراپرٹی کا متلاشی"
+},
+"رجوع للقائمة": {
+"en": "Back to list",
+"ur": "فہرست پر واپس"
+},
+"بيانات الحساب": {
+"en": "Account details",
+"ur": "اکاؤنٹ کی تفصیلات"
+},
+"رقم الجوال": {
+"en": "Mobile number",
+"ur": "موبائل نمبر"
+},
+"البريد": {
+"en": "Email",
+"ur": "ای میل"
+},
+"نوع الحساب": {
+"en": "Account type",
+"ur": "اکاؤنٹ کی قسم"
+},
+"تاريخ التسجيل": {
+"en": "Sign-up date",
+"ur": "رجسٹریشن کی تاریخ"
+},
+"آخر دخول": {
+"en": "Last sign-in",
+"ur": "آخری لاگ ان"
+},
+"الطلبات": {
+"en": "Requests",
+"ur": "درخواستیں"
+},
+"عروض وصلته": {
+"en": "Offers received",
+"ur": "موصول پیشکشیں"
+},
+"عروض أرسلها": {
+"en": "Offers sent",
+"ur": "بھیجی گئی پیشکشیں"
+},
+"تذاكر الدعم": {
+"en": "Support tickets",
+"ur": "سپورٹ ٹکٹس"
+},
+"واتساب": {
+"en": "WhatsApp",
+"ur": "واٹس ایپ"
+},
+"اتصال": {
+"en": "Call",
+"ur": "کال"
+},
+"هذا حساب من فريق الإدارة؛ نوعه يُدار من صفحة الصلاحيات.": {
+"en": "This is an admin team account; its type is managed from the permissions page.",
+"ur": "یہ انتظامی ٹیم کا اکاؤنٹ ہے؛ اس کی قسم اجازتوں کے صفحے سے منظم ہوتی ہے۔"
+},
+"لو سجّل الشخص بالنوع الغلط، حوّله من هنا. التغيير يسري في لوحة التحكم والتطبيق، ويصله إشعار بذلك.": {
+"en": "If the person signed up with the wrong type, switch it here. The change applies across the dashboard and the app, and they get notified.",
+"ur": "اگر کسی نے غلط قسم سے رجسٹر کیا ہو تو یہاں تبدیل کریں۔ تبدیلی ڈیش بورڈ اور ایپ میں لاگو ہوگی اور انہیں اطلاع ملے گی۔"
+},
+"اسم المكتب": {
+"en": "Office name",
+"ur": "دفتر کا نام"
+},
+"الحالة": {
+"en": "Status",
+"ur": "حالت"
+},
+"المدينة": {
+"en": "City",
+"ur": "شہر"
+},
+"واتساب المكتب": {
+"en": "Office WhatsApp",
+"ur": "دفتر کا واٹس ایپ"
+},
+"ملف المكتب والاعتماد": {
+"en": "Office profile & approval",
+"ur": "دفتر کی پروفائل اور منظوری"
+},
+"تحويل إلى مكتب عقاري": {
+"en": "Switch to real estate office",
+"ur": "رئیل اسٹیٹ دفتر میں تبدیل کریں"
+},
+"تحويل إلى باحث عن عقار": {
+"en": "Switch to property seeker",
+"ur": "پراپرٹی متلاشی میں تبدیل کریں"
+},
+"طلباته العقارية": {
+"en": "Their property requests",
+"ur": "ان کی پراپرٹی درخواستیں"
+},
+"لا توجد طلبات.": {
+"en": "No requests.",
+"ur": "کوئی درخواست نہیں۔"
+},
+"نشط": {
+"en": "Active",
+"ur": "فعال"
+},
+"متوقف": {
+"en": "Paused",
+"ur": "رکی ہوئی"
+},
+"قيد المراجعة": {
+"en": "Under review",
+"ur": "زیر جائزہ"
+},
+"بحاجة لاستكمال": {
+"en": "Needs completion",
+"ur": "تکمیل درکار"
+},
+"معتمد": {
+"en": "Approved",
+"ur": "منظور شدہ"
+},
+"مرفوض": {
+"en": "Rejected",
+"ur": "مسترد"
+},
+"تم تحويل الحساب إلى باحث عن عقار": {
+"en": "Account switched to property seeker",
+"ur": "اکاؤنٹ پراپرٹی متلاشی میں تبدیل ہو گیا"
+},
+"تصدير الأرقام (Excel)": {
+"en": "Export numbers (Excel)",
+"ur": "نمبر برآمد کریں (Excel)"
+},
+"تعذّر تصدير الأرقام": {
+"en": "Couldn't export the numbers",
+"ur": "نمبر برآمد نہیں ہو سکے"
+},
+"الملف": {
+"en": "Profile",
+"ur": "پروفائل"
+},
+"تحويل إلى عميل": {
+"en": "Switch to seeker",
+"ur": "متلاشی میں تبدیل کریں"
+},
+"هذا حساب إداري ولا يمكن تحويله": {
+"en": "This is an admin account and can't be switched",
+"ur": "یہ انتظامی اکاؤنٹ ہے اور تبدیل نہیں ہو سکتا"
 }
 }
