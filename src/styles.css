@@ -372,3 +372,8 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 }
 .dark :is(.bg-card, .bg-accent, .bg-muted, .bg-secondary, .bg-popover) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 30%, transparent); }
 .dark .flow-btn[data-flow="primary"] { --flow-fill: var(--night); }
+
+/* Multi-pin neighbourhood map */
+.safqa-pins-map { isolation: isolate; z-index: 0; }
+.safqa-pin-label { background: var(--card); color: var(--foreground); border: 1px solid var(--gold); border-radius: 9999px; padding: 2px 8px; font-family: inherit; font-size: 12px; font-weight: 600; box-shadow: none; }
+.safqa-pin-label::before { display: none; }
