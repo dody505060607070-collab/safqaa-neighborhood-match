@@ -16,7 +16,7 @@ import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
-import { setScreenDir, takeScreenDir, useTabSwipe } from "./screen-motion";
+import { clearScreenDir, peekScreenDir, setScreenDir, useTabSwipe } from "./screen-motion";
 
 /** The original logo at double resolution with a transparent background, so it stays sharp on any screen and photo. */
 export function Logo({ size = "md", animate, boxed, variant = "full", className }: { size?: "sm" | "header" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature"; className?: string }) {
@@ -46,8 +46,8 @@ export function MobileFrame({ children, dark, backdrop = true }: { children: Rea
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ref = useScrollReveal(pathname);
   // Which side the screen slides in from: matches the tab you came from (swipe or tap).
-  const [enter] = useState(() => { const d = takeScreenDir(); return d > 0 ? "next" : d < 0 ? "prev" : "up"; });
-  useEffect(() => { markHydrated(); }, []);
+  const [enter] = useState(() => { const d = peekScreenDir(); return d > 0 ? "next" : d < 0 ? "prev" : "up"; });
+  useEffect(() => { markHydrated(); clearScreenDir(); }, []);
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}

@@ -3,8 +3,9 @@ import { useEffect, type RefObject } from "react";
 /** Direction of the next screen change: +1 = next tab, -1 = previous tab, 0 = ordinary page. */
 let pendingDir: -1 | 0 | 1 = 0;
 export const setScreenDir = (d: -1 | 0 | 1) => { pendingDir = d; };
-/** Read once by the incoming screen so it slides in from the matching side, then cleared. */
-export const takeScreenDir = () => { const d = pendingDir; pendingDir = 0; return d; };
+/** Read by the incoming screen so it slides in from the matching side; cleared once it has mounted. */
+export const peekScreenDir = () => pendingDir;
+export const clearScreenDir = () => { pendingDir = 0; };
 
 const BLOCKED = "input, textarea, select, [contenteditable], [data-no-swipe], .leaflet-container, .overflow-x-auto, [role=dialog], [role=menu]";
 
