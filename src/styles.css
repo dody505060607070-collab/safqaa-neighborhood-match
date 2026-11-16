@@ -417,3 +417,58 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 
 /* Map tiles and full-bleed photos must meet edge to edge (rounded tiles leave star-shaped gaps). */
 .leaflet-container img, .safqa-backdrop img { border-radius: 0; }
+
+/* ===== Premium motion & glass for the phone app ===== */
+.safqa-app {
+  --glass-app: color-mix(in oklab, var(--card) 58%, transparent);
+  --glass-bar: color-mix(in oklab, var(--background) 62%, transparent);
+  --glass-sheen: linear-gradient(150deg, color-mix(in oklab, var(--foreground) 7%, transparent), transparent 48%);
+  --glass-edge: color-mix(in oklab, var(--gold) 30%, transparent);
+  --ease-premium: cubic-bezier(.22, 1, .36, 1);
+}
+/* Frosted surfaces: top-level cards blur the night photo; nested ones only tint (blur inside a card is invisible but costly). */
+.safqa-app :is(.safqa-surface, main > [class*="bg-card"], main > section > [class*="bg-card"], main > * > a[class*="bg-card"]) {
+  background-color: var(--glass-app); background-image: var(--glass-sheen);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.safqa-app main [class*="bg-card"] { background-color: var(--glass-app); }
+.safqa-glass-bar { background-color: var(--glass-bar); background-image: var(--glass-sheen); backdrop-filter: blur(22px) saturate(150%); }
+
+/* Screens glide in; tab changes slide from the side of the tab you came from. */
+.safqa-screen > :is(header, main) { animation: safqa-screen-in 620ms var(--ease-premium) backwards; } /* backwards: once done, the finger-drag transform can take over */
+.safqa-screen[data-enter="next"] { --enter-x: -56px; }
+.safqa-screen[data-enter="prev"] { --enter-x: 56px; }
+[dir="ltr"] .safqa-screen[data-enter="next"] { --enter-x: 56px; }
+[dir="ltr"] .safqa-screen[data-enter="prev"] { --enter-x: -56px; }
+.safqa-screen[data-enter="up"] > :is(header, main) { animation-name: safqa-screen-up; }
+@keyframes safqa-screen-in { from { opacity: 0; transform: translate3d(var(--enter-x, 0), 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes safqa-screen-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+/* Floating glass tab bar with a gliding gold pill that follows your finger. */
+.safqa-tabbar { background: linear-gradient(to top, color-mix(in oklab, var(--background) 70%, transparent), transparent); }
+.safqa-tabbar-inner { background-color: var(--glass-bar); background-image: var(--glass-sheen); backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 14px 34px color-mix(in oklab, var(--background) 70%, transparent); }
+.safqa-tab-indicator {
+  position: absolute; inset-block: 6px; inset-inline-start: 6px; z-index: 0;
+  width: calc((100% - 12px) / var(--count)); border-radius: 9999px;
+  background: color-mix(in oklab, var(--gold) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 55%, transparent);
+  transform: translate3d(calc(var(--pos, var(--i)) * 100% * var(--flip, -1)), 0, 0);
+  transition: transform 520ms var(--ease-premium);
+}
+.safqa-tabbar[data-dragging] .safqa-tab-indicator { transition: none; }
+.safqa-tab { transition: color 300ms ease, transform 200ms var(--ease-premium); }
+.safqa-tab[aria-current="page"] .safqa-tab-icon { animation: safqa-tab-pop 520ms var(--ease-premium) both; }
+@keyframes safqa-tab-pop { 0% { transform: scale(.82) translateY(3px); } 60% { transform: scale(1.12) translateY(-2px); } 100% { transform: none; } }
+
+/* Content arrives like a feed: each block rises in, one after another. */
+.safqa-app .reveal { transition: opacity .75s var(--ease-premium), transform .75s var(--ease-premium); }
+.js-reveal .safqa-app .reveal:not(.is-in), .js-reveal .safqa-app .reveal[data-side]:not(.is-in) { opacity: 0; transform: translate3d(0, 26px, 0) scale(.985); }
+
+/* Buttons: soft lift on hover, gentle press. */
+.safqa-app .flow-btn { transition: transform 260ms var(--ease-premium), filter 260ms ease, background-color 260ms ease, box-shadow 260ms ease; }
+@media (hover: hover) { .safqa-app .flow-btn:hover { transform: translateY(-2px); } }
+.safqa-app .flow-btn:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .safqa-screen > :is(header, main), .safqa-tab[aria-current="page"] .safqa-tab-icon { animation: none; }
+  .safqa-tab-indicator { transition: none; }
+}

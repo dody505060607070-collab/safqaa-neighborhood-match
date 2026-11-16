@@ -1,6 +1,6 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Bell, Check, FileText, Home, LifeBuoy, MessageCircle, Moon, Sun, User, X, Loader2, Inbox, type LucideIcon } from "lucide-react";
-import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { useCallback, useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { toSaudiE164 } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { useScrollReveal, Words } from "./motion";
@@ -16,6 +16,7 @@ import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
+import { clearScreenDir, peekScreenDir, setScreenDir, useTabSwipe } from "./screen-motion";
 
 /** The original logo at double resolution with a transparent background, so it stays sharp on any screen and photo. */
 export function Logo({ size = "md", animate, boxed, variant = "full", className }: { size?: "sm" | "header" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature"; className?: string }) {
@@ -44,11 +45,13 @@ export function MobileFrame({ children, dark, backdrop = true }: { children: Rea
   const tn = useTn();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ref = useScrollReveal(pathname);
-  useEffect(() => { markHydrated(); }, []);
+  // Which side the screen slides in from: matches the tab you came from (swipe or tap).
+  const [enter] = useState(() => { const d = peekScreenDir(); return d > 0 ? "next" : d < 0 ? "prev" : "up"; });
+  useEffect(() => { markHydrated(); clearScreenDir(); }, []);
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
-      <div className={cn("relative isolate mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{backdrop && <Backdrop pathname={pathname} />}{tn(children)}</div>
+      <div data-enter={enter} className={cn("safqa-screen relative isolate mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{backdrop && <Backdrop pathname={pathname} />}{tn(children)}</div>
     </div>
   );
 }
@@ -64,7 +67,7 @@ export function BackButton({ to }: { to?: string }) {
 export function TopBar({ title, back = true, backTo, actions }: { title?: string; back?: boolean; backTo?: string; actions?: ReactNode }) {
   const t = useT();
   return (
-    <header className="safqa-topbar sticky top-0 z-20 flex min-h-20 items-center gap-1 border-b border-gold/20 bg-background/95 px-3 backdrop-blur">
+    <header className="safqa-topbar safqa-glass-bar sticky top-0 z-20 flex min-h-20 items-center gap-1 rounded-b-[28px] border-b border-gold/20 px-3">
       {back ? <BackButton {...(backTo ? { to: backTo } : {})} /> : <div className="w-2" />}
       <h1 className="min-w-0 flex-1 text-lg font-semibold">{title && t(title)}</h1>
       {actions}
@@ -90,7 +93,7 @@ export function Body({ children, className }: { children: ReactNode; className?:
 }
 export function Footer({ children }: { children: ReactNode }) {
   const tn = useTn();
-  return <div className="sticky bottom-0 z-10 space-y-2 border-t bg-background/95 px-6 pt-3 backdrop-blur safe-bottom">{tn(children)}</div>;
+  return <div className="safqa-glass-bar sticky bottom-0 z-10 space-y-2 rounded-t-[28px] border-t border-gold/20 px-6 pt-3 safe-bottom">{tn(children)}</div>;
 }
 
 type BtnVariant = "primary" | "outline" | "ghost" | "danger" | "soft";
@@ -291,19 +294,30 @@ const OFFICE_NAV = [
 ];
 export function BottomNav({ kind = "client" }: { kind?: "client" | "office" }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const router = useRouter();
   const items = kind === "office" ? OFFICE_NAV : CLIENT_NAV;
   const t = useT();
+  const { lang } = useUiPrefs();
+  const ref = useRef<HTMLElement>(null);
+  const index = items.findIndex((it) => it.match.some((m) => path === m || path.startsWith(m + "/")));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const go = useCallback((target: number) => { const it = items[target]; if (it) void router.navigate({ to: it.to as any }); }, [items, router]);
+  useTabSwipe(ref, index, items.length, go);
   return (
-    <nav aria-label="التنقل الرئيسي" className="sticky bottom-0 z-20 grid border-t bg-card safe-bottom" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
-      {items.map((it) => {
-        const active = it.match.some((m) => path === m || path.startsWith(m + "/"));
-        return (
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          <Link key={it.to} to={it.to as any} aria-current={active ? "page" : undefined} className={cn("flex min-h-14 flex-col items-center justify-center gap-0.5 pt-2 text-xs", active ? "font-bold text-primary" : "text-muted-foreground")}>
-            <it.icon className="size-6" strokeWidth={active ? 2 : 1.6} />{t(it.label)}
-          </Link>
-        );
-      })}
+    <nav ref={ref} aria-label="التنقل الرئيسي" className="safqa-tabbar sticky bottom-0 z-20 px-4 pt-2 safe-bottom" style={{ ["--count" as string]: items.length, ["--i" as string]: Math.max(index, 0), ["--flip" as string]: lang === "en" ? 1 : -1 }}>
+      <div className="safqa-tabbar-inner relative grid rounded-full p-1.5" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+        {index >= 0 && <span aria-hidden className="safqa-tab-indicator" />}
+        {items.map((it, i) => {
+          const active = i === index;
+          return (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            <Link key={it.to} to={it.to as any} aria-current={active ? "page" : undefined} onClick={() => { if (index >= 0 && i !== index) setScreenDir(i > index ? 1 : -1); }}
+              className={cn("safqa-tab relative z-10 flex min-h-[56px] flex-col items-center justify-center gap-0.5 rounded-full text-[11px]", active ? "font-bold text-primary" : "text-muted-foreground")}>
+              <it.icon className="safqa-tab-icon size-[22px]" strokeWidth={active ? 2.1 : 1.6} />{t(it.label)}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }
