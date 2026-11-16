@@ -103,3 +103,11 @@
 - [x] Thank-you page: «استكشف الآن» button
 - [x] Remove demo/sample content from the live site
 - [x] Requests now notify admins + matching offices (server rule); [ ] live check needs a real request from a signed-in phone
+
+## Log 2026-11-16 18:17
+- [ ] Fresh start: remove all requests, accounts and activity; keep admin numbers/emails as admins and settings
+- [ ] Admin numbers directory (seekers + offices) with a profile page per person
+- [ ] Admin can switch an account between seeker and office (both directions), reflected everywhere
+- [ ] Office WhatsApp: full request details + direct WhatsApp link to the seeker + app link
+- [ ] Office WhatsApp on signup («تم استلام طلبك من صفقة») and on approval
+- [ ] Store readiness: app address on main domain, release checklist updated
