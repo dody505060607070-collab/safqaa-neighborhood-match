@@ -112,3 +112,9 @@
 - [x] Office WhatsApp on signup («تم استلام طلبك من صفقة») and on approval
 - [x] Store readiness: app address on main domain, release checklist updated
 - [ ] Live check: a real office signup + approval + matching request to see the WhatsApp messages arrive (needs real accounts)
+
+## Log 2026-11-16 19:00
+- [x] Swipeable bottom tabs that follow the finger; floating glass tab bar with gliding pill
+- [x] Glass + rounded surfaces, headers and footers across the phone app
+- [x] Home: no generic «مرحبًا بك»; only «مرحبًا، [الاسم]» for a signed-in person
+- [x] Feed-style content entrances, sliding screen changes, button motion; faster taps via link preloading
