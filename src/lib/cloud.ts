@@ -40,7 +40,8 @@ async function onSignedIn(id: string, email: string | undefined, authPhone?: str
     const profile = officeResult.data;
     const office = profile ? { ...base.office, ...(saved?.office ?? {}), name: profile.name, cr: profile.cr, fal: profile.fal, city: profile.city, phone: profile.phone, status: profile.status as AppState['office']['status'], coverage: profile.coverage as unknown as AppState['office']['coverage'], types: profile.types, purposes: profile.purposes, docs: profile.docs as Record<string, string> } : { ...base.office, ...(saved?.office ?? {}) };
     replaceState({ ...base, ...(saved ?? {}), office,
-      name: saved?.name || local.name || '', email: email || saved?.email || '',
+      // Only a name typed on this sign-in form may fill an empty account; never another account's or an old device name.
+      name: (saved?.name ?? '').trim() || (local.cloudUser !== id && !local.verified ? local.name.trim() : ''), email: email || saved?.email || '',
       phone: confirmed ? (confirmed.startsWith('+966') ? confirmed.slice(4) : confirmed) : saved?.phone ?? null,
       team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
       verified: true, cloudUser: id, afterAuth: local.afterAuth,

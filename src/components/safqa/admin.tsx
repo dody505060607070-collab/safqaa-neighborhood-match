@@ -1,4 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { NamePrompt } from "./name-prompt";
 import { ArrowRight, Building2, CreditCard, FileText, LayoutGrid, Search, CircleAlert, X, Handshake, ChevronLeft, LifeBuoy, ShieldCheck, Users, Settings } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RequireAuth } from "./guards";
@@ -59,6 +60,7 @@ export function AdminShell({ title, subtitle, children, actions }: { title: stri
   };
   return (
     <RequireAuth role="admin">
+      <NamePrompt />
       <div ref={motionRef} className="admin-bento flex min-h-dvh overflow-x-clip bg-background text-foreground">
         <aside className="sticky top-0 hidden h-dvh w-[220px] shrink-0 flex-col bg-card px-3 pb-5 pt-6 md:flex">
           <Link to="/admin" aria-label="صفقة — لوحة التحكم" className="flex justify-center py-1"><Logo size="lg" animate /></Link>

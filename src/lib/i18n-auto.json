@@ -4374,5 +4374,13 @@
 "هذا حساب إداري ولا يمكن تحويله": {
 "en": "This is an admin account and can't be switched",
 "ur": "یہ انتظامی اکاؤنٹ ہے اور تبدیل نہیں ہو سکتا"
+},
+"ما اسمك؟": {
+"en": "What's your name?",
+"ur": "آپ کا نام کیا ہے؟"
+},
+"اكتب اسمك ليظهر في حسابك وعند تواصلك مع المكاتب": {
+"en": "Enter your name so it shows on your account and when you talk with offices",
+"ur": "اپنا نام لکھیں تاکہ یہ آپ کے اکاؤنٹ میں اور دفاتر سے رابطے کے وقت نظر آئے"
 }
 }

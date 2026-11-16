@@ -274,9 +274,12 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 :root { --opening-background: #1a1917; --opening-text: oklch(.98 0 0); --opening-mask: oklch(1 0 0); --opening-ease: cubic-bezier(.22,1,.36,1); }
 .safqa-opening { position: fixed; inset: 0; z-index: 60; min-height: 100dvh; overflow: hidden; background: var(--opening-background); color: var(--opening-text); opacity: 1; transition: opacity 600ms var(--opening-ease); }
 .safqa-opening-leaving { opacity: 0; }
+.opening-roof { position: absolute; top: max(16px, env(safe-area-inset-top)); inset-inline: 0; margin-inline: auto; width: min(92vw, 560px); height: min(20dvh, calc(min(92vw, 560px) * .47)); color: var(--gold); pointer-events: none; }
+.opening-plan { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .34; stroke-dasharray: 1; animation: opening-draw 2400ms var(--opening-ease) both; }
+.opening-plan-inner { stroke-opacity: .16; animation-delay: 400ms; }
+.opening-roof circle { fill: currentColor; fill-opacity: .6; animation: opening-in 1000ms 900ms var(--opening-ease) both; }
 .opening-composition { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; gap: 44px; }
-.opening-logo { position: relative; display: block; width: 300px; max-width: 76vw; height: auto; overflow: visible; filter: drop-shadow(0 10px 30px color-mix(in oklab, var(--gold) 22%, transparent)); }
-.opening-composition::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(120vw, 720px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%); animation: opening-in 1600ms 300ms var(--opening-ease) both; pointer-events: none; }
+.opening-logo { position: relative; display: block; width: 300px; max-width: 76vw; height: auto; overflow: visible; }
 .opening-hand { animation: opening-hand-in 1000ms 500ms var(--opening-ease) both; }
 .opening-hand-left { --opening-x: -22px; }
 .opening-hand-right { --opening-x: 22px; }
@@ -289,7 +292,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 @keyframes opening-hand-in { from { opacity: 0; transform: translateX(var(--opening-x)); } to { opacity: 1; transform: translateX(0); } }
 @keyframes opening-in { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
 .safqa-opening-short :is(.opening-hand,.opening-house-draw) , .safqa-opening-reduced :is(.opening-hand,.opening-house-draw) { display: none; }
-.safqa-opening-short :is(.opening-symbol-final,.opening-name-ar,.opening-name-en), .safqa-opening-reduced :is(.opening-symbol-final,.opening-name-ar,.opening-name-en) { animation: opening-in 700ms var(--opening-ease) both; stroke-dashoffset: 0; }
+.safqa-opening-short :is(.opening-symbol-final,.opening-name-ar,.opening-name-en,.opening-plan,.opening-roof circle), .safqa-opening-reduced :is(.opening-symbol-final,.opening-name-ar,.opening-name-en,.opening-plan,.opening-roof circle) { animation: opening-in 700ms var(--opening-ease) both; stroke-dashoffset: 0; }
 @media (max-height: 600px) { .opening-logo { width: 190px; } .opening-composition { gap: 24px; } .opening-tagline { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .safqa-opening * { animation-delay: 0ms !important; animation: none !important; opacity: 1; transform: none; translate: none; stroke-dashoffset: 0; } .opening-hand,.opening-house-draw { display: none; } }
 
