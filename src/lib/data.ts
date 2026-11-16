@@ -8,7 +8,16 @@ import { mergeOptions, type CatalogOption } from './catalog-rules';
 export const TYPES: { id: PropType; label: string }[] = [
   { id: "apartment", label: "شقة" }, { id: "villa", label: "فيلا" }, { id: "floor", label: "دور" },
   { id: "land", label: "أرض" }, { id: "office", label: "مكتب" }, { id: "shop", label: "محل" },
+  { id: "rest_house", label: "استراحة" }, { id: "chalet", label: "شاليه" }, { id: "farm", label: "مزرعة" },
 ];
+/** Built-in types per category; admin-added types appear in both. Land fits both. */
+export const COMMERCIAL_TYPES = ["office", "shop", "land"];
+export const RESIDENTIAL_TYPES = ["apartment", "villa", "floor", "land", "rest_house", "chalet", "farm"];
+export const typeInCategory = (id: string, category: "سكني" | "تجاري") => {
+  const builtIn = TYPES.some(x => x.id === id);
+  if (!builtIn) return true;
+  return (category === "تجاري" ? COMMERCIAL_TYPES : RESIDENTIAL_TYPES).includes(id);
+};
 export const typeLabel = (t: PropType) => getState().catalogOptions?.find(x => x.kind === 'type' && x.id === t)?.label_ar ?? TYPES.find((x) => x.id === t)?.label ?? t;
 export const purposeLabel = (p: Purpose) => (p === "rent" ? "للإيجار" : "للشراء");
 export const FEATURES = ["مصعد", "موقف", "مطبخ راكب", "مكيفات", "مدخل خاص", "حوش", "مسبح", "غرفة خادمة"];

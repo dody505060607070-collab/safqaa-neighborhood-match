@@ -7,7 +7,7 @@ import { useT } from "@/lib/prefs";
  * strokes ("ln") draw in, while warm "lit" surfaces ("fl") glow with a
  * metallic gradient, inside a round medallion.
  */
-type Art = "rent" | "buy" | "apartment" | "villa" | "floor" | "land" | "office" | "shop" | "residential" | "commercial" | "brandNew" | "used";
+type Art = "rent" | "buy" | "apartment" | "villa" | "floor" | "land" | "office" | "shop" | "rest_house" | "chalet" | "farm" | "residential" | "commercial" | "brandNew" | "used";
 type Layers = { ln: string[]; fl?: string[] };
 
 const ART: Record<Art, Layers> = {
@@ -51,6 +51,21 @@ const ART: Record<Art, Layers> = {
     ln: ["M7 19l3.5-10h27L41 19", "M10 24v18h28V24", "M15 42V31h8v11", "M27 31h7v6h-7Z", "M5 42h38"],
     fl: ["M7 19h8.5c0 3-1.9 5-4.25 5S7 22 7 19Z", "M15.5 19H24c0 3-1.9 5-4.25 5s-4.25-2-4.25-5Z", "M24 19h8.5c0 3-1.9 5-4.25 5S24 22 24 19Z", "M32.5 19H41c0 3-1.9 5-4.25 5s-4.25-2-4.25-5Z"],
   },
+  // A walled rest house (استراحة) with a shaded majlis tent and a palm.
+  rest_house: {
+    ln: ["M4 42V30h30v12", "M4 30l4-3h22l4 3", "M10 42v-6h5v6", "M20 34h8", "M3 42h42", "M41 42V27", "M41 27c-2.2-2-4.8-1.6-6.2.5M41 27c2.2-2 4.8-1.6 6.2.5M41 27c-.5-2.6-2.6-3.9-4.8-3.3M41 27c.5-2.6 2.6-3.9 4.8-3.3"],
+    fl: ["M10 20l9-7 9 7Z", "M20 33h8v4h-8Z"],
+  },
+  // A chalet with a steep roof beside a pool.
+  chalet: {
+    ln: ["M5 32 17 14l12 18", "M9 26v10h16V26", "M14.5 36v-5h5v5", "M29 38c2 1.6 4 1.6 6 0s4-1.6 6 0", "M29 42c2 1.6 4 1.6 6 0s4-1.6 6 0", "M3 36h26"],
+    fl: ["M14 20.5 17 16l3 4.5Z", "M29 33h15v3H29Z"],
+  },
+  // A farm: a barn with ploughed rows and a palm.
+  farm: {
+    ln: ["M6 30V19l9-6 9 6v11", "M12 30v-6h6v6", "M3 30h42", "M4 35h40M7 40h34", "M36 30V18", "M36 18c-2.2-2-4.8-1.6-6.2.5M36 18c2.2-2 4.8-1.6 6.2.5M36 18c-.5-2.6-2.6-3.9-4.8-3.3M36 18c.5-2.6 2.6-3.9 4.8-3.3"],
+    fl: ["M12 24h6v6h-6Z", "M13 18.5h4v2.5h-4Z"],
+  },
   // A family home with a warm doorway.
   residential: {
     ln: ["M6 25 24 10l18 15", "M11 21v21h26V21", "M33 15V8h4v10.5", "M4 42h40"],
@@ -73,11 +88,11 @@ const ART: Record<Art, Layers> = {
   },
 };
 
-export function DrawnIcon({ art, active, className }: { art: Art; active?: boolean; className?: string }) {
+export function DrawnIcon({ art, active, className, small }: { art: Art; active?: boolean; className?: string; small?: boolean }) {
   const g = `pi-${useId().replace(/:/g, "")}`;
   const { ln, fl = [] } = ART[art];
   return (
-    <span className={cn("premium-icon", active && "premium-icon-active", className)} aria-hidden>
+    <span className={cn("premium-icon", small && "premium-icon-sm", active && "premium-icon-active", className)} aria-hidden>
       <svg key={active ? "on" : "off"} viewBox="0 0 48 48" fill="none" strokeLinecap="round" strokeLinejoin="round" className="drawn-icon">
         <defs>
           <linearGradient id={g} gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="44" y2="44">
@@ -93,21 +108,29 @@ export function DrawnIcon({ art, active, className }: { art: Art; active?: boole
   );
 }
 
-/** Large tappable card: medallion icon, title and an optional short line. */
-export function ChoiceTile({ active, onClick, art, title, desc, radio }: { active: boolean; onClick: () => void; art: Art; title: string; desc?: string; radio?: boolean }) {
+/** Tappable card: medallion icon, title and an optional short line. `compact` = small side-by-side pill for one-screen steps. */
+export function ChoiceTile({ active, onClick, art, title, desc, radio, compact }: { active: boolean; onClick: () => void; art: Art; title: string; desc?: string; radio?: boolean; compact?: boolean }) {
   const t = useT();
+  const aria = radio ? { role: "radio", "aria-checked": active } : { "aria-pressed": active };
+  if (compact) return (
+    <button type="button" {...aria} onClick={onClick}
+      className={cn("premium-tile press flex min-h-14 items-center gap-2 rounded-[22px] border bg-card px-2.5 py-1.5 text-start transition-colors", active ? "premium-tile-active border-gold" : "hover:border-gold/50")}>
+      <DrawnIcon art={art} active={active} small />
+      <span className="min-w-0 text-sm font-semibold leading-tight">{t(title)}</span>
+    </button>
+  );
   return (
-    <button type="button" {...(radio ? { role: "radio", "aria-checked": active } : { "aria-pressed": active })} onClick={onClick}
-      className={cn("premium-tile press flex flex-col items-center justify-center gap-2.5 rounded-[26px] border bg-card px-3 py-4 text-center transition-colors", active ? "premium-tile-active border-gold" : "hover:border-gold/50")}>
+    <button type="button" {...aria} onClick={onClick}
+      className={cn("premium-tile press flex flex-col items-center justify-center gap-1.5 rounded-[22px] border bg-card px-2 py-2.5 text-center transition-colors", active ? "premium-tile-active border-gold" : "hover:border-gold/50")}>
       <DrawnIcon art={art} active={active} />
       <span className="text-sm font-semibold">{t(title)}</span>
-      {desc && <span className="-mt-1.5 text-xs text-muted-foreground">{t(desc)}</span>}
+      {desc && <span className="-mt-1 text-xs text-muted-foreground">{t(desc)}</span>}
     </button>
   );
 }
 export type { Art };
 export function TileGrid({ children, cols = 2 }: { children: ReactNode; cols?: 2 | 3 }) {
-  return <div className={cn("grid gap-3", cols === 3 ? "grid-cols-3" : "grid-cols-2")}>{children}</div>;
+  return <div className={cn("grid gap-2", cols === 3 ? "grid-cols-3" : "grid-cols-2")}>{children}</div>;
 }
 
-export const typeArt = (t: string): Art => (["apartment", "villa", "floor", "land", "office", "shop"].includes(t) ? (t as Art) : "apartment");
+export const typeArt = (t: string): Art => (["apartment", "villa", "floor", "land", "office", "shop", "rest_house", "chalet", "farm"].includes(t) ? (t as Art) : "apartment");
