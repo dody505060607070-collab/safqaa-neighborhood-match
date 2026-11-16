@@ -32,7 +32,7 @@ export function MobileFrame({ children, dark }: { children: ReactNode; dark?: bo
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
-      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:border-x md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground md:border-gold/20" : "bg-background")}>{tn(children)}</div>
+      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{tn(children)}</div>
     </div>
   );
 }
@@ -228,14 +228,14 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   );
 }
 export function Steps({ step, total = 5 }: { step: number; total?: number }) {
+  // Centered: numbered dots joined by short lines, so the step count reads at a glance.
   return (
-    <div className="px-6 pb-2">
-      <div className="flex items-center gap-2" aria-label={`الخطوة ${step} من ${total}`}>
-        <span className="ltr text-sm text-muted-foreground">{step}/{total}</span>
+    <div className="flex justify-center px-6 py-2">
+      <div className="inline-flex items-center gap-2" role="img" aria-label={`الخطوة ${step} من ${total}`}>
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className="flex flex-1 items-center gap-2">
-            <span className={cn("grid size-7 shrink-0 place-items-center rounded-full border text-xs font-semibold transition-all duration-500", i + 1 === step ? "scale-110 border-primary bg-primary text-primary-foreground" : i < step ? "border-gold bg-gold-soft text-accent-foreground" : "bg-card text-muted-foreground")}>{i < step - 1 ? <Check className="size-3.5" /> : i + 1}</span>
-            {i < total - 1 && <span className={cn("h-px flex-1 transition-colors duration-500", i < step - 1 ? "bg-gold" : "bg-border")} />}
+          <span key={i} className="inline-flex items-center gap-2">
+            <span className={cn("grid size-8 shrink-0 place-items-center rounded-full border text-sm font-semibold transition-all duration-500", i + 1 === step ? "scale-110 border-primary bg-primary text-primary-foreground" : i < step ? "border-gold bg-gold-soft text-accent-foreground" : "bg-card text-muted-foreground")}>{i < step - 1 ? <Check className="size-4" /> : i + 1}</span>
+            {i < total - 1 && <span className={cn("h-px w-10 transition-colors duration-500 sm:w-16", i < step - 1 ? "bg-gold" : "bg-border")} />}
           </span>
         ))}
       </div>

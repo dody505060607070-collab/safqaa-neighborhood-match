@@ -1,22 +1,35 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Body, Btn, Footer, Logo, MobileFrame, Steps, TopBar } from "./ui";
-import { Words } from "./motion";
-import { useT } from '@/lib/prefs';
+import { BackButton, Btn, Logo, MobileFrame, Steps } from "./ui";
+import { LanguagePicker } from "./language-picker";
+import { useT, useTn } from '@/lib/prefs';
 
-export function WizardShell({ step, title, sub, back, next, nextLabel = "التالي", onNext, children }: { step: number; title: string; sub?: string; back: string; next?: string; nextLabel?: string; onNext?: () => boolean | void; children: ReactNode }) {
+/**
+ * Request wizard: a compact pinned header (back, logo, centered 1-2-3 steps) and a
+ * pinned "next" button, with the step content sized to fit one phone screen.
+ */
+export function WizardShell({ step, title, back, next, nextLabel = "التالي", onNext, children }: { step: number; title: string; sub?: string; back: string; next?: string; nextLabel?: string; onNext?: () => boolean | void; children: ReactNode }) {
   const nav = useNavigate();
   const t = useT();
+  const tn = useTn();
   return (
     <MobileFrame>
-      <TopBar backTo={back} actions={<div className="me-auto ms-2"><Logo size="sm" /></div>} />
-      <Steps step={step} total={3} />
-      <div className="px-6 pb-4 pt-4 text-center"><h2 className="text-[24px] font-bold"><Words key={t(title)} text={t(title)} delay={100} /></h2>{sub && <p className="anim-fade-up mt-1 text-sm text-muted-foreground [animation-delay:300ms]">{t(sub)}</p>}</div>
-      <Body>{children}</Body>
-      <Footer>
-        <Btn onClick={() => { if (onNext && onNext() === false) return; if (next) nav({ to: next }); }}>{nextLabel}</Btn>
-        <p className="text-center text-xs text-muted-foreground">يُحفظ طلبك كمسودة تلقائيًا</p>
-      </Footer>
+      <div className="flex h-dvh flex-col">
+        <header className="z-20 shrink-0 border-b border-gold/20 bg-background/95 backdrop-blur">
+          <div className="flex h-14 items-center gap-1 px-2">
+            <BackButton to={back} />
+            <h1 className="min-w-0 flex-1 truncate text-base font-bold">{t(title)}</h1>
+            <LanguagePicker />
+            <Logo size="sm" variant="mark" />
+          </div>
+          <Steps step={step} total={3} />
+        </header>
+        <main className="wizard-body min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-3">{tn(children)}</main>
+        <div className="z-10 shrink-0 border-t bg-background/95 px-5 pt-2.5 backdrop-blur safe-bottom">
+          <Btn onClick={() => { if (onNext && onNext() === false) return; if (next) nav({ to: next }); }}>{nextLabel}</Btn>
+          <p className="py-1.5 text-center text-[11px] text-muted-foreground">{t("يُحفظ طلبك كمسودة تلقائيًا")}</p>
+        </div>
+      </div>
     </MobileFrame>
   );
 }

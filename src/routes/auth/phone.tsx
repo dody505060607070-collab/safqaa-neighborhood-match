@@ -3,9 +3,8 @@ import { useEffect, useState } from "react";
 import { Body, Btn, Field, Footer, MobileFrame, PageHead, TopBar } from "@/components/safqa/ui";
 import { COUNTRIES, toE164 } from "@/lib/phone";
 import { seo } from "@/lib/seo";
-import { getState, setState, useApp } from "@/lib/store";
+import { setState, useApp } from "@/lib/store";
 import { accountDestination } from "@/lib/auth-access";
-import { demoRole } from "@/lib/demo-auth";
 import { sendPhoneCode } from "@/lib/phone-auth.functions";
 
 export const Route = createFileRoute("/auth/phone")({ head: () => seo("دخولك بخطوة", "أدخل رقم جوالك للدخول."), component: Phone });
@@ -35,14 +34,6 @@ function Phone() {
       setOff(r.status);
     }).catch((e) => setErr(e instanceof Error ? e.message : "تعذّر إرسال الرمز")).finally(() => setLoading(false));
   };
-  const demo = () => {
-    // WhatsApp not connected: demo session only, never admin.
-    const e = toE164(phone, cc); if (!e) return;
-    const st = getState(); const role = demoRole(st.role);
-    const dest = accountDestination(role, st.office.status, st.afterAuth);
-    setState(() => ({ name: name.trim(), phone: e.startsWith("+966") ? e.slice(4) : e, verified: true, role, afterAuth: null }));
-    nav({ to: dest });
-  };
   return (
     <MobileFrame>
       <TopBar />
@@ -59,8 +50,7 @@ function Phone() {
           <span>أوافق على <Link to="/legal" className="font-semibold text-primary underline">الشروط والأحكام</Link> و<Link to="/legal" className="font-semibold text-primary underline">سياسة الخصوصية</Link></span>
         </label>
         {off && <div role="status" className="space-y-3 rounded-[22px] border border-dashed border-gold bg-gold-soft/50 p-3 text-sm">
-          <p>{off === "disconnected" ? "رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول لاحقًا، أو تابع كتجربة (بدون صلاحيات الإدارة)." : "إرسال الرمز عبر واتساب غير مفعّل بعد. يمكنك المتابعة كتجربة (بدون صلاحيات الإدارة)."}</p>
-          <Btn variant="ghost" onClick={demo}>متابعة تجريبية</Btn>
+          <p>{off === "disconnected" ? "رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول بعد قليل." : "إرسال الرمز عبر واتساب غير مفعّل بعد. حاول لاحقًا."}</p>
         </div>}
         {err && <p role="alert" className="rounded-[22px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>

@@ -3,7 +3,10 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Search, Users } from "lucide-react";
+import { Ban, RotateCcw, Search, Trash2, Users } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { adminDeleteUser, adminSetSuspended } from "@/lib/admin-users.functions";
+import { SERVICE_CITIES } from "@/lib/service-area";
 import { AdminShell, Card, Initials, Pill } from "@/components/safqa/admin";
 import { Btn } from "@/components/safqa/ui";
 import { dateAr } from "@/lib/format";
@@ -11,7 +14,6 @@ import { loadAdminUsers, makeOfficeFromUser, useApp } from "@/lib/store";
 import type { AdminUser, AdminUserKind } from "@/lib/admin-data";
 
 const OFFICE_ST: Record<string, string> = { pending: "مكتب قيد المراجعة", needs_info: "مكتب بحاجة لاستكمال", approved: "مكتب معتمد", rejected: "مكتب مرفوض", suspended: "مكتب موقوف" };
-const CITIES = ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام", "الخبر", "الأحساء", "بريدة", "عنيزة", "الطائف", "أبها", "خميس مشيط", "تبوك", "حائل", "جازان", "نجران", "الجوف", "عرعر"];
 const isNew = (iso: string) => Date.now() - new Date(iso).getTime() < 864e5;
 const field = "h-11 w-full rounded-[22px] border bg-card px-3 text-sm";
 
@@ -34,6 +36,25 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
   const [q, setQ] = useState("");
   const [page, setPage] = useState(0);
   const [convert, setConvert] = useState<AdminUser | null>(null);
+  const [busy, setBusy] = useState("");
+  const suspendFn = useServerFn(adminSetSuspended);
+  const deleteFn = useServerFn(adminDeleteUser);
+  const refresh = () => void qc.invalidateQueries({ queryKey: ["admin-users"] });
+  const suspend = async (u: AdminUser) => {
+    const next = !u.suspended;
+    if (next && !window.confirm(`إيقاف حساب «${u.name || "بدون اسم"}»؟ لن يستطيع الدخول حتى تعيد تفعيله.`)) return;
+    setBusy(u.id);
+    try { await suspendFn({ data: { userId: u.id, suspended: next } }); toast.success(next ? "تم إيقاف الحساب" : "تمت إعادة تفعيل الحساب"); refresh(); }
+    catch (e) { toast.error(e instanceof Error ? e.message : "تعذّر تحديث الحساب"); }
+    finally { setBusy(""); }
+  };
+  const remove = async (u: AdminUser) => {
+    if (window.prompt(`سيُحذف حساب «${u.name || "بدون اسم"}» وكل طلباته وملفاته نهائيًا.\nاكتب «حذف» للتأكيد:`)?.trim() !== "حذف") return;
+    setBusy(u.id);
+    try { await deleteFn({ data: { userId: u.id, confirmation: "حذف" } }); toast.success("تم حذف الحساب"); refresh(); }
+    catch (e) { toast.error(e instanceof Error ? e.message : "تعذّر حذف الحساب"); }
+    finally { setBusy(""); }
+  };
   const { data, isLoading, error } = useQuery({ queryKey: ["admin-users", kind, q, page], queryFn: () => loadAdminUsers(q, page * 50, kind), enabled: !!app.cloudUser && app.role === "admin", placeholderData: keepPreviousData, refetchInterval: 30000 });
   const pages = Math.max(1, Math.ceil((data?.total ?? 0) / 50));
   return (
@@ -55,7 +76,7 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
               <li key={u.id} className="flex flex-wrap items-center gap-3 py-4">
                 <Initials name={u.name || "؟"} tone={i} />
                 <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-2 font-bold"><span data-user-content>{u.name || "بدون اسم"}</span>{isNew(u.created_at) && <Pill>جديد</Pill>}</p>
+                  <p className="flex flex-wrap items-center gap-2 font-bold"><span data-user-content>{u.name || "بدون اسم"}</span>{isNew(u.created_at) && <Pill>جديد</Pill>}{u.suspended && <span className="rounded-full border border-destructive/50 px-2 text-xs text-destructive">موقوف</span>}</p>
                   <p className="mt-1 text-xs text-muted-foreground"><span dir="ltr" data-no-translate>{u.phone ? `+${u.phone}` : u.email ?? "—"}</span> • سجّل {dateAr(u.created_at)}{u.last_sign_in_at ? ` • آخر دخول ${dateAr(u.last_sign_in_at)}` : ""}</p>
                   <p className="mt-1 text-xs">{kindLabel(u)} • {u.requests} طلب</p>
                 </div>
@@ -63,6 +84,10 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
                   {u.requests > 0 && <Link to="/admin/requests" search={{}} className="grid h-10 place-items-center rounded-full border px-4 text-xs">الطلبات</Link>}
                   {u.office_status ? <Link to="/admin/offices/$id" params={{ id: u.id }} className="grid h-10 place-items-center rounded-full border px-4 text-xs">ملف المكتب</Link>
                     : !staff && <Btn className="h-10 px-4 text-xs" onClick={() => setConvert(u)}>تحويل إلى مكتب</Btn>}
+                  {!staff && <>
+                    <button type="button" disabled={busy === u.id} onClick={() => void suspend(u)} className="inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-xs hover:border-gold disabled:opacity-50">{u.suspended ? <><RotateCcw className="size-4" />إعادة التفعيل</> : <><Ban className="size-4" />إيقاف الحساب</>}</button>
+                    <button type="button" disabled={busy === u.id} onClick={() => void remove(u)} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-destructive/40 px-4 text-xs text-destructive hover:bg-destructive/10 disabled:opacity-50"><Trash2 className="size-4" />حذف</button>
+                  </>}
                 </div>
               </li>
             );
@@ -93,8 +118,7 @@ function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onClose: ()
         <p className="text-lg font-bold">تحويل «<span data-user-content>{user.name || "بدون اسم"}</span>» إلى مكتب عقاري</p>
         <p className="text-xs text-muted-foreground">سيدخل صاحب الحساب بنفس رقمه ويجد لوحة المكتب، وتبقى طلباته السابقة محفوظة. يبدأ المكتب بتغطية كل أحياء المدينة وكل أنواع العقار، ويستطيع تعديلها لاحقًا.</p>
         <label className="block text-sm">اسم المكتب<input value={name} onChange={(e) => setName(e.target.value)} className={`${field} mt-1`} /></label>
-        <label className="block text-sm">المدينة<input list="convert-cities" value={city} onChange={(e) => setCity(e.target.value)} placeholder="مثال: بريدة" className={`${field} mt-1`} /></label>
-        <datalist id="convert-cities">{CITIES.map((c) => <option key={c} value={c} />)}</datalist>
+        <label className="block text-sm">المدينة<select value={city} onChange={(e) => setCity(e.target.value)} className={`${field} mt-1`}><option value="">اختر المدينة</option>{SERVICE_CITIES.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
         <label className="block text-sm">واتساب المكتب<input dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} className={`${field} mt-1`} /></label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} className="size-4 accent-primary" />اعتماد المكتب الآن (تبدأ الفترة التجريبية 14 يومًا)</label>
         <div className="grid grid-cols-2 gap-2 pt-2"><Btn loading={busy} disabled={busy || name.trim().length < 2 || city.trim().length < 2} onClick={() => void submit()}>تحويل</Btn><Btn variant="outline" onClick={onClose}>إلغاء</Btn></div>

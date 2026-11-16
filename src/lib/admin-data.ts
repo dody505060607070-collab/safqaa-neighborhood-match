@@ -40,7 +40,7 @@ export async function loadPublicOffice(id: string): Promise<PublicOffice | null>
   return data as unknown as PublicOffice | null;
 }
 
-export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
+export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; suspended?: boolean; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
 export type AdminUserKind = 'client' | 'office' | 'staff';
 export interface AdminUsersPage { total: number; today: number; counts?: Record<AdminUserKind, number>; rows: AdminUser[] }
 /** Staff-only list; `kind` separates property seekers, offices and the admin team. */
@@ -54,4 +54,21 @@ export async function makeOffice(user: string, name: string, city: string, phone
   const { error } = await supabase.rpc('admin_make_office', { _user: user, _name: name, _city: city, _phone: phone, _approve: approve });
   if (error) throw new Error(Object.entries(MAKE_ERR).find(([k]) => error.message.includes(k))?.[1] ?? 'تعذّر تحويل الحساب');
   await loadAdminData();
+}
+
+/** Staff-only: removes a request with its offers and chat (audited server-side). */
+export async function deleteRequest(id: string) {
+  const { error } = await supabase.rpc('admin_delete_request', { _id: id });
+  if (error) throw new Error('تعذّر حذف الطلب');
+  setState((s) => ({ requests: s.requests.filter((r) => r.id !== id), offers: s.offers.filter((o) => o.requestId !== id) }));
+}
+/** Staff-only: replace an office's service cities (whole cities, every neighbourhood). */
+export async function updateOfficeCoverage(id: string, cities: string[]) {
+  if (!cities.length) throw new Error('اختر مدينة واحدة على الأقل');
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) throw new Error('سجّل الدخول');
+  const coverage = cities.map((city) => ({ city, districts: 'all' }));
+  const { error } = await supabase.from('office_profiles').update({ coverage }).eq('user_id', id);
+  if (error) throw new Error('تعذّر حفظ نطاق الخدمة');
+  await supabase.from('audit_log').insert({ actor: auth.user.id, action: 'office_coverage', detail: { office: id, cities } });
 }

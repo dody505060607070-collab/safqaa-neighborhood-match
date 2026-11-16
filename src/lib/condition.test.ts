@@ -12,3 +12,8 @@ it("requires the answer before continuing for apartments, villas and floors", ()
   expect(conditionReady("villa", "used")).toBe(true);
   expect(conditionReady("land", undefined)).toBe(true);
 });
+it("asks new or used for rest houses and chalets, but not farms", () => {
+  expect(conditionApplies("rest_house")).toBe(true);
+  expect(conditionApplies("chalet")).toBe(true);
+  expect(conditionApplies("farm")).toBe(false);
+});
