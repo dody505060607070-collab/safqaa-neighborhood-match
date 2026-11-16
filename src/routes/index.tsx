@@ -6,7 +6,7 @@ import { seo } from "@/lib/seo";
 import { accountDestination, needsPhoneCompletion } from "@/lib/auth-access";
 import { useApp } from "@/lib/store";
 
-import openingLogo from "@/assets/safqa-logo-clear.webp";
+import openingLogo from "@/assets/safqa-logo-hd.webp";
 
 export const Route = createFileRoute("/")({
   head: () => {
