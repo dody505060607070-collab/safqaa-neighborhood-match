@@ -5,7 +5,8 @@
 - Design previews use isolated fixtures without real sessions, persistence, cloud writes or analytics.
 - Background refreshes use `changedOnly` and `visibleInterval`; location lists stay in `regions.ts` and English place names load lazily, so syncing never re-renders every screen.
 - App images ship as WebP (logos lossless) for lighter pages with no visible quality change.
-- Admin user list and client-to-office conversion use staff-only RPCs via store wrappers; an office_profiles row outranks a saved client role.
+- Admin user list, per-account profile (`admin_user_detail`) and seeker/office switching (`admin_make_office`/`admin_make_client`) use staff-only RPCs via store wrappers; an office_profiles row outranks everything, and a server-written `client` row in user_roles (never an authority) records an admin switch so a stale device-saved office role can't revert it.
+- Office request alerts are built server-side by `request_details_text()` (full details + seeker wa.me link) because seekers consent to direct office contact when submitting; notification links use the primary domain.
 - An account-type choice made right before sign-in (roleIntent) is applied once by cloud restore and beats an older saved role; a real office_profiles row still wins.
 - Maps: the free managed key is used only on lovable.app hosts (keyed Embed + Maps JS pin); elsewhere (custom domain, preview) a key-free Google embed shows places and pins. Office pins can also come from a pasted Google Maps link (`maps-link.ts`, tested; short links resolved by signed-in `resolveMapsLink`, Google hosts only). Geocoding only via signed-in `geocodePlace`.
 - Offices contact requesters via request chats (client may reply once the office wrote, per message RLS); empty office types/purposes mean "all" in both `office_can_receive()` and `matching.ts`.
