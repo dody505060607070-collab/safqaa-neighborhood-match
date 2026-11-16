@@ -77,6 +77,8 @@ export function useTabSwipe(navRef: RefObject<HTMLElement | null>, index: number
       nav.style.setProperty("--pos", String(target));
       setScreenDir(step as -1 | 1);
       window.setTimeout(() => go(target), 180);
+      // Safety net: if the screen didn't change, bring the content back.
+      const moved = els; window.setTimeout(() => { if (moved.some((el) => el.isConnected)) { els = moved; reset(false); } }, 1200);
     };
     frame.addEventListener("touchstart", start, { passive: true });
     frame.addEventListener("touchmove", move, { passive: true });
