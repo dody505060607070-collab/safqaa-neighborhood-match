@@ -82,12 +82,12 @@
 - [x] New/used question for apartment, villa, floor
 
 ## Log 2026-11-16 16:27
-- [ ] Remove thin gold vertical line (welcome); lighten black background and logo background slightly
-- [ ] Admin: offices page (click office → full detail → approve with period → WhatsApp notice); clients + requests page; delete requests/clients, suspend accounts
-- [ ] Admin: edit office coverage (cities/districts); office logo + contact numbers visible to admin
-- [ ] Property types: add استراحة، شاليه، مزرعة (استراحة/شاليه have new/used)
-- [ ] Cities only الرياض و القصيم, chip picker; districts of chosen city only; multiple districts → pins on map
-- [ ] Request form order: purpose → category → type → condition; compact, centered sticky step indicator, each step fits phone screen
-- [ ] Thank-you page: «استكشف الآن» button
-- [ ] Remove demo/sample content from the live site
-- [ ] Verify requests reach admin and matching offices
+- [x] Remove thin gold vertical line (welcome); lighten black background and logo background slightly
+- [x] Admin: offices page (click office → full detail → approve with period → WhatsApp notice); clients + requests page; delete requests/clients, suspend accounts
+- [x] Admin: edit office coverage (cities/districts); office logo + contact numbers visible to admin
+- [x] Property types: add استراحة، شاليه، مزرعة (استراحة/شاليه have new/used)
+- [x] Cities only الرياض و القصيم, chip picker; districts of chosen city only; multiple districts → pins on map
+- [x] Request form order: purpose → category → type → condition; compact, centered sticky step indicator, each step fits phone screen
+- [x] Thank-you page: «استكشف الآن» button
+- [x] Remove demo/sample content from the live site
+- [x] Requests now notify admins + matching offices (server rule); [ ] live check needs a real request from a signed-in phone
