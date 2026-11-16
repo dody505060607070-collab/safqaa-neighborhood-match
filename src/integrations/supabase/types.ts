@@ -1043,6 +1043,7 @@ export type Database = {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
       admin_delete_request: { Args: { _id: string }; Returns: undefined }
       admin_delete_user_data: { Args: { _user: string }; Returns: undefined }
+      admin_make_client: { Args: { _user: string }; Returns: undefined }
       admin_make_office: {
         Args: {
           _approve: boolean
@@ -1067,6 +1068,7 @@ export type Database = {
           request_id: string
         }[]
       }
+      admin_user_detail: { Args: { _user: string }; Returns: Json }
       admin_users_by_kind: {
         Args: { _kind?: string; _limit?: number; _offset?: number; _q?: string }
         Returns: Json
@@ -1154,6 +1156,10 @@ export type Database = {
         }[]
       }
       public_office_profile: { Args: { _office: string }; Returns: Json }
+      request_details_text: {
+        Args: { _r: Database["public"]["Tables"]["market_requests"]["Row"] }
+        Returns: string
+      }
       request_task_resend: {
         Args: { _confirmed?: boolean; _task: string }
         Returns: undefined
