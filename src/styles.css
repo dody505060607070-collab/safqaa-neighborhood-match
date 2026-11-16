@@ -269,7 +269,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 }
 
 /* Full-bleed opening: original metallic logo pixels, independently masked SVG layers. */
-:root { --opening-background: oklch(0 0 0); --opening-text: oklch(.98 0 0); --opening-mask: oklch(1 0 0); --opening-ease: cubic-bezier(.22,1,.36,1); }
+:root { --opening-background: oklch(0.196 0.0042 84.6); --opening-text: oklch(.98 0 0); --opening-mask: oklch(1 0 0); --opening-ease: cubic-bezier(.22,1,.36,1); }
 .safqa-opening { position: fixed; inset: 0; z-index: 60; min-height: 100dvh; overflow: hidden; background: var(--opening-background); color: var(--opening-text); opacity: 1; transition: opacity 600ms var(--opening-ease); }
 .safqa-opening-leaving { opacity: 0; }
 .opening-architecture { position: absolute; inset: 0; width: 100%; height: 100%; max-width: 852px; margin: auto; color: var(--gold); pointer-events: none; }
@@ -324,9 +324,9 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 :root {
   --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none' stroke='%23D7B784' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-opacity='.11' stroke-width='1'%3E%3Cpath d='M0 150C107 90 213 90 320 150C427 210 533 210 640 150'/%3E%3Cpath d='M0 172C107 112 213 112 320 172C427 232 533 232 640 172'/%3E%3Cpath d='M0 194C107 134 213 134 320 194C427 254 533 254 640 194'/%3E%3Cpath d='M0 470C107 530 213 530 320 470C427 410 533 410 640 470'/%3E%3Cpath d='M0 492C107 552 213 552 320 492C427 432 533 432 640 492'/%3E%3C/g%3E%3C/svg%3E");
 }
-/* Seeker & office screens: pure premium logo black, no drawings. Only the dashboard keeps the faint gold waves. */
-.dark body, .dark .safqa-app, .dark .safqa-app > div { background-color: oklch(0 0 0); background-image: none; }
-.dark .admin-bento { background-color: oklch(0 0 0); background-image: var(--line-art); background-size: 640px 640px; background-attachment: fixed; }
+/* Seeker & office screens: soft night colour, no drawings. Only the dashboard keeps the faint gold waves. */
+.dark body, .dark .safqa-app, .dark .safqa-app > div { background-color: var(--night); background-image: none; }
+.dark .admin-bento { background-color: var(--night); background-image: var(--line-art); background-size: 640px 640px; background-attachment: fixed; }
 .dark .bg-ink, .safqa-opening { background-image: none; }
 
 /* Everything rounded: no square corners anywhere in the app or dashboard. */
@@ -362,11 +362,11 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 .flow-btn:active:not(:disabled) { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) { .flow-btn, .flow-btn::before, .flow-btn::after, .flow-btn .flow-label { transition: none; } }
 
-/* ===== Night theme: no brown anywhere — every dark surface is the logo black, separated by thin gold lines ===== */
+/* ===== Night theme: no brown anywhere — every dark surface is the soft night colour, separated by thin gold lines ===== */
 .dark {
-  --card: oklch(0 0 0); --popover: oklch(0 0 0); --secondary: oklch(0 0 0); --muted: oklch(0 0 0); --accent: oklch(0 0 0);
-  --gold-soft: oklch(0 0 0); --ink: oklch(0 0 0); --success-soft: oklch(0 0 0); --destructive-soft: oklch(0 0 0);
-  --border: color-mix(in oklab, var(--gold) 28%, black); --input: var(--border); --primary-foreground: oklch(0 0 0);
+  --card: var(--night); --popover: var(--night); --secondary: var(--night); --muted: var(--night); --accent: var(--night);
+  --gold-soft: var(--night); --ink: var(--night); --success-soft: var(--night); --destructive-soft: var(--night);
+  --border: color-mix(in oklab, var(--gold) 28%, var(--night)); --input: var(--border); --primary-foreground: oklch(0 0 0);
 }
 .dark :is(.bg-card, .bg-accent, .bg-muted, .bg-secondary, .bg-popover) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 30%, transparent); }
-.dark .flow-btn[data-flow="primary"] { --flow-fill: oklch(0 0 0); }
+.dark .flow-btn[data-flow="primary"] { --flow-fill: var(--night); }
