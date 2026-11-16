@@ -414,3 +414,6 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 /* Folding pickers on the request location step. */
 .safqa-fold-btn[aria-expanded="true"] .safqa-fold-chevron { rotate: 180deg; }
 .safqa-fold-chevron { transition: rotate 300ms cubic-bezier(.22,1,.36,1); }
+
+/* Map tiles and full-bleed photos must meet edge to edge (rounded tiles leave star-shaped gaps). */
+.leaflet-container img, .safqa-backdrop img { border-radius: 0; }
