@@ -19,8 +19,9 @@ function HomePage() {
   const latest = active[0];
   return (
     <MobileFrame>
-      <header className="grid min-h-28 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-gold/20 bg-background/80 px-4 backdrop-blur">
-        <p className="min-w-0 truncate text-sm font-semibold">{app.verified ? <>{t("مرحبًا")}، <span data-user-content>{app.name.split(" ")[0]}</span></> : t("مرحبًا بك")}</p>
+      <header className="safqa-glass-bar grid min-h-28 grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-b-[32px] border-b border-gold/20 px-4">
+        {/* Greets only a signed-in person by their own name; nothing generic. */}
+        <p className="min-w-0 truncate text-sm font-semibold">{app.verified && app.name.trim() ? <>{t("مرحبًا")}، <span data-user-content>{app.name.trim().split(" ")[0]}</span></> : null}</p>
         <Logo size="header" />
         <div className="flex justify-end"><BellLink /></div>
       </header>
