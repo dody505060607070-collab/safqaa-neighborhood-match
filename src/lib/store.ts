@@ -146,7 +146,7 @@ export const loadOfficeDetail = (id: string) => import("./admin-data").then(m =>
 export const updateOfficeStatus = (id: string, status: string, note: string) => import("./admin-data").then(m => m.updateOfficeStatus(id, status, note));
 export const adminDeleteRequest = (id: string) => import("./admin-data").then(m => m.deleteRequest(id));
 export const updateOfficeCoverage = (id: string, cities: string[]) => import("./admin-data").then(m => m.updateOfficeCoverage(id, cities));
-export const loadAdminUsers = (q: string, offset: number, kind: "client" | "office" | "staff" | "" = "") => import("./admin-data").then(m => m.loadAdminUsers(q, offset, kind));
+export const loadAdminUsers = (q: string, offset: number, kind: "client" | "office" | "staff" | "" = "", limit = 50) => import("./admin-data").then(m => m.loadAdminUsers(q, offset, kind, limit));
 export const makeClientFromUser = (user: string) => import("./admin-data").then(m => m.makeClient(user));
 export const loadAdminUserDetail = (id: string) => import("./admin-data").then(m => m.loadUserDetail(id));
 export const makeOfficeFromUser = (user: string, name: string, city: string, phone: string, approve: boolean) => import("./admin-data").then(m => m.makeOffice(user, name, city, phone, approve));

@@ -44,8 +44,8 @@ export interface AdminUser { id: string; phone: string | null; office_phone?: st
 export type AdminUserKind = 'client' | 'office' | 'staff';
 export interface AdminUsersPage { total: number; today: number; counts?: Record<AdminUserKind, number>; rows: AdminUser[] }
 /** Staff-only list; `kind` separates property seekers, offices and the admin team. */
-export async function loadAdminUsers(q: string, offset: number, kind: AdminUserKind | '' = '') {
-  const { data, error } = await supabase.rpc('admin_users_by_kind', { _kind: kind, _q: q, _limit: 50, _offset: offset });
+export async function loadAdminUsers(q: string, offset: number, kind: AdminUserKind | '' = '', limit = 50) {
+  const { data, error } = await supabase.rpc('admin_users_by_kind', { _kind: kind, _q: q, _limit: limit, _offset: offset });
   if (error) throw new Error('تعذّر تحميل المستخدمين');
   return data as unknown as AdminUsersPage;
 }
