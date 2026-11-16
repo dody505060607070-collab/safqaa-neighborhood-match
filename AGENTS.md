@@ -37,6 +37,7 @@ use the editor.
 - Request-to-office distribution is enforced server-side by `office_can_receive()` (RLS on market tables) and mirrored client-side by the pure `officeCanReceive` in `src/lib/matching.ts` (with tests); change both together.
 - Office status/approval and entitlement are server-authoritative (`office_profiles_guard` trigger, `office_entitlement()`); offices cannot approve themselves.
 - Mobile screens wrap in `MobileFrame` (max 480px on phones, widening to 760px at md and 920px at lg, RTL); admin screens use `AdminShell` (desktop) and require role `admin`.
+- `MobileFrame` paints a per-section night photo backdrop (`backdropFor`, opt out with `backdrop={false}`) and `Logo` always renders the single transparent HD original, so screens never pick logo files or backgrounds themselves.
 - Unconnected services (SMS OTP, payments, WhatsApp, file storage) must show an explicit "not activated / demo" state, never fake success.
 - SMS demo role selection is restricted by `demoRole` to client/office; it cannot grant admin authority because only verified cloud roles authorize administration.
 
