@@ -25,7 +25,7 @@ export function Opening({ mode, leaving }: { mode: 'first' | 'short' | 'reduced'
   return <main className={`safqa-opening safqa-opening-${mode}${leaving ? ' safqa-opening-leaving' : ''}`} aria-label="صفقة SAFQA" dir="rtl">
     {/* A light architectural roof line, drawn only across the top so nothing crosses or sits under the logo. */}
     <svg className="opening-roof" viewBox="0 0 852 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <path className="opening-plan" pathLength="1" d="M426 0V70M40 380 426 70 812 380M600 210V140H650V250M40 380H110M742 380H812" />
+      <path className="opening-plan" pathLength="1" d="M426 0V70M40 380 426 70 600 209.7V140H650V249.9L812 380M40 380H110M742 380H812" />
       <path className="opening-plan opening-plan-inner" pathLength="1" d="M150 380 426 158 702 380" />
       <circle cx="426" cy="70" r="3.5" /><circle cx="40" cy="380" r="3" /><circle cx="812" cy="380" r="3" />
     </svg>
