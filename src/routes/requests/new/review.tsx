@@ -46,7 +46,7 @@ function Review() {
   return (
     <MobileFrame>
       <TopBar backTo="/requests/new/specs" />
-      <PageHead language={false} title="راجع طلبك" sub="تأكد من تفاصيل طلبك قبل الإرسال" />
+      <PageHead language={false} title="نظرة أخيرة على طلبك" sub="تأكد من التفاصيل وأرسله" />
       <Body className="pt-3">
         <Card><div className="flex justify-between"><h3 className="font-bold">نوع الطلب</h3><Edit to="/requests/new/type" /></div>
           <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} />
@@ -58,7 +58,7 @@ function Review() {
           <Row label="نطاق السعر" value={d.min && d.max ? range(d.min, d.max, d.purpose === "rent" ? "yearly" : "once") : "—"} />
           <Row label="المساحة" value={d.areaMin || d.areaMax ? `${d.areaMin ?? "—"} – ${d.areaMax ?? "—"} م²` : "—"} />
 </Card>
-        <p className="rounded-[22px] bg-gold-soft/60 p-3 text-sm">يظهر طلبك للمكاتب المعتمدة التي تخدم منطقتك، ولا يُشارك رقمك دون إذنك.</p>
+        <p className="rounded-[22px] bg-gold-soft/60 p-3 text-sm">طلبك يوصل للمكاتب المعتمدة في منطقتك بس، ورقمك ما ينعطى لأحد بدون إذنك.</p>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
           <span>أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، دون إظهار رقم جوالي.</span>
