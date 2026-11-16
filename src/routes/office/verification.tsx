@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, Ban, FileWarning, PartyPopper, XCircle } from "lucide-react";
 import { RequireAuth } from "@/components/safqa/guards";
-import { Body, Btn, Card, Footer, LinkBtn, Logo, MobileFrame, Row } from "@/components/safqa/ui";
+import { Body, Card, Footer, LinkBtn, Logo, MobileFrame, Row } from "@/components/safqa/ui";
 import { dateAr } from "@/lib/format";
 import { phoneDisplay } from "@/lib/phone";
 import { useT } from "@/lib/prefs";
-import { trialEnd } from "@/lib/matching";
 import { seo } from "@/lib/seo";
-import { setState, useApp } from "@/lib/store";
+import { useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/office/verification")({ head: () => seo("شكرًا لتعاقدك مع صفقة", "وصل طلب تعاقد مكتبك وسيتواصل معك فريق صفقة."), component: () => <RequireAuth role="office"><Verification /></RequireAuth> });
 const MAP = {
@@ -20,7 +19,7 @@ const MAP = {
 } as const;
 function Verification() {
   const app = useApp();
-  const { office, cloudUser } = app;
+  const { office } = app;
   const t = useT();
   const [Icon, title, desc, tone] = MAP[office.status];
   return (
@@ -40,14 +39,12 @@ function Verification() {
           <Row label="المدينة" value={office.city || "—"} />
           {office.status === "approved" && office.trialEndsAt && <Row label="تنتهي المدة في" value={dateAr(office.trialEndsAt)} />}
         </Card>
-        {office.status === "pending" && !cloudUser && <div className="rounded-[22px] border border-dashed border-gold p-4 text-xs text-accent-foreground">
-          {t("إصدار تجريبي: لا يوجد فريق مراجعة متصل بعد. يمكنك محاكاة قرار الإدارة لتجربة رحلة المكتب.")}
-          <Btn variant="soft" className="mt-2 h-11" onClick={() => { const now = new Date().toISOString(); setState((s) => ({ office: { ...s.office, status: "approved", entitlement: "trial_active", trialEndsAt: trialEnd(now) } })); }}>محاكاة الاعتماد (تجريبي)</Btn></div>}
       </Body>
       <Footer>
         {office.status === "approved" ? <LinkBtn to="/office/requests">الطلبات</LinkBtn>
           : office.status === "needs_info" || office.status === "none" ? <LinkBtn to="/office/setup/profile">استكمال البيانات</LinkBtn>
           : <LinkBtn to="/support" variant="outline">مركز المساعدة</LinkBtn>}
+        {office.status !== "approved" && <LinkBtn to="/home" variant="soft">استكشف الآن</LinkBtn>}
       </Footer>
     </MobileFrame>
   );
