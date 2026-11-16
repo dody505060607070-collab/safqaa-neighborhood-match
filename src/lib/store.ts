@@ -107,8 +107,11 @@ export function subscribe(f: () => void) { subs.add(f); return () => { subs.dele
 export function resetDraft() { setState(() => ({ draft: emptyDraft })); }
 export function useApp(): AppState & { ready: boolean } {
   useEffect(load, []);
-  const s = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => initial);
-  return { ...s, ready: hydrated && authChecked };
+  const sub = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+  const s = useSyncExternalStore(sub, () => state, () => initial);
+  // `ready` goes through the store too: while the page hydrates it matches the server (false), avoiding a full re-render.
+  const ready = useSyncExternalStore(sub, () => hydrated && authChecked, () => false);
+  return { ...s, ready };
 }
 export function nextRequestId(reqs: Req[]) {
   // Globally unique across accounts (shared marketplace), still short and readable.
