@@ -1041,6 +1041,8 @@ export type Database = {
     }
     Functions: {
       accept_office_invite: { Args: { _id: string }; Returns: undefined }
+      admin_delete_request: { Args: { _id: string }; Returns: undefined }
+      admin_delete_user_data: { Args: { _user: string }; Returns: undefined }
       admin_make_office: {
         Args: {
           _approve: boolean
