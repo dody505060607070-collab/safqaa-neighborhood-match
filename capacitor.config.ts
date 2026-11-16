@@ -7,8 +7,8 @@ const config: CapacitorConfig = {
   webDir: "public",
   server: { url: "https://safqaa.lovable.app", cleartext: false },
   plugins: {
-    SplashScreen: { launchShowDuration: 300, backgroundColor: "#23211E", showSpinner: false },
-    StatusBar: { style: "DARK", backgroundColor: "#23211E" },
+    SplashScreen: { launchShowDuration: 300, backgroundColor: "#1A1917", showSpinner: false },
+    StatusBar: { style: "DARK", backgroundColor: "#1A1917" },
   },
 };
 export default config;
