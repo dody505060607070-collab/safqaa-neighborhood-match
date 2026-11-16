@@ -5,26 +5,42 @@ import { toSaudiE164 } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
-import logoSrc from "@/assets/safqa-logo.webp";
-import logoClear from "@/assets/safqa-logo-clear.webp";
+import logoHd from "@/assets/safqa-logo-hd.webp";
+import backdropVilla from "@/assets/backdrop-villa.webp";
+import backdropTower from "@/assets/backdrop-tower.webp";
+import backdropInterior from "@/assets/backdrop-interior.webp";
+import backdropResthouse from "@/assets/backdrop-resthouse.webp";
+import backdropFarm from "@/assets/backdrop-farm.webp";
 import { useState, useRef } from "react";
 import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
 
-/** Default: transparent logo for in-app headers. `boxed` keeps the black tile (splash/app icon look). */
-export function Logo({ size = "md", animate, boxed, variant = "full" }: { size?: "sm" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature" }) {
-  // The night theme uses the original logo exactly, on its own black background.
-  const { theme } = useUiPrefs();
-  const original = boxed || theme === "dark";
-  return <span className={cn("safqa-logo shrink-0", `safqa-logo-${size}`, `safqa-logo-${variant}`, boxed && "safqa-logo-boxed", animate && "anim-logo-build logo-shine")}>
-    <img src={original ? logoSrc : logoClear} alt="صفقة SAFQA" width={545} height={545} className="safqa-logo-image" />
-    {variant === "signature" && <span aria-hidden className="safqa-signature-name">صفقة<span>SAFQA</span></span>}
+/** The original logo at double resolution with a transparent background, so it stays sharp on any screen and photo. */
+export function Logo({ size = "md", animate, boxed, variant = "full", className }: { size?: "sm" | "header" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature"; className?: string }) {
+  // "signature" used to clip the mark and add typed text; the full original reads better.
+  const v = variant === "signature" ? "full" : variant;
+  return <span className={cn("safqa-logo shrink-0", `safqa-logo-${size}`, `safqa-logo-${v}`, boxed && "safqa-logo-boxed", animate && "anim-logo-build logo-shine", className)}>
+    <img src={logoHd} alt="صفقة SAFQA" width={1090} height={1090} decoding="async" className="safqa-logo-image" />
   </span>;
 }
 
-export function MobileFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
+/** Five premium night photos sit behind the app screens; each section keeps its own. */
+const BACKDROPS = [backdropVilla, backdropTower, backdropInterior, backdropResthouse, backdropFarm];
+const BACKDROP_BY_SECTION: Record<string, number> = { welcome: 0, "choose-role": 0, auth: 0, account: 0, about: 0, home: 2, requests: 3, offers: 1, offices: 1, office: 1, messages: 2, notifications: 4, support: 4, help: 4, legal: 4, partner: 2, contract: 2 };
+export function backdropFor(pathname: string) {
+  const section = pathname.split("/")[1] ?? "";
+  const i = BACKDROP_BY_SECTION[section] ?? [...section].reduce((n, c) => n + c.charCodeAt(0), 0) % BACKDROPS.length;
+  return BACKDROPS[i]!;
+}
+function Backdrop({ pathname }: { pathname: string }) {
+  return <div aria-hidden className="safqa-backdrop">
+    <img src={backdropFor(pathname)} alt="" width={720} height={1271} decoding="async" fetchPriority="low" />
+  </div>;
+}
+
+export function MobileFrame({ children, dark, backdrop = true }: { children: ReactNode; dark?: boolean; backdrop?: boolean }) {
   const tn = useTn();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const ref = useScrollReveal(pathname);
@@ -32,7 +48,7 @@ export function MobileFrame({ children, dark }: { children: ReactNode; dark?: bo
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
-      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{tn(children)}</div>
+      <div className={cn("relative isolate mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{backdrop && <Backdrop pathname={pathname} />}{tn(children)}</div>
     </div>
   );
 }

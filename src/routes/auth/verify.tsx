@@ -9,6 +9,7 @@ import { accountDestination } from "@/lib/auth-access";
 import { restoreSignedInAccount } from "@/lib/cloud";
 import { supabase } from "@/integrations/supabase/client";
 import { sendPhoneCode, verifyPhoneCode } from "@/lib/phone-auth.functions";
+import { greetAfterSignIn } from "@/components/safqa/greeting";
 
 export const Route = createFileRoute("/auth/verify")({ head: () => seo("رمز التحقق", "أدخل الرمز المكوّن من 6 أرقام."), component: Verify });
 const REASONS: Record<string, string> = { missing: "اطلب رمزًا جديدًا", expired: "انتهت صلاحية الرمز، اطلب رمزًا جديدًا", locked: "تجاوزت حد المحاولات، اطلب رمزًا جديدًا" };
@@ -43,6 +44,7 @@ function Verify() {
       const destination = accountDestination(restored.role, restored.office.status, s.afterAuth);
       setState(() => ({ afterAuth: null }));
       await nav({ to: destination });
+      greetAfterSignIn();
     } catch (e) { setErr(e instanceof Error ? e.message : "تعذّر التحقق"); } finally { setLoading(false); }
   };
   const resend = async () => {

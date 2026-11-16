@@ -5,6 +5,7 @@ import { startCatalog } from '@/lib/catalog';
 import { Logo } from '@/components/safqa/ui';
 import { Button } from '@/components/ui/button';
 import { CookieConsent } from '@/components/safqa/cookie-consent';
+import { SignInGreeting } from '@/components/safqa/greeting';
 import { isDesignPreview } from '@/lib/design-preview';
 import { setUiPrefs } from '@/lib/prefs';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -99,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "viewport-fit", content: "cover" },
-      { name: "theme-color", content: "#23211E" },
+      { name: "theme-color", content: "#1A1917" },
       { name: "application-name", content: "صفقة SAFQA" },
       { name: "apple-mobile-web-app-title", content: "صفقة" },
       { title: "صفقة SAFQA — اطلب عقارك والعروض توصلك" },
@@ -162,6 +163,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <SignInGreeting />
       <Toaster position="top-center" dir={lang === 'en' ? 'ltr' : 'rtl'} richColors />
       {!isDesignPreview() && pathname !== '/' && <CookieConsent />}
     </QueryClientProvider>

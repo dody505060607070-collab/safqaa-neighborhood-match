@@ -20,7 +20,7 @@ function Success() {
         <Logo size="sm" />
         {demo && <><DemoTag /><p className="text-sm text-muted-foreground">هذا طلب تجريبي؛ لم يُرسل إلى المكاتب.</p></>}
         <svg viewBox="0 0 80 80" className="anim-pop size-24 text-gold" aria-hidden><circle cx="40" cy="40" r="36" fill="none" stroke="currentColor" strokeWidth="2.5" /><path className="anim-draw" d="M24 41l11 11 22-24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        <h1 className="text-[28px] font-bold"><Words text={edited ? "تم تحديث طلبك" : "تم إرسال طلبك"} delay={300} step={140} /></h1>
+        <h1 className="text-[28px] font-bold"><Words text={edited ? "تحدّث طلبك" : "وصل طلبك"} delay={300} step={140} /></h1>
         {id && <button onClick={() => { navigator.clipboard?.writeText(id); toast("تم نسخ رقم الطلب"); }} className="press anim-fade-up inline-flex max-w-full items-center gap-2 rounded-[22px] border bg-card px-4 py-2 [animation-delay:500ms]"><Copy className="size-4" />رقم الطلب: <span className="ltr break-all font-bold">{id}</span></button>}
         {demo ? null : edited ? <p className="text-muted-foreground">أعدنا مطابقة الطلب وسنُشعر المكاتب المتأثرة بالتغيير.</p> : (
           <ol className="w-full space-y-0 text-start">

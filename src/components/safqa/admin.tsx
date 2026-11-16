@@ -190,7 +190,7 @@ export function RequestDrawer({ req, onClose }: { req: Req | null; onClose: () =
   const r = shown;
   const offers = r ? app.offers.filter((o) => o.requestId === r.id).length : 0;
   const matched = r ? match(r) : [];
-  const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "الميزانية السنوية" : "الميزانية", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
+  const rows: [string, ReactNode][] = r ? [["نوع الطلب", <b key="t">{typeLabel(r.type)} {purposeLabel(r.purpose)}</b>], ["الموقع", `${r.city} • ${r.districts.join(" و")}`], [r.period === "yearly" ? "نطاق السعر السنوي" : "نطاق السعر", range(r.min, r.max, r.period)], ["المكاتب المطابقة", r.status !== "active" ? "مغلق — لا توزيع" : matched.length ? matched.map((m) => m.short).join("، ") : "لا يوجد مكتب مطابق حاليًا"], ["العروض المستلمة", offersLabel(offers)]] : [];
   if (r) rows.push(['التصنيف', r.category || '—'], ['حالة العقار', conditionLabel(r.condition) || '—'], ['المنطقة', r.region], ['المساحة', r.areaMin || r.areaMax ? `${r.areaMin} – ${r.areaMax} م²` : '—'], ['تاريخ الطلب', new Date(r.createdAt).toLocaleString()], ['المرفقات', <Attachments key="files" paths={r.attachments} />]);
   return tn(
     <dialog ref={ref} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-labelledby="req-drawer-title"

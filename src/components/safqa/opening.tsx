@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import logo from '@/assets/safqa-logo-clear.webp';
+import logo from '@/assets/safqa-logo-hd.webp';
 import { useT } from '@/lib/prefs';
 import { TAGLINE_TYPING } from '@/lib/splash';
 
@@ -46,5 +46,6 @@ export function Opening({ mode, leaving }: { mode: 'first' | 'short' | 'reduced'
       </svg>
       <p className="opening-tagline type-caret" aria-label={tagline} data-no-translate>{typed}</p>
     </div>
+    <div className="opening-progress" aria-hidden="true"><span /></div>
   </main>;
 }

@@ -20,7 +20,7 @@ function Step() {
   const askCondition = conditionApplies(draft.type);
   const pickCategory = (c: "سكني" | "تجاري") => up(draft.type && !typeInCategory(draft.type, c) ? { category: c, type: undefined, condition: undefined } as never : { category: c });
   return (
-    <WizardShell step={1} title="طلب عقار جديد" back="/home" next="/requests/new/location"
+    <WizardShell step={1} title="اطلب عقارك" back="/home" next="/requests/new/location"
       onNext={() => {
         if (!draft.purpose || !TYPES.some(t => t.id === draft.type)) { setErr("اختر الغرض ونوع العقار للمتابعة"); return false; }
         if (!conditionReady(draft.type, draft.condition)) { setErr("اختر هل تريد العقار جديدًا أم مستعملًا"); return false; }

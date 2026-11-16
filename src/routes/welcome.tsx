@@ -2,24 +2,25 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LinkBtn, Logo, MobileFrame } from "@/components/safqa/ui";
 import { Typewriter, Words } from "@/components/safqa/motion";
 import { seo } from "@/lib/seo";
-import villaNight from "@/assets/welcome-villa-night.webp";
+import villaNight from "@/assets/backdrop-villa.webp";
 
-export const Route = createFileRoute("/welcome")({ head: () => seo("مرحبًا بك", "اطلب عقارك.. ومكاتب مدينتك تتواصل معك مباشرة.", "/welcome"), component: Welcome });
+export const Route = createFileRoute("/welcome")({ head: () => seo("مرحبًا بك", "قل وش تبي من عقار، وطلبك يوصل لمكاتب مدينتك المعتمدة وهم يتواصلون معك.", "/welcome"), component: Welcome });
 function Welcome() {
   return (
-    <MobileFrame>
-      <div className="relative h-[36dvh] overflow-hidden rounded-b-[32px]">
-        <img src={villaNight} alt="" width={1280} height={960} fetchPriority="high" className="anim-ken h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-      </div>
-      <div className="grid place-items-center pt-5"><Logo size="lg" variant="signature" animate /></div>
-      <div className="flex flex-1 flex-col px-6 pt-6">
-        <h1 className="text-[28px] font-bold leading-snug"><Words text={"اطلب عقارك..\nوالمكاتب تتواصل معك"} delay={200} step={120} /></h1>
-        <p className="mt-2 h-6 font-semibold text-primary"><Typewriter phrases={["شقة للإيجار في بريدة", "فيلا للشراء في الرياض", "دور عائلي في جدة"]} /></p>
-        <p className="mt-3 text-muted-foreground anim-fade-up [animation-delay:700ms]">منصة صفقة لطلبات العقارات في السعودية. قدّم طلبك بمواصفاتك، فيصل فورًا للمكاتب المعتمدة في مدينتك لتتواصل معك مباشرة.</p>
-        <div className="mt-auto space-y-3 py-6 safe-bottom anim-fade-up [animation-delay:900ms]">
-          <LinkBtn to="/choose-role">ابدأ الآن</LinkBtn>
-          <LinkBtn to="/home" variant="outline">استكشف أولًا</LinkBtn>
+    <MobileFrame backdrop={false}>
+      <div className="relative flex min-h-dvh flex-1 flex-col overflow-hidden">
+        <img src={villaNight} alt="" width={720} height={1271} fetchPriority="high" className="anim-ken absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
+        {/* Logo and message sit together at the top centre; actions stay at the bottom. */}
+        <div className="relative z-10 flex flex-1 flex-col items-center px-6 pt-[calc(env(safe-area-inset-top)+3rem)] text-center">
+          <Logo size="lg" animate />
+          <h1 className="mt-6 text-[30px] font-bold leading-snug"><Words text={"قل وش تبي..\nوالعروض تجيك"} delay={200} step={120} /></h1>
+          <p className="mt-2 h-6 font-semibold text-primary"><Typewriter phrases={["شقة للإيجار في بريدة", "فيلا للشراء في الرياض", "استراحة في القصيم"]} /></p>
+          <p className="mt-3 max-w-sm text-muted-foreground anim-fade-up [animation-delay:700ms]">اكتب طلبك بمواصفاتك، ويوصل على طول لمكاتب مدينتك المعتمدة، وهم يتواصلون معك.</p>
+          <div className="mt-auto w-full space-y-3 py-6 safe-bottom anim-fade-up [animation-delay:900ms]">
+            <LinkBtn to="/choose-role">يلا نبدأ</LinkBtn>
+            <LinkBtn to="/home" variant="outline">خلني أتصفح أول</LinkBtn>
+          </div>
         </div>
       </div>
     </MobileFrame>

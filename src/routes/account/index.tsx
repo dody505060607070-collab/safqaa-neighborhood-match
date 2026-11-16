@@ -35,7 +35,7 @@ function Account() {
         {office && <Card className="space-y-1">
           <p className="mb-1 flex items-center gap-2 font-bold"><Building2 className="size-5 text-gold" />{t("مكتبي")}</p>
           <Row label="اسم المكتب" value={o.name || "—"} />
-          <Row label="رخصة فال" value={<span className="ltr">{o.fal || "—"}</span>} />
+          <Row label={o.cr && !o.fal ? "السجل التجاري" : "رخصة فال"} value={<span className="ltr">{(o.cr && !o.fal ? o.cr : o.fal) || "—"}</span>} />
           <Row label="الحالة" value={t(o.status === "approved" ? (o.entitlement === "expired" ? "انتهت المدة" : "مفعّل") : o.status === "pending" ? "قيد المراجعة" : o.status === "needs_info" ? "يحتاج استكمالًا" : o.status === "none" ? "لم يكتمل التسجيل" : "موقوف")} />
           <Row label="المدة تنتهي في" value={o.status === "approved" && o.trialEndsAt ? dateAr(o.trialEndsAt) : "—"} />
           {o.status === "approved" && days !== null && <Row label="الأيام المتبقية" value={days} />}

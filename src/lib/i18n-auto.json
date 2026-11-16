@@ -3950,5 +3950,241 @@
 "طلب عقاري جديد": {
 "en": "New property request",
 "ur": "نئی جائیداد کی درخواست"
+},
+"قل وش تبي..\nوالعروض تجيك": {
+"en": "Say what you want..\nand offers come to you",
+"ur": "بتائیں آپ کو کیا چاہیے..\nاور پیشکشیں آپ تک آئیں گی"
+},
+"استراحة في القصيم": {
+"en": "A rest house in Qassim",
+"ur": "قصیم میں ایک استراحہ"
+},
+"اكتب طلبك بمواصفاتك، ويوصل على طول لمكاتب مدينتك المعتمدة، وهم يتواصلون معك.": {
+"en": "Write your request with your specs; it goes straight to approved offices in your city, and they contact you.",
+"ur": "اپنی ضرورت کے مطابق درخواست لکھیں، یہ سیدھی آپ کے شہر کے منظور شدہ دفاتر تک پہنچتی ہے اور وہ آپ سے رابطہ کرتے ہیں۔"
+},
+"يلا نبدأ": {
+"en": "Let's start",
+"ur": "چلیں شروع کریں"
+},
+"خلني أتصفح أول": {
+"en": "Let me browse first",
+"ur": "پہلے دیکھنے دیں"
+},
+"قل وش تبي من عقار، وطلبك يوصل لمكاتب مدينتك المعتمدة وهم يتواصلون معك.": {
+"en": "Say what property you want; your request reaches approved offices in your city and they contact you.",
+"ur": "بتائیں کون سی پراپرٹی چاہیے، آپ کی درخواست آپ کے شہر کے منظور شدہ دفاتر تک پہنچے گی اور وہ رابطہ کریں گے۔"
+},
+"وش العقار\nاللي في بالك؟": {
+"en": "What property\ndo you have in mind?",
+"ur": "آپ کے ذہن میں\nکون سی پراپرٹی ہے؟"
+},
+"اطلبه مرة وحدة، ويوصل لكل مكاتب مدينتك المعتمدة.": {
+"en": "Ask once, and it reaches every approved office in your city.",
+"ur": "ایک بار درخواست دیں، یہ آپ کے شہر کے ہر منظور شدہ دفتر تک پہنچے گی۔"
+},
+"اطلب عقارك": {
+"en": "Request your property",
+"ur": "اپنی پراپرٹی طلب کریں"
+},
+"اطلب عقارك وخل مكاتب مدينتك المعتمدة تتواصل معك.": {
+"en": "Request your property and let approved offices in your city contact you.",
+"ur": "اپنی پراپرٹی طلب کریں اور اپنے شہر کے منظور شدہ دفاتر کو رابطہ کرنے دیں۔"
+},
+"تتابعها المكاتب الحين": {
+"en": "Offices are following them now",
+"ur": "دفاتر ابھی ان پر کام کر رہے ہیں"
+},
+"طلبات عقارك": {
+"en": "Your property requests",
+"ur": "آپ کی پراپرٹی درخواستیں"
+},
+"ما عندك طلبات للحين": {
+"en": "No requests yet",
+"ur": "ابھی کوئی درخواست نہیں"
+},
+"اطلب عقارك الأول، وخل مكاتب مدينتك تتواصل معك": {
+"en": "Request your first property and let your city's offices contact you",
+"ur": "اپنی پہلی پراپرٹی طلب کریں اور اپنے شہر کے دفاتر کو رابطہ کرنے دیں"
+},
+"عندك مكتب عقاري؟": {
+"en": "Own a real estate office?",
+"ur": "کیا آپ کا رئیل اسٹیٹ دفتر ہے؟"
+},
+"انضم لصفقة وتوصلك طلبات مدينتك على واتساب وداخل التطبيق": {
+"en": "Join Safqa and get your city's requests on WhatsApp and in the app",
+"ur": "صفقہ میں شامل ہوں اور اپنے شہر کی درخواستیں واٹس ایپ اور ایپ میں حاصل کریں"
+},
+"السعر والمساحة": {
+"en": "Price & area",
+"ur": "قیمت اور رقبہ"
+},
+"حدد السعر اللي يناسبك والمساحة": {
+"en": "Set the price that suits you and the area",
+"ur": "اپنی مناسب قیمت اور رقبہ منتخب کریں"
+},
+"كم ودّك تدفع؟": {
+"en": "How much would you like to pay?",
+"ur": "آپ کتنا ادا کرنا چاہتے ہیں؟"
+},
+"نطاق السعر": {
+"en": "Price range",
+"ur": "قیمت کی حد"
+},
+"نطاق السعر السنوي": {
+"en": "Yearly price range",
+"ur": "سالانہ قیمت کی حد"
+},
+"ضمن سعرك": {
+"en": "Within your price",
+"ur": "آپ کی قیمت میں"
+},
+"تأكد من الموقع والسعر ونوع العقار": {
+"en": "Check the location, price and property type",
+"ur": "مقام، قیمت اور پراپرٹی کی قسم چیک کریں"
+},
+"نظرة أخيرة على طلبك": {
+"en": "A last look at your request",
+"ur": "اپنی درخواست پر آخری نظر"
+},
+"تأكد من التفاصيل وأرسله": {
+"en": "Check the details and send it",
+"ur": "تفصیلات چیک کریں اور بھیجیں"
+},
+"طلبك يوصل للمكاتب المعتمدة في منطقتك بس، ورقمك ما ينعطى لأحد بدون إذنك.": {
+"en": "Your request goes only to approved offices in your area, and your number is never shared without your permission.",
+"ur": "آپ کی درخواست صرف آپ کے علاقے کے منظور شدہ دفاتر تک جاتی ہے، اور آپ کا نمبر آپ کی اجازت کے بغیر کسی کو نہیں دیا جاتا۔"
+},
+"تحدّث طلبك": {
+"en": "Your request is updated",
+"ur": "آپ کی درخواست اپ ڈیٹ ہو گئی"
+},
+"وصل طلبك": {
+"en": "Your request is in",
+"ur": "آپ کی درخواست پہنچ گئی"
+},
+"وش يناسبك؟": {
+"en": "What suits you?",
+"ur": "آپ کے لیے کیا مناسب ہے؟"
+},
+"اختر نوع حسابك ونجهز لك كل شي": {
+"en": "Choose your account type and we'll set everything up",
+"ur": "اپنے اکاؤنٹ کی قسم منتخب کریں، ہم سب کچھ تیار کر دیں گے"
+},
+"اضغط «اطلب عقارك» وحدد الغرض والنوع والموقع والسعر، ثم راجع الطلب وأرسله بعد التحقق من جوالك.": {
+"en": "Tap “Request your property”, choose the purpose, type, location and price, then review and send after verifying your phone.",
+"ur": "«اپنی پراپرٹی طلب کریں» دبائیں، مقصد، قسم، مقام اور قیمت منتخب کریں، پھر فون کی تصدیق کے بعد جائزہ لے کر بھیجیں۔"
+},
+"البلدة": {
+"en": "Town",
+"ur": "قصبہ"
+},
+"اختر البلدة": {
+"en": "Choose the town",
+"ur": "قصبہ منتخب کریں"
+},
+"اختر الأحياء": {
+"en": "Choose neighbourhoods",
+"ur": "محلے منتخب کریں"
+},
+"حي مختار": {
+"en": "neighbourhoods chosen",
+"ur": "محلے منتخب"
+},
+"ترخيص المكتب": {
+"en": "Office licence",
+"ur": "دفتر کا لائسنس"
+},
+"سجل تجاري": {
+"en": "Commercial registration",
+"ur": "کمرشل رجسٹریشن"
+},
+"رخصة فال": {
+"en": "FAL licence",
+"ur": "فال لائسنس"
+},
+"رقم السجل التجاري": {
+"en": "Commercial registration number",
+"ur": "کمرشل رجسٹریشن نمبر"
+},
+"السجل التجاري": {
+"en": "Commercial registration",
+"ur": "کمرشل رجسٹریشن"
+},
+"السجل التجاري الساري للمكتب، 10 أرقام": {
+"en": "The office's valid commercial registration, 10 digits",
+"ur": "دفتر کی درست کمرشل رجسٹریشن، 10 ہندسے"
+},
+"رخصة الوساطة العقارية السارية من الهيئة العامة للعقار، 10 أرقام": {
+"en": "Valid real estate brokerage licence from the Real Estate General Authority, 10 digits",
+"ur": "رئیل اسٹیٹ جنرل اتھارٹی کا درست بروکریج لائسنس، 10 ہندسے"
+},
+"صورة السجل التجاري": {
+"en": "Commercial registration document",
+"ur": "کمرشل رجسٹریشن کی تصویر"
+},
+"رقم السجل التجاري 10 أرقام": {
+"en": "Commercial registration number is 10 digits",
+"ur": "کمرشل رجسٹریشن نمبر 10 ہندسوں کا ہے"
+},
+"ارفع صورة السجل التجاري": {
+"en": "Upload the commercial registration document",
+"ur": "کمرشل رجسٹریشن کی تصویر اپ لوڈ کریں"
+},
+"ارفع شعار المكتب": {
+"en": "Upload the office logo",
+"ur": "دفتر کا لوگو اپ لوڈ کریں"
+},
+"ارفع صورة المكتب": {
+"en": "Upload an office photo",
+"ur": "دفتر کی تصویر اپ لوڈ کریں"
+},
+"الوثيقة الفعلية السارية (PDF أو صورة)، حتى 10 ميجابايت": {
+"en": "The actual valid document (PDF or image), up to 10 MB",
+"ur": "اصل درست دستاویز (PDF یا تصویر)، 10 MB تک"
+},
+"تجيك عليه الطلبات الجديدة في منطقتك": {
+"en": "New requests in your area arrive on it",
+"ur": "آپ کے علاقے کی نئی درخواستیں اس پر آئیں گی"
+},
+"شعار المكتب": {
+"en": "Office logo",
+"ur": "دفتر کا لوگو"
+},
+"صورة واضحة للشعار، حتى 10 ميجابايت": {
+"en": "A clear image of the logo, up to 10 MB",
+"ur": "لوگو کی واضح تصویر، 10 MB تک"
+},
+"صورة المكتب": {
+"en": "Office photo",
+"ur": "دفتر کی تصویر"
+},
+"صورة للمكتب من الداخل أو الواجهة، حتى 10 ميجابايت": {
+"en": "A photo of the office inside or its front, up to 10 MB",
+"ur": "دفتر کے اندر یا سامنے کی تصویر، 10 MB تک"
+},
+"عبّ بيانات مكتبك وارفع السجل التجاري أو رخصة فال السارية، وفريق صفقة يراجعها ويتواصل معك.": {
+"en": "Fill in your office details and upload your valid commercial registration or FAL licence; the Safqa team reviews it and contacts you.",
+"ur": "اپنے دفتر کی تفصیلات بھریں اور درست کمرشل رجسٹریشن یا فال لائسنس اپ لوڈ کریں، صفقہ کی ٹیم جائزہ لے کر رابطہ کرے گی۔"
+},
+"أرسل الطلب": {
+"en": "Send request",
+"ur": "درخواست بھیجیں"
+},
+"بعد مراجعة السجل التجاري أو رخصة فال من فريق صفقة": {
+"en": "After the Safqa team reviews the commercial registration or FAL licence",
+"ur": "صفقہ ٹیم کے کمرشل رجسٹریشن یا فال لائسنس کے جائزے کے بعد"
+},
+"بيانات المكتب والسجل التجاري أو رخصة فال والشعار لإرسال طلب التعاقد.": {
+"en": "Office details, commercial registration or FAL licence and logo to send the contract request.",
+"ur": "معاہدے کی درخواست کے لیے دفتر کی تفصیلات، کمرشل رجسٹریشن یا فال لائسنس اور لوگو۔"
+},
+"مرحبًا": {
+"en": "Hello",
+"ur": "خوش آمدید"
+},
+"كل أحياء": {
+"en": "All neighbourhoods of",
+"ur": "تمام محلے"
 }
 }

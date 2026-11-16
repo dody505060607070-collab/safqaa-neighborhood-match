@@ -41,7 +41,7 @@ function Detail() {
         <Attachments paths={r.attachments} />
         <Card><div className="mb-1 flex items-center gap-2 font-bold"><Icon className="size-5 text-gold" />ملخص الطلب</div>
           <Row label="الموقع المطلوب" value={`${r.city} • ${r.districts.map((d) => (d === "كل الأحياء" ? d : "حي " + d)).join("، ")}`} />
-          <Row label="الميزانية" value={range(r.min, r.max, r.period)} />
+          <Row label="نطاق السعر" value={range(r.min, r.max, r.period)} />
           {r.areaMin > 0 && <Row label="المساحة" value={`${r.areaMin} – ${r.areaMax} م²`} />}
           <Row label="الفئة" value={r.category || "سكني"} />{r.condition && <Row label="حالة العقار" value={conditionLabel(r.condition)} />}</Card>
         {offers.length === 0 ? (
@@ -56,7 +56,7 @@ function Detail() {
           <>
             <Section title={`العروض الواردة (${offers.length})`}>{offers.map((o) => <OfferRow key={o.id} o={o} />)}</Section>
             <Section title="أسباب العروض لطلبك">
-              <div className="flex flex-wrap gap-2">{["الموقع المطلوب", "ضمن الميزانية", "مواصفات مناسبة"].map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-3 py-1.5 text-xs font-medium text-accent-foreground"><Check className="size-3.5" />{x}</span>)}</div>
+              <div className="flex flex-wrap gap-2">{["الموقع المطلوب", "ضمن سعرك", "مواصفات مناسبة"].map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-3 py-1.5 text-xs font-medium text-accent-foreground"><Check className="size-3.5" />{x}</span>)}</div>
             </Section>
           </>
         )}
