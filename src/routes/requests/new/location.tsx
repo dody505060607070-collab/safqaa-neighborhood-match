@@ -25,7 +25,7 @@ function Step() {
   const town = (name: string) => districts.find((d) => d.name === name)?.town ?? city ?? "";
   const toggle = (d: string) => up({ districts: draft.districts.includes(d) ? draft.districts.filter((x) => x !== d) : [...draft.districts, d], allDistricts: false });
   const shown = districts.filter((d) => d.name.includes(q) || t(d.name).toLocaleLowerCase().includes(q.toLocaleLowerCase()));
-  const pins = draft.allDistricts ? [] : draft.districts.map((d) => ({ label: d, query: `حي ${d.replace(/ \(.*\)$/, "")}، ${town(d)}، السعودية` }));
+  const pins = draft.allDistricts ? [] : draft.districts.map((d) => ({ label: d, name: d.replace(/ \(.*\)$/, ""), town: town(d) }));
   return (
     <WizardShell step={2} title="الموقع" back="/requests/new/type" next="/requests/new/specs"
       onNext={() => { if (!city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } return true; }}>

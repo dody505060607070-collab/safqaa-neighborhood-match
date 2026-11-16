@@ -8,15 +8,18 @@ const CACHE_KEY = "safqa-geo-v1";
 type LatLng = [number, number];
 const readCache = (): Record<string, LatLng | null> => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); } catch { return {}; } };
 let queue: Promise<unknown> = Promise.resolve();
-function geocode(q: string): Promise<LatLng | null> {
+function geocode(q: string, near?: LatLng | null): Promise<LatLng | null> {
+  const key = near ? `${q}@${near[0].toFixed(2)},${near[1].toFixed(2)}` : q;
   const cache = readCache();
-  if (q in cache) return Promise.resolve(cache[q] ?? null);
+  if (key in cache) return Promise.resolve(cache[key] ?? null);
+  // Near a town: search only inside a small box around it, so same-name places elsewhere are ignored.
+  const box = near ? `&bounded=1&viewbox=${near[1] - 0.25},${near[0] + 0.25},${near[1] + 0.25},${near[0] - 0.25}` : "";
   const run = queue.then(async () => {
     try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=sa&accept-language=ar&q=${encodeURIComponent(q)}`);
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=sa&accept-language=ar${box}&q=${encodeURIComponent(q)}`);
       const j = (await r.json()) as { lat: string; lon: string }[];
       const hit: LatLng | null = j[0] ? [Number(j[0].lat), Number(j[0].lon)] : null;
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ ...readCache(), [q]: hit }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ ...readCache(), [key]: hit }));
       return hit;
     } catch { return null; } finally { await new Promise((res) => setTimeout(res, 1100)); }
   });
@@ -25,7 +28,7 @@ function geocode(q: string): Promise<LatLng | null> {
 }
 
 /** City map with one gold pin per selected neighbourhood, all visible together. */
-export function PinsMap({ city, pins, className }: { city?: string | undefined; pins: { label: string; query: string }[]; className?: string }) {
+export function PinsMap({ city, pins, className }: { city?: string | undefined; pins: { label: string; name: string; town: string }[]; className?: string }) {
   const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<import("leaflet").Map | null>(null);
@@ -44,7 +47,7 @@ export function PinsMap({ city, pins, className }: { city?: string | undefined; 
     return () => { alive = false; map.current?.remove(); map.current = null; };
   }, []);
 
-  const key = `${city}|${pins.map((p) => p.query).join("|")}`;
+  const key = `${city}|${pins.map((p) => p.label).join("|")}`;
   useEffect(() => {
     if (!ready || !map.current || !layer.current) return;
     let alive = true;
@@ -56,7 +59,9 @@ export function PinsMap({ city, pins, className }: { city?: string | undefined; 
       const found: LatLng[] = []; const miss: string[] = [];
       group.clearLayers();
       for (const p of pins) {
-        const at = await geocode(p.query);
+        const town = await geocode(`${p.town}، السعودية`);
+        if (!alive) return;
+        const at = await geocode(`حي ${p.name}`, town) ?? await geocode(p.name, town);
         if (!alive) return;
         if (!at) { miss.push(p.label); continue; }
         found.push(at);

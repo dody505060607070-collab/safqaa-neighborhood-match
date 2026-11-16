@@ -375,7 +375,11 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 
 /* Multi-pin neighbourhood map */
 .safqa-pins-map { isolation: isolate; z-index: 0; }
-.safqa-pin-label { background: var(--card); color: var(--foreground); border: 1px solid var(--gold); border-radius: 9999px; padding: 2px 8px; font-family: inherit; font-size: 12px; font-weight: 600; box-shadow: none; }
-.safqa-pin-label::before { display: none; }
+.leaflet-tooltip.safqa-pin-label { background: var(--card); color: var(--foreground); border: 1px solid var(--gold); border-radius: 9999px; padding: 2px 8px; font-family: inherit; font-size: 12px; font-weight: 600; box-shadow: none; }
+.leaflet-tooltip.safqa-pin-label::before { display: none; }
+.safqa-pins-map .leaflet-bar { border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); border-radius: 18px; overflow: hidden; }
+.safqa-pins-map .leaflet-bar a { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.safqa-pins-map .leaflet-control-attribution { background: color-mix(in oklab, var(--card) 80%, transparent); color: var(--muted-foreground); border-radius: 12px 0 0 0; }
+.safqa-pins-map .leaflet-control-attribution a { color: var(--gold); }
 /* Night theme: dim the street map so it sits on the dark screen. */
 .dark .safqa-map-tiles { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.4); }
