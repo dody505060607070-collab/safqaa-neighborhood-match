@@ -40,7 +40,7 @@ export async function loadPublicOffice(id: string): Promise<PublicOffice | null>
   return data as unknown as PublicOffice | null;
 }
 
-export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
+export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; suspended?: boolean; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
 export type AdminUserKind = 'client' | 'office' | 'staff';
 export interface AdminUsersPage { total: number; today: number; counts?: Record<AdminUserKind, number>; rows: AdminUser[] }
 /** Staff-only list; `kind` separates property seekers, offices and the admin team. */
