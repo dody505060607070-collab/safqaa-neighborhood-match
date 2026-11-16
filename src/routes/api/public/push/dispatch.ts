@@ -11,7 +11,7 @@ async function sendWhatsappNotifications(db: any) {
   const since = new Date(Date.now() - 24 * 3600e3).toISOString();
   const { data: items } = await db.from("notifications").select("id, user_id, title, body, link").is("whatsapp_sent_at", null).gte("created_at", since).order("created_at").limit(30);
   let sent = 0, skipped = 0;
-  const origin = "https://safqaa.lovable.app";
+  const origin = "https://safqa.website";
   for (const n of items ?? []) {
     const [account, office] = await Promise.all([
       db.auth.admin.getUserById(n.user_id),

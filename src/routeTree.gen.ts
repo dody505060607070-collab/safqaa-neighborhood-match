@@ -57,6 +57,7 @@ import { Route as OfficesIdRouteImport } from './routes/offices/$id'
 import { Route as RequestsIndexRouteImport } from './routes/requests/index'
 import { Route as SupportIndexRouteImport } from './routes/support/index'
 import { Route as SupportNewRouteImport } from './routes/support/new'
+import { Route as AdminAccountsIdRouteImport } from './routes/admin/accounts.$id'
 import { Route as AdminOfficesIdRouteImport } from './routes/admin/offices/$id'
 import { Route as OffersIdIndexRouteImport } from './routes/offers/$id/index'
 import { Route as OffersIdReportRouteImport } from './routes/offers/$id/report'
@@ -320,6 +321,11 @@ const SupportNewRoute = SupportNewRouteImport.update({
   path: '/support/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAccountsIdRoute = AdminAccountsIdRouteImport.update({
+  id: '/admin/accounts/$id',
+  path: '/admin/accounts/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminOfficesIdRoute = AdminOfficesIdRouteImport.update({
   id: '/admin/offices/$id',
   path: '/admin/offices/$id',
@@ -480,6 +486,7 @@ export interface FileRoutesByFullPath {
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/support/': typeof SupportIndexRoute
+  '/admin/accounts/$id': typeof AdminAccountsIdRoute
   '/admin/offices/$id': typeof AdminOfficesIdRoute
   '/offers/$id/report': typeof OffersIdReportRoute
   '/office/offers/review': typeof OfficeOffersReviewRoute
@@ -552,6 +559,7 @@ export interface FileRoutesByTo {
   '/messages': typeof MessagesIndexRoute
   '/requests': typeof RequestsIndexRoute
   '/support': typeof SupportIndexRoute
+  '/admin/accounts/$id': typeof AdminAccountsIdRoute
   '/admin/offices/$id': typeof AdminOfficesIdRoute
   '/offers/$id/report': typeof OffersIdReportRoute
   '/office/offers/review': typeof OfficeOffersReviewRoute
@@ -625,6 +633,7 @@ export interface FileRoutesById {
   '/messages/': typeof MessagesIndexRoute
   '/requests/': typeof RequestsIndexRoute
   '/support/': typeof SupportIndexRoute
+  '/admin/accounts/$id': typeof AdminAccountsIdRoute
   '/admin/offices/$id': typeof AdminOfficesIdRoute
   '/offers/$id/report': typeof OffersIdReportRoute
   '/office/offers/review': typeof OfficeOffersReviewRoute
@@ -699,6 +708,7 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/requests/'
     | '/support/'
+    | '/admin/accounts/$id'
     | '/admin/offices/$id'
     | '/offers/$id/report'
     | '/office/offers/review'
@@ -771,6 +781,7 @@ export interface FileRouteTypes {
     | '/messages'
     | '/requests'
     | '/support'
+    | '/admin/accounts/$id'
     | '/admin/offices/$id'
     | '/offers/$id/report'
     | '/office/offers/review'
@@ -843,6 +854,7 @@ export interface FileRouteTypes {
     | '/messages/'
     | '/requests/'
     | '/support/'
+    | '/admin/accounts/$id'
     | '/admin/offices/$id'
     | '/offers/$id/report'
     | '/office/offers/review'
@@ -916,6 +928,7 @@ export interface RootRouteChildren {
   MessagesIndexRoute: typeof MessagesIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
   SupportIndexRoute: typeof SupportIndexRoute
+  AdminAccountsIdRoute: typeof AdminAccountsIdRoute
   AdminOfficesIdRoute: typeof AdminOfficesIdRoute
   OffersIdReportRoute: typeof OffersIdReportRoute
   OfficeOffersReviewRoute: typeof OfficeOffersReviewRoute
@@ -1278,6 +1291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/accounts/$id': {
+      id: '/admin/accounts/$id'
+      path: '/admin/accounts/$id'
+      fullPath: '/admin/accounts/$id'
+      preLoaderRoute: typeof AdminAccountsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/offices/$id': {
       id: '/admin/offices/$id'
       path: '/admin/offices/$id'
@@ -1484,6 +1504,7 @@ const rootRouteChildren: RootRouteChildren = {
   MessagesIndexRoute: MessagesIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
   SupportIndexRoute: SupportIndexRoute,
+  AdminAccountsIdRoute: AdminAccountsIdRoute,
   AdminOfficesIdRoute: AdminOfficesIdRoute,
   OffersIdReportRoute: OffersIdReportRoute,
   OfficeOffersReviewRoute: OfficeOffersReviewRoute,

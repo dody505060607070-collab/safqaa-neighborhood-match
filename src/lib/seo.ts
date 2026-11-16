@@ -1,4 +1,4 @@
-export const SITE_URL = "https://safqaa.lovable.app";
+export const SITE_URL = "https://safqa.website";
 
 /** Public, indexable pages. Everything else (accounts, dashboards, requests, admin) is noindex. */
 export const PUBLIC_PATHS = ["/", "/welcome", "/about", "/legal", "/help/faq", "/partner", "/contract"] as const;

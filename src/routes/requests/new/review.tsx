@@ -61,7 +61,7 @@ function Review() {
         <p className="rounded-[22px] bg-gold-soft/60 p-3 text-sm">طلبك يوصل للمكاتب المعتمدة في منطقتك بس، ورقمك ما ينعطى لأحد بدون إذنك.</p>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
-          <span>أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، دون إظهار رقم جوالي.</span>
+          <span>أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، وأن تتواصل معي على واتساب أو داخل التطبيق.</span>
         </label>
         {err && <p role="alert" className="rounded-[22px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>

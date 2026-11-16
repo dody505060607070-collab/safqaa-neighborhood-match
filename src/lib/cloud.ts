@@ -28,6 +28,7 @@ async function onSignedIn(id: string, email: string | undefined, authPhone?: str
     if (stateResult.error || roleResult.error || officeResult.error) throw new Error("تعذّر استعادة الحساب؛ أعد تحميل الصفحة");
     if (userId !== id) return;
     const isAdmin = (roleResult.data ?? []).some((r) => r.role === "admin" || r.role === "super_admin");
+    const clientByAdmin = (roleResult.data ?? []).some((r) => r.role === "client");
     const raw = stateResult.data?.data as Partial<AppState> | undefined;
     const saved = raw ? (({ requests: _r, offers: _o, threads: _t, ...rest }) => rest)(raw) : null;
     const local = getState();
@@ -43,7 +44,7 @@ async function onSignedIn(id: string, email: string | undefined, authPhone?: str
       phone: confirmed ? (confirmed.startsWith('+966') ? confirmed.slice(4) : confirmed) : saved?.phone ?? null,
       team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
       verified: true, cloudUser: id, afterAuth: local.afterAuth,
-      role: accountRole(isAdmin, saved?.role, Boolean(profile), intent, explicit), roleIntent: null,
+      role: accountRole(isAdmin, saved?.role, Boolean(profile), intent, explicit, clientByAdmin), roleIntent: null,
     });
   } finally { applying = false; }
   startMarket(id);
