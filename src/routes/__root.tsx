@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "viewport-fit", content: "cover" },
-      { name: "theme-color", content: "#0B0B0B" },
+      { name: "theme-color", content: "#23211E" },
       { name: "application-name", content: "صفقة SAFQA" },
       { name: "apple-mobile-web-app-title", content: "صفقة" },
       { title: "صفقة SAFQA — اطلب عقارك والعروض توصلك" },

@@ -78,9 +78,9 @@
 }
 
 .dark {
-  --night: oklch(0.196 0.0042 84.6);
+  --night: #23211e;
   /* Night theme (default): a soft near-black; the logo artwork is blended onto the same colour. */
-  --background: oklch(0.196 0.0042 84.6); /* #161513 */
+  --background: #23211e;
   --foreground: oklch(0.95 0.006 95);
   --card: oklch(0.245 0.006 85);
   --card-foreground: oklch(0.95 0.006 95);
@@ -269,7 +269,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 }
 
 /* Full-bleed opening: original metallic logo pixels, independently masked SVG layers. */
-:root { --opening-background: oklch(0.196 0.0042 84.6); --opening-text: oklch(.98 0 0); --opening-mask: oklch(1 0 0); --opening-ease: cubic-bezier(.22,1,.36,1); }
+:root { --opening-background: #23211e; --opening-text: oklch(.98 0 0); --opening-mask: oklch(1 0 0); --opening-ease: cubic-bezier(.22,1,.36,1); }
 .safqa-opening { position: fixed; inset: 0; z-index: 60; min-height: 100dvh; overflow: hidden; background: var(--opening-background); color: var(--opening-text); opacity: 1; transition: opacity 600ms var(--opening-ease); }
 .safqa-opening-leaving { opacity: 0; }
 .opening-architecture { position: absolute; inset: 0; width: 100%; height: 100%; max-width: 852px; margin: auto; color: var(--gold); pointer-events: none; }
