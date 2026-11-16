@@ -3754,5 +3754,201 @@
 "اختر هل تريد العقار جديدًا أم مستعملًا": {
 "en": "Choose whether you want a new or used property",
 "ur": "منتخب کریں کہ آپ کو نئی جائیداد چاہیے یا استعمال شدہ"
+},
+"استراحة": {
+"en": "Rest house",
+"ur": "ریسٹ ہاؤس"
+},
+"شاليه": {
+"en": "Chalet",
+"ur": "شیلے"
+},
+"مزرعة": {
+"en": "Farm",
+"ur": "فارم"
+},
+"الغرض من الطلب": {
+"en": "Request purpose",
+"ur": "درخواست کا مقصد"
+},
+"الفئة": {
+"en": "Category",
+"ur": "زمرہ"
+},
+"نوع العقار": {
+"en": "Property type",
+"ur": "جائیداد کی قسم"
+},
+"طلب عقار جديد": {
+"en": "New property request",
+"ur": "نئی جائیداد کی درخواست"
+},
+"خريطة الأحياء المختارة": {
+"en": "Map of selected neighbourhoods",
+"ur": "منتخب محلوں کا نقشہ"
+},
+"لم نجد على الخريطة:": {
+"en": "Not found on the map:",
+"ur": "نقشے پر نہیں ملا:"
+},
+"أحياء": {
+"en": "Neighbourhoods of",
+"ur": "محلے"
+},
+"تم": {
+"en": "Done",
+"ur": "ہو گیا"
+},
+"ابحث عن حي": {
+"en": "Search for a neighbourhood",
+"ur": "محلہ تلاش کریں"
+},
+"لا توجد نتائج": {
+"en": "No results",
+"ur": "کوئی نتیجہ نہیں"
+},
+"اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء": {
+"en": "Choose the city and at least one neighbourhood, or all neighbourhoods",
+"ur": "شہر اور کم از کم ایک محلہ یا تمام محلے منتخب کریں"
+},
+"اختر المدينة: الرياض أو القصيم": {
+"en": "Choose the city: Riyadh or Qassim",
+"ur": "شہر منتخب کریں: ریاض یا قصیم"
+},
+"استكشف الآن": {
+"en": "Explore now",
+"ur": "ابھی دیکھیں"
+},
+"طلباتك النشطة على صفقة": {
+"en": "Your active requests on SAFQA",
+"ur": "صفقہ پر آپ کی فعال درخواستیں"
+},
+"سجّل الدخول برقم جوالك لإرسال طلبك": {
+"en": "Sign in with your mobile number to send your request",
+"ur": "اپنی درخواست بھیجنے کے لیے موبائل نمبر سے سائن ان کریں"
+},
+"رقم واتساب الخاص بإرسال الرموز غير متصل حاليًا، لذلك لا يمكن إرسال الرمز الآن. حاول بعد قليل.": {
+"en": "The WhatsApp number that sends codes is offline right now, so the code can't be sent. Please try again shortly.",
+"ur": "کوڈ بھیجنے والا واٹس ایپ نمبر ابھی منسلک نہیں، اس لیے کوڈ نہیں بھیجا جا سکتا۔ تھوڑی دیر بعد کوشش کریں۔"
+},
+"إرسال الرمز عبر واتساب غير مفعّل بعد. حاول لاحقًا.": {
+"en": "Sending codes over WhatsApp isn't active yet. Please try later.",
+"ur": "واٹس ایپ کے ذریعے کوڈ بھیجنا ابھی فعال نہیں۔ بعد میں کوشش کریں۔"
+},
+"١ — قرار الاعتماد": {
+"en": "1 — Approval decision",
+"ur": "1 — منظوری کا فیصلہ"
+},
+"٢ — مدة الاشتراك": {
+"en": "2 — Subscription period",
+"ur": "2 — سبسکرپشن کی مدت"
+},
+"٣ — نطاق الخدمة": {
+"en": "3 — Service area",
+"ur": "3 — سروس کا علاقہ"
+},
+"عند الاعتماد يصل للمكتب إشعار في التطبيق ورسالة واتساب بأن مكتبه اعتُمد. عند الرفض أو طلب الاستكمال تُرسل له ملاحظتك.": {
+"en": "On approval the office gets an in-app notice and a WhatsApp message. On rejection or a request for more info, your note is sent to them.",
+"ur": "منظوری پر دفتر کو ایپ میں اطلاع اور واٹس ایپ پیغام ملتا ہے۔ مسترد کرنے یا مزید معلومات مانگنے پر آپ کا نوٹ بھیجا جاتا ہے۔"
+},
+"آخر ملاحظة": {
+"en": "Last note",
+"ur": "آخری نوٹ"
+},
+"ملاحظة القرار (مطلوبة عند الرفض أو طلب الاستكمال)": {
+"en": "Decision note (required for rejection or more info)",
+"ur": "فیصلے کا نوٹ (مسترد کرنے یا مزید معلومات کے لیے لازمی)"
+},
+"بعد الاعتماد حدّد المدة؛ تظهر للمكتب في حسابه وتصله طلبات مدنه حتى نهايتها.": {
+"en": "After approval set the period; the office sees it in its account and receives requests in its cities until it ends.",
+"ur": "منظوری کے بعد مدت مقرر کریں؛ دفتر اسے اپنے اکاؤنٹ میں دیکھتا ہے اور اختتام تک اپنے شہروں کی درخواستیں وصول کرتا ہے۔"
+},
+"تصل للمكتب كل الطلبات الجديدة في المدن المختارة.": {
+"en": "The office receives every new request in the selected cities.",
+"ur": "دفتر کو منتخب شہروں کی ہر نئی درخواست ملتی ہے۔"
+},
+"مدن قديمة خارج نطاق صفقة الحالي؛ ألغِ اختيارها واختر الرياض أو القصيم.": {
+"en": "Old cities outside SAFQA's current area; unselect them and pick Riyadh or Qassim.",
+"ur": "صفقہ کے موجودہ علاقے سے باہر پرانے شہر؛ انہیں ہٹا کر ریاض یا قصیم منتخب کریں۔"
+},
+"حُفظ نطاق الخدمة": {
+"en": "Service area saved",
+"ur": "سروس کا علاقہ محفوظ ہو گیا"
+},
+"تعذّر الحفظ": {
+"en": "Couldn't save",
+"ur": "محفوظ نہیں ہو سکا"
+},
+"اختر مدينة واحدة على الأقل": {
+"en": "Choose at least one city",
+"ur": "کم از کم ایک شہر منتخب کریں"
+},
+"تعذّر حفظ نطاق الخدمة": {
+"en": "Couldn't save the service area",
+"ur": "سروس کا علاقہ محفوظ نہیں ہو سکا"
+},
+"المدن التي تخدمها": {
+"en": "Cities you serve",
+"ur": "آپ کے شہر"
+},
+"موقوف": {
+"en": "Suspended",
+"ur": "معطل"
+},
+"إيقاف الحساب": {
+"en": "Suspend account",
+"ur": "اکاؤنٹ معطل کریں"
+},
+"إعادة التفعيل": {
+"en": "Reactivate",
+"ur": "دوبارہ فعال کریں"
+},
+"حذف": {
+"en": "Delete",
+"ur": "حذف کریں"
+},
+"تم إيقاف الحساب": {
+"en": "Account suspended",
+"ur": "اکاؤنٹ معطل ہو گیا"
+},
+"تمت إعادة تفعيل الحساب": {
+"en": "Account reactivated",
+"ur": "اکاؤنٹ دوبارہ فعال ہو گیا"
+},
+"تعذّر تحديث الحساب": {
+"en": "Couldn't update the account",
+"ur": "اکاؤنٹ اپ ڈیٹ نہیں ہو سکا"
+},
+"تم حذف الطلب": {
+"en": "Request deleted",
+"ur": "درخواست حذف ہو گئی"
+},
+"تعذّر حذف الطلب": {
+"en": "Couldn't delete the request",
+"ur": "درخواست حذف نہیں ہو سکی"
+},
+"اختر المدينة": {
+"en": "Choose the city",
+"ur": "شہر منتخب کریں"
+},
+"تم اعتماد مكتبك في صفقة": {
+"en": "Your office is approved on SAFQA",
+"ur": "آپ کا دفتر صفقہ پر منظور ہو گیا"
+},
+"لم يُعتمد مكتبك": {
+"en": "Your office wasn't approved",
+"ur": "آپ کا دفتر منظور نہیں ہوا"
+},
+"مطلوب استكمال بيانات مكتبك": {
+"en": "Please complete your office details",
+"ur": "براہ کرم اپنے دفتر کی تفصیلات مکمل کریں"
+},
+"مرحبًا بك في صفقة. ستصلك الطلبات العقارية الجديدة في نطاقك على التطبيق وواتساب.": {
+"en": "Welcome to SAFQA. New property requests in your area will reach you in the app and on WhatsApp.",
+"ur": "صفقہ میں خوش آمدید۔ آپ کے علاقے کی نئی درخواستیں ایپ اور واٹس ایپ پر ملیں گی۔"
+},
+"طلب عقاري جديد": {
+"en": "New property request",
+"ur": "نئی جائیداد کی درخواست"
 }
 }
