@@ -18,7 +18,7 @@ function Step() {
   const category = draft.category ?? "سكني";
   const TYPES = ALL.filter((t) => typeInCategory(t.id, category));
   const askCondition = conditionApplies(draft.type);
-  const pickCategory = (c: "سكني" | "تجاري") => up(draft.type && !typeInCategory(draft.type, c) ? { category: c, type: undefined, condition: undefined } : { category: c });
+  const pickCategory = (c: "سكني" | "تجاري") => up(draft.type && !typeInCategory(draft.type, c) ? { category: c, type: undefined, condition: undefined } as never : { category: c });
   return (
     <WizardShell step={1} title="طلب عقار جديد" back="/home" next="/requests/new/location"
       onNext={() => {
@@ -44,7 +44,7 @@ function Step() {
         <Label>نوع العقار</Label>
         <TileGrid cols={3}>
           {TYPES.map((t) => <ChoiceTile compact key={t.id} active={draft.type === t.id} art={typeArt(t.id)} title={t.label}
-            onClick={() => up(conditionApplies(t.id) ? { type: t.id } : { type: t.id, condition: undefined })} />)}
+            onClick={() => up(conditionApplies(t.id) ? { type: t.id } : { type: t.id, condition: undefined } as never)} />)}
         </TileGrid>
       </section>
       <div className="safqa-collapse" data-open={askCondition}>

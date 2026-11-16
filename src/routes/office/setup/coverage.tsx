@@ -23,7 +23,7 @@ function Coverage() {
     if (loading) return;
     if (!cities.length) return setErr("اختر مدينة واحدة على الأقل");
     setLoading(true); setErr('');
-    const next = { ...office, region: office.region || cities[0], coverage: cities.map((city) => ({ city, districts: "all" as const })), types: [], purposes: [], status: office.status === 'none' || office.status === 'needs_info' ? 'pending' as const : office.status };
+    const next = { ...office, region: office.region || cities[0] || '', coverage: cities.map((city) => ({ city, districts: "all" as const })), types: [], purposes: [], status: office.status === 'none' || office.status === 'needs_info' ? 'pending' as const : office.status };
     try {
       if (cloudUser) await saveOfficeProfile(next);
       else setState(() => ({ office: next }));
