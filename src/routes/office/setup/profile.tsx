@@ -3,17 +3,16 @@ import { CheckCircle2, FileUp, ImageUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { LocationPicker } from "@/components/safqa/saudi-map";
-import { Body, Btn, Card, Chip, Field, Footer, MobileFrame, TopBar } from "@/components/safqa/ui";
+import { Body, Btn, Card, Field, Footer, MobileFrame, TopBar } from "@/components/safqa/ui";
 import { toE164 } from "@/lib/phone";
 import { useT } from "@/lib/prefs";
-import { useRegions } from "@/lib/regions";
+import { SERVICE_CITIES, isServiceCity } from "@/lib/service-area";
 import { seo } from "@/lib/seo";
 import { saveOfficeProfile, setState, uploadPrivateAttachment, useApp } from "@/lib/store";
 
 export const Route = createFileRoute("/office/setup/profile")({ head: () => seo("التعاقد مع صفقة", "بيانات المكتب ورخصة فال والموقع لإرسال طلب التعاقد."), component: () => <RequireAuth role="office"><Profile /></RequireAuth> });
 
 /** Region that contains a city (used for offices saved before the region was stored). */
-const regionOf = (regions: Record<string, Record<string, string[]>>, city: string) => Object.entries(regions).find(([, cs]) => city in cs)?.[0] ?? "";
 
 /** Private upload (only Safqa staff can open it). */
 function Upload({ k, label, hint, image }: { k: "fal" | "photo"; label: string; hint: string; image?: boolean }) {
@@ -43,7 +42,6 @@ function Upload({ k, label, hint, image }: { k: "fal" | "photo"; label: string; 
 
 function Profile() {
   const t = useT();
-  const REGIONS = useRegions();
   const app = useApp();
   const { office } = app;
   const nav = useNavigate();
