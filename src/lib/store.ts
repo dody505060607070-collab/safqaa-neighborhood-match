@@ -30,10 +30,11 @@ export interface AppState {
 const emptyDraft: Draft = { districts: [], features: [] };
 const initial: AppState = {
   catalogOptions: [],
-  role: null, phone: null, verified: false, name: "عبدالعزيز", email: "",
-  requests: SEED_REQUESTS, offers: SEED_OFFERS, threads: SEED_THREADS, properties: SEED_PROPERTIES,
+  role: null, phone: null, verified: false, name: "", email: "",
+  // Live site starts empty: only real cloud data is shown. Samples exist only in the isolated design preview.
+  requests: [], offers: [], threads: [], properties: [],
   favorites: [], phoneShares: {}, draft: emptyDraft, afterAuth: null,
-  office: { name: "", cr: "", fal: "", city: "بريدة", phone: "", status: "none", entitlement: "trial_active", trialEndsAt: null, coverage: [], types: [], purposes: [], docs: {} },
+  office: { name: "", cr: "", fal: "", city: "", phone: "", status: "none", entitlement: "trial_active", trialEndsAt: null, coverage: [], types: [], purposes: [], docs: {} },
   prefs: { push: false, email: true, whatsapp: false, marketing: false },
   tickets: [], reports: [], team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
 };
@@ -60,18 +61,29 @@ if (typeof window !== "undefined") {
   window.addEventListener("pagehide", flushState);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushState(); });
 }
+/** Drop sample rows an older version saved on this device, so only real data remains. */
+function withoutSamples(s: AppState): AppState {
+  const seedReq = new Set(SEED_REQUESTS.map((r) => r.id)), seedOffer = new Set(SEED_OFFERS.map((o) => o.id));
+  const seedThread = new Set(SEED_THREADS.map((t) => t.id)), seedProp = new Set(SEED_PROPERTIES.map((p) => p.id));
+  return { ...s,
+    requests: (s.requests ?? []).filter((r) => !r.demo && !seedReq.has(r.id)),
+    offers: (s.offers ?? []).filter((o) => !o.demo && !seedOffer.has(o.id)),
+    threads: (s.threads ?? []).filter((t) => !seedThread.has(t.id)),
+    properties: (s.properties ?? []).filter((p) => !seedProp.has(p.id)),
+    name: s.name === "عبدالعزيز" && !s.cloudUser ? "" : s.name };
+}
 function load() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
   if (isDesignPreview()) {
     authChecked = true;
     const officeView = location.pathname.startsWith('/office/') || new URLSearchParams(location.search).get('previewRole') === 'office';
-    state = { ...initial, name: 'حساب توضيحي · بيانات تجريبية', role: officeView ? 'office' : 'client', verified: true, cloudUser: null,
+    state = { ...initial, requests: SEED_REQUESTS, offers: SEED_OFFERS, threads: SEED_THREADS, properties: SEED_PROPERTIES, name: 'حساب توضيحي · بيانات تجريبية', role: officeView ? 'office' : 'client', verified: true, cloudUser: null,
       office: { ...initial.office, name: 'مكتب صفقة · بيانات تجريبية', status: 'approved', entitlement: 'trial_active', coverage: [{ city: 'بريدة', districts: 'all' }], types: ['apartment','villa'], purposes: ['rent','buy'] },
       draft: { purpose: 'rent', type: 'apartment', region: 'القصيم', city: 'بريدة', districts: ['الريان'], min: 25000, max: 35000, rooms: 3, baths: 2, features: ['مصعد'], submissionId: 'SF-1024' } };
     subs.forEach(f => f()); return;
   }
-  try { const raw = localStorage.getItem(KEY); state = raw ? { ...initial, ...JSON.parse(raw) } : { ...state }; } catch { state = { ...state }; }
+  try { const raw = localStorage.getItem(KEY); state = raw ? withoutSamples({ ...initial, ...JSON.parse(raw) }) : { ...state }; } catch { state = { ...state }; }
   subs.forEach((f) => f());
 }
 export function setState(fn: (s: AppState) => Partial<AppState>) {
@@ -106,9 +118,9 @@ export function nextRequestId(reqs: Req[]) {
 }
 /** Acknowledge cloud saves before showing success; retries reuse the draft identity. */
 export async function submitRequest(req: Req, editing = false) {
-  const saved = getState().cloudUser
-    ? await import("./market").then((m) => m.saveRequest(req))
-    : { ...req, demo: true };
+  // Only real signed-in accounts can submit; nothing is stored as a sample request.
+  if (!getState().cloudUser) throw new Error("سجّل الدخول برقم جوالك لإرسال طلبك");
+  const saved = await import("./market").then((m) => m.saveRequest(req));
   setState((st) => ({ requests: editing || st.requests.some((r) => r.id === saved.id)
     ? st.requests.map((r) => r.id === saved.id ? saved : r)
     : [saved, ...st.requests] }));
