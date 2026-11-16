@@ -40,7 +40,7 @@ export async function loadPublicOffice(id: string): Promise<PublicOffice | null>
   return data as unknown as PublicOffice | null;
 }
 
-export interface AdminUser { id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; suspended?: boolean; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
+export interface AdminUser { id: string; phone: string | null; office_phone?: string | null; email: string | null; name: string; saved_role: string; roles: string[] | null; requests: number; office_status: string | null; office_name: string | null; office_city?: string | null; suspended?: boolean; kind?: AdminUserKind; created_at: string; last_sign_in_at: string | null }
 export type AdminUserKind = 'client' | 'office' | 'staff';
 export interface AdminUsersPage { total: number; today: number; counts?: Record<AdminUserKind, number>; rows: AdminUser[] }
 /** Staff-only list; `kind` separates property seekers, offices and the admin team. */
@@ -54,6 +54,25 @@ export async function makeOffice(user: string, name: string, city: string, phone
   const { error } = await supabase.rpc('admin_make_office', { _user: user, _name: name, _city: city, _phone: phone, _approve: approve });
   if (error) throw new Error(Object.entries(MAKE_ERR).find(([k]) => error.message.includes(k))?.[1] ?? 'تعذّر تحويل الحساب');
   await loadAdminData();
+}
+
+/** Staff-only: switch an office (or someone who chose "office") back to a property seeker. */
+export async function makeClient(user: string) {
+  const { error } = await supabase.rpc('admin_make_client', { _user: user });
+  if (error) throw new Error(error.message.includes('staff account') ? 'هذا حساب إداري ولا يمكن تحويله' : 'تعذّر تحويل الحساب');
+  await loadAdminData();
+}
+export interface AdminUserDetail {
+  id: string; phone: string | null; email: string | null; name: string; saved_role: string; roles: string[]; suspended: boolean;
+  created_at: string; last_sign_in_at: string | null;
+  office: { name: string; status: string; city: string; phone: string; created_at: string; approved_at: string | null } | null;
+  requests: { id: string; city: string; type: string; purpose: string; districts: string[]; status: string; created_at: string; min?: number; max?: number; period?: string }[];
+  offers_received: number; offers_sent: number; tickets: number;
+}
+export async function loadUserDetail(id: string) {
+  const { data, error } = await supabase.rpc('admin_user_detail', { _user: id });
+  if (error) throw new Error('تعذّر تحميل ملف الحساب');
+  return data as unknown as AdminUserDetail | null;
 }
 
 /** Staff-only: removes a request with its offers and chat (audited server-side). */

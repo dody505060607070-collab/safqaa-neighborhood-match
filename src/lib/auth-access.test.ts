@@ -14,3 +14,6 @@ it('a customer converted to an office by the admin opens as an office', () => { 
 it('choosing office before sign-in opens an office account even if it was saved as a customer before', () => { expect(accountRole(false, 'client', false, 'office', true)).toBe('office'); });
 it('choosing customer before sign-in opens a customer account even if office was chosen before', () => { expect(accountRole(false, 'office', false, 'client', true)).toBe('client'); });
 it('an explicit customer choice never hides a real office record', () => { expect(accountRole(false, 'client', true, 'client', true)).toBe('office'); });
+
+it('admin switching an office back to a seeker beats the stale saved office choice', () => { expect(accountRole(false, 'office', false, null, false, true)).toBe('client'); });
+it('admin switching a seeker to an office wins once the office record exists', () => { expect(accountRole(false, 'client', true, null, false, true)).toBe('office'); });
