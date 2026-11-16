@@ -1,15 +1,16 @@
 # Roadmap
 ## Log 2026-11-16 17:29
-- [ ] Office signup: real commercial registration or FAL license number + document required (no trial license)
-- [ ] Farm icon = palm trees only
-- [ ] Quick, elegant "مرحبًا، [name]" greeting right after sign-in
-- [ ] Request location page: old layout with collapsible arrows (city → town → districts); multiple districts outlined on map instead of pins
-- [ ] Office signup: remove map location; add logo + office photo
-- [ ] Modern Saudi wording (welcome tagline, replace «الميزانية», «طلبك النشط» → «طلبات عقارك», new-request button text & overlapping arrow)
-- [ ] Opening screen redesign, sharp high-quality logo, near-black (not grey) background
-- [ ] 5 generated premium background photos used instead of plain backgrounds
-- [ ] Welcome page: logo + tagline at top center
-- [ ] Home header logo bigger/nicer, high quality everywhere (same logo)
+- [x] Office signup: real commercial registration or FAL license number + document required (no trial license)
+- [x] Farm icon = palm trees only
+- [x] Quick, elegant "مرحبًا، [name]" greeting right after sign-in
+- [x] Request location page: old layout with collapsible arrows (city → town → districts); multiple districts outlined on map instead of pins
+- [x] Office signup: remove map location; add logo + office photo
+- [x] Modern Saudi wording (welcome tagline, replace «الميزانية», «طلبك النشط» → «طلبات عقارك», new-request button text & overlapping arrow)
+- [x] Opening screen redesign, sharp high-quality logo, near-black (not grey) background
+- [x] 5 generated premium background photos used instead of plain backgrounds
+- [x] Welcome page: logo + tagline at top center
+- [x] Home header logo bigger/nicer, high quality everywhere (same logo)
+- [ ] Live checks still needed: office form with a real office account, greeting after a real WhatsApp sign-in (overlay itself verified)
 ## Log 2026-11-15 04:04
 - [x] Whole-page English/Urdu translation (every rendered text incl. dashboard; 931 new dictionary entries incl. system notifications). Public pages checked in EN/UR; signed-in dashboard pages not opened (no admin session); AI-made translations need native review.
 - [x] Dashboard night/day switch in the header
