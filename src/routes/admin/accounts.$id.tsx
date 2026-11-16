@@ -7,8 +7,8 @@ import { AdminShell, Card, Initials, Pill } from "@/components/safqa/admin";
 import { ConvertDialog } from "@/components/safqa/admin-users";
 import { Btn, Row } from "@/components/safqa/ui";
 import { loadAdminUserDetail, makeClientFromUser, useApp } from "@/lib/store";
-import { dateAr, range } from "@/lib/format";
-import { typeLabel, purposeLabel, type Period } from "@/lib/data";
+import { dateAr, range, type Period } from "@/lib/format";
+import { typeLabel, purposeLabel } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import type { AdminUser } from "@/lib/admin-data";
 

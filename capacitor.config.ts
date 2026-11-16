@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appId: "com.safqa.app",
   appName: "صفقة SAFQA",
   webDir: "public",
-  server: { url: "https://safqaa.lovable.app", cleartext: false },
+  server: { url: "https://safqa.website", cleartext: false },
   plugins: {
     SplashScreen: { launchShowDuration: 300, backgroundColor: "#1A1917", showSpinner: false },
     StatusBar: { style: "DARK", backgroundColor: "#1A1917" },
