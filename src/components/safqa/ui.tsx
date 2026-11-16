@@ -32,7 +32,7 @@ export function MobileFrame({ children, dark }: { children: ReactNode; dark?: bo
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
-      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:border-x md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground md:border-gold/20" : "bg-background")}>{tn(children)}</div>
+      <div className={cn("relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{tn(children)}</div>
     </div>
   );
 }
