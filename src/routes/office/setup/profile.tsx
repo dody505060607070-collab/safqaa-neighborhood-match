@@ -66,8 +66,8 @@ function Profile() {
     if (!city) err["city"] = "اختر المدينة: الرياض أو القصيم";
     // A real, current licence document is required; numbers alone are not accepted.
     if (app.cloudUser && !has(kind)) err["docs"] = `ارفع ${LICENSE[kind].doc}`;
-    else if (app.cloudUser && !has("logo") && !has("photo")) err["docs"] = "ارفع شعار المكتب";
-    else if (app.cloudUser && !has("photo") && !has("logo")) err["docs"] = "ارفع صورة المكتب";
+    else if (app.cloudUser && !has("logo")) err["docs"] = "ارفع شعار المكتب";
+    else if (app.cloudUser && !has("photo")) err["docs"] = "ارفع صورة المكتب";
     setE(err); if (Object.keys(err).length) return;
     // The main city is always part of the service area; Safqa can widen it after review.
     const coverage = office.coverage.some((c) => c.city === city) ? office.coverage : [{ city, districts: "all" as const }, ...office.coverage.filter((c) => c.city !== office.city)];
