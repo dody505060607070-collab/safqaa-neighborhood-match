@@ -17,6 +17,7 @@ import { useNotifications } from "@/lib/notifications";
 import { markHydrated } from "@/lib/dom-translate";
 import { LanguagePicker } from './language-picker';
 import { clearScreenDir, peekScreenDir, setScreenDir, useTabSwipe } from "./screen-motion";
+import { NamePrompt } from "./name-prompt";
 
 /** The original logo at double resolution with a transparent background, so it stays sharp on any screen and photo. */
 export function Logo({ size = "md", animate, boxed, variant = "full", className }: { size?: "sm" | "header" | "md" | "lg"; tone?: "gold" | "light"; animate?: boolean; boxed?: boolean; variant?: "full" | "mark" | "signature"; className?: string }) {
@@ -51,7 +52,7 @@ export function MobileFrame({ children, dark, backdrop = true }: { children: Rea
   return (
     <div ref={ref} className={cn("safqa-app min-h-dvh w-full overflow-x-clip", dark ? "bg-ink" : "bg-background md:bg-secondary")}>
       {/* Phone layout unchanged; tablet/desktop get a wider, centered app panel. */}
-      <div data-enter={enter} className={cn("safqa-screen relative isolate mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{backdrop && <Backdrop pathname={pathname} />}{tn(children)}</div>
+      <div data-enter={enter} className={cn("safqa-screen relative isolate mx-auto flex min-h-dvh w-full max-w-[480px] flex-col md:max-w-[760px] md:shadow-xl lg:max-w-[920px] md:text-[17px]", dark ? "bg-ink text-ink-foreground" : "bg-background")}>{backdrop && <Backdrop pathname={pathname} />}{tn(children)}<NamePrompt /></div>
     </div>
   );
 }
