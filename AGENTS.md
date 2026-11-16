@@ -64,7 +64,3 @@ use the editor.
 - Phone OTP resolves an existing auth identity by normalized phone through a service-only RPC after code consumption, preserving returning-account data and roles.
 - Office documents use private attachment storage and a staff-only linked-document read policy; notificationRecipient prioritizes the nominated office delivery phone.
 - Performance: store skips unchanged data and batches saves; hidden tabs pause refreshes; big location data loads only where needed (see src/lib/AGENTS.md).
-
-- Service cities live in `src/lib/service-area.ts` (tested); requests and office coverage store the service-city name so matching stays an exact city compare on client and server.
-- Multi-neighbourhood maps use Leaflet + OpenStreetMap tiles with cached, rate-spaced Nominatim lookups bounded to the town (`pins-map.tsx`), because the key-free Google embed shows only one place.
-- Admin suspend/delete of accounts go through staff-checked server functions (`admin-users.functions.ts`) plus staff-only RPCs; staff accounts can never be targeted.
