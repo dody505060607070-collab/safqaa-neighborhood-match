@@ -435,7 +435,7 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 .safqa-glass-bar { background-color: var(--glass-bar); background-image: var(--glass-sheen); backdrop-filter: blur(22px) saturate(150%); }
 
 /* Screens glide in; tab changes slide from the side of the tab you came from. */
-.safqa-screen > :is(header, main) { animation: safqa-screen-in 620ms var(--ease-premium) both; }
+.safqa-screen > :is(header, main) { animation: safqa-screen-in 620ms var(--ease-premium) backwards; } /* backwards: once done, the finger-drag transform can take over */
 .safqa-screen[data-enter="next"] { --enter-x: -56px; }
 .safqa-screen[data-enter="prev"] { --enter-x: 56px; }
 [dir="ltr"] .safqa-screen[data-enter="next"] { --enter-x: 56px; }
