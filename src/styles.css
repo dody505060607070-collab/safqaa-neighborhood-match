@@ -78,27 +78,28 @@
 }
 
 .dark {
-  /* Night theme (default): the page uses the exact black behind the original logo. */
-  --background: oklch(0 0 0);
+  --night: oklch(0.196 0.0042 84.6);
+  /* Night theme (default): a soft near-black; the logo artwork is blended onto the same colour. */
+  --background: oklch(0.196 0.0042 84.6); /* #161513 */
   --foreground: oklch(0.95 0.006 95);
-  --card: oklch(0.17 0.006 85);
+  --card: oklch(0.245 0.006 85);
   --card-foreground: oklch(0.95 0.006 95);
-  --popover: oklch(0.19 0.008 85);
+  --popover: oklch(0.26 0.008 85);
   --popover-foreground: oklch(0.95 0.006 95);
   --primary: oklch(0.78 0.08 80);
   --primary-foreground: oklch(0.12 0 0);
-  --secondary: oklch(0.1 0.004 85);
+  --secondary: oklch(0.17 0.004 85);
   --secondary-foreground: oklch(0.95 0.006 95);
-  --muted: oklch(0.22 0.006 85);
+  --muted: oklch(0.28 0.006 85);
   --muted-foreground: oklch(0.74 0.01 90);
-  --accent: oklch(0.27 0.035 80);
+  --accent: oklch(0.32 0.035 80);
   --accent-foreground: oklch(0.88 0.06 85);
-  --gold-soft: oklch(0.25 0.035 80);
-  --ink: oklch(0.14 0.01 80);
-  --destructive-soft: oklch(0.28 0.05 28);
-  --success-soft: oklch(0.27 0.04 155);
-  --border: oklch(0.29 0.02 85);
-  --input: oklch(0.29 0.02 85);
+  --gold-soft: oklch(0.3 0.035 80);
+  --ink: oklch(0.2 0.01 80);
+  --destructive-soft: oklch(0.32 0.05 28);
+  --success-soft: oklch(0.31 0.04 155);
+  --border: oklch(0.35 0.02 85);
+  --input: oklch(0.35 0.02 85);
 }
 
 @layer base {
@@ -176,13 +177,13 @@ button:active:not(:disabled), a:active { transform: scale(.97); }
   background-image: linear-gradient(125deg, var(--background), color-mix(in oklab, var(--gold-soft) 22%, var(--background)), var(--background));
 }
 .dark .admin-bento {
-  /* Every dark surface in the dashboard is the exact black behind the logo; gold lines separate them. */
-  --background: oklch(0 0 0); --card: oklch(0 0 0); --popover: oklch(0 0 0); --foreground: oklch(.95 .006 95);
+  /* Every dark surface in the dashboard is the soft night colour; gold lines separate them. */
+  --background: var(--night); --card: var(--night); --popover: var(--night); --foreground: oklch(.95 .006 95);
   --card-foreground: var(--foreground); --popover-foreground: var(--foreground); --primary: oklch(.78 .08 80); --primary-foreground: oklch(0 0 0);
-  --muted: oklch(0 0 0); --secondary: oklch(0 0 0); --muted-foreground: oklch(.74 .01 90); --accent: oklch(0 0 0);
-  --accent-foreground: oklch(.86 .07 85); --gold-soft: oklch(0 0 0); --border: color-mix(in oklab, var(--gold) 26%, black); --input: var(--border);
-  --success: oklch(.7 .1 158); --success-soft: oklch(0 0 0); --destructive-soft: oklch(0 0 0); --bento-deep: oklch(.78 .08 80); --bento-green: var(--success);
-  --glass: oklch(0 0 0); --glass-shadow: none;
+  --muted: var(--night); --secondary: var(--night); --muted-foreground: oklch(.74 .01 90); --accent: var(--night);
+  --accent-foreground: oklch(.86 .07 85); --gold-soft: var(--night); --border: color-mix(in oklab, var(--gold) 26%, var(--night)); --input: var(--border);
+  --success: oklch(.7 .1 158); --success-soft: var(--night); --destructive-soft: var(--night); --bento-deep: oklch(.78 .08 80); --bento-green: var(--success);
+  --glass: var(--night); --glass-shadow: none;
 }
 /* With black-on-black surfaces, selected/tinted items get a thin gold outline instead of a grey fill. */
 .dark .admin-bento :is(.bg-accent, .bg-muted, [class*="bg-accent/"], [class*="bg-muted/"]) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent); }
