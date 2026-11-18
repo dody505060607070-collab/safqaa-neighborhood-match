@@ -28,7 +28,7 @@ function OfficeAccounts() {
       {loading ? <p>جارٍ التحميل…</p> : !data.length ? <Card>لا توجد مكاتب مسجّلة بحسابات حقيقية بعد.</Card> : data.map((o) => (
         <Card key={o.user_id} className="space-y-2">
           <div className="flex items-center justify-between"><Link to="/admin/offices/$id" params={{ id: o.user_id }} className="font-bold text-primary underline">{o.name || "بدون اسم"}</Link><Pill tone={o.status === "approved" ? "success" : o.status === "rejected" || o.status === "suspended" ? "danger" : "gold"}>{ST[o.status] ?? o.status}</Pill></div>
-          <Row label="المنطقة" value={o.city} /><Row label="رخصة فال" value={<span className="ltr">{o.fal || "—"}</span>} />
+          <Row label="المدينة" value={o.city} /><Row label="رخصة فال" value={<span className="ltr">{o.fal || "—"}</span>} />
           <Row label="النطاق" value={((o.coverage as unknown as Cov[]) ?? []).map((c) => `${c.city} (${c.districts === "all" ? "كل الأحياء" : c.districts.join("، ")})`).join(" • ") || "—"} />
           <Row label="واتساب المكتب" value={<span dir="ltr">{o.phone || "—"}</span>} />
           <Row label="رقم الحساب" value={<span className="ltr text-xs">{o.user_id}</span>} />

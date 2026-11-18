@@ -10,7 +10,7 @@ import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 import { useT } from '@/lib/prefs';
 
-export const Route = createFileRoute("/requests/new/location")({ head: () => seo("الموقع", "اختر المنطقة ثم المدينة والأحياء."), component: Step });
+export const Route = createFileRoute("/requests/new/location")({ head: () => seo("الموقع", "اختر المدينة ثم المنطقة والحي."), component: Step });
 
 type FoldId = "city" | "town" | "districts";
 /** A row that opens with its arrow to show the choices underneath. */
@@ -49,13 +49,13 @@ function Step() {
   const toggle = (d: string) => up({ districts: draft.districts.includes(d) ? draft.districts.filter((x) => x !== d) : [...draft.districts, d], allDistricts: false });
   const pins = draft.allDistricts ? [] : draft.districts.map((d) => ({ label: d, name: d.replace(/ \(.*\)$/, ""), town: townOf(d) }));
   const flip = (id: FoldId) => setOpen((o) => (o === id ? null : id));
-  const districtsValue = draft.allDistricts ? `${t("كل أحياء")} ${t(city ?? "")}` : draft.districts.length ? `${draft.districts.length} ${t("حي مختار")}` : t("اختر الأحياء");
+  const districtsValue = draft.allDistricts ? `${t("كل أحياء")} ${t(city ?? "")}` : draft.districts.length ? `${draft.districts.length} ${t("حي مختار")}` : t("اختر الحي");
   return (
     <WizardShell step={2} title="الموقع" back="/requests/new/type" next="/requests/new/specs"
-      onNext={() => { if (!city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المنطقة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } return true; }}>
+      onNext={() => { if (!city || (!draft.allDistricts && draft.districts.length === 0)) { setErr("اختر المدينة وحيًا واحدًا على الأقل أو كل الأحياء"); return false; } return true; }}>
       <PinsMap city={city} town={town || undefined} pins={pins} />
-      <Fold label="المنطقة" value={city ? t(city) : t("اختر المنطقة")} open={open === "city"} onToggle={() => flip("city")}>
-        <div role="radiogroup" aria-label={t("المنطقة")} className="grid grid-cols-2 gap-2">
+      <Fold label="المدينة" value={city ? t(city) : t("اختر المدينة")} open={open === "city"} onToggle={() => flip("city")}>
+        <div role="radiogroup" aria-label={t("المدينة")} className="grid grid-cols-2 gap-2">
           {SERVICE_CITIES.map((c) => (
             <button key={c} type="button" role="radio" aria-checked={city === c}
               onClick={() => { if (c !== city) { up({ region: c, city: c, districts: [], allDistricts: false }); setTown(""); setQ(""); } setOpen(c === "القصيم" ? "town" : "districts"); }}
@@ -63,10 +63,10 @@ function Step() {
           ))}
         </div>
       </Fold>
-      {city && needTown && <Fold label="المدينة" value={town ? t(town) : t("اختر المدينة")} open={open === "town"} onToggle={() => flip("town")}>
+      {city && needTown && <Fold label="المنطقة" value={town ? t(town) : t("اختر المنطقة")} open={open === "town"} onToggle={() => flip("town")}>
         <div className="flex flex-wrap gap-2">{towns.map((x) => <Chip key={x} active={town === x} onClick={() => { setTown(x); setQ(""); setOpen("districts"); }}>{t(x)}</Chip>)}</div>
       </Fold>}
-      {city && <Fold label="الأحياء" value={districtsValue} open={open === "districts"} onToggle={() => flip("districts")} disabled={needTown && !town && !draft.allDistricts}>
+      {city && <Fold label="الحي" value={districtsValue} open={open === "districts"} onToggle={() => flip("districts")} disabled={needTown && !town && !draft.allDistricts}>
         <div className="space-y-3">
           <label className="flex h-11 items-center gap-2 rounded-[22px] border bg-background px-4 focus-within:border-gold">
             <Search className="size-4 text-muted-foreground" />

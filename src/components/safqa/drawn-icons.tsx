@@ -11,10 +11,10 @@ type Art = "rent" | "buy" | "apartment" | "villa" | "floor" | "land" | "office" 
 type Layers = { ln: string[]; fl?: string[] };
 
 const ART: Record<Art, Layers> = {
-  // A key whose bow is a house: renting means receiving the keys.
+  // A lease calendar: the glowing band is the rental period.
   rent: {
-    ln: ["M7 24 15 17l8 7v10H7Z", "M12.5 34v-5h5v5", "M23 27.5h18", "M35 27.5v5M39.5 27.5v3.5", "M41 27.5l2 0"],
-    fl: ["M15 20.2 20 24.6V31H10V24.6Z"],
+    ln: ["M10 11h28a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z", "M15 7v8M33 7v8", "M7 19h34", "M13 25h2M20 25h2M27 25h2M34 25h2", "M34 32h2", "M13 37h2M20 37h2"],
+    fl: ["M16.5 29.5h12a2.5 2.5 0 0 1 0 5h-12a2.5 2.5 0 0 1 0-5Z", "M11.5 30.5a1.5 1.5 0 1 1 0 3h0a1.5 1.5 0 1 1 0-3Z"],
   },
   // A home crowned with an ownership seal.
   buy: {

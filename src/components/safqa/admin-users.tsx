@@ -66,7 +66,7 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
     try {
       const all = await loadAdminUsers(q, 0, kind, 1000);
       const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const rows = [["الاسم", "النوع", "رقم الجوال", "اسم المكتب", "واتساب المكتب", "منطقة المكتب", "عدد الطلبات", "تاريخ التسجيل"], ...all.rows.map((u) => [u.name, kindLabel(u), u.phone ? `+${u.phone}` : u.email ?? "", u.office_name ?? "", u.office_phone ?? "", u.office_city ?? "", u.requests, u.created_at.slice(0, 10)])];
+      const rows = [["الاسم", "النوع", "رقم الجوال", "اسم المكتب", "واتساب المكتب", "مدينة المكتب", "عدد الطلبات", "تاريخ التسجيل"], ...all.rows.map((u) => [u.name, kindLabel(u), u.phone ? `+${u.phone}` : u.email ?? "", u.office_name ?? "", u.office_phone ?? "", u.office_city ?? "", u.requests, u.created_at.slice(0, 10)])];
       const blob = new Blob(["\ufeff" + rows.map((r) => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `safqa-${kind || "accounts"}-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
     } catch { toast.error("تعذّر تصدير الأرقام"); }
@@ -135,9 +135,9 @@ export function ConvertDialog({ user, onClose, onDone }: { user: AdminUser; onCl
     <div role="dialog" aria-modal="true" aria-label="تحويل إلى مكتب" className="fixed inset-0 z-50 grid place-items-center bg-foreground/50 p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="w-full max-w-md space-y-3 rounded-lg border bg-background p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <p className="text-lg font-bold">تحويل «<span data-user-content>{user.name || "بدون اسم"}</span>» إلى مكتب عقاري</p>
-        <p className="text-xs text-muted-foreground">سيدخل صاحب الحساب بنفس رقمه ويجد لوحة المكتب، وتبقى طلباته السابقة محفوظة. يبدأ المكتب بتغطية كل أحياء المنطقة وكل أنواع العقار، ويستطيع تعديلها لاحقًا.</p>
+        <p className="text-xs text-muted-foreground">سيدخل صاحب الحساب بنفس رقمه ويجد لوحة المكتب، وتبقى طلباته السابقة محفوظة. يبدأ المكتب بتغطية كل أحياء المدينة وكل أنواع العقار، ويستطيع تعديلها لاحقًا.</p>
         <label className="block text-sm">اسم المكتب<input value={name} onChange={(e) => setName(e.target.value)} className={`${field} mt-1`} /></label>
-        <label className="block text-sm">المنطقة<select value={city} onChange={(e) => setCity(e.target.value)} className={`${field} mt-1`}><option value="">اختر المنطقة</option>{SERVICE_CITIES.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
+        <label className="block text-sm">المدينة<select value={city} onChange={(e) => setCity(e.target.value)} className={`${field} mt-1`}><option value="">اختر المدينة</option>{SERVICE_CITIES.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
         <label className="block text-sm">واتساب المكتب<input dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} className={`${field} mt-1`} /></label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} className="size-4 accent-primary" />اعتماد المكتب الآن (تبدأ الفترة التجريبية 14 يومًا)</label>
         <div className="grid grid-cols-2 gap-2 pt-2"><Btn loading={busy} disabled={busy || name.trim().length < 2 || city.trim().length < 2} onClick={() => void submit()}>تحويل</Btn><Btn variant="outline" onClick={onClose}>إلغاء</Btn></div>

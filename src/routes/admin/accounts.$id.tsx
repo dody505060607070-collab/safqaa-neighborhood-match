@@ -65,7 +65,7 @@ function AccountProfile() {
         <Card title="نوع الحساب" icon={<Building2 />}>
           {staff ? <p className="text-sm text-muted-foreground">هذا حساب من فريق الإدارة؛ نوعه يُدار من صفحة الصلاحيات.</p> : <>
             <p className="text-sm text-muted-foreground">لو سجّل الشخص بالنوع الغلط، حوّله من هنا. التغيير يسري في لوحة التحكم والتطبيق، ويصله إشعار بذلك.</p>
-            {d.office && <div className="mt-3"><Row label="اسم المكتب" value={<span data-user-content>{d.office.name}</span>} /><Row label="الحالة" value={OFFICE_ST[d.office.status] ?? d.office.status} /><Row label="المنطقة" value={d.office.city} /><Row label="واتساب المكتب" value={<span dir="ltr" data-no-translate>{d.office.phone || "—"}</span>} /></div>}
+            {d.office && <div className="mt-3"><Row label="اسم المكتب" value={<span data-user-content>{d.office.name}</span>} /><Row label="الحالة" value={OFFICE_ST[d.office.status] ?? d.office.status} /><Row label="المدينة" value={d.office.city} /><Row label="واتساب المكتب" value={<span dir="ltr" data-no-translate>{d.office.phone || "—"}</span>} /></div>}
             <div className="mt-4 flex flex-wrap gap-2">
               {d.office && <Link to="/admin/offices/$id" params={{ id: d.id }} className="inline-flex h-11 items-center rounded-full border px-5 text-sm hover:border-gold">ملف المكتب والاعتماد</Link>}
               {!d.office && <Btn onClick={() => setConvert(true)}>تحويل إلى مكتب عقاري</Btn>}

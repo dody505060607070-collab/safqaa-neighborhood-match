@@ -88,7 +88,7 @@ function Insights() {
       <div className="grid gap-4 lg:grid-cols-3">
         <List title="أين المتواجدون الآن" icon={<Activity className="size-5 text-success" />} rows={livePages.map(([p, n]) => [pageName(p), n])} empty="لا أحد الآن" />
         <List title="أكثر الصفحات خروجًا (7 أيام)" icon={<AlertTriangle className="size-5 text-destructive" />} rows={m.top_exit_pages.map((x) => [pageName(x.path), x.n])} empty="لا توجد بيانات بعد" />
-        <List title="أكثر المناطق طلبًا" rows={m.top_cities.map((x) => [x.city, x.n])} empty="لا توجد طلبات" />
+        <List title="أكثر المدن طلبًا" rows={m.top_cities.map((x) => [x.city, x.n])} empty="لا توجد طلبات" />
       </div>
       <List title="أكثر الصفحات زيارة (7 أيام)" rows={m.top_pages.map((x) => [pageName(x.path), x.n])} empty="لا توجد بيانات بعد" />
       <PeriodComparison/>

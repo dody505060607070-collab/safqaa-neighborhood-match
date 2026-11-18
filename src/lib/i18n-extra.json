@@ -2166,5 +2166,21 @@
   "مكتب معتمد في منطقة ": {
     "en": "Verified office in ",
     "ur": "تصدیق شدہ دفتر، علاقہ "
+  },
+  "اختر الحي": {
+    "en": "Choose the neighbourhood",
+    "ur": "محلہ منتخب کریں"
+  },
+  "قيمة العقار": {
+    "en": "Property value",
+    "ur": "جائیداد کی قیمت"
+  },
+  "أوافق على طلبي وبيانات العقار، وعلى تواصل المكاتب المطابقة معي على واتساب أو داخل التطبيق.": {
+    "en": "I approve my request and the property details, and agree that matching offices may contact me on WhatsApp or in the app.",
+    "ur": "میں اپنی درخواست اور جائیداد کی تفصیلات کی منظوری دیتا ہوں، اور متعلقہ دفاتر کے واٹس ایپ یا ایپ میں مجھ سے رابطے پر متفق ہوں۔"
+  },
+  "اختر المدينة ثم المنطقة والحي.": {
+    "en": "Choose the city, then the area and neighbourhood.",
+    "ur": "شہر، پھر علاقہ اور محلہ منتخب کریں۔"
   }
 }

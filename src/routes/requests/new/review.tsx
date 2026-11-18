@@ -52,8 +52,8 @@ function Review() {
           <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} />
           {conditionApplies(d.type) && d.condition && <Row label="حالة العقار" value={conditionLabel(d.condition)} />}</Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">الموقع</h3><Edit to="/requests/new/location" /></div>
-          <Row label="المنطقة" value={[...new Set([d.region, d.city].filter(Boolean))].join(" • ") || "—"} />
-          <Row label="الأحياء" value={d.allDistricts ? "كل الأحياء" : d.districts.join("، ") || "—"} /></Card>
+          <Row label="المدينة" value={[...new Set([d.region, d.city].filter(Boolean))].join(" • ") || "—"} />
+          <Row label="الحي" value={d.allDistricts ? "كل الأحياء" : d.districts.join("، ") || "—"} /></Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">السعر والمساحة</h3><Edit to="/requests/new/specs" /></div>
           <Row label="نطاق السعر" value={d.min && d.max ? range(d.min, d.max, d.purpose === "rent" ? "yearly" : "once") : "—"} />
           <Row label="المساحة" value={d.areaMin || d.areaMax ? `${d.areaMin ?? "—"} – ${d.areaMax ?? "—"} م²` : "—"} />
@@ -61,7 +61,7 @@ function Review() {
         <p className="rounded-[22px] bg-gold-soft/60 p-3 text-sm">طلبك يوصل للمكاتب المعتمدة في منطقتك بس، ورقمك ما ينعطى لأحد بدون إذنك.</p>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[var(--primary)]" />
-          <span>أوافق على إرسال طلبي للمكاتب المعتمدة المطابقة لنطاقه، وأن تتواصل معي على واتساب أو داخل التطبيق.</span>
+          <span>أوافق على طلبي وبيانات العقار، وعلى تواصل المكاتب المطابقة معي على واتساب أو داخل التطبيق.</span>
         </label>
         {err && <p role="alert" className="rounded-[22px] bg-destructive-soft p-3 text-sm text-destructive">{err}</p>}
       </Body>

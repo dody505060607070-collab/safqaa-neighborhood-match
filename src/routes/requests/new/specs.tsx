@@ -22,7 +22,7 @@ function Step() {
         if (draft.areaMin && draft.areaMax && draft.areaMin > draft.areaMax) e["areaMax"] = "المساحة القصوى أقل من الدنيا";
         setErrs(e); return Object.keys(e).length === 0;
       }}>
-      <h3 className="font-semibold">كم ودّك تدفع؟ {period === "yearly" && <span className="text-sm text-muted-foreground">(ريال {periodLabel("yearly")})</span>}</h3>
+      <h3 className="font-semibold">قيمة العقار {period === "yearly" && <span className="text-sm text-muted-foreground">(ريال {periodLabel("yearly")})</span>}</h3>
       <div className="grid grid-cols-2 gap-3">
         <Field label="من" inputMode="numeric" value={draft.min ?? ""} error={errs["min"]} onChange={(e) => up({ min: n(e.target.value) } as never)} placeholder="25,000" />
         <Field label="إلى" inputMode="numeric" value={draft.max ?? ""} error={errs["max"]} onChange={(e) => up({ max: n(e.target.value) } as never)} placeholder="35,000" />
