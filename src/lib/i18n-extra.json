@@ -2106,5 +2106,65 @@
   "اختر المنطقة ثم المدينة والأحياء.": {
     "en": "Choose the region, then the city and districts.",
     "ur": "علاقہ، پھر شہر اور محلے منتخب کریں۔"
+  },
+  "أدخل المنطقة": {
+    "en": "Enter the region",
+    "ur": "علاقہ درج کریں"
+  },
+  "الطلبات حسب المنطقة": {
+    "en": "Requests by region",
+    "ur": "علاقے کے مطابق درخواستیں"
+  },
+  "رقم الطلب أو المنطقة": {
+    "en": "Request number or region",
+    "ur": "درخواست نمبر یا علاقہ"
+  },
+  "أكثر المناطق طلبًا": {
+    "en": "Most requested regions",
+    "ur": "سب سے زیادہ مطلوب علاقے"
+  },
+  "المناطق التي تخدمها": {
+    "en": "Regions you serve",
+    "ur": "علاقے جن کی خدمات آپ دیتے ہیں"
+  },
+  "المناطق المختارة": {
+    "en": "Selected regions",
+    "ur": "منتخب علاقے"
+  },
+  "اختر منطقة واحدة على الأقل": {
+    "en": "Choose at least one region",
+    "ur": "کم از کم ایک علاقہ منتخب کریں"
+  },
+  "تصلك كل الطلبات العقارية الجديدة في المناطق التي تختارها، داخل التطبيق وعلى واتساب، وتتواصل مع صاحب الطلب مباشرة.": {
+    "en": "Every new property request in the regions you choose reaches you in the app and on WhatsApp, and you contact the requester directly.",
+    "ur": "آپ کے منتخب کردہ علاقوں کی ہر نئی درخواست ایپ اور واٹس ایپ پر آپ تک پہنچتی ہے، اور آپ درخواست دہندہ سے براہ راست رابطہ کرتے ہیں۔"
+  },
+  "تصل للمكتب كل الطلبات الجديدة في المناطق المختارة.": {
+    "en": "The office receives every new request in the selected regions.",
+    "ur": "دفتر کو منتخب علاقوں کی ہر نئی درخواست ملتی ہے۔"
+  },
+  "مناطق قديمة خارج نطاق صفقة الحالي؛ ألغِ اختيارها واختر الرياض أو القصيم.": {
+    "en": "Old regions outside Safqa's current coverage; deselect them and choose Riyadh or Qassim.",
+    "ur": "یہ علاقے صفقہ کے موجودہ دائرے سے باہر ہیں؛ ان کا انتخاب ہٹا کر ریاض یا قصیم منتخب کریں۔"
+  },
+  "المنطقة أو الحي خارج النطاق": {
+    "en": "Region or district out of coverage",
+    "ur": "علاقہ یا محلہ دائرے سے باہر"
+  },
+  "تصلك الطلبات المطابقة لمناطق وأحياء وأنواع العقار التي حددتها في نطاق الخدمة.": {
+    "en": "You get requests matching the regions, districts and property types you set in your service coverage.",
+    "ur": "آپ کو وہ درخواستیں ملتی ہیں جو آپ کے طے کردہ علاقوں، محلوں اور اثاثہ جات کی اقسام سے مطابقت رکھتی ہیں۔"
+  },
+  "يبدأ المكتب بتغطية كل أحياء المنطقة وكل أنواع العقار، ويستطيع تعديلها لاحقًا.": {
+    "en": "The office starts by covering every district of the region and every property type, and can change them later.",
+    "ur": "دفتر شروع میں علاقے کے تمام محلوں اور اثاثہ جات کی تمام اقسام کی خدمات دیتا ہے، اور بعد میں یہ تبدیل کر سکتا ہے۔"
+  },
+  "بعد الاعتماد حدّد المدة؛ تظهر للمكتب في حسابه وتصله طلبات نطاقه حتى نهايتها.": {
+    "en": "After approval, set the duration; it shows in the office's account and the office keeps receiving requests in its coverage until it ends.",
+    "ur": "منظور ہونے کے بعد مدت طے کریں؛ یہ دفتر کے اکاؤنٹ میں نظر آتی ہے اور دفتر کو اس کے اختتام تک اپنے دائرے کی درخواستیں ملتی رہتی ہیں۔"
+  },
+  "مكتب معتمد في منطقة ": {
+    "en": "Verified office in ",
+    "ur": "تصدیق شدہ دفتر، علاقہ "
   }
 }

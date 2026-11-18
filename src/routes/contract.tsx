@@ -17,7 +17,7 @@ function Contract() {
     if (f.contact_name.trim().length < 2) e["contact_name"] = "أدخل اسم المسؤول";
     if (!/^\+?\d{9,15}$/.test(f.phone.replace(/\s/g, ""))) e["phone"] = "أدخل رقم جوال صحيح";
     if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) e["email"] = "بريد غير صحيح";
-    if (f.city.trim().length < 2) e["city"] = "أدخل المدينة";
+    if (f.city.trim().length < 2) e["city"] = "أدخل المنطقة";
     setErr(e); if (Object.keys(e).length) return;
     setLoading(true);
     const { data: u } = await supabase.auth.getUser();
@@ -36,7 +36,7 @@ function Contract() {
         <Field label="اسم المسؤول" {...b("contact_name")} />
         <Field label="رقم الجوال" dir="ltr" inputMode="tel" {...b("phone")} />
         <Field label="البريد الإلكتروني (اختياري)" type="email" dir="ltr" {...b("email")} />
-        <Field label="المدينة" {...b("city")} />
+        <Field label="المنطقة" {...b("city")} />
         <Field label="ملاحظات (عدد الفروع، الاحتياج…)" {...b("notes")} />
       </Body>
       <Footer><Btn loading={loading} onClick={send}>إرسال طلب التعاقد</Btn></Footer>

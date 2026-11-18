@@ -52,7 +52,7 @@ function Review() {
           <Row label="الغرض والنوع" value={d.type && d.purpose ? `${typeLabel(d.type)} ${purposeLabel(d.purpose)} • ${d.category ?? "سكني"}` : "—"} />
           {conditionApplies(d.type) && d.condition && <Row label="حالة العقار" value={conditionLabel(d.condition)} />}</Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">الموقع</h3><Edit to="/requests/new/location" /></div>
-          <Row label="المدينة" value={[d.region, d.city].filter(Boolean).join(" • ") || "—"} />
+          <Row label="المنطقة" value={[...new Set([d.region, d.city].filter(Boolean))].join(" • ") || "—"} />
           <Row label="الأحياء" value={d.allDistricts ? "كل الأحياء" : d.districts.join("، ") || "—"} /></Card>
         <Card><div className="flex justify-between"><h3 className="font-bold">السعر والمساحة</h3><Edit to="/requests/new/specs" /></div>
           <Row label="نطاق السعر" value={d.min && d.max ? range(d.min, d.max, d.purpose === "rent" ? "yearly" : "once") : "—"} />

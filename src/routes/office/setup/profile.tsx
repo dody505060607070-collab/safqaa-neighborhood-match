@@ -63,7 +63,7 @@ function Profile() {
     if (!/^\d{10}$/.test(f.license)) err["license"] = kind === "cr" ? "رقم السجل التجاري 10 أرقام" : "رقم رخصة فال 10 أرقام";
     const phone = toE164(f.phone);
     if (!phone) err["phone"] = "أدخل رقم واتساب صحيح لاستقبال الطلبات";
-    if (!city) err["city"] = "اختر المدينة: الرياض أو القصيم";
+    if (!city) err["city"] = "اختر المنطقة: الرياض أو القصيم";
     // A real, current licence document is required; numbers alone are not accepted.
     if (app.cloudUser && !has(kind)) err["docs"] = `ارفع ${LICENSE[kind].doc}`;
     else if (app.cloudUser && !has("logo")) err["docs"] = "ارفع شعار المكتب";
@@ -101,8 +101,8 @@ function Profile() {
         {e["docs"] && <p role="alert" className="text-sm text-destructive">{t(e["docs"])}</p>}
         <p className="text-xs text-muted-foreground">{t("تطّلع إدارة صفقة وحدها على هذه الملفات.")}</p>
 
-        <h3 className="pt-2 font-semibold">{t("المدينة")}</h3>
-        <div role="radiogroup" aria-label={t("المدينة")} className="grid grid-cols-2 gap-2">{SERVICE_CITIES.map((c) => <button key={c} type="button" role="radio" aria-checked={city === c} onClick={() => setCity(c)} className={`press min-h-12 rounded-[22px] border bg-card text-sm font-semibold ${city === c ? "premium-tile-active border-gold" : "hover:border-gold/50"}`}>{t(c)}</button>)}</div>
+        <h3 className="pt-2 font-semibold">{t("المنطقة")}</h3>
+        <div role="radiogroup" aria-label={t("المنطقة")} className="grid grid-cols-2 gap-2">{SERVICE_CITIES.map((c) => <button key={c} type="button" role="radio" aria-checked={city === c} onClick={() => setCity(c)} className={`press min-h-12 rounded-[22px] border bg-card text-sm font-semibold ${city === c ? "premium-tile-active border-gold" : "hover:border-gold/50"}`}>{t(c)}</button>)}</div>
         {e["city"] && <p role="alert" className="text-sm text-destructive">{t(e["city"])}</p>}
         {e["submit"] && <p role="alert" className="text-sm text-destructive">{t(e["submit"])}</p>}
       </Body>

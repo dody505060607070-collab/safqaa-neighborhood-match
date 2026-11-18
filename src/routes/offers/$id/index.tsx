@@ -43,7 +43,7 @@ function OfferDetail() {
           {o.missing.map((f) => <span key={f} className="inline-flex items-center gap-1 rounded-full bg-destructive-soft px-3 py-1.5 text-sm text-destructive"><X className="size-4" />بدون {f}</span>)}
         </div></Section>
         <Link to="/offices/$id" params={{ id: off.id }} className="flex items-center gap-3 rounded-[26px] border bg-card p-4"><Initials name={off.name} />
-          <div className="flex-1"><div className="flex items-center gap-1 font-bold">{off.name}{off.verified && <BadgeCheck className="size-4 text-gold" aria-label="معتمد" />}</div><div className="text-sm text-muted-foreground">مكتب معتمد في مدينة {off.city}</div></div><ChevronLeft className="size-5" /></Link>
+          <div className="flex-1"><div className="flex items-center gap-1 font-bold">{off.name}{off.verified && <BadgeCheck className="size-4 text-gold" aria-label="معتمد" />}</div><div className="text-sm text-muted-foreground">مكتب معتمد في منطقة {off.city}</div></div><ChevronLeft className="size-5" /></Link>
         <Section title="الموقع التقريبي"><Card className="flex items-center gap-2 bg-muted"><MapPin className="size-5 text-gold" />حي {o.district}، {off.city}<span className="ms-auto text-xs text-muted-foreground">يُحدد الموقع الدقيق مع المكتب</span></Card></Section>
       </Body>
       <Footer><button onClick={() => nav({ to: "/messages/$id", params: { id: ensureThread(o.officeId, o.requestId) } })} className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] bg-primary font-semibold text-primary-foreground"><MessageCircle className="size-5" />تواصل مع المكتب</button></Footer>

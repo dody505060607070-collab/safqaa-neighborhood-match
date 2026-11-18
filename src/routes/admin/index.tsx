@@ -48,7 +48,7 @@ function Overview() {
 
       <div className="grid gap-5 xl:grid-cols-[1fr_1.6fr]">
         <Card className="xl:order-2" title="أحدث الطلبات" action={<Link to="/admin/requests" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">عرض الكل <ArrowLeft className="size-3 ltr:rotate-180" /></Link>}>
-          <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="bg-muted text-xs text-muted-foreground">{["رقم الطلب", "نوع العقار", "المدينة", "نطاق السعر"].map((h, i) => <th key={h} className={`p-3 text-start font-normal ${i === 0 ? "rounded-s-[12px]" : ""} ${i === 3 ? "rounded-e-[12px]" : ""}`}>{h}</th>)}</tr></thead>
+          <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="bg-muted text-xs text-muted-foreground">{["رقم الطلب", "نوع العقار", "المنطقة", "نطاق السعر"].map((h, i) => <th key={h} className={`p-3 text-start font-normal ${i === 0 ? "rounded-s-[12px]" : ""} ${i === 3 ? "rounded-e-[12px]" : ""}`}>{h}</th>)}</tr></thead>
             <tbody>{reqs.filter((r) => r.status === "active").slice(0, 4).map((r) => <tr key={r.id} tabIndex={0} onClick={() => setOpen(r)} onKeyDown={(e) => e.key === "Enter" && setOpen(r)} className="cursor-pointer border-b last:border-0 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-primary">
               <td className="ltr p-4 text-start text-primary">{r.id}</td><td className="p-4 font-bold">{typeLabel(r.type)} {purposeLabel(r.purpose)}</td><td className="p-4">{r.city}</td><td className="ltr p-4 text-end">{num(r.min)} – {num(r.max)}</td></tr>)}</tbody></table>
             {reqs.length === 0 && <p className="p-6 text-center text-muted-foreground">لا توجد طلبات في هذه الفترة</p>}</div>
@@ -69,7 +69,7 @@ function Overview() {
           <ul className="divide-y">{app.adminOffices.slice(0, 4).map((o, i) => <li key={o.user_id} className="flex items-center gap-3 py-3"><Initials name={o.name.replace("مكتب ", "")} tone={i} /><div><p className="text-sm">{o.name}</p><p className="mt-1 text-[11px] text-muted-foreground">{o.status === 'approved' ? 'معتمد' : 'قيد المتابعة'} • {o.city}</p></div></li>)}</ul>
           {!app.adminOffices.length && <p className="py-6 text-sm text-muted-foreground">لا توجد مكاتب مسجلة</p>}
         </Card>
-        <Card className="lg:order-2" title="الطلبات حسب المدينة" icon={<LineChart />}>
+        <Card className="lg:order-2" title="الطلبات حسب المنطقة" icon={<LineChart />}>
           <p className="-mt-2 mb-6 text-xs text-muted-foreground">{reqs.length === 2 ? "طلبان" : `${reqs.length} طلب`} ضمن الفترة المحددة</p>
           <ul className="space-y-6">{cities.map(([c, n], i) => <li key={c} className="grid grid-cols-[4rem_1fr] items-center gap-4 text-sm"><span>{c}</span>
             <div className="h-9 overflow-hidden rounded-full bg-accent"><div className="safqa-bar relative h-full rounded-full" style={{ width: `${(n / maxCity) * 100}%`, ["--i" as string]: i }}>
