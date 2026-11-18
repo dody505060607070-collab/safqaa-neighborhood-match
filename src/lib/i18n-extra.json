@@ -2098,5 +2098,13 @@
   "حدد موقع المكتب: «موقعي الحالي» أو الصق رابط خرائط Google أو أدخل خط العرض والطول": {
     "en": "Set the office location: My location, a Google Maps link, or latitude/longitude",
     "ur": "دفتر کا مقام طے کریں: میرا مقام، گوگل میپس لنک، یا عرض و طول"
+  },
+  "اختر المنطقة وحيًا واحدًا على الأقل أو كل الأحياء": {
+    "en": "Choose the region and at least one district, or all districts",
+    "ur": "علاقہ اور کم از کم ایک محلہ، یا تمام محلے منتخب کریں"
+  },
+  "اختر المنطقة ثم المدينة والأحياء.": {
+    "en": "Choose the region, then the city and districts.",
+    "ur": "علاقہ، پھر شہر اور محلے منتخب کریں۔"
   }
 }
