@@ -1,7 +1,7 @@
 export const SITE_URL = "https://safqa.website";
 
 /** Public, indexable pages. Everything else (accounts, dashboards, requests, admin) is noindex. */
-export const PUBLIC_PATHS = ["/", "/welcome", "/about", "/legal", "/help/faq", "/partner", "/contract"] as const;
+export const PUBLIC_PATHS = ["/", "/welcome", "/about", "/legal", "/help/faq", "/partner", "/contract", "/contact", "/app"] as const;
 
 export const seo = (title: string, description: string, path?: (typeof PUBLIC_PATHS)[number]) => {
   const full = `${title} | صفقة SAFQA`;

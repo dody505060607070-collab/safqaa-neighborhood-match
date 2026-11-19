@@ -118,3 +118,10 @@
 - [x] Glass + rounded surfaces, headers and footers across the phone app
 - [x] Home: no generic «مرحبًا بك»; only «مرحبًا، [الاسم]» for a signed-in person
 - [x] Feed-style content entrances, sliding screen changes, button motion; faster taps via link preloading
+
+## Log 2026-11-19 02:03
+- [x] Office signup: drop office logo and office photo uploads
+- [x] Real public support page (support URL for the stores) with a contact form that reaches the admin dashboard
+- [x] One app download link (safqa.website/app) that opens Google Play / App Store per device, «قريبًا» until the store pages exist
+- [x] Store listing kit: icon, Play feature graphic, phone screenshots for both stores, Arabic/English descriptions
+- [ ] Publish on Google Play / App Store, then fill the two store links (blocked: owner's Google Play + Apple developer accounts, store contact email, a test phone for store reviewers)

@@ -30,3 +30,20 @@ export async function staffContactUser(user: string, subject: string, body: stri
   const { error } = await supabase.rpc('staff_contact_user', { _user: user, _subject: subject, _body: body });
   if (error) throw new Error('تعذّر إرسال الرسالة');
 }
+
+/** Public support page messages (anyone can send; only staff can read). */
+export type ContactMessage = { id: string; name: string; phone: string; email: string | null; message: string; handled: boolean; handled_at: string | null; created_at: string };
+export async function sendContactMessage(m: { name: string; phone: string; email: string | null; message: string }) {
+  const { data: s } = await supabase.auth.getSession();
+  const { error } = await supabase.from("contact_messages").insert({ ...m, user_id: s.session?.user.id ?? null });
+  if (error) throw new Error(error.message.includes("too_many_messages") ? "أرسلت رسائل كثيرة، حاول بعد ساعة" : "تعذّر الإرسال، حاول مجددًا");
+}
+export async function listContactMessages(): Promise<ContactMessage[]> {
+  const { data, error } = await supabase.from("contact_messages").select("id,name,phone,email,message,handled,handled_at,created_at").order("created_at", { ascending: false }).limit(200);
+  if (error) throw new Error("تعذّر تحميل الرسائل");
+  return data ?? [];
+}
+export async function setContactHandled(id: string, handled: boolean) {
+  const { error } = await supabase.from("contact_messages").update({ handled }).eq("id", id);
+  if (error) throw new Error("تعذّر التحديث");
+}

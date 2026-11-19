@@ -17,3 +17,4 @@
 - Service cities: `service-area.ts` (tested); requests/office coverage store the service-city name, so matching stays an exact city compare. Multi-pin maps use Leaflet + OSM with cached, town-bounded Nominatim lookups (`pins-map.tsx`), since the key-free Google embed shows one place.
 - Admin suspend/delete accounts: staff-checked `admin-users.functions.ts` + staff-only RPCs; staff accounts can never be targeted.
 - Account names come only from that account's saved state or the name typed on its own sign-in; signed-in accounts without a name get the shared NamePrompt, so names never carry between accounts on one device.
+- Store-facing links live in `src/lib/app-links.ts` (tested): `/app` redirects to the device's store only when its link is set (null = «قريبًا»), and `/contact` is the public support URL whose messages go to staff-only `contact_messages` (anon insert, rate-limited by trigger).

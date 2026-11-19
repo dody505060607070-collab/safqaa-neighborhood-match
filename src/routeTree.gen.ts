@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContractRouteImport } from './routes/contract'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -91,9 +93,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChooseRoleRoute = ChooseRoleRouteImport.update({
   id: '/choose-role',
   path: '/choose-role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContractRoute = ContractRouteImport.update({
@@ -440,7 +452,9 @@ const OfficeRequestsIdOfferRoute = OfficeRequestsIdOfferRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/contact': typeof ContactRoute
   '/contract': typeof ContractRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -513,7 +527,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/contact': typeof ContactRoute
   '/contract': typeof ContractRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -587,7 +603,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/choose-role': typeof ChooseRoleRoute
+  '/contact': typeof ContactRoute
   '/contract': typeof ContractRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -662,7 +680,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/app'
     | '/choose-role'
+    | '/contact'
     | '/contract'
     | '/home'
     | '/legal'
@@ -735,7 +755,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/app'
     | '/choose-role'
+    | '/contact'
     | '/contract'
     | '/home'
     | '/legal'
@@ -808,7 +830,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/app'
     | '/choose-role'
+    | '/contact'
     | '/contract'
     | '/home'
     | '/legal'
@@ -882,7 +906,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AppRoute: typeof AppRoute
   ChooseRoleRoute: typeof ChooseRoleRoute
+  ContactRoute: typeof ContactRoute
   ContractRoute: typeof ContractRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
@@ -969,11 +995,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/choose-role': {
       id: '/choose-role'
       path: '/choose-role'
       fullPath: '/choose-role'
       preLoaderRoute: typeof ChooseRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contract': {
@@ -1458,7 +1498,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AppRoute: AppRoute,
   ChooseRoleRoute: ChooseRoleRoute,
+  ContactRoute: ContactRoute,
   ContractRoute: ContractRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,

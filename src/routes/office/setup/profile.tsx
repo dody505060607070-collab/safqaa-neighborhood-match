@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, FileUp, ImageUp } from "lucide-react";
+import { CheckCircle2, FileUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { RequireAuth } from "@/components/safqa/guards";
 import { Body, Btn, Card, Field, Footer, MobileFrame, TopBar } from "@/components/safqa/ui";
@@ -9,10 +9,10 @@ import { SERVICE_CITIES, isServiceCity } from "@/lib/service-area";
 import { seo } from "@/lib/seo";
 import { saveOfficeProfile, setState, uploadPrivateAttachment, useApp } from "@/lib/store";
 
-export const Route = createFileRoute("/office/setup/profile")({ head: () => seo("التعاقد مع صفقة", "بيانات المكتب والسجل التجاري أو رخصة فال والشعار لإرسال طلب التعاقد."), component: () => <RequireAuth role="office"><Profile /></RequireAuth> });
+export const Route = createFileRoute("/office/setup/profile")({ head: () => seo("التعاقد مع صفقة", "بيانات المكتب والسجل التجاري أو رخصة فال لإرسال طلب التعاقد."), component: () => <RequireAuth role="office"><Profile /></RequireAuth> });
 
 /** Private upload (only Safqa staff can open it). */
-function Upload({ k, label, hint, image }: { k: "fal" | "cr" | "logo" | "photo"; label: string; hint: string; image?: boolean }) {
+function Upload({ k, label, hint }: { k: "fal" | "cr"; label: string; hint: string }) {
   const { office, cloudUser } = useApp();
   const t = useT();
   const ref = useRef<HTMLInputElement>(null);
@@ -26,13 +26,13 @@ function Upload({ k, label, hint, image }: { k: "fal" | "cr" | "logo" | "photo";
     catch (e) { setErr(e instanceof Error ? e.message : "تعذّر رفع الملف"); }
     finally { setBusy(false); }
   };
-  const Icon = done ? CheckCircle2 : image ? ImageUp : FileUp;
+  const Icon = done ? CheckCircle2 : FileUp;
   return (
     <Card className="flex items-center gap-3">
       <span className="grid size-12 shrink-0 place-items-center rounded-full border border-gold/40"><Icon className={`size-5 ${done ? "text-success" : "text-gold"}`} /></span>
       <div className="min-w-0 flex-1"><p className="font-semibold">{t(label)}</p><p className="text-xs text-muted-foreground">{t(done ? "تم الرفع" : hint)}</p>{err && <p role="alert" className="mt-1 text-xs text-destructive">{t(err)}</p>}</div>
       <Btn variant="outline" className="h-11 w-auto px-5" loading={busy} onClick={() => ref.current?.click()}>{done ? "استبدال" : "رفع"}</Btn>
-      <input ref={ref} type="file" accept={image ? "image/*" : "application/pdf,image/*"} className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = ""; }} />
+      <input ref={ref} type="file" accept="application/pdf,image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = ""; }} />
     </Card>
   );
 }
@@ -66,8 +66,6 @@ function Profile() {
     if (!city) err["city"] = "اختر المدينة: الرياض أو القصيم";
     // A real, current licence document is required; numbers alone are not accepted.
     if (app.cloudUser && !has(kind)) err["docs"] = `ارفع ${LICENSE[kind].doc}`;
-    else if (app.cloudUser && !has("logo")) err["docs"] = "ارفع شعار المكتب";
-    else if (app.cloudUser && !has("photo")) err["docs"] = "ارفع صورة المكتب";
     setE(err); if (Object.keys(err).length) return;
     // The main city is always part of the service area; Safqa can widen it after review.
     const coverage = office.coverage.some((c) => c.city === city) ? office.coverage : [{ city, districts: "all" as const }, ...office.coverage.filter((c) => c.city !== office.city)];
@@ -96,8 +94,6 @@ function Profile() {
         <Field label={LICENSE[kind].name} inputMode="numeric" maxLength={10} dir="ltr" {...b("license")} hint={LICENSE[kind].hint} />
         <Upload k={kind} label={LICENSE[kind].doc} hint="الوثيقة الفعلية السارية (PDF أو صورة)، حتى 10 ميجابايت" />
         <Field label="رقم واتساب لاستقبال الطلبات" inputMode="tel" dir="ltr" {...b("phone")} hint="تجيك عليه الطلبات الجديدة في منطقتك" />
-        <Upload k="logo" label="شعار المكتب" hint="صورة واضحة للشعار، حتى 10 ميجابايت" image />
-        <Upload k="photo" label="صورة المكتب" hint="صورة للمكتب من الداخل أو الواجهة، حتى 10 ميجابايت" image />
         {e["docs"] && <p role="alert" className="text-sm text-destructive">{t(e["docs"])}</p>}
         <p className="text-xs text-muted-foreground">{t("تطّلع إدارة صفقة وحدها على هذه الملفات.")}</p>
 

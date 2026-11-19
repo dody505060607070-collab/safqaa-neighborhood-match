@@ -253,6 +253,13 @@
       "when": 1794846261153,
       "tag": "0035_office_whatsapp_details_and_account_switching",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1795046715687,
+      "tag": "0036_public_contact_messages",
+      "breakpoints": true
     }
   ]
 }

@@ -2182,5 +2182,129 @@
   "اختر المدينة ثم المنطقة والحي.": {
     "en": "Choose the city, then the area and neighbourhood.",
     "ur": "شہر، پھر علاقہ اور محلہ منتخب کریں۔"
+  },
+  "الدعم والتواصل": {
+    "en": "Support & contact",
+    "ur": "سپورٹ اور رابطہ"
+  },
+  "كيف نقدر نساعدك؟": {
+    "en": "How can we help?",
+    "ur": "ہم آپ کی کیسے مدد کر سکتے ہیں؟"
+  },
+  "اكتب لنا، وفريق صفقة يرد عليك على رقمك في أقرب وقت.": {
+    "en": "Write to us and the Safqa team will reply on your number as soon as possible.",
+    "ur": "ہمیں لکھیں، صفقہ ٹیم جلد آپ کے نمبر پر جواب دے گی۔"
+  },
+  "وصلتنا رسالتك": {
+    "en": "We got your message",
+    "ur": "آپ کا پیغام موصول ہو گیا"
+  },
+  "فريق صفقة بيتواصل معك على رقمك قريبًا.": {
+    "en": "The Safqa team will contact you on your number soon.",
+    "ur": "صفقہ ٹیم جلد آپ کے نمبر پر رابطہ کرے گی۔"
+  },
+  "العودة إلى صفقة": {
+    "en": "Back to Safqa",
+    "ur": "صفقہ پر واپس"
+  },
+  "رقم جوالك": {
+    "en": "Your mobile number",
+    "ur": "آپ کا موبائل نمبر"
+  },
+  "رسالتك": {
+    "en": "Your message",
+    "ur": "آپ کا پیغام"
+  },
+  "اكتب رسالتك": {
+    "en": "Write your message",
+    "ur": "اپنا پیغام لکھیں"
+  },
+  "أرسل الرسالة": {
+    "en": "Send message",
+    "ur": "پیغام بھیجیں"
+  },
+  "تذاكري (بعد تسجيل الدخول)": {
+    "en": "My tickets (after signing in)",
+    "ur": "میرے ٹکٹ (سائن ان کے بعد)"
+  },
+  "الشروط وسياسة الخصوصية": {
+    "en": "Terms & privacy policy",
+    "ur": "شرائط اور رازداری کی پالیسی"
+  },
+  "حمّل تطبيق صفقة": {
+    "en": "Download the Safqa app",
+    "ur": "صفقہ ایپ ڈاؤن لوڈ کریں"
+  },
+  "صفقة — الرياض، المملكة العربية السعودية": {
+    "en": "Safqa — Riyadh, Saudi Arabia",
+    "ur": "صفقہ — ریاض، سعودی عرب"
+  },
+  "أرسلت رسائل كثيرة، حاول بعد ساعة": {
+    "en": "Too many messages, try again in an hour",
+    "ur": "بہت زیادہ پیغامات، ایک گھنٹے بعد کوشش کریں"
+  },
+  "تعذّر الإرسال، حاول مجددًا": {
+    "en": "Couldn't send, please try again",
+    "ur": "بھیجا نہیں جا سکا، دوبارہ کوشش کریں"
+  },
+  "تطبيق صفقة": {
+    "en": "Safqa app",
+    "ur": "صفقہ ایپ"
+  },
+  "صفقة في جوالك": {
+    "en": "Safqa on your phone",
+    "ur": "صفقہ آپ کے فون میں"
+  },
+  "اطلب عقارك، وتجيك المكاتب المعتمدة في مدينتك على واتساب وداخل التطبيق.": {
+    "en": "Request your property and approved offices in your city reach you on WhatsApp and in the app.",
+    "ur": "اپنی جائیداد کی درخواست دیں، آپ کے شہر کے منظور شدہ دفاتر واٹس ایپ اور ایپ میں رابطہ کریں گے۔"
+  },
+  "حمّله من": {
+    "en": "Get it on",
+    "ur": "یہاں سے حاصل کریں"
+  },
+  "قريبًا على": {
+    "en": "Coming soon on",
+    "ur": "جلد دستیاب"
+  },
+  "قريبًا": {
+    "en": "Coming soon",
+    "ur": "جلد"
+  },
+  "التطبيق قيد النشر في المتاجر. تقدر تستخدم صفقة الآن من المتصفح بنفس المزايا.": {
+    "en": "The app is being published to the stores. You can use Safqa in your browser now with the same features.",
+    "ur": "ایپ اسٹورز پر شائع ہو رہی ہے۔ ابھی براؤزر میں وہی سہولیات استعمال کریں۔"
+  },
+  "افتح صفقة الآن": {
+    "en": "Open Safqa now",
+    "ur": "ابھی صفقہ کھولیں"
+  },
+  "رسائل صفحة الدعم": {
+    "en": "Support page messages",
+    "ur": "سپورٹ صفحے کے پیغامات"
+  },
+  "جديدة": {
+    "en": "New",
+    "ur": "نئے"
+  },
+  "من صفحة الدعم العامة safqa.website/contact (رابط الدعم في المتاجر).": {
+    "en": "From the public support page safqa.website/contact (the stores' support link).",
+    "ur": "عوامی سپورٹ صفحہ safqa.website/contact سے (اسٹورز کا سپورٹ لنک)۔"
+  },
+  "لا توجد رسائل جديدة.": {
+    "en": "No new messages.",
+    "ur": "کوئی نیا پیغام نہیں۔"
+  },
+  "تمت المتابعة": {
+    "en": "Handled",
+    "ur": "نمٹا دیا گیا"
+  },
+  "إرجاعها جديدة": {
+    "en": "Mark as new",
+    "ur": "نیا نشان زد کریں"
+  },
+  "رسالة جديدة من صفحة الدعم": {
+    "en": "New message from the support page",
+    "ur": "سپورٹ صفحے سے نیا پیغام"
   }
 }

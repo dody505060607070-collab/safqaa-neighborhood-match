@@ -125,6 +125,42 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string | null
+          handled: boolean
+          handled_at: string | null
+          id: string
+          message: string
+          name: string
+          phone: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          handled?: boolean
+          handled_at?: string | null
+          id?: string
+          message: string
+          name: string
+          phone: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          handled?: boolean
+          handled_at?: string | null
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       contract_requests: {
         Row: {
           attachment_paths: string[]
