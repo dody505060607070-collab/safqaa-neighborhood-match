@@ -7,7 +7,7 @@ import { setState, useApp } from "@/lib/store";
 import { accountDestination } from "@/lib/auth-access";
 import { sendPhoneCode } from "@/lib/phone-auth.functions";
 
-export const Route = createFileRoute("/auth/phone")({ head: () => seo("دخولك بخطوة", "أدخل رقم جوالك للدخول."), component: Phone });
+export const Route = createFileRoute("/auth/phone")({ head: () => seo("انضم إلى تطبيق صفقة", "أدخل رقم جوالك للدخول."), component: Phone });
 export const validSaudiMobile = (v: string) => /^5\d{8}$/.test(v);
 function Phone() {
   const app = useApp();
@@ -37,7 +37,7 @@ function Phone() {
   return (
     <MobileFrame>
       <TopBar />
-      <PageHead language={false} title="دخولك بخطوة" sub="سنرسل لك رمز دخول على واتساب" />
+      <PageHead language={false} title="انضم إلى تطبيق صفقة" sub="سنرسل لك رمز دخول على واتساب" />
       <Body>
         <Field label="الاسم" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         <div className="flex h-14 items-center gap-3 rounded-[22px] border bg-card px-4 focus-within:border-gold" dir="ltr">
