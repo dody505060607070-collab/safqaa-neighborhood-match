@@ -18,3 +18,4 @@
 - Admin suspend/delete accounts: staff-checked `admin-users.functions.ts` + staff-only RPCs; staff accounts can never be targeted.
 - Account names come only from that account's saved state or the name typed on its own sign-in; signed-in accounts without a name get the shared NamePrompt, so names never carry between accounts on one device.
 - Store-facing links live in `src/lib/app-links.ts` (tested): `/app` redirects to the device's store only when its link is set (null = «قريبًا»), and `/contact` is the public support URL whose messages go to staff-only `contact_messages` (anon insert, rate-limited by trigger).
+- CSV exports build cells through `csv.ts` (tested), which prefixes formula-leading text with an apostrophe so user-typed names cannot run as spreadsheet formulas.

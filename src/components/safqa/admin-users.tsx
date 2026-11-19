@@ -10,6 +10,7 @@ import { SERVICE_CITIES } from "@/lib/service-area";
 import { AdminShell, Card, Initials, Pill } from "@/components/safqa/admin";
 import { Btn } from "@/components/safqa/ui";
 import { dateAr } from "@/lib/format";
+import { toCsv } from "@/lib/csv";
 import { loadAdminUsers, makeClientFromUser, makeOfficeFromUser, useApp } from "@/lib/store";
 import type { AdminUser, AdminUserKind } from "@/lib/admin-data";
 
@@ -65,9 +66,8 @@ export function UsersDirectory({ kind, title, subtitle }: { kind: AdminUserKind 
   const exportCsv = async () => {
     try {
       const all = await loadAdminUsers(q, 0, kind, 1000);
-      const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const rows = [["الاسم", "النوع", "رقم الجوال", "اسم المكتب", "واتساب المكتب", "مدينة المكتب", "عدد الطلبات", "تاريخ التسجيل"], ...all.rows.map((u) => [u.name, kindLabel(u), u.phone ? `+${u.phone}` : u.email ?? "", u.office_name ?? "", u.office_phone ?? "", u.office_city ?? "", u.requests, u.created_at.slice(0, 10)])];
-      const blob = new Blob(["\ufeff" + rows.map((r) => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+      const blob = new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `safqa-${kind || "accounts"}-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
     } catch { toast.error("تعذّر تصدير الأرقام"); }
   };
