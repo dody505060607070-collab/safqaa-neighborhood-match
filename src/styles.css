@@ -389,8 +389,8 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
 
 /* Night photo behind app screens: fixed to the app column, softened so text stays clear. */
 .safqa-backdrop { position: fixed; inset: 0; z-index: -1; margin-inline: auto; width: 100%; max-width: inherit; pointer-events: none; overflow: hidden; }
-.safqa-backdrop img { width: 100%; height: 100%; object-fit: cover; opacity: .9; animation: safqa-backdrop-in 900ms ease both; }
-.safqa-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 58%, transparent), color-mix(in oklab, var(--background) 84%, transparent) 42%, color-mix(in oklab, var(--background) 93%, transparent)); }
+.safqa-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: .95; animation: safqa-backdrop-in 900ms ease both; }
+.safqa-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 45%, transparent), color-mix(in oklab, var(--background) 62%, transparent) 50%, color-mix(in oklab, var(--background) 55%, transparent)); }
 :root:not(.dark) .safqa-backdrop img { opacity: .5; }
 @keyframes safqa-backdrop-in { from { opacity: 0; } }
 

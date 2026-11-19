@@ -6,11 +6,7 @@ import { cn } from "@/lib/utils";
 import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
 import logoHd from "@/assets/safqa-logo-hd.webp";
-import backdropVilla from "@/assets/backdrop-villa.webp";
-import backdropTower from "@/assets/backdrop-tower.webp";
-import backdropInterior from "@/assets/backdrop-interior.webp";
-import backdropResthouse from "@/assets/backdrop-resthouse.webp";
-import backdropFarm from "@/assets/backdrop-farm.webp";
+import appBackdrop from "@/assets/safqa-night-villa.webp.asset.json";
 import { useState, useRef } from "react";
 import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
@@ -28,17 +24,13 @@ export function Logo({ size = "md", animate, boxed, variant = "full", className 
   </span>;
 }
 
-/** Five premium night photos sit behind the app screens; each section keeps its own. */
-const BACKDROPS = [backdropVilla, backdropTower, backdropInterior, backdropResthouse, backdropFarm];
-const BACKDROP_BY_SECTION: Record<string, number> = { welcome: 0, "choose-role": 0, auth: 0, account: 0, about: 0, home: 2, requests: 3, offers: 1, offices: 1, office: 1, messages: 2, notifications: 4, support: 4, help: 4, legal: 4, partner: 2, contract: 2 };
-export function backdropFor(pathname: string) {
-  const section = pathname.split("/")[1] ?? "";
-  const i = BACKDROP_BY_SECTION[section] ?? [...section].reduce((n, c) => n + c.charCodeAt(0), 0) % BACKDROPS.length;
-  return BACKDROPS[i]!;
+/** One night photo (supplied by the owner) sits behind every app screen. */
+export function backdropFor(_pathname?: string) {
+  return appBackdrop.url;
 }
 function Backdrop({ pathname }: { pathname: string }) {
   return <div aria-hidden className="safqa-backdrop">
-    <img src={backdropFor(pathname)} alt="" width={720} height={1271} decoding="async" fetchPriority="low" />
+    <img src={backdropFor(pathname)} alt="" width={900} height={1600} decoding="async" fetchPriority="high" />
   </div>;
 }
 
