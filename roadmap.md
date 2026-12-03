@@ -1,9 +1,9 @@
 # Current request — 2026-12-03 03:31
 - [x] Review the duplicate 03:35 log; it contains the same checklist with no additional requirements.
-- [ ] Confirm every app map uses free OpenStreetMap and verify live map loading.
-- [ ] Verify WhatsApp credentials/connection, make QR linking reliable, and test the QR flow with an admin session.
-- [ ] Exercise the app end-to-end across public, client, office, and admin journeys without inventing live records.
-- [ ] Restore supplied/Remix data; no data files were attached to this request, so identify any accessible source and report any remaining blocker.
+- [x] Confirm every app map uses free OpenStreetMap; live request/coverage maps loaded tiles and search successfully with zero Google Maps requests.
+- [x] Verify WhatsApp credentials and real admin QR generation; QR now refreshes automatically. Phone linking and real message delivery await the owner scanning a QR code.
+- [x] Audit 49 signed-out routes, 41 isolated client/office screens and 20 admin routes; complete a real request and public-support flow, then delete every temporary record. All 122 tests pass and the build is clean.
+- [ ] Restore remaining data: the three previously confirmed staff phones are restored. No data exports were uploaded and the source project's database is not accessible here; remaining records await the owner's CSV/database and Storage exports.
 
 # Transfer package — 2026-12-03
 - [x] Package current source and public media without secrets, repository metadata or generated output.
