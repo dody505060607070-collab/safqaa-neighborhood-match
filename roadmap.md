@@ -1,3 +1,9 @@
+# Current request — 2026-12-03 03:31
+- [ ] Confirm every app map uses free OpenStreetMap and verify live map loading.
+- [ ] Verify WhatsApp credentials/connection, make QR linking reliable, and test the QR flow with an admin session.
+- [ ] Exercise the app end-to-end across public, client, office, and admin journeys without inventing live records.
+- [ ] Restore supplied/Remix data; no data files were attached to this request, so identify any accessible source and report any remaining blocker.
+
 # Transfer package — 2026-12-03
 - [x] Package current source and public media without secrets, repository metadata or generated output.
 - [x] Provide Arabic transfer checklist and a ready-to-send Hostinger agent brief.
