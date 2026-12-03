@@ -1,3 +1,9 @@
+# Transfer package — 2026-12-03
+- [x] Package current source and public media without secrets, repository metadata or generated output.
+- [x] Provide Arabic transfer checklist and a ready-to-send Hostinger agent brief.
+- [x] Validate package contents and checksums.
+- [ ] Complete destination migration: blocked on owner database export, Storage downloads, destination access and replacement service credentials.
+
 # Roadmap
 ## Log 2026-11-16 17:29
 - [x] Office signup: real commercial registration or FAL license number + document required (no trial license)
