@@ -22,7 +22,13 @@ function WhatsApp() {
   const refresh = () => status().then((s) => { setSt(s); if (s.connected) setQr(null); }).catch((e) => setMsg(e?.message ?? "تعذّر التحقق"));
 
   useEffect(() => { refresh(); }, []);
-  useEffect(() => { if (!qr) return; const t = setInterval(refresh, 4000); return () => clearInterval(t); }, [qr]);
+  useEffect(() => {
+    if (!qr) return;
+    const statusTimer = setInterval(refresh, 4000);
+    // Pairing codes expire quickly; replace the visible code before it becomes stale.
+    const qrTimer = setInterval(() => { void getQr().then((r) => { if (r.qr) setQr(r.qr); }).catch(() => undefined); }, 20000);
+    return () => { clearInterval(statusTimer); clearInterval(qrTimer); };
+  }, [qr]);
 
   const run = async (fn: () => Promise<void>) => { setBusy(true); setMsg(null); try { await fn(); } catch (e: any) { setMsg(e?.message ?? "حدث خطأ"); } finally { setBusy(false); } };
   const onQr = () => run(async () => { const r = await getQr(); setQr(r.qr); setMsg(r.error ?? "افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز، وامسح الرمز."); });

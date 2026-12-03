@@ -54,7 +54,7 @@ export function PinsMap({ city, town: focusTown, pins, className }: { city?: str
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", maxZoom: 18, className: "safqa-map-tiles" }).addTo(m);
       map.current = m; layer.current = L.layerGroup().addTo(m); setReady(true);
     });
-    return () => { alive = false; map.current?.remove(); map.current = null; };
+    return () => { alive = false; map.current?.remove(); map.current = null; layer.current = null; };
   }, []);
 
   const key = `${city}|${focusTown}|${pins.map((p) => p.label).join("|")}`;
@@ -63,6 +63,8 @@ export function PinsMap({ city, town: focusTown, pins, className }: { city?: str
     let alive = true;
     const m = map.current, group = layer.current;
     void import("leaflet").then(async (L) => {
+      // The route can change while Leaflet loads; never move a map already unmounted.
+      if (!alive) return;
       const center = isServiceCity(city) ? SERVICE_CENTER[city] : null;
       group.clearLayers(); setMissing([]);
       if (!pins.length) {

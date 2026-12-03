@@ -7,7 +7,7 @@ import { useScrollReveal, Words } from "./motion";
 import { initials } from "@/lib/format";
 import logoHd from "@/assets/safqa-logo-hd.webp";
 import appBackdrop from "@/assets/safqa-night-villa.webp.asset.json";
-import { useState, useRef } from "react";
+import { useState, useRef, useId } from "react";
 import { setUiPrefs, useT, useTn, useUiPrefs, translate } from "@/lib/prefs";
 import { useNotifications } from "@/lib/notifications";
 import { markHydrated } from "@/lib/dom-translate";
@@ -155,7 +155,8 @@ export function Choice({ active, onClick, title, desc, icon: Icon, art }: { acti
   );
 }
 export function Field({ label, error, hint, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | undefined; hint?: string }) {
-  const id = p.id ?? p.name ?? label;
+  const generatedId = useId();
+  const id = p.id ?? p.name ?? generatedId;
   const t = useT();
   const [touched, setTouched] = useState(false);
   const v = String(p.value ?? "").trim();
