@@ -1,8 +1,9 @@
 # Current request — 2026-12-03 02:15 UTC
 - [x] Confirm new WhatsApp instance `safqa_new`: authenticated connection check returned HTTP 200 and state `open`.
-- [ ] Verify application flows and current automated tests; review release and migration files.
-- [ ] Verify real login-code receipt: waiting for the owner to choose a test phone and confirm receipt.
-- [ ] Prepare an updated, inspected source/release handoff without secrets.
+- [x] Verify application flows: 122 tests passed; real temporary request/support save and UI readback succeeded, 49 signed-out and 20 admin routes had no page errors; temporary records/roles removed and read back absent.
+- [x] Verify real login-code receipt: sent once through the app; owner confirmed the WhatsApp code arrived. Full phone-code verification/sign-in still needs the owner to enter their code in the app.
+- [x] Restore missing managed dispatch schedule: `safqa-notifications-dispatch` active every minute; authenticated endpoint returned 200, unauthenticated caller rejected; native push receipt untested (no devices).
+- [x] Prepare updated source/release handoff and dated readiness report without secrets; historical SQL retained separately as reference, not a current database export.
 - [ ] Complete VPS migration and native-store upload: requires destination access, database/Storage exports, developer accounts and native signing/push configuration.
 
 # Previous pairing request
