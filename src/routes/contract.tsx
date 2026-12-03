@@ -4,10 +4,12 @@ import { Body, Btn, Field, Footer, LinkBtn, MobileFrame, PageHead, TopBar } from
 import { supabase } from "@/integrations/supabase/client";
 import { seo } from "@/lib/seo";
 import { useApp } from "@/lib/store";
+import { useHidePaidSubscriptions } from "@/lib/native";
 
 export const Route = createFileRoute("/contract")({ head: () => seo("التعاقد مع صفقة", "للمكاتب العقارية: اطلب التعاقد وتفعيل الاشتراك.", "/contract"), component: Contract });
 function Contract() {
   const app = useApp();
+  const hidePaid = useHidePaidSubscriptions();
   const [f, setF] = useState({ company: app.office.name, contact_name: "", phone: app.office.phone || app.phone || "", email: app.email, city: app.office.city, notes: "" });
   const [err, setErr] = useState<Record<string, string>>({}); const [loading, setLoading] = useState(false); const [done, setDone] = useState(false);
   const b = (k: keyof typeof f) => ({ value: f[k] ?? "", error: err[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value }) });
@@ -26,6 +28,7 @@ function Contract() {
     if (error) return setErr({ notes: "تعذّر الإرسال. حاول مجددًا." });
     setDone(true);
   };
+  if (hidePaid) return <MobileFrame><TopBar /><PageHead language={false} title="التعاقد مع صفقة" /><Body><p className="rounded-[22px] border bg-card p-5 text-center text-sm">لإدارة اشتراكك تواصل مع فريق صفقة</p></Body></MobileFrame>;
   if (done) return <MobileFrame><TopBar /><PageHead language={false} title="وصلنا طلبك" sub="سيتواصل معك فريق صفقة قريبًا لإتمام التعاقد وتفعيل الاشتراك." /><Body><LinkBtn to="/office/home">العودة</LinkBtn></Body></MobileFrame>;
   return (
     <MobileFrame>

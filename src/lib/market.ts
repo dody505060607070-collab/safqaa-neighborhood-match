@@ -51,6 +51,37 @@ export async function saveOfficeProfile(office: AppState['office']) {
   return data;
 }
 
+export async function createConversationReport(input: { requestId: string; officeId: string; reportedUserId: string; messageId?: string; reason: string }) {
+  const me = getState().cloudUser;
+  if (!me) throw new Error('سجّل الدخول لإرسال البلاغ');
+  const reason = input.reason.trim();
+  if (!reason) throw new Error('اكتب سبب البلاغ');
+  if (input.reportedUserId === me) throw new Error('لا يمكنك الإبلاغ عن نفسك');
+  const { data, error } = await supabase.from('conversation_reports').insert({
+    request_id: input.requestId, office_id: input.officeId, reported_user_id: input.reportedUserId,
+    message_id: input.messageId ?? null, reporter_id: me, reason,
+  }).select('id').single();
+  if (error || !data) throw new Error('تعذّر إرسال البلاغ؛ تأكد من أنك طرف في المحادثة');
+  return data;
+}
+
+export async function blockMarketUser(blockedId: string) {
+  const me = getState().cloudUser;
+  if (!me) throw new Error('سجّل الدخول لاستخدام الحظر');
+  if (!blockedId || blockedId === me) throw new Error('لا يمكنك حظر هذا الحساب');
+  const { error } = await supabase.from('user_blocks').upsert({ blocker_id: me, blocked_id: blockedId }, { onConflict: 'blocker_id,blocked_id', ignoreDuplicates: true });
+  if (error) throw new Error('تعذّر حفظ الحظر');
+  setState((s) => ({ blockedUsers: [...new Set([...s.blockedUsers, blockedId])] }));
+}
+
+export async function unblockMarketUser(blockedId: string) {
+  const me = getState().cloudUser;
+  if (!me) throw new Error('سجّل الدخول لإدارة الحظر');
+  const { error } = await supabase.from('user_blocks').delete().eq('blocker_id', me).eq('blocked_id', blockedId);
+  if (error) throw new Error('تعذّر فك الحظر');
+  setState((s) => ({ blockedUsers: s.blockedUsers.filter((id) => id !== blockedId) }));
+}
+
 async function readAll<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>) {
   const rows: T[] = [];
   for (let from = 0; ; from += 200) {
@@ -64,13 +95,16 @@ async function readAll<T>(read: (from: number, to: number) => PromiseLike<{ data
 async function pull() {
   if (!uid) return;
   const me = uid;
-  const [rq, of, ms, op] = await Promise.all([
+  const [rq, of, ms, op, blocks] = await Promise.all([
     readAll((from, to) => supabase.from("market_requests").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
     readAll((from, to) => supabase.from("market_offers").select("*").order("created_at", { ascending: true }).order("id").range(from, to)),
     readAll((from, to) => supabase.from("market_messages").select("*").order("created_at", { ascending: true }).order("id").range(from, to)),
     supabase.from("office_profiles").select("*").eq("user_id", me).maybeSingle(),
+    supabase.from("user_blocks").select("blocker_id,blocked_id").or(`blocker_id.eq.${me},blocked_id.eq.${me}`),
   ]);
   if (rq.error || of.error || ms.error) { console.warn("market pull", rq.error ?? of.error ?? ms.error); return; }
+  if (blocks.error) console.warn("block list", blocks.error.message);
+  const blockRows = blocks.data ?? [];
   const officeIds = [...new Set([...(of.data ?? []).map((o) => o.office_id), ...(ms.data ?? []).map((m) => m.office_id)].filter((x) => x !== me))];
   if (officeIds.length) {
     const { data: names } = await supabase.rpc("office_names", { _ids: officeIds });
@@ -123,7 +157,12 @@ async function pull() {
       ? { ...s.office, name: op.data.name, city: op.data.city, phone: op.data.phone, cr: op.data.cr, fal: op.data.fal, coverage: op.data.coverage as unknown as AppState["office"]["coverage"], types: op.data.types, purposes: op.data.purposes, docs: op.data.docs as Record<string, string>, status: op.data.status as AppState["office"]["status"], trialEndsAt: subEnd ?? (op.data.approved_at ? trialEnd(op.data.approved_at) : null), entitlement: (ent === "active" ? "active" : ent === "trial_active" ? "trial_active" : "expired") as AppState["office"]["entitlement"] }
       : s.office;
     const revoked = op.data && !officeHistoryAccess(op.data.status as Parameters<typeof officeHistoryAccess>[0]);
-    return changedOnly({ requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office, ...(op.data && s.role === 'client' ? { role: 'office' as const } : {}) }, s);
+    return changedOnly({
+      requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office,
+      blockedUsers: blockRows.filter((b) => b.blocker_id === me).map((b) => b.blocked_id),
+      blockedByUsers: blockRows.filter((b) => b.blocked_id === me).map((b) => b.blocker_id),
+      ...(op.data && s.role === 'client' ? { role: 'office' as const } : {}),
+    }, s);
   });
 }
 
@@ -187,6 +226,7 @@ export function startMarket(id: string) {
     .on("postgres_changes", { event: "*", schema: "public", table: "market_requests" }, schedulePull)
     .on("postgres_changes", { event: "*", schema: "public", table: "market_offers" }, schedulePull)
     .on("postgres_changes", { event: "*", schema: "public", table: "market_messages" }, schedulePull)
+    .on("postgres_changes", { event: "*", schema: "public", table: "user_blocks" }, schedulePull)
     .on("postgres_changes", { event: "*", schema: "public", table: "office_profiles", filter: `user_id=eq.${id}` }, schedulePull)
     .subscribe();
 }

@@ -1,3 +1,5 @@
+import { toE164 } from "./phone";
+
 /** Pure rules for WhatsApp login codes (shared by server functions and tests). */
 export const OTP_TTL_MS = 10 * 60 * 1000; // a code is valid for 10 minutes
 export const OTP_RESEND_MS = 60 * 1000; // at least 60s between sends
@@ -26,3 +28,9 @@ export function checkCodeState(row: OtpRow | null, now: number): "missing" | "ex
 
 /** Synthetic login email for phone-only accounts (never shown to users). */
 export const phoneLoginEmail = (digits: string) => `p${digits}@phone.safqa.app`;
+
+/** Reviewer bypass is enabled only by complete, valid server-side configuration. */
+export function isReviewLogin(digits: string, reviewPhone: string | undefined, reviewCode: string | undefined) {
+  const normalized = reviewPhone ? toE164(reviewPhone) : null;
+  return Boolean(normalized && /^\d{6}$/.test(reviewCode ?? "") && normalized.slice(1) === digits);
+}

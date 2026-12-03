@@ -223,6 +223,71 @@ export type Database = {
           },
         ]
       }
+      conversation_reports: {
+        Row: {
+          created_at: string
+          decision_reason: string
+          id: string
+          message_id: string | null
+          office_id: string
+          reason: string
+          reported_user_id: string
+          reporter_id: string
+          request_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision_reason?: string
+          id?: string
+          message_id?: string | null
+          office_id: string
+          reason: string
+          reported_user_id: string
+          reporter_id?: string
+          request_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          decision_reason?: string
+          id?: string
+          message_id?: string | null
+          office_id?: string
+          reason?: string
+          reported_user_id?: string
+          reporter_id?: string
+          request_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "market_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversation_reports_office_id_fkey"
+            columns: ["office_id"]
+            isOneToOne: false
+            referencedRelation: "office_profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "conversation_reports_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "market_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       market_messages: {
         Row: {
           attachments: NonNullable<Json>
@@ -971,6 +1036,25 @@ export type Database = {
           },
         ]
       }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -1187,6 +1271,10 @@ export type Database = {
           _role: string
         }
         Returns: undefined
+      }
+      market_users_blocked: {
+        Args: { _first: string; _second: string }
+        Returns: boolean
       }
       notify: {
         Args: {

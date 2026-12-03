@@ -29,7 +29,7 @@ function Phone() {
     if (!agree) return setErr("يلزم الموافقة على الشروط والأحكام وسياسة الخصوصية");
     setErr(undefined); setLoading(true); setOff(false);
     sendPhoneCode({ data: { phone: e164 } }).then((r) => {
-      if (r.status === "sent") { setState(() => ({ name: name.trim(), phone: digits, verified: false })); nav({ to: "/auth/verify" }); return; }
+      if (r.status === "sent" || r.status === "review") { setState(() => ({ name: name.trim(), phone: digits, verified: false })); nav({ to: "/auth/verify" }); return; }
       if (r.status === "wait") return setErr(`انتظر ${r.waitSec} ثانية قبل طلب رمز جديد`);
       setOff(r.status);
     }).catch((e) => setErr(e instanceof Error ? e.message : "تعذّر إرسال الرمز")).finally(() => setLoading(false));

@@ -21,6 +21,7 @@ export interface AppState {
   prefs: { push: boolean; email: boolean; whatsapp: boolean; marketing: boolean };
   tickets: { id: string; subject: string; body: string; status: "open" | "closed"; at: string }[];
   reports: { id: string; offerId: string; reason: string; at: string }[];
+  blockedUsers: string[]; blockedByUsers: string[];
   cloudUser?: string | null;
   team: TeamMember[]; tasks: WorkTask[];
   employees: AdminEmployee[]; taskDeliveries: TaskDelivery[];
@@ -36,7 +37,7 @@ const initial: AppState = {
   favorites: [], phoneShares: {}, draft: emptyDraft, afterAuth: null,
   office: { name: "", cr: "", fal: "", city: "", phone: "", status: "none", entitlement: "trial_active", trialEndsAt: null, coverage: [], types: [], purposes: [], docs: {} },
   prefs: { push: false, email: true, whatsapp: false, marketing: false },
-  tickets: [], reports: [], team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
+  tickets: [], reports: [], blockedUsers: [], blockedByUsers: [], team: [], tasks: [], employees: [], taskDeliveries: [], adminOffices: [], adminMatches: [],
 };
 const KEY = "safqa-state-v1";
 let state: AppState = initial;
@@ -166,6 +167,10 @@ export const grantSubscription = (...args: Parameters<typeof import('./admin-ope
 export const updateContract = (...args: Parameters<typeof import('./admin-operations').updateContract>) => import('./admin-operations').then(m => m.updateContract(...args));
 export const decideReport = (...args: Parameters<typeof import('./admin-operations').decideReport>) => import('./admin-operations').then(m => m.decideReport(...args));
 export const createMarketReport = (...args: Parameters<typeof import('./admin-operations').createReport>) => import('./admin-operations').then(m => m.createReport(...args));
+export const createChatReport = (...args: Parameters<typeof import('./market').createConversationReport>) => import('./market').then(m => m.createConversationReport(...args));
+export const blockChatUser = (id: string) => import('./market').then(m => m.blockMarketUser(id));
+export const unblockChatUser = (id: string) => import('./market').then(m => m.unblockMarketUser(id));
+export const decideConversationReport = (...args: Parameters<typeof import('./admin-operations').decideConversationReport>) => import('./admin-operations').then(m => m.decideConversationReport(...args));
 export const loadMatchReasons = (id: string) => import('./admin-operations').then(m => m.matchReasons(id));
 export const loadTickets = () => import('./support').then(m=>m.listTickets());
 export const contactUserInApp = (user: string, subject: string, body: string) => import('./support').then(m => m.staffContactUser(user, subject, body));

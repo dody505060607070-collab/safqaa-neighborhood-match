@@ -1,4 +1,11 @@
-# Current request — 2026-12-03 02:15 UTC
+# App Store readiness — 2026-12-03 17:53 UTC
+- [ ] Add opt-in reviewer phone/code sign-in using server secrets only, timing-safe comparison, existing attempt limits, and an ordinary client account.
+- [ ] Add conversation/message reporting and user blocking, enforce blocked offers/messages server-side, and add admin report review/closure.
+- [ ] Hide paid office subscription prices/actions/links only inside the iOS native shell; show neutral support text instead.
+- [ ] Update only the requested /legal draft labels to version 1.0 and today's date.
+- [ ] Supply one separate repeatable SQL handoff for every database change, without real data; VPS application remains manual.
+
+# Previous request — 2026-12-03 02:15 UTC
 - [x] Confirm new WhatsApp instance `safqa_new`: authenticated connection check returned HTTP 200 and state `open`.
 - [x] Verify application flows: 122 tests passed; real temporary request/support save and UI readback succeeded, 49 signed-out and 20 admin routes had no page errors; temporary records/roles removed and read back absent.
 - [x] Verify real login-code receipt: sent once through the app; owner confirmed the WhatsApp code arrived. Full phone-code verification/sign-in still needs the owner to enter their code in the app.
