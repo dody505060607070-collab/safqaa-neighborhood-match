@@ -4,7 +4,7 @@ import { BadgeCheck, Ban, Flag, MessageCircle, Paperclip, Phone, RotateCcw, Send
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/safqa/guards";
-import { BackButton, Btn, Empty, Initials, LinkBtn, MobileFrame, Sheet, TextArea } from "@/components/safqa/ui";
+import { BackButton, Btn, Chip, Empty, Initials, LinkBtn, MobileFrame, Sheet, TextArea } from "@/components/safqa/ui";
 import apt from "@/assets/apartment.webp";
 import { officeById } from "@/lib/data";
 import { price } from "@/lib/format";
@@ -31,7 +31,7 @@ function Chat() {
   const picker = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   useEffect(() => { if (t?.unread) setState((s) => ({ threads: s.threads.map((x) => (x.id === id ? { ...x, unread: 0 } : x)) })); }, [t?.unread, id]);
-  useEffect(() => end.current?.scrollIntoView(), [t?.messages.length]);
+  useEffect(() => { end.current?.scrollIntoView(); }, [t?.messages.length]);
   if (!t) return <MobileFrame><div className="p-6"><Empty title="المحادثة غير متاحة" action={<LinkBtn to="/messages">الرسائل</LinkBtn>} /></div></MobileFrame>;
   const o = officeById(t.officeId);
   if (!o) return null;
@@ -83,9 +83,9 @@ function Chat() {
           <Link to="/office/requests/$id" params={{ id: t.requestId }} className="min-w-0 flex-1"><div className="font-bold">صاحب الطلب</div><div className="truncate text-xs text-muted-foreground">بخصوص الطلب <span className="ltr">{t.requestId}</span></div></Link></>
         : <><Initials name={o.name} size={40} />
           <Link to="/offices/$id" params={{ id: o.id }} className="min-w-0 flex-1"><div className="flex items-center gap-1 font-bold">{o.name}{o.verified && <BadgeCheck className="size-4 text-gold" />}</div><div className="truncate text-xs text-muted-foreground">بخصوص الطلب <span className="ltr">{t.requestId}</span></div></Link></>}
-        <button type="button" aria-label="إبلاغ عن المحادثة" title="إبلاغ عن المحادثة" onClick={() => openReport()} className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted"><Flag className="size-4" /></button>
-        {iBlocked ? <button type="button" aria-label="فك الحظر" title="فك الحظر" disabled={blocking} onClick={() => void unblock()} className="grid size-10 shrink-0 place-items-center rounded-full text-primary hover:bg-muted"><RotateCcw className="size-4" /></button>
-          : <button type="button" aria-label="حظر المستخدم" title="حظر المستخدم" disabled={!canModerate || blockedBy} onClick={() => setBlockOpen(true)} className="grid size-10 shrink-0 place-items-center rounded-full text-destructive hover:bg-destructive-soft disabled:opacity-40"><Ban className="size-4" /></button>}
+        <Btn type="button" variant="ghost" aria-label="إبلاغ عن المحادثة" title="إبلاغ عن المحادثة" onClick={() => openReport()} className="size-10 w-10 shrink-0 p-0"><Flag className="size-4" /></Btn>
+        {iBlocked ? <Btn type="button" variant="ghost" aria-label="فك الحظر" title="فك الحظر" disabled={blocking} onClick={() => void unblock()} className="size-10 w-10 shrink-0 p-0 text-primary"><RotateCcw className="size-4" /></Btn>
+          : <Btn type="button" variant="ghost" aria-label="حظر المستخدم" title="حظر المستخدم" disabled={!canModerate || blockedBy} onClick={() => setBlockOpen(true)} className="size-10 w-10 shrink-0 p-0 text-destructive"><Ban className="size-4" /></Btn>}
       </header>
       <main className="flex-1 space-y-3 p-4" aria-live="polite">
         {t.messages.length === 0 && <p className="mx-auto max-w-xs rounded-[22px] border border-dashed border-gold/50 p-3 text-center text-xs text-muted-foreground">{asOffice ? "ابدأ بالتعريف بمكتبك وما لديك مما يناسب الطلب. يصل إشعار لصاحب الطلب، ويظهر رقمه لك فقط إذا شاركه." : "لا توجد رسائل بعد."}</p>}
@@ -97,7 +97,7 @@ function Chat() {
               <div className={`max-w-[80%] rounded-[26px] p-3 text-sm ${m.from === "me" ? "rounded-ss-md bg-gold-soft" : "rounded-se-md border bg-card"}`}>
                 {offer ? <Link to="/offers/$id" params={{ id: offer.id }} className="flex gap-2"><img src={apt} alt="" loading="lazy" decoding="async" width={1024} height={768} className="h-14 w-16 rounded-[28px] object-cover" /><div><div className="text-xs">عرض مناسب لطلبك</div><div className="font-bold text-primary">{price(offer.price, offer.period)}</div><div className="text-xs">{offer.area}م² • {offer.rooms} غرف</div></div></Link> : <MessageText text={m.text} />}
                 <Attachments paths={m.attachments} />
-                <div className="mt-1 flex items-center gap-2 text-[10px] text-muted-foreground"><span>{m.at}</span>{m.from === "them" && m.sid && <button type="button" onClick={() => openReport(m.sid)} className="inline-flex items-center gap-1 rounded-full px-1 py-0.5 hover:bg-muted" aria-label="إبلاغ عن الرسالة"><Flag className="size-3" />إبلاغ</button>}</div>
+                <div className="mt-1 flex items-center gap-2 text-[10px] text-muted-foreground"><span>{m.at}</span>{m.from === "them" && m.sid && <Btn type="button" variant="ghost" onClick={() => openReport(m.sid)} className="h-7 w-auto gap-1 px-2 text-[10px]" aria-label="إبلاغ عن الرسالة"><Flag className="size-3" />إبلاغ</Btn>}</div>
               </div>
             </div>
           );
@@ -125,7 +125,7 @@ function Chat() {
       </Sheet>
       <Sheet open={reportOpen} onClose={() => { if (!reporting) setReportOpen(false); }} title={reportMessage ? "إبلاغ عن الرسالة" : "إبلاغ عن المحادثة"}>
         <p className="mb-3 text-sm text-muted-foreground">يصل البلاغ بسرية إلى فريق صفقة للمراجعة.</p>
-        <div className="mb-3 flex flex-wrap gap-2">{REPORT_REASONS.map((reason) => <button type="button" key={reason} onClick={() => setReportReason(reason)} className={`rounded-full border px-3 py-2 text-xs ${reportReason === reason ? "border-primary bg-accent font-bold" : "bg-card"}`}>{reason}</button>)}</div>
+        <div className="mb-3 flex flex-wrap gap-2">{REPORT_REASONS.map((reason) => <Chip key={reason} active={reportReason === reason} onClick={() => setReportReason(reason)}>{reason}</Chip>)}</div>
         <TextArea label="تفاصيل إضافية" value={reportDetails} onChange={(e) => setReportDetails(e.target.value)} maxLength={1000} />
         <Btn className="mt-4" loading={reporting} disabled={!reportReason} onClick={() => void submitReport()}>إرسال البلاغ</Btn>
       </Sheet>

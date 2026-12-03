@@ -15,6 +15,20 @@
       "when": 1796313453713,
       "tag": "0001_conversation_reports_and_user_blocks",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796313824193,
+      "tag": "0002_harden_conversation_moderation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796314171920,
+      "tag": "0003_scope_block_checks_to_participants",
+      "breakpoints": true
     }
   ]
 }

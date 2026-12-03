@@ -31,6 +31,6 @@ export const phoneLoginEmail = (digits: string) => `p${digits}@phone.safqa.app`;
 
 /** Reviewer bypass is enabled only by complete, valid server-side configuration. */
 export function isReviewLogin(digits: string, reviewPhone: string | undefined, reviewCode: string | undefined) {
-  const normalized = reviewPhone ? toE164(reviewPhone) : null;
+  const normalized = reviewPhone && /^\+[1-9]\d{7,14}$/.test(reviewPhone) ? toE164(reviewPhone) : null;
   return Boolean(normalized && /^\d{6}$/.test(reviewCode ?? "") && normalized.slice(1) === digits);
 }

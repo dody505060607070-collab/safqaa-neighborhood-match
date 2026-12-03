@@ -22,6 +22,7 @@ describe("store reviewer login", () => {
     expect(isReviewLogin("201000000000", undefined, "123456")).toBe(false);
     expect(isReviewLogin("201000000000", "+201000000000", undefined)).toBe(false);
     expect(isReviewLogin("201000000000", "+201000000000", "12ab56")).toBe(false);
+    expect(isReviewLogin("201000000000", "201000000000", "123456")).toBe(false);
   });
   it("uses the same five-attempt lock for reviewer codes", () => {
     expect(checkCodeState(row({ attempts: OTP_MAX_ATTEMPTS }), t0)).toBe("locked");

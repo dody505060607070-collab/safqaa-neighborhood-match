@@ -6,6 +6,7 @@ import { OFFICES, registerOffices, type Msg, type Offer, type Req, type Thread }
 import { changedOnly, getState, setState, subscribe, type AppState } from "./store";
 import { officeHistoryAccess, trialEnd } from "./matching";
 import { pageHidden } from "./visibility";
+import { pairBlocked } from "./moderation-rules";
 
 let uid: string | null = null;
 let unsub: (() => void) | null = null;
@@ -159,8 +160,10 @@ async function pull() {
     const revoked = op.data && !officeHistoryAccess(op.data.status as Parameters<typeof officeHistoryAccess>[0]);
     return changedOnly({
       requests, offers: revoked ? offers.filter(o => o.officeId !== 'me') : offers, threads, office,
-      blockedUsers: blockRows.filter((b) => b.blocker_id === me).map((b) => b.blocked_id),
-      blockedByUsers: blockRows.filter((b) => b.blocked_id === me).map((b) => b.blocker_id),
+      ...(!blocks.error ? {
+        blockedUsers: blockRows.filter((b) => b.blocker_id === me).map((b) => b.blocked_id),
+        blockedByUsers: blockRows.filter((b) => b.blocked_id === me).map((b) => b.blocker_id),
+      } : {}),
       ...(op.data && s.role === 'client' ? { role: 'office' as const } : {}),
     }, s);
   });
@@ -170,6 +173,10 @@ async function push() {
   if (!uid) return;
   const me = uid;
   const s = getState();
+  const blocks = [
+    ...s.blockedUsers.map((id) => ({ blocker_id: me, blocked_id: id })),
+    ...s.blockedByUsers.map((id) => ({ blocker_id: id, blocked_id: me })),
+  ];
   for (const r of s.requests) {
     if (r.demo || (r.ownerId && r.ownerId !== me)) continue;
     const j = reqJson(r); const key = `r:${r.id}`;
@@ -183,6 +190,8 @@ async function push() {
     const j = offerJson(o); const key = `o:${o.id}`;
     if (synced.get(key) === j) continue;
     if (o.officeId === "me") {
+      const recipient = o.clientId ?? s.requests.find((r) => r.id === o.requestId)?.ownerId;
+      if (recipient && pairBlocked(blocks, me, recipient)) continue;
       const { clientId: _c, officeId: _f, ...data } = o;
       const { error } = await supabase.from("market_offers").upsert({ id: o.id, request_id: o.requestId, office_id: me, data: data as never, status: o.status, updated_at: new Date().toISOString() });
       if (error) console.warn("offer sync", error.message); else synced.set(key, j);
@@ -193,6 +202,8 @@ async function push() {
   }
   for (const t of s.threads) {
     if (isDemoThread(t)) continue;
+    const recipient = t.officeId === "me" ? s.requests.find((r) => r.id === t.requestId)?.ownerId : t.officeId;
+    if (recipient && pairBlocked(blocks, me, recipient)) continue;
     for (let i = 0; i < t.messages.length; i++) {
       const m = t.messages[i];
       if (!m) continue;

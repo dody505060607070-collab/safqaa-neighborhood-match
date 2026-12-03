@@ -4390,5 +4390,209 @@
 "هذا رقم مدير محمي ولا يمكن حذفه أو سحب صلاحيته": {
 "en": "This is a protected admin number and can't be removed or demoted",
 "ur": "یہ محفوظ ایڈمن نمبر ہے، اسے ہٹایا یا اس کا اختیار واپس نہیں لیا جا سکتا"
+},
+"لإدارة اشتراكك تواصل مع فريق صفقة": {
+"en": "Contact the Safqa team to manage your subscription",
+"ur": "اپنی رکنیت کے انتظام کے لیے صفقة ٹیم سے رابطہ کریں"
+},
+"الإصدار 1.0 • 3 ديسمبر 2026.": {
+"en": "Version 1.0 • 3 December 2026.",
+"ur": "ورژن 1.0 • 3 دسمبر 2026۔"
+},
+"أدخل رمز الدخول": {
+"en": "Enter your sign-in code",
+"ur": "سائن ان کوڈ درج کریں"
+},
+"أدخل الرمز المكوّن من 6 أرقام لإكمال الدخول": {
+"en": "Enter the six-digit code to complete sign-in",
+"ur": "سائن ان مکمل کرنے کے لیے چھ ہندسوں کا کوڈ درج کریں"
+},
+"يمكنك استخدام رمز المراجعة المخصص": {
+"en": "You can use the assigned review code",
+"ur": "آپ مقرر کردہ جائزہ کوڈ استعمال کر سکتے ہیں"
+},
+"فك الحظر أولًا لاستئناف المحادثة": {
+"en": "Unblock first to resume the conversation",
+"ur": "گفتگو دوبارہ شروع کرنے کے لیے پہلے پابندی ہٹائیں"
+},
+"الإبلاغ متاح للمحادثات الحقيقية بعد تسجيل الدخول": {
+"en": "Sign in to report a real conversation",
+"ur": "حقیقی گفتگو کی شکایت کے لیے سائن ان کریں"
+},
+"إبلاغ عن المحادثة": {
+"en": "Report conversation",
+"ur": "گفتگو کی شکایت"
+},
+"إبلاغ عن الرسالة": {
+"en": "Report message",
+"ur": "پیغام کی شکایت"
+},
+"إبلاغ": {
+"en": "Report",
+"ur": "شکایت"
+},
+"حظر المستخدم": {
+"en": "Block user",
+"ur": "صارف کو بلاک کریں"
+},
+"فك الحظر": {
+"en": "Unblock",
+"ur": "پابندی ہٹائیں"
+},
+"تم إرسال البلاغ للمراجعة": {
+"en": "Report submitted for review",
+"ur": "شکایت جائزے کے لیے بھیج دی گئی"
+},
+"تم حظر الحساب وإيقاف الرسائل والعروض بينكما": {
+"en": "Account blocked; messages and offers between you are paused",
+"ur": "اکاؤنٹ بلاک ہو گیا؛ آپ کے درمیان پیغامات اور پیشکشیں روک دی گئی ہیں"
+},
+"تم فك الحظر": {
+"en": "User unblocked",
+"ur": "صارف کی پابندی ہٹا دی گئی"
+},
+"تعذّر فك الحظر": {
+"en": "Could not unblock the user",
+"ur": "صارف کی پابندی نہیں ہٹائی جا سکی"
+},
+"تعذّر حفظ الحظر": {
+"en": "Could not save the block",
+"ur": "پابندی محفوظ نہیں ہو سکی"
+},
+"أنت حظرت هذا الحساب. فك الحظر لاستئناف الرسائل والعروض.": {
+"en": "You blocked this account. Unblock to resume messages and offers.",
+"ur": "آپ نے اس اکاؤنٹ کو بلاک کیا ہے۔ پیغامات اور پیشکشیں دوبارہ شروع کرنے کے لیے پابندی ہٹائیں۔"
+},
+"هذا الحساب حظرك، لذلك لا يمكنك إرسال رسائل أو عروض إليه.": {
+"en": "This account blocked you; you cannot send it messages or offers.",
+"ur": "اس اکاؤنٹ نے آپ کو بلاک کیا ہے؛ آپ اسے پیغامات یا پیشکشیں نہیں بھیج سکتے۔"
+},
+"المحادثة موقوفة بسبب الحظر": {
+"en": "Conversation paused due to blocking",
+"ur": "بلاک کیے جانے کی وجہ سے گفتگو روک دی گئی ہے"
+},
+"يصل البلاغ بسرية إلى فريق صفقة للمراجعة.": {
+"en": "Your report is sent privately to the Safqa team for review.",
+"ur": "آپ کی شکایت جائزے کے لیے خفیہ طور پر صفقة ٹیم کو بھیجی جاتی ہے۔"
+},
+"رسائل مزعجة": {
+"en": "Unwanted messages",
+"ur": "ناپسندیدہ پیغامات"
+},
+"معلومات مضللة": {
+"en": "Misleading information",
+"ur": "گمراہ کن معلومات"
+},
+"لن يتمكن أي منكما من إرسال رسائل، ولن يستطيع المكتب إرسال عروض لهذا العميل حتى فك الحظر.": {
+"en": "Neither of you can send messages, and the office cannot send this client offers until the block is removed.",
+"ur": "پابندی ہٹنے تک آپ میں سے کوئی پیغامات نہیں بھیج سکے گا اور دفتر اس گاہک کو پیشکشیں نہیں بھیج سکے گا۔"
+},
+"تأكيد الحظر": {
+"en": "Confirm block",
+"ur": "بلاک کرنے کی تصدیق"
+},
+"بلاغات المحادثات والرسائل": {
+"en": "Conversation and message reports",
+"ur": "گفتگو اور پیغامات کی شکایات"
+},
+"بلاغات العروض": {
+"en": "Offer reports",
+"ur": "پیشکشوں کی شکایات"
+},
+"بلاغات العروض والرسائل والمحادثات وقرارك في كل بلاغ.": {
+"en": "Offer, message and conversation reports and your review decisions.",
+"ur": "پیشکش، پیغام اور گفتگو کی شکایات اور آپ کے جائزے کے فیصلے۔"
+},
+"لا توجد بلاغات محادثات.": {
+"en": "No conversation reports.",
+"ur": "گفتگو کی کوئی شکایت نہیں۔"
+},
+"لا توجد بلاغات عروض.": {
+"en": "No offer reports.",
+"ur": "پیشکش کی کوئی شکایت نہیں۔"
+},
+"بلاغ رسالة": {
+"en": "Message report",
+"ur": "پیغام کی شکایت"
+},
+"بلاغ محادثة": {
+"en": "Conversation report",
+"ur": "گفتگو کی شکایت"
+},
+"تم إغلاق البلاغ": {
+"en": "Report closed",
+"ur": "شکایت بند کر دی گئی"
+},
+"تم حفظ حالة البلاغ": {
+"en": "Report status saved",
+"ur": "شکایت کی حیثیت محفوظ ہو گئی"
+},
+"المبلّغ:": {
+"en": "Reporter:",
+"ur": "شکایت کنندہ:"
+},
+"· المبلّغ عنه:": {
+"en": "· Reported user:",
+"ur": "· شکایت کردہ صارف:"
+},
+"· الرسالة:": {
+"en": "· Message:",
+"ur": "· پیغام:"
+},
+"فتح الطلب": {
+"en": "Open request",
+"ur": "درخواست کھولیں"
+},
+"سجّل الدخول لإرسال البلاغ": {
+"en": "Sign in to submit the report",
+"ur": "شکایت بھیجنے کے لیے سائن ان کریں"
+},
+"اكتب سبب البلاغ": {
+"en": "Enter a reason for the report",
+"ur": "شکایت کی وجہ درج کریں"
+},
+"لا يمكنك الإبلاغ عن نفسك": {
+"en": "You cannot report yourself",
+"ur": "آپ اپنی شکایت نہیں کر سکتے"
+},
+"تعذّر إرسال البلاغ؛ تأكد من أنك طرف في المحادثة": {
+"en": "Could not submit report; check that you are a conversation participant",
+"ur": "شکایت نہیں بھیجی جا سکی؛ یقینی بنائیں کہ آپ گفتگو میں شریک ہیں"
+},
+"سجّل الدخول لاستخدام الحظر": {
+"en": "Sign in to block a user",
+"ur": "صارف کو بلاک کرنے کے لیے سائن ان کریں"
+},
+"لا يمكنك حظر هذا الحساب": {
+"en": "You cannot block this account",
+"ur": "آپ اس اکاؤنٹ کو بلاک نہیں کر سکتے"
+},
+"سجّل الدخول لإدارة الحظر": {
+"en": "Sign in to manage blocking",
+"ur": "پابندی کے انتظام کے لیے سائن ان کریں"
+},
+"حالة البلاغ غير صالحة": {
+"en": "Invalid report status",
+"ur": "شکایت کی حیثیت غلط ہے"
+},
+"تعذّر حفظ قرار بلاغ المحادثة": {
+"en": "Could not save the conversation report decision",
+"ur": "گفتگو کی شکایت کا فیصلہ محفوظ نہیں ہو سکا"
+},
+"رقم المراجعة يجب أن يخص حساب عميل عاديًا": {
+"en": "The review phone must belong to a regular client account",
+"ur": "جائزہ فون ایک عام گاہک کے اکاؤنٹ کا ہونا چاہیے"
+},
+"تعذّر التحقق من نوع حساب المراجعة": {
+"en": "Could not verify the review account type",
+"ur": "جائزہ اکاؤنٹ کی قسم کی تصدیق نہیں ہو سکی"
+},
+"تعذّر تثبيت حساب المراجعة كعميل": {
+"en": "Could not set the review account as a client",
+"ur": "جائزہ اکاؤنٹ کو گاہک کے طور پر مقرر نہیں کیا جا سکا"
+},
+"تعذّر التحقق من رقم المراجعة": {
+"en": "Could not verify the review phone",
+"ur": "جائزہ فون کی تصدیق نہیں ہو سکی"
 }
 }

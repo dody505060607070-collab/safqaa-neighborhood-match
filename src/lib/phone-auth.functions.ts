@@ -97,6 +97,7 @@ export const verifyPhoneCode = createServerFn({ method: "POST" })
     const reviewRow = row.code_hash.startsWith("review:");
     // Removing either secret disables a previously requested reviewer login completely.
     if (reviewRow && !review) return { ok: false as const, reason: "missing" as const };
+    if (review && !reviewRow) return { ok: false as const, reason: "missing" as const };
     const valid = reviewRow ? await reviewCodeMatches(data.code, reviewCode) : (await hash(row.salt, data.code)) === row.code_hash;
     if (!valid) {
       const attempt = await db.from("phone_otps").update({ attempts: row.attempts + 1 }).eq("phone", data.digits);
@@ -111,12 +112,12 @@ export const verifyPhoneCode = createServerFn({ method: "POST" })
     if (identity.error) throw new Error("تعذّر استعادة حساب الهاتف");
     const existing = identity.data?.[0];
     let email = existing?.email || phoneLoginEmail(data.digits);
+    if (reviewRow) await rejectReservedReviewIdentity(db, data.digits, email);
     if (existing) {
       if (reviewRow) await enforceReviewClient(db, existing.id);
       const updated = await db.auth.admin.updateUserById(existing.id, { phone: data.digits, phone_confirm: true, ...(!existing.email ? { email, email_confirm: true } : {}) });
       if (updated.error) throw new Error("تعذّر تأكيد حساب الهاتف");
     } else {
-      if (reviewRow) await rejectReservedReviewIdentity(db, data.digits, email);
       const created = await db.auth.admin.createUser({ email, email_confirm: true, phone: data.digits, phone_confirm: true, user_metadata: data.name ? { full_name: data.name } : {} });
       if (created.error) throw new Error("تعذّر إنشاء حساب الهاتف");
       email = created.data.user?.email || email;

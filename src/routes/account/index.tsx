@@ -9,6 +9,7 @@ import { seo } from "@/lib/seo";
 import { setState, useApp } from "@/lib/store";
 import { setUiPrefs, useT, useUiPrefs } from "@/lib/prefs";
 import { Segmented } from "@/components/safqa/ui";
+import { useHidePaidSubscriptions } from "@/lib/native";
 
 export const Route = createFileRoute("/account/")({ head: () => seo("حسابي", "بياناتك وإعداداتك والدعم."), component: () => <RequireAuth><Account /></RequireAuth> });
 function Account() {
@@ -17,6 +18,7 @@ function Account() {
   const ui = useUiPrefs();
   const t = useT();
   const office = app.role === "office";
+  const hidePaid = useHidePaidSubscriptions();
   const items = (office ? [
     ["/account/edit", Pencil, "بياناتي"], ["/office/setup/profile", Building2, "بيانات المكتب"], ["/notifications", Bell, "الإشعارات"], ["/legal", FileText, "الشروط والخصوصية"],
   ] : [
@@ -41,7 +43,7 @@ function Account() {
           {o.status === "approved" && days !== null && <Row label="الأيام المتبقية" value={days} />}
           <div className="pt-2"><p className="mb-2 text-sm text-muted-foreground">{t("المناطق التي تصلك طلباتها")}</p>
             <div className="flex flex-wrap gap-2">{o.coverage.length ? o.coverage.map((c) => <span key={c.city} className="rounded-full border border-gold/40 px-4 py-1.5 text-sm">{c.city}</span>) : <span className="text-sm text-muted-foreground">—</span>}</div>
-            <p className="mt-2 text-xs text-muted-foreground">{t("لتعديل المدة أو المناطق تواصل مع صفقة من مركز المساعدة.")}</p></div>
+            <p className="mt-2 text-xs text-muted-foreground">{t(hidePaid ? "لإدارة اشتراكك تواصل مع فريق صفقة" : "لتعديل المدة أو المناطق تواصل مع صفقة من مركز المساعدة.")}</p></div>
         </Card>}
         <div className="divide-y rounded-[26px] border bg-card">{items.map(([to, I, l]) => (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any

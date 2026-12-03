@@ -1,9 +1,11 @@
-# App Store readiness — 2026-12-03 17:53 UTC
-- [ ] Add opt-in reviewer phone/code sign-in using server secrets only, timing-safe comparison, existing attempt limits, and an ordinary client account.
-- [ ] Add conversation/message reporting and user blocking, enforce blocked offers/messages server-side, and add admin report review/closure.
-- [ ] Hide paid office subscription prices/actions/links only inside the iOS native shell; show neutral support text instead.
-- [ ] Update only the requested /legal draft labels to version 1.0 and today's date.
-- [ ] Supply one separate repeatable SQL handoff for every database change, without real data; VPS application remains manual.
+# App Store readiness — 2026-12-03 15:53 UTC
+- [x] Implement opt-in reviewer phone/code sign-in with server-only secrets, timing-safe comparison, existing attempt limits and client-only identity; six mocked server-flow tests passed, real reviewer sign-in awaits configuration.
+- [x] Add conversation/message reports and user blocking; real signed-in message report appeared and was closed in admin UI, block persisted and direct message insert was denied, unblock persisted after reload; test rows and temporary admin role removed.
+- [x] Hide paid subscription prices/actions in the iOS native shell; neutral text replaces contract form and office subscription guidance, web form remains; browser verified the iOS/web contrast without runtime errors.
+- [x] Update only /legal's requested draft/version line to version 1.0 and 3 December 2026; browser verified it.
+- [x] Prepare a single repeatable SQL handoff for all three database changes, without real data; 136 tests passed and latest preview build is clean.
+- [ ] Activate and verify real reviewer sign-in: REVIEW_PHONE and REVIEW_CODE are not configured; secure form was declined.
+- [ ] Deploy code and apply the SQL on Hostinger VPS: requires the owner's deployment/database access; changes here update Lovable Cloud only, not the VPS.
 
 # Previous request — 2026-12-03 02:15 UTC
 - [x] Confirm new WhatsApp instance `safqa_new`: authenticated connection check returned HTTP 200 and state `open`.
