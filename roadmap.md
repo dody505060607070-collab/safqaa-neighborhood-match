@@ -1,4 +1,7 @@
-# Current request — 2026-12-03 03:31
+# Current request — 2026-12-03 03:54
+- [ ] WhatsApp pairing: QR payload was valid but the instance remained stuck in `connecting` after the owner's failed attempt. Reset the session (`close`) and issued a verified fresh QR; actual phone linking awaits the owner's immediate scan.
+
+# Previous request — 2026-12-03 03:31
 - [x] Review the duplicate 03:35 log; it contains the same checklist with no additional requirements.
 - [x] Confirm every app map uses free OpenStreetMap; live request/coverage maps loaded tiles and search successfully with zero Google Maps requests.
 - [x] Verify WhatsApp credentials and real admin QR generation; QR now refreshes automatically. Phone linking and real message delivery await the owner scanning a QR code.
