@@ -26,7 +26,7 @@ function OfficePage() {
         <Card><p className="text-sm leading-relaxed">{o.about || "لم تُضف نبذة عن المكتب"}</p></Card>
         <Card><Row label="الحالة" value={o.verified ? "مكتب معتمد من صفقة" : "غير معتمد"} /><Row label="في صفقة منذ" value={demo ? o.since : dateAr(o.since)} /><Row label="نطاق الخدمة" value={o.city} /></Card>
         {!demo && result.data?.address && <Row label="عنوان المكتب" value={result.data.address} />}
-        {!demo && typeof result.data?.latitude === 'number' && typeof result.data?.longitude === 'number' && <a target="_blank" rel="noopener noreferrer" className="text-primary underline" href={`https://www.google.com/maps/search/?api=1&query=${result.data.latitude},${result.data.longitude}`}>موقع المكتب على الخريطة</a>}
+        {!demo && typeof result.data?.latitude === 'number' && typeof result.data?.longitude === 'number' && <a target="_blank" rel="noopener noreferrer" className="text-primary underline" href={`https://www.openstreetmap.org/?mlat=${result.data.latitude}&mlon=${result.data.longitude}#map=17/${result.data.latitude}/${result.data.longitude}`}>موقع المكتب على الخريطة</a>}
         <p className="text-xs text-muted-foreground">لا تُعرض مستندات التحقق في الصفحة العامة.</p>
         <div className="grid grid-cols-2 gap-2"><LinkBtn to="/requests/new/type">قدّم طلبًا ليصلك عرض</LinkBtn><Link to="/support/new" className="press inline-flex h-[52px] items-center justify-center gap-2 rounded-[22px] border border-destructive/40 font-semibold text-destructive"><Flag className="size-4" />بلاغ عن المكتب</Link></div>
       </Body>

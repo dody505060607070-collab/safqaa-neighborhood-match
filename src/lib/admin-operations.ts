@@ -17,7 +17,7 @@ export async function loadOperations() {
   return { records: records.data ?? [], subscriptions: subscriptions.data ?? [], contracts: contracts.data ?? [], audit: audit.data ?? [], reports: reports.data ?? [], plans: plans.data ?? [], morning: deliveries.data??[] };
 }
 export async function saveRecord(kind: RecordKind, subject_id: string, data: Record<string, Json | undefined>, id?: string) {
-  const row = { kind, subject_id, data: data as Json };
+  const row = { kind, subject_id, data: data as NonNullable<Json> };
   const r = id ? await supabase.from('admin_records').update(row).eq('id', id).select().single() : await supabase.from('admin_records').insert(row).select().single();
   if (r.error) throw new Error('تعذّر حفظ السجل أو لا تملك صلاحية');
   return r.data;
