@@ -1,5 +1,12 @@
-# Current request — 2026-12-03 03:54
-- [ ] WhatsApp pairing: QR payload was valid but the instance remained stuck in `connecting` after the owner's failed attempt. Reset the session (`close`) and issued a verified fresh QR; actual phone linking awaits the owner's immediate scan.
+# Current request — 2026-12-03 02:15 UTC
+- [x] Confirm new WhatsApp instance `safqa_new`: authenticated connection check returned HTTP 200 and state `open`.
+- [ ] Verify application flows and current automated tests; review release and migration files.
+- [ ] Verify real login-code receipt: waiting for the owner to choose a test phone and confirm receipt.
+- [ ] Prepare an updated, inspected source/release handoff without secrets.
+- [ ] Complete VPS migration and native-store upload: requires destination access, database/Storage exports, developer accounts and native signing/push configuration.
+
+# Previous pairing request
+- [x] Old stuck pairing session superseded by the owner's newly provisioned `safqa_new`; new phone session is now connected. No other EVO services were changed.
 
 # Previous request — 2026-12-03 03:31
 - [x] Review the duplicate 03:35 log; it contains the same checklist with no additional requirements.
