@@ -1,4 +1,5 @@
 # Current request — 2026-12-03 03:31
+- [x] Review the duplicate 03:35 log; it contains the same checklist with no additional requirements.
 - [ ] Confirm every app map uses free OpenStreetMap and verify live map loading.
 - [ ] Verify WhatsApp credentials/connection, make QR linking reliable, and test the QR flow with an admin session.
 - [ ] Exercise the app end-to-end across public, client, office, and admin journeys without inventing live records.
