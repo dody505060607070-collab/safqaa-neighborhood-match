@@ -56,7 +56,7 @@ use the editor.
 - Account deletion accepts only a literal confirmation, takes identity from authenticated middleware, removes owned files through Storage, cleans app rows transactionally, then deletes the auth identity; sign-out clears cached personal state.
 - Phone sign-in uses WhatsApp codes (`src/lib/phone-auth.functions.ts`, rules in `src/lib/otp.ts`, service-only `phone_otps`); a verified code creates/uses a phone-confirmed account and returns a one-time magic-link token, so owner_phones admin rights come only from a really verified number.
 - Sign-in is phone-only (WhatsApp code); `/auth/account` just redirects. Phones are normalized with `toE164` (Saudi default, other countries allowed) so non-Saudi staff numbers can sign in.
-- Staff phones live in `owner_phones(phone, role)`; only super_admin may change them via `staff_phone_set/remove/list` RPCs, roles apply only to confirmed auth phones.
+- Staff phones live in `owner_phones(phone, role)`; only super_admin may change them via `staff_phone_set/remove/list` RPCs, roles apply only to confirmed auth phones. Stored digits-only (trigger compares digits); `locked=true` rows are protected admins that triggers keep from removal/demotion.
 - Support tickets/complaints live in `support_tickets` (RLS: owner + staff); triggers notify admins on create and the user on reply. Screens use `src/lib/support.ts`.
 
 - Restore personal state and server-verified roles before choosing accountDestination; office_profiles establishes returning office identity so device-local role cannot override an existing account.

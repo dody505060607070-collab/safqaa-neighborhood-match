@@ -4382,5 +4382,13 @@
 "اكتب اسمك ليظهر في حسابك وعند تواصلك مع المكاتب": {
 "en": "Enter your name so it shows on your account and when you talk with offices",
 "ur": "اپنا نام لکھیں تاکہ یہ آپ کے اکاؤنٹ میں اور دفاتر سے رابطے کے وقت نظر آئے"
+},
+"محمي": {
+"en": "Protected",
+"ur": "محفوظ"
+},
+"هذا رقم مدير محمي ولا يمكن حذفه أو سحب صلاحيته": {
+"en": "This is a protected admin number and can't be removed or demoted",
+"ur": "یہ محفوظ ایڈمن نمبر ہے، اسے ہٹایا یا اس کا اختیار واپس نہیں لیا جا سکتا"
 }
 }

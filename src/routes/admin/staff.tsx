@@ -12,7 +12,7 @@ import { Btn } from '@/components/safqa/ui';
 
 export const Route = createFileRoute("/admin/staff")({ head: () => seo("الصلاحيات والأدوار", "أرقام المالكين والمديرين."), component: Staff });
 const ROLE: Record<string, string> = { super_admin: "مالك (كل الصلاحيات)", admin: "مدير (بدون إدارة الصلاحيات)" };
-const ERR: Record<string, string> = { "cannot remove yourself": "لا يمكنك حذف رقمك", "cannot demote yourself": "لا يمكنك خفض صلاحية رقمك", "last super admin": "يجب أن يبقى مالك واحد على الأقل", "invalid phone": "رقم غير صالح", "not allowed": "هذه الصفحة للمالك فقط" };
+const ERR: Record<string, string> = { "cannot remove yourself": "لا يمكنك حذف رقمك", "cannot demote yourself": "لا يمكنك خفض صلاحية رقمك", "last super admin": "يجب أن يبقى مالك واحد على الأقل", "protected staff phone": "هذا رقم مدير محمي ولا يمكن حذفه أو سحب صلاحيته", "invalid phone": "رقم غير صالح", "not allowed": "هذه الصفحة للمالك فقط" };
 
 function Staff() {
   const t = useT();
@@ -50,7 +50,7 @@ function Staff() {
             <td className="p-2">{r.name || (r.user_id ? "—" : <span className="text-muted-foreground">لم يدخل بعد</span>)}</td>
             <td className="p-2"><select aria-label="تغيير الدور" value={r.role} disabled={busy} onChange={(e) => void run(() => supabase.rpc("staff_phone_set", { _phone: r.phone, _role: e.target.value as never }), "تم تغيير الدور")} className="h-9 rounded-[28px] border bg-background px-2">{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
             <td className="p-2 text-muted-foreground">{r.last_sign_in_at ? dateAr(r.last_sign_in_at) : "—"}</td>
-            <td className="p-2"><Btn variant="ghost" disabled={busy} onClick={() => { if (confirm(`${t('حذف الصلاحيات؟')} +${r.phone}`)) void run(() => supabase.rpc('staff_phone_remove', { _phone: r.phone }), 'تم الحذف وسُحبت الصلاحيات'); }} className="h-10 w-auto text-sm text-destructive">{t('حذف')}</Btn></td>
+            <td className="p-2">{r.locked ? <span className="inline-flex h-8 items-center rounded-full border px-3 text-xs font-semibold text-muted-foreground">{t('محمي')}</span> : <Btn variant="ghost" disabled={busy} onClick={() => { if (confirm(`${t('حذف الصلاحيات؟')} +${r.phone}`)) void run(() => supabase.rpc('staff_phone_remove', { _phone: r.phone }), 'تم الحذف وسُحبت الصلاحيات'); }} className="h-10 w-auto text-sm text-destructive">{t('حذف')}</Btn>}</td>
           </tr>)}</tbody></table></div>}
       </Card>
     </AdminShell>

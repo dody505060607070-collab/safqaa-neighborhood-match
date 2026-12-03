@@ -588,17 +588,20 @@ export type Database = {
       owner_phones: {
         Row: {
           added_at: string
+          locked: boolean
           phone: string
           role: Database["public"]["Enums"]["app_role"]
         }
         ComputedFields: never
         Insert: {
           added_at?: string
+          locked?: boolean
           phone: string
           role?: Database["public"]["Enums"]["app_role"]
         }
         Update: {
           added_at?: string
+          locked?: boolean
           phone?: string
           role?: Database["public"]["Enums"]["app_role"]
         }
@@ -1255,6 +1258,7 @@ export type Database = {
         Returns: {
           added_at: string
           last_sign_in_at: string
+          locked: boolean
           name: string
           phone: string
           role: Database["public"]["Enums"]["app_role"]
