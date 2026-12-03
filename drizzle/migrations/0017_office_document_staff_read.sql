@@ -1,1 +1,0 @@
-CREATE POLICY "staff read linked office documents" ON storage.objects FOR SELECT TO authenticated USING (bucket_id='attachments' AND public.is_staff(auth.uid()) AND EXISTS (SELECT 1 FROM public.office_profiles o WHERE EXISTS (SELECT 1 FROM jsonb_each_text(o.docs) d WHERE d.value = storage.objects.name)));
