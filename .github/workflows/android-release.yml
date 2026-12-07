@@ -2,12 +2,13 @@
 # Repository secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD
 # (alias is safqa-upload; key password = keystore password)
 name: Android → AAB
-# Run it by pushing a tag like android-v1.0.1 on the mobile-app branch, or from the Actions tab.
+# Run it by pushing a commit to the mobile-app branch whose message contains [android].
 on:
   workflow_dispatch: {}
-  push: { tags: ['android-v*'] }
+  push: { branches: [mobile-app] }
 jobs:
   android:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android]')
     env: { APP_URL: "${{ vars.APP_URL || 'https://safqa.website' }}" }
     runs-on: ubuntu-latest
     steps:

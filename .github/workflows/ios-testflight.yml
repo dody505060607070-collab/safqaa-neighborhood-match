@@ -5,12 +5,13 @@
 #   ASC_ISSUER_ID            App Store Connect API issuer ID
 #   ASC_KEY_P8_BASE64        the .p8 key file, base64-encoded
 name: iOS → TestFlight
-# Run it by pushing a tag like ios-v1.0.1 on the mobile-app branch, or from the Actions tab.
+# Run it by pushing a commit to the mobile-app branch whose message contains [ios].
 on:
   workflow_dispatch: {}
-  push: { tags: ['ios-v*'] }
+  push: { branches: [mobile-app] }
 jobs:
   ios:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios]')
     env: { APP_URL: "${{ vars.APP_URL || 'https://safqa.website' }}" }
     runs-on: macos-15
     steps:
