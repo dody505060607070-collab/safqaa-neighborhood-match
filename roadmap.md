@@ -1,3 +1,12 @@
+# Native release polish — 2026-12-07
+- [x] Direct FCM/APNs delivery implemented and transport/JWT tests passed; live VPS delivery still requires credentials.
+- [x] Capacitor 9, startup listeners, token refresh/cleanup and contextual permission sheet; lifecycle tested with mocked native plugin.
+- [x] Native-only consent/promo/external-link/safe-area polish; browser presentation simulation passed, physical devices untested.
+- [x] Public deletion page, EN/UR translations and shared site URL; desktop/mobile deletion → English → contact flow passed, sitemap and cron rejection verified.
+- [ ] Official support WhatsApp link: awaiting the user’s support number; /contact works meanwhile.
+- [x] Automated tests and browser verification completed; no login/domain/config changes or database migration.
+- [ ] Deploy to VPS, configure direct push and verify actual device receipt/cold start, plus the stated 30-day backup retention: requires server credentials/deployment access, signed native builds and devices.
+
 # App Store readiness — 2026-12-03 15:53 UTC
 - [x] Implement opt-in reviewer phone/code sign-in with server-only secrets, timing-safe comparison, existing attempt limits and client-only identity; six mocked server-flow tests passed, real reviewer sign-in awaits configuration.
 - [x] Add conversation/message reports and user blocking; real signed-in message report appeared and was closed in admin UI, block persisted and direct message insert was denied, unblock persisted after reload; test rows and temporary admin role removed.

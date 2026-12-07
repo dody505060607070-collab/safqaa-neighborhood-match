@@ -75,7 +75,7 @@ export function startCloudSync() {
   void supabase.auth.getSession().then(({ data }) => { if (!data.session) { if (getState().cloudUser || getState().role === 'admin') clearAccountState(); markAuthChecked(); } }).catch(() => { clearAccountState(); markAuthChecked(); });
   subscribe(() => { if (applying || !userId) return; clearTimeout(timer); timer = setTimeout(() => void push().catch(() => {}), 800); });
 }
-export async function cloudSignOut() { const uid = userId; userId = null; clearTimeout(timer); stopMarket(); if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)).catch(() => {}); await supabase.auth.signOut(); clearAccountState(); }
+export async function cloudSignOut() { const uid = userId ?? getState().cloudUser; if (uid) await import("@/lib/push").then((m) => m.clearPushTokens(uid)); userId = null; clearTimeout(timer); stopMarket(); await supabase.auth.signOut(); clearAccountState(); }
 export async function cloudDeleteData() { lastPushed = ""; if (userId) await supabase.from("user_state").delete().eq("user_id", userId); }
 export async function uploadAttachment(file: File): Promise<string> {
   const { data } = await supabase.auth.getUser();

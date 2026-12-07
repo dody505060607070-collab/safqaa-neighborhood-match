@@ -29,6 +29,7 @@ function Legal() {
           <Btn variant="outline" onClick={() => setAnalyticsConsent(false)}>إيقاف التحليلات الاختيارية</Btn>
         </Card>}
         <LinkBtn to="/support/new" variant="outline">تواصل مع الدعم</LinkBtn>
+        <LinkBtn to="/delete-account" variant="outline">حذف حساب صفقة</LinkBtn>
       </Body>
     </MobileFrame>
   );

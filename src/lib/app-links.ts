@@ -2,7 +2,9 @@
  * Public links for the store listings. A store link stays null until that
  * store page is really live, so the site shows «قريبًا» instead of a dead link.
  */
-export const SITE = "https://safqa.website";
+import { SITE_URL } from './site';
+export const SITE = SITE_URL;
+export const SUPPORT_WHATSAPP = import.meta.env['VITE_SUPPORT_WHATSAPP'] || '';
 export const APP_ID = "com.safqa.app";
 export const STORE_LINKS: { android: string | null; ios: string | null } = {
   // Fill in once published: `https://play.google.com/store/apps/details?id=${APP_ID}`

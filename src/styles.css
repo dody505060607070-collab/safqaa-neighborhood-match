@@ -467,3 +467,13 @@ a:hover > .safqa-logo { translate: 0 -2px; filter: drop-shadow(0 3px 5px color-m
   .safqa-screen > :is(header, main), .safqa-tab[aria-current="page"] .safqa-tab-icon { animation: none; }
   .safqa-tab-indicator { transition: none; }
 }
+
+/* Native shell only: preserve selectable inputs and user-authored content. */
+html[data-native="true"] body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; overscroll-behavior: none; }
+html[data-native="true"] :is(button, nav, [role="tab"], [role="tablist"]) { -webkit-user-select: none; user-select: none; }
+html[data-native="true"] :is(input, textarea, [data-user-content]) { -webkit-user-select: text; user-select: text; }
+html[data-native="true"] :is(a[href="/app"], a[href^="https://play.google.com/"], a[href^="https://apps.apple.com/"], [data-app-promo]) { display: none !important; }
+html[data-native="true"] :is(.safqa-screen > header, header.sticky.top-0, header.fixed.top-0) { padding-top: calc(env(safe-area-inset-top) + 8px); }
+html[data-native="true"] .safqa-screen > :is(main, footer, nav), html[data-native="true"] [role="dialog"] { padding-left: max(env(safe-area-inset-left), 16px); padding-right: max(env(safe-area-inset-right), 16px); }
+html[data-native="true"] :is([role="dialog"], [role="alertdialog"], dialog) { max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px); overflow-y: auto; }
+html[data-native="true"] .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }

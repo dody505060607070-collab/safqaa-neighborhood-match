@@ -5,14 +5,18 @@ import { Body, Logo, MobileFrame, TopBar } from "@/components/safqa/ui";
 import { platformOf, storeLinkFor, STORE_LINKS, type Platform } from "@/lib/app-links";
 import { useT } from "@/lib/prefs";
 import { seo } from "@/lib/seo";
+import { Capacitor } from '@capacitor/core';
+import { useNativePlatform } from '@/lib/native';
 
 export const Route = createFileRoute("/app")({ head: () => seo("حمّل تطبيق صفقة", "تطبيق صفقة على Google Play وApp Store: اطلب عقارك وخلّ المكاتب المعتمدة تتواصل معك.", "/app"), component: AppDownload });
 
 /** One shareable download link: opens the right store for the phone once that store page is live. */
 function AppDownload() {
   const t = useT();
+  const native = useNativePlatform();
   const [platform, setPlatform] = useState<Platform>("other");
   useEffect(() => {
+    if (Capacitor.isNativePlatform()) { window.location.replace('/welcome'); return; }
     const p = platformOf(navigator.userAgent, navigator.maxTouchPoints);
     setPlatform(p);
     const link = storeLinkFor(p);
@@ -22,6 +26,7 @@ function AppDownload() {
     { id: "android" as const, name: "Google Play", sub: "Android", Icon: Play, href: STORE_LINKS.android },
     { id: "ios" as const, name: "App Store", sub: "iPhone", Icon: Apple, href: STORE_LINKS.ios },
   ];
+  if (native) return null;
   return (
     <MobileFrame>
       <TopBar title="تطبيق صفقة" />

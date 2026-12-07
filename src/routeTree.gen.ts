@@ -15,6 +15,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as ChooseRoleRouteImport } from './routes/choose-role'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContractRouteImport } from './routes/contract'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as NotificationsRouteImport } from './routes/notifications'
@@ -111,6 +112,11 @@ const ContactRoute = ContactRouteImport.update({
 const ContractRoute = ContractRouteImport.update({
   id: '/contract',
   path: '/contract',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -456,6 +462,7 @@ export interface FileRoutesByFullPath {
   '/choose-role': typeof ChooseRoleRoute
   '/contact': typeof ContactRoute
   '/contract': typeof ContractRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
@@ -531,6 +538,7 @@ export interface FileRoutesByTo {
   '/choose-role': typeof ChooseRoleRoute
   '/contact': typeof ContactRoute
   '/contract': typeof ContractRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
@@ -607,6 +615,7 @@ export interface FileRoutesById {
   '/choose-role': typeof ChooseRoleRoute
   '/contact': typeof ContactRoute
   '/contract': typeof ContractRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/notifications': typeof NotificationsRoute
@@ -684,6 +693,7 @@ export interface FileRouteTypes {
     | '/choose-role'
     | '/contact'
     | '/contract'
+    | '/delete-account'
     | '/home'
     | '/legal'
     | '/notifications'
@@ -759,6 +769,7 @@ export interface FileRouteTypes {
     | '/choose-role'
     | '/contact'
     | '/contract'
+    | '/delete-account'
     | '/home'
     | '/legal'
     | '/notifications'
@@ -834,6 +845,7 @@ export interface FileRouteTypes {
     | '/choose-role'
     | '/contact'
     | '/contract'
+    | '/delete-account'
     | '/home'
     | '/legal'
     | '/notifications'
@@ -910,6 +922,7 @@ export interface RootRouteChildren {
   ChooseRoleRoute: typeof ChooseRoleRoute
   ContactRoute: typeof ContactRoute
   ContractRoute: typeof ContractRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
   NotificationsRoute: typeof NotificationsRoute
@@ -1021,6 +1034,13 @@ declare module '@tanstack/react-router' {
       path: '/contract'
       fullPath: '/contract'
       preLoaderRoute: typeof ContractRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -1502,6 +1522,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChooseRoleRoute: ChooseRoleRoute,
   ContactRoute: ContactRoute,
   ContractRoute: ContractRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
   NotificationsRoute: NotificationsRoute,

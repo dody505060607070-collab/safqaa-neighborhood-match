@@ -1,0 +1,2 @@
+/** Public deployment setting, never a credential. Use VITE_SITE_URL for matching client/SSR URLs. */
+export const SITE_URL = (import.meta.env['VITE_SITE_URL'] || (import.meta.env.SSR ? process.env['SITE_URL'] : '') || 'https://safqa.website').replace(/\/+$/, '');

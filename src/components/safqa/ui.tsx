@@ -86,7 +86,8 @@ export function Body({ children, className }: { children: ReactNode; className?:
 }
 export function Footer({ children }: { children: ReactNode }) {
   const tn = useTn();
-  return <div className="safqa-glass-bar sticky bottom-0 z-10 space-y-2 rounded-t-[28px] border-t border-gold/20 px-6 pt-3 safe-bottom">{tn(children)}</div>;
+  const t = useT();
+  return <footer className="safqa-glass-bar sticky bottom-0 z-10 space-y-2 rounded-t-[28px] border-t border-gold/20 px-6 pt-3 safe-bottom">{tn(children)}<Link to="/delete-account" className="block text-center text-xs text-muted-foreground underline">{t('حذف حساب صفقة')}</Link></footer>;
 }
 
 type BtnVariant = "primary" | "outline" | "ghost" | "danger" | "soft";

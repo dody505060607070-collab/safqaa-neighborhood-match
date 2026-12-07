@@ -21,10 +21,11 @@
     "zod": "4.6.6"
   },
   "dependencies": {
-    "@capacitor/core": "^8.6.0",
-    "@capacitor/push-notifications": "^8",
-    "@capacitor/splash-screen": "^8.0.2",
-    "@capacitor/status-bar": "^8.0.4",
+    "@capacitor/app-launcher": "^9",
+    "@capacitor/core": "^9",
+    "@capacitor/push-notifications": "^9",
+    "@capacitor/splash-screen": "^9",
+    "@capacitor/status-bar": "^9",
     "@hookform/resolvers": "^5.2.2",
     "@lovable.dev/cloud-auth-js": "^1.1.2",
     "@radix-ui/react-accordion": "^1.2.12",
@@ -82,9 +83,9 @@
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.6.0",
-    "@capacitor/cli": "^8.6.0",
-    "@capacitor/ios": "^8.6.0",
+    "@capacitor/android": "^9",
+    "@capacitor/cli": "^9",
+    "@capacitor/ios": "^9",
     "@eslint/js": "^9.32.0",
     "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@testing-library/jest-dom": "^6.6.0",
