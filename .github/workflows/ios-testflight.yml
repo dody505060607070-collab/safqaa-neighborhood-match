@@ -12,19 +12,30 @@ on:
 jobs:
   ios:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios]')
-    env: { APP_URL: "${{ vars.APP_URL || 'https://safqa.website' }}" }
+    env:
+      APP_URL: "${{ vars.APP_URL || 'https://safqa.website' }}"
+      HAS_KEYS: "${{ secrets.ASC_KEY_P8_BASE64 != '' && 'yes' || 'no' }}"
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: sed -i.bak "s#https://safqa.website#$APP_URL#g" public/index.html && rm public/index.html.bak && npm ci && npx cap sync ios
+      - name: Test build without signing (runs until the Apple keys are added)
+        if: env.HAS_KEYS != 'yes'
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath $RUNNER_TEMP/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          echo "Unsigned iOS build OK. Add the 4 Apple secrets to build and upload to TestFlight."
       - name: Write API key
+        if: env.HAS_KEYS == 'yes'
         run: |
           mkdir -p ~/private_keys
           echo "${{ secrets.ASC_KEY_P8_BASE64 }}" | base64 --decode > ~/private_keys/AuthKey.p8
           sed -i '' "s/__TEAM_ID__/${{ secrets.APPLE_TEAM_ID }}/" ci/ExportOptions.plist
       - name: Archive
+        if: env.HAS_KEYS == 'yes'
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
@@ -34,6 +45,7 @@ jobs:
             -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
             -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} archive
       - name: Export & upload to App Store Connect
+        if: env.HAS_KEYS == 'yes'
         run: |
           xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive \
             -exportOptionsPlist ci/ExportOptions.plist -exportPath $RUNNER_TEMP/export \
