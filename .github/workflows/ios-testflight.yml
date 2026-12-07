@@ -1,0 +1,42 @@
+# Builds the iOS app on a GitHub macOS machine and uploads it to App Store Connect / TestFlight.
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   APPLE_TEAM_ID            10-char Team ID (developer.apple.com > Membership)
+#   ASC_KEY_ID               App Store Connect API key ID
+#   ASC_ISSUER_ID            App Store Connect API issuer ID
+#   ASC_KEY_P8_BASE64        the .p8 key file, base64-encoded
+name: iOS → TestFlight
+# Run it by pushing a tag like ios-v1.0.1 on the mobile-app branch, or from the Actions tab.
+on:
+  workflow_dispatch: {}
+  push: { tags: ['ios-v*'] }
+jobs:
+  ios:
+    env: { APP_URL: "${{ vars.APP_URL || 'https://safqa.website' }}" }
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: sed -i.bak "s#https://safqa.website#$APP_URL#g" public/index.html && rm public/index.html.bak && npm ci && npx cap sync ios
+      - name: Write API key
+        run: |
+          mkdir -p ~/private_keys
+          echo "${{ secrets.ASC_KEY_P8_BASE64 }}" | base64 --decode > ~/private_keys/AuthKey.p8
+          sed -i '' "s/__TEAM_ID__/${{ secrets.APPLE_TEAM_ID }}/" ci/ExportOptions.plist
+      - name: Archive
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
+            DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey.p8 \
+            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} archive
+      - name: Export & upload to App Store Connect
+        run: |
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive \
+            -exportOptionsPlist ci/ExportOptions.plist -exportPath $RUNNER_TEMP/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey.p8 \
+            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}

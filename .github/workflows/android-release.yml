@@ -1,0 +1,26 @@
+# Builds a signed Android App Bundle (.aab) ready to upload to Google Play.
+# Repository secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD
+# (alias is safqa-upload; key password = keystore password)
+name: Android → AAB
+# Run it by pushing a tag like android-v1.0.1 on the mobile-app branch, or from the Actions tab.
+on:
+  workflow_dispatch: {}
+  push: { tags: ['android-v*'] }
+jobs:
+  android:
+    env: { APP_URL: "${{ vars.APP_URL || 'https://safqa.website' }}" }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: sed -i.bak "s#https://safqa.website#$APP_URL#g" public/index.html && rm public/index.html.bak && npm ci && npx cap sync android
+      - name: Signing
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/upload.jks
+          printf "storeFile=$RUNNER_TEMP/upload.jks\nstorePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}\nkeyAlias=safqa-upload\nkeyPassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}\n" > android/keystore.properties
+      - run: cd android && ./gradlew bundleRelease -PversionCode=${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with: { name: safqa-aab, path: android/app/build/outputs/bundle/release/app-release.aab }
