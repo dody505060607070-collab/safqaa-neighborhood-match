@@ -11,6 +11,7 @@ const config: CapacitorConfig = {
   server: { url: APP_URL, cleartext: false },
   plugins: {
     SplashScreen: { launchShowDuration: 300, backgroundColor: "#1A1917", showSpinner: false },
+    PushNotifications: { presentationOptions: ["badge", "sound", "alert"] },
     StatusBar: { style: "DARK", backgroundColor: "#1A1917" },
   },
 };
