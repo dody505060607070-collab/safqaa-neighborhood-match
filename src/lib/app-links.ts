@@ -4,7 +4,6 @@
  */
 import { SITE_URL } from './site';
 export const SITE = SITE_URL;
-export const SUPPORT_WHATSAPP = import.meta.env['VITE_SUPPORT_WHATSAPP'] || '';
 export const APP_ID = "com.safqa.app";
 export const STORE_LINKS: { android: string | null; ios: string | null } = {
   // Fill in once published: `https://play.google.com/store/apps/details?id=${APP_ID}`

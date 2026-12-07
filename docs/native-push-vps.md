@@ -10,7 +10,7 @@ The native shell must be rebuilt and synced with Capacitor 9 (including AppLaunc
 - APNs HTTP/2 requires a real Node runtime on the VPS. The Lovable Worker preview skips this transport; it cannot prove iOS delivery.
 - The existing Firebase gateway remains the fallback for FCM tokens when no direct Android service account is configured and both existing gateway secrets are present. Missing platform settings do not throw.
 - `VITE_SITE_URL` is the shared browser/SSR public origin; `SITE_URL` is a server fallback. Keep both identical if setting the server fallback. Default remains the current domain.
-- `VITE_SUPPORT_WHATSAPP`: official support phone, including country code. No support number has been invented; until supplied, deletion requests use `/contact`.
+- Public account-deletion requests use the `/contact` support form only. Do not configure or display a support WhatsApp number on the deletion page for now.
 
 No database migration is needed: existing push token platform fields, RLS and account-deletion cleanup already cover this change. Keep the existing authenticated per-minute dispatch job and cron secret.
 

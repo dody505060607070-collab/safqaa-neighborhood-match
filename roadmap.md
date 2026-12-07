@@ -3,7 +3,7 @@
 - [x] Capacitor 9, startup listeners, token refresh/cleanup and contextual permission sheet; lifecycle tested with mocked native plugin.
 - [x] Native-only consent/promo/external-link/safe-area polish; browser presentation simulation passed, physical devices untested.
 - [x] Public deletion page, EN/UR translations and shared site URL; desktop/mobile deletion → English → contact flow passed, sitemap and cron rejection verified.
-- [ ] Official support WhatsApp link: awaiting the user’s support number; /contact works meanwhile.
+- [x] Owner chose /contact support form only for deletion requests outside the app; no WhatsApp number/link or pending number setup.
 - [x] Automated tests and browser verification completed; no login/domain/config changes or database migration.
 - [ ] Deploy to VPS, configure direct push and verify actual device receipt/cold start, plus the stated 30-day backup retention: requires server credentials/deployment access, signed native builds and devices.
 
