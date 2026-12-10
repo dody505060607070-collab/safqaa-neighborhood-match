@@ -8,11 +8,40 @@
     {
       "client_info": {
         "mobilesdk_app_id": "1:568088931021:android:e1cb8bbb4bcc2b39ae9784",
-        "android_client_info": { "package_name": "com.safqa.app" }
+        "android_client_info": {
+          "package_name": "com.safqa.app"
+        }
       },
       "oauth_client": [],
-      "api_key": [ { "current_key": "AIzaSyAfQgJcpwm4GQlMWA5T3mayJFRu5erwFBc" } ],
-      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfQgJcpwm4GQlMWA5T3mayJFRu5erwFBc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:568088931021:android:aad7397db26b378eae9784",
+        "android_client_info": {
+          "package_name": "com.safqa.realestate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfQgJcpwm4GQlMWA5T3mayJFRu5erwFBc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"

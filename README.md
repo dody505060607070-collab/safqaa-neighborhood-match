@@ -14,3 +14,7 @@ Never commit keystores (*.jks), keystore.properties or *.p8 keys.
 1. Point the new domain at the VPS and keep https://safqa.website redirecting (301) to it, so already-installed apps keep working.
 2. GitHub → Settings → Secrets and variables → Actions → Variables → add `APP_URL` = `https://new-domain`.
 3. Push a commit with `[ios] [android]` in its message and submit the new builds.
+
+## Android package
+Google Play package name is `com.safqa.realestate` (the name `com.safqa.app` was already taken on Play).
+iOS keeps the bundle ID `com.safqa.app`. Both are registered in the same Firebase project.
